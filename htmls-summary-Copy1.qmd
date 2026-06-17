@@ -1,0 +1,109 @@
+---
+title: "Interactive HTML Pages"
+subtitle: "Single-Variable Calculus: Standalone Interactive Companions"
+description: "A chapter-by-chapter index of the standalone interactive HTML pages for the Single-Variable Calculus book."
+toc: true
+toc-depth: 2
+number-sections: false
+format:
+  html:
+    theme: cosmo
+    page-layout: full
+    smooth-scroll: true
+---
+
+# Interactive HTML Pages
+
+This page collects the standalone interactive HTML companions for the **Single-Variable Calculus** book. Each page is designed for independent study and classroom use, with interactive visualizations, sliders, computational experiments, and LaTeX-rendered formulas.
+
+Each interactive page is intended to help students move through the same cycle:
+
+1. **Read the concept.**
+2. **Change parameters.**
+3. **Observe the graph.**
+4. **Connect the visualization to the formula.**
+5. **Use the model in a calculus, data, or applied problem.**
+
+::: {.callout-tip title="How to use these pages"}
+Open an interactive page, move the sliders, and ask what changes geometrically and algebraically. The goal is not only to get a numerical answer, but to understand how the formula behaves as an object.
+:::
+
+## Differential Calculus
+
+| Chapter | Topic | Interactive Page |
+|---:|---|---|
+| 1 | Functions as Models: From Formulas to Data | [Open interactive page](calculus-single-chapter-01-interactive.html) |
+| 2 | Limits and Continuity | [Open interactive page](calculus-single-chapter-02-interactive.html) |
+| 3 | The Derivative as Local Change | [Open interactive page](calculus-single-chapter-03-interactive.html) |
+| 4 | Differentiation Rules and Computational Differentiation | [Open interactive page](calculus-single-chapter-04-interactive.html) |
+| 5 | Exponential, Logarithmic, and Trigonometric Functions | [Open interactive page](calculus-single-chapter-05-interactive.html) |
+| 6 | Linear Approximation and Error | [Open interactive page](calculus-single-chapter-06-interactive.html) |
+| 7 | Higher Derivatives, Shape, and Convexity | [Open interactive page](calculus-single-chapter-07-interactive.html) |
+| 8 | Implicit Differentiation, Inverse Functions, and Related Rates | [Open interactive page](calculus-single-chapter-08-interactive.html) |
+| 9 | Optimization in One Variable | [Open interactive page](calculus-single-chapter-09-interactive.html) |
+| 10 | Newton's Method and Root-Finding | [Open interactive page](calculus-single-chapter-10-interactive.html) |
+| 11 | Differential Calculus for Data and Learning | [Open interactive page](calculus-single-chapter-11-interactive.html) |
+
+## Integral Calculus
+
+| Chapter | Topic | Interactive Page |
+|---:|---|---|
+| 12 | Antiderivatives and Indefinite Integrals | [Open interactive page](calculus-single-chapter-12-interactive.html) |
+| 13 | Riemann Sums and the Definite Integral | [Open interactive page](calculus-single-chapter-13-interactive.html) |
+| 14 | The Fundamental Theorem of Calculus | [Open interactive page](calculus-single-chapter-14-interactive.html) |
+| 15 | Numerical Integration | [Open interactive page](calculus-single-chapter-15-interactive.html) |
+| 16 | Applications of Integration | [Open interactive page](calculus-single-chapter-16-interactive.html) |
+| 17 | Probability Densities and Expected Value | [Open interactive page](calculus-single-chapter-17-interactive.html) |
+| 18 | Techniques of Integration | [Open interactive page](calculus-single-chapter-18-interactive.html) |
+| 19 | Improper Integrals and Tail Behavior | [Open interactive page](calculus-single-chapter-19-interactive.html) |
+
+## Differential Equations, Sequences, and Series
+
+| Chapter | Topic | Interactive Page |
+|---:|---|---|
+| 20 | First-Order Differential Equations | [Open interactive page](calculus-single-chapter-20-interactive.html) |
+| 21 | Modeling with Differential Equations | [Open interactive page](calculus-single-chapter-21-interactive.html) |
+| 22 | Sequences and Recursion | [Open interactive page](calculus-single-chapter-22-interactive.html) |
+| 23 | Infinite Series | [Open interactive page](calculus-single-chapter-23-interactive.html) |
+| 24 | Power Series | [Open interactive page](calculus-single-chapter-24-interactive.html) |
+| 25 | Taylor Polynomials and Taylor Series | [Open interactive page](calculus-single-chapter-25-interactive.html) |
+| 26 | Series Methods for Computation and AI | [Open interactive page](calculus-single-chapter-26-interactive.html) |
+
+## Parametric, Polar, and Multivariable Bridge
+
+| Chapter | Topic | Interactive Page |
+|---:|---|---|
+| 27 | Parametric and Polar Curves | [Open interactive page](calculus-single-chapter-27-interactive.html) |
+| 28 | From One Variable to Many Variables | [Open interactive page](calculus-single-chapter-28-interactive.html) |
+
+# Recommended Use
+
+## For students
+
+Use the interactive pages as short concept laboratories. Before solving routine exercises, spend a few minutes changing parameters and predicting the outcome before looking at the graph. This helps connect formulas with geometry and computation.
+
+## For instructors
+
+These pages can be used as lecture demonstrations, guided exploration activities, or independent-study supplements. They are especially useful when a concept has both a symbolic form and a geometric interpretation, such as
+
+$$
+f'(a), \qquad L(x)=f(a)+f'(a)(x-a), \qquad \int_a^b f(x)\,dx, \qquad \sum_{n=0}^{\infty} a_n.
+$$
+
+## Suggested file organization
+
+If the HTML pages are stored in a separate folder, update the links in this file accordingly. For example, if the files are placed in an `interactive-htmls/` folder, change
+
+```markdown
+[Open interactive page](calculus-single-chapter-05-interactive.html)
+```
+
+to
+
+```markdown
+[Open interactive page](interactive-htmls/calculus-single-chapter-05-interactive.html)
+```
+
+::: {.callout-note title="Design note"}
+The interactive pages are standalone HTML files. They include embedded Plotly.js for graphs and embedded MathJax for LaTeX formula rendering, so they can be distributed as individual files when needed.
+:::
