@@ -1,0 +1,1009 @@
+---
+title: "Chapter 26: Series Methods for Computation and AI"
+---
+
+# Chapter 26: Series Methods for Computation and AI {#sec-series-methods-computation-ai}
+
+::: {.callout-note}
+## Chapter theme
+A series is not only a way to represent a function. It is also an algorithm: compute a simple term, add it to a running total, estimate the error, and stop when the approximation is good enough. In modern computation, the same idea appears in polynomial approximations, numerical libraries, feature engineering, activation-function approximations, differential-equation solvers, signal processing, and machine learning models. This chapter turns the theory of Taylor and power series into a practical language for computation in the age of data and AI.
+:::
+
+## Learning goals
+
+By the end of this chapter, students should be able to:
+
+- interpret finite partial sums as computational approximations to infinite processes;
+- use Taylor and power series to design numerical algorithms for elementary functions;
+- estimate and control truncation error;
+- recognize cancellation and numerical stability issues in series-based computation;
+- compare local Taylor approximation with interval approximation;
+- use polynomial features to approximate nonlinear relationships in data;
+- understand overfitting as a danger of high-degree polynomial models;
+- approximate activation functions such as sigmoid, tanh, and softplus by polynomial or series methods;
+- solve simple differential equations using power series coefficients;
+- connect Fourier-type series to signal representation and AI-era feature maps;
+- write Python code that computes, visualizes, and tests series approximations.
+
+## 26.1 Series as algorithms
+
+In Chapters 23--25, we studied sequences, infinite series, power series, Taylor polynomials, and Taylor series. The theoretical question was often:
+
+> Does the infinite expression converge, and if so, to what?
+
+A computational question is slightly different:
+
+> How many terms are needed to approximate the answer accurately, and how expensive is the computation?
+
+This shift is important. A computer never adds infinitely many terms. It forms a finite partial sum
+
+$$
+S_N=\sum_{k=0}^{N} a_k.
+$$
+
+The partial sum is finite, but it is designed to approximate the infinite series.
+
+The infinite series
+
+$$
+S=\sum_{k=0}^{\infty} a_k
+$$
+
+is useful in computation because it gives a sequence of approximations $S_0,S_1,S_2,\ldots$. The error after $N$ terms is the remainder
+
+$$
+R_N=S-S_N=\sum_{k=N+1}^{\infty}a_k.
+$$
+
+A good computational series has three properties:
+
+1. the terms $a_k$ are easy to compute;
+2. the partial sums approach the target quickly;
+3. the remainder can be estimated reliably.
+
+The third property is just as important as the first two. Without an error estimate, a number produced by a computer is only a number, not a controlled approximation.
+
+::: {.callout-definition}
+## Computational approximation by a series
+A series method approximates a target quantity $S$ by a partial sum $S_N$ and reports, either explicitly or implicitly, an error estimate. A typical goal is to choose $N$ so that
+
+$$
+|S-S_N|\leq \varepsilon,
+$$
+
+where $\varepsilon>0$ is a prescribed tolerance.
+:::
+
+### Example 26.1: Computing $e^x$ by its Maclaurin series
+
+The exponential function has the Maclaurin series
+
+$$
+e^x=\sum_{k=0}^{\infty}\frac{x^k}{k!}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots.
+$$
+
+For fixed $x$, the $N$th partial sum is
+
+$$
+E_N(x)=\sum_{k=0}^{N}\frac{x^k}{k!}.
+$$
+
+If $x$ is small or moderate, this often converges rapidly. If $x$ is large and positive, many terms may be needed. If $x$ is large and negative, the terms alternate after signs are included, and cancellation can become an issue.
+
+```{python}
+#| label: fig-ch26-exp-partial-sums
+#| fig-cap: "Partial sums of the exponential series"
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-3, 3, 500)
+true = np.exp(x)
+
+def exp_partial(x, N):
+    total = np.zeros_like(x, dtype=float)
+    term = np.ones_like(x, dtype=float)
+    total += term
+    for k in range(1, N + 1):
+        term = term * x / k
+        total += term
+    return total
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, true, label="exp(x)", linewidth=2)
+for N in [1, 2, 4, 8, 12]:
+    plt.plot(x, exp_partial(x, N), label=f"N={N}")
+plt.ylim(-1, 20)
+plt.xlabel("x")
+plt.ylabel("value")
+plt.title("Maclaurin partial sums for exp(x)")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+The graph shows a central lesson. Taylor polynomials are local approximations. More terms widen the useful interval, but a Taylor polynomial centered at $0$ is still most accurate near $0$.
+
+## 26.2 Efficient evaluation: do not compute terms from scratch
+
+A mathematical formula may be correct but computationally inefficient. For example, evaluating
+
+$$
+\frac{x^k}{k!}
+$$
+
+from scratch for every $k$ requires repeated powers and factorials. It is better to use a recurrence. If
+
+$$
+t_k=\frac{x^k}{k!},
+$$
+
+then
+
+$$
+t_{k+1}=t_k\frac{x}{k+1}.
+$$
+
+Thus one multiplication and one division produce the next term.
+
+::: {.callout-tip}
+## Use recurrence relations for terms
+Whenever a series has terms $a_k$, try to compute $a_{k+1}$ from $a_k$. This is faster and often more stable than computing each term independently.
+:::
+
+### Example 26.2: Adaptive exponential approximation
+
+A practical series routine does not always fix $N$ in advance. It may continue adding terms until the next term is small compared with the requested tolerance.
+
+```{python}
+#| label: tbl-ch26-adaptive-exp
+import numpy as np
+import pandas as pd
+
+def exp_series_adaptive(x, tol=1e-12, max_terms=200):
+    total = 1.0
+    term = 1.0
+    for k in range(1, max_terms + 1):
+        term *= x / k
+        total += term
+        if abs(term) < tol:
+            return total, k
+    return total, max_terms
+
+rows = []
+for value in [0.1, 1.0, 3.0, 8.0, -3.0]:
+    approx, terms = exp_series_adaptive(value)
+    rows.append({
+        "x": value,
+        "series approximation": approx,
+        "numpy exp": np.exp(value),
+        "absolute error": abs(approx - np.exp(value)),
+        "terms used": terms
+    })
+
+pd.DataFrame(rows)
+```
+
+The number of terms depends strongly on $x$. For large positive $x$, terms initially grow before they eventually shrink. For negative $x$, alternating signs may cause cancellation. A serious numerical library uses more sophisticated strategies, including range reduction. For instance,
+
+$$
+e^x=\left(e^{x/m}\right)^m,
+$$
+
+where $m$ is chosen so that $x/m$ is small. Then a series can be used on the smaller argument.
+
+## 26.3 Truncation error and stopping rules
+
+A partial sum has two main sources of error:
+
+- **truncation error**, caused by stopping an infinite series;
+- **roundoff error**, caused by finite-precision arithmetic.
+
+For many series, the truncation error can be estimated by the first omitted term. This is exactly true for alternating series under the usual decreasing-term hypotheses and approximately useful for many rapidly decreasing positive-term series.
+
+::: {.callout-theorem}
+## Alternating-series error estimate
+Suppose $b_k\geq 0$, $b_{k+1}\leq b_k$, and $b_k\to 0$. If
+
+$$
+S=\sum_{k=0}^{\infty}(-1)^k b_k,
+$$
+
+and
+
+$$
+S_N=\sum_{k=0}^{N}(-1)^k b_k,
+$$
+
+then
+
+$$
+|S-S_N|\leq b_{N+1}.
+$$
+:::
+
+### Example 26.3: Computing $\ln(1+x)$
+
+For $-1<x\leq 1$, $x\neq -1$, the logarithm has the series
+
+$$
+\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots
+=\sum_{k=1}^{\infty}(-1)^{k+1}\frac{x^k}{k}.
+$$
+
+When $0<x\leq 1$, this is an alternating series with decreasing terms, so the error after $N$ terms is at most
+
+$$
+\frac{x^{N+1}}{N+1}.
+$$
+
+But when $x$ is near $1$, convergence is slow. At $x=1$, the series becomes
+
+$$
+\ln 2=1-\frac12+\frac13-\frac14+\cdots,
+$$
+
+and thousands of terms may be needed for high precision. Correctness does not imply efficiency.
+
+```{python}
+#| label: fig-ch26-log-series-error
+#| fig-cap: "Error decay for the log one plus x series"
+import numpy as np
+import matplotlib.pyplot as plt
+
+def log1p_series(x, N):
+    total = 0.0
+    term_power = 1.0
+    for k in range(1, N + 1):
+        term_power *= x
+        total += ((-1) ** (k + 1)) * term_power / k
+    return total
+
+Ns = np.arange(1, 101)
+for x0 in [0.25, 0.75, 1.0]:
+    errors = [abs(log1p_series(x0, int(N)) - np.log1p(x0)) for N in Ns]
+    plt.semilogy(Ns, errors, label=f"x={x0}")
+plt.xlabel("N")
+plt.ylabel("absolute error")
+plt.title("Convergence speed depends on x")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+The plot shows that series methods must be paired with analysis. A series may converge, but it may not be the best numerical method for every input.
+
+## 26.4 Numerical stability and cancellation
+
+A formula can be mathematically correct but numerically unstable. A common problem is **catastrophic cancellation**: subtracting nearly equal numbers can destroy significant digits.
+
+### Example 26.4: The expression $e^x-1$ for small $x$
+
+When $x$ is very small,
+
+$$
+e^x=1+x+\frac{x^2}{2}+\cdots.
+$$
+
+Therefore
+
+$$
+e^x-1=x+\frac{x^2}{2}+\cdots.
+$$
+
+Mathematically, subtracting $1$ is harmless. Numerically, if $e^x$ is rounded to a number extremely close to $1$, the subtraction may lose precision. Many libraries provide the specialized function `expm1(x)`, which computes $e^x-1$ more accurately for small $x$.
+
+```{python}
+#| label: tbl-ch26-expm1-stability
+import numpy as np
+import pandas as pd
+
+xs = [1e-2, 1e-6, 1e-10, 1e-14]
+rows = []
+for x0 in xs:
+    direct = np.exp(x0) - 1
+    stable = np.expm1(x0)
+    rows.append({
+        "x": x0,
+        "np.exp(x)-1": direct,
+        "np.expm1(x)": stable,
+        "relative difference": abs(direct - stable) / abs(stable)
+    })
+
+pd.DataFrame(rows)
+```
+
+The Taylor expansion explains why a special function helps. Instead of first computing something close to $1$ and then subtracting $1$, a stable algorithm computes the small difference directly.
+
+::: {.callout-warning}
+## Mathematical equivalence is not numerical equivalence
+The expressions $e^x-1$ and `expm1(x)` represent the same mathematical function, but they may not have the same numerical accuracy in floating-point arithmetic. Similar issues occur for $\ln(1+x)$ versus `log1p(x)`.
+:::
+
+## 26.5 Local Taylor approximation versus interval approximation
+
+Taylor polynomials are designed to be excellent near their center. But many computational tasks require good approximation over an entire interval. For example, a calculator or neural-network accelerator may need a fast approximation to $\tanh x$ for every $x$ in $[-3,3]$.
+
+This leads to a different problem:
+
+> Find a simple function $p(x)$ that is accurate on an entire interval.
+
+A Taylor polynomial centered at $0$ may not be the best choice for this problem. It matches derivatives at one point, but it does not distribute error evenly over an interval.
+
+::: {.callout-definition}
+## Uniform error on an interval
+If $f$ and $p$ are defined on $[a,b]$, the uniform error of $p$ as an approximation to $f$ on $[a,b]$ is
+
+$$
+\|f-p\|_{\infty}=\max_{a\leq x\leq b}|f(x)-p(x)|.
+$$
+
+A small uniform error means the approximation is good everywhere on the interval.
+:::
+
+::: {.callout-theorem}
+## Weierstrass approximation theorem
+If $f$ is continuous on a closed interval $[a,b]$, then for every $\varepsilon>0$ there exists a polynomial $p(x)$ such that
+
+$$
+|f(x)-p(x)|<\varepsilon
+$$
+
+for every $x\in [a,b]$.
+:::
+
+This theorem says polynomials are flexible enough to approximate any continuous one-variable function on a closed interval. It does not say which polynomial is best, nor does it say that a high-degree polynomial fitted carelessly will behave well. The theorem is an existence result; numerical approximation is an algorithmic problem.
+
+### Example 26.5: Taylor approximation and least-squares polynomial approximation
+
+We compare two degree-$5$ approximations to $\tanh x$ on $[-3,3]$:
+
+- the degree-$5$ Taylor polynomial at $0$;
+- a degree-$5$ least-squares polynomial fit on a grid of points.
+
+The Taylor polynomial for $\tanh x$ begins
+
+$$
+\tanh x=x-\frac{x^3}{3}+\frac{2x^5}{15}-\cdots.
+$$
+
+```{python}
+#| label: fig-ch26-taylor-vs-interval-fit
+#| fig-cap: "Taylor approximation compared with interval least squares"
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-3, 3, 600)
+y = np.tanh(x)
+
+taylor5 = x - x**3 / 3 + 2 * x**5 / 15
+
+# Least-squares polynomial fit on the interval.
+coef = np.polyfit(x, y, deg=5)
+ls5 = np.polyval(coef, x)
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, y, label="tanh(x)", linewidth=2)
+plt.plot(x, taylor5, label="degree 5 Taylor at 0")
+plt.plot(x, ls5, label="degree 5 interval fit")
+plt.ylim(-2, 2)
+plt.xlabel("x")
+plt.ylabel("value")
+plt.title("Local matching and interval fitting are different goals")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+
+print("Max error Taylor degree 5:", np.max(np.abs(y - taylor5)))
+print("Max error interval fit degree 5:", np.max(np.abs(y - ls5)))
+```
+
+Near $0$, the Taylor polynomial behaves very well because it was designed to match derivatives there. On the full interval, the least-squares polynomial often behaves better because it used information from the whole interval. This distinction is central in numerical analysis and machine learning.
+
+## 26.6 Polynomial features and learning nonlinear patterns
+
+In data science, a polynomial is not only an approximation to a known function. It can be a model learned from data. Suppose we observe data points
+
+$$
+(x_1,y_1),(x_2,y_2),\ldots,(x_n,y_n).
+$$
+
+A degree-$d$ polynomial regression model has the form
+
+$$
+\widehat y=\beta_0+\beta_1x+\beta_2x^2+\cdots+\beta_d x^d.
+$$
+
+This is nonlinear as a function of $x$, but it is linear in the coefficients $\beta_0,\ldots,\beta_d$. The transformation
+
+$$
+x\mapsto (1,x,x^2,\ldots,x^d)
+$$
+
+is called a polynomial feature map. It converts a one-dimensional input into several features.
+
+::: {.callout-note}
+## Why this is still linear algebra
+Once the features $1,x,x^2,\ldots,x^d$ are created, fitting the polynomial by least squares is a linear least-squares problem in the coefficient vector
+
+$$
+\beta=(\beta_0,\beta_1,\ldots,\beta_d)^T.
+$$
+
+The model is nonlinear in the original input $x$, but linear in its parameters.
+:::
+
+### Example 26.6: Learning a nonlinear trend with polynomial features
+
+```{python}
+#| label: fig-ch26-polynomial-features
+#| fig-cap: "Polynomial features can learn nonlinear trends"
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(26)
+n = 80
+x_data = np.linspace(-2.5, 2.5, n)
+y_true = np.sin(1.5 * x_data) + 0.2 * x_data
+y_data = y_true + rng.normal(0, 0.15, size=n)
+
+x_plot = np.linspace(-2.7, 2.7, 500)
+plt.figure(figsize=(7, 4.5))
+plt.scatter(x_data, y_data, s=20, label="data")
+plt.plot(x_plot, np.sin(1.5 * x_plot) + 0.2 * x_plot, label="true trend", linewidth=2)
+
+for degree in [1, 3, 7]:
+    coefs = np.polyfit(x_data, y_data, deg=degree)
+    y_fit = np.polyval(coefs, x_plot)
+    plt.plot(x_plot, y_fit, label=f"degree {degree}")
+
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Polynomial regression as series-inspired modeling")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+The degree-$1$ model is too rigid. The degree-$3$ and degree-$7$ models can represent curvature. The question is not whether a higher-degree polynomial can fit the data more closely; it usually can. The question is whether it generalizes to new data.
+
+## 26.7 Overfitting and the danger of too many terms
+
+A series approximation has a natural stopping problem: how many terms should we keep? In data modeling, this becomes the bias-variance tradeoff. Too few terms may underfit; too many terms may overfit.
+
+A high-degree polynomial can pass through many data points but oscillate badly between or beyond them. This issue is not a failure of calculus. It is a warning that approximation, data, and noise must be studied together.
+
+::: {.callout-warning}
+## High degree does not automatically mean high quality
+Adding more terms increases flexibility. It can reduce training error while increasing test error. In machine learning, this is overfitting.
+:::
+
+### Example 26.7: Training error versus test error
+
+```{python}
+#| label: fig-ch26-train-test-error
+#| fig-cap: "Training and test error for polynomial models"
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(123)
+
+def true_function(x):
+    return np.sin(2 * x) + 0.3 * x
+
+x_train = np.linspace(-2.5, 2.5, 35)
+y_train = true_function(x_train) + rng.normal(0, 0.18, size=x_train.size)
+
+x_test = np.linspace(-2.45, 2.45, 200)
+y_test = true_function(x_test)
+
+degrees = np.arange(0, 16)
+train_rmse = []
+test_rmse = []
+
+for d in degrees:
+    coef = np.polyfit(x_train, y_train, deg=int(d))
+    train_pred = np.polyval(coef, x_train)
+    test_pred = np.polyval(coef, x_test)
+    train_rmse.append(np.sqrt(np.mean((train_pred - y_train) ** 2)))
+    test_rmse.append(np.sqrt(np.mean((test_pred - y_test) ** 2)))
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(degrees, train_rmse, marker="o", label="training RMSE")
+plt.plot(degrees, test_rmse, marker="o", label="test RMSE")
+plt.xlabel("polynomial degree")
+plt.ylabel("RMSE")
+plt.title("More terms can overfit noisy data")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+The training error tends to decrease as the degree increases, because a more flexible model can match the observed points. The test error may first decrease and then increase. This is the same mathematical tension that appears in truncated series: a partial sum should be large enough to capture structure but not so complicated that it amplifies noise or numerical instability.
+
+## 26.8 Regularization: controlling coefficients
+
+One way to control polynomial models is to penalize large coefficients. Consider the ridge-regularized polynomial fit
+
+$$
+\min_{\beta} \sum_{i=1}^{n}\left(y_i-\sum_{k=0}^{d}\beta_k x_i^k\right)^2
++\lambda \sum_{k=1}^{d}\beta_k^2,
+$$
+
+where $\lambda\geq 0$ is a regularization parameter. The intercept $\beta_0$ is often not penalized. The penalty discourages large coefficients, which can reduce oscillation and improve stability.
+
+The parameter $\lambda$ controls the tradeoff:
+
+- $\lambda=0$ gives ordinary least squares;
+- small $\lambda$ gives mild smoothing;
+- large $\lambda$ shrinks coefficients strongly and may underfit.
+
+```{python}
+#| label: fig-ch26-ridge-polynomial
+#| fig-cap: "Ridge regularization controls high degree polynomial behavior"
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2026)
+x_train = np.linspace(-1, 1, 25)
+y_train = 1 / (1 + 12 * x_train**2) + rng.normal(0, 0.025, size=x_train.size)
+x_grid = np.linspace(-1.1, 1.1, 500)
+
+def design_matrix(x, degree):
+    return np.vander(x, N=degree + 1, increasing=True)
+
+def ridge_fit(x, y, degree, lam):
+    X = design_matrix(x, degree)
+    penalty = np.eye(degree + 1)
+    penalty[0, 0] = 0.0
+    beta = np.linalg.solve(X.T @ X + lam * penalty, X.T @ y)
+    return beta
+
+def predict_poly(beta, x):
+    return design_matrix(x, len(beta) - 1) @ beta
+
+plt.figure(figsize=(7, 4.5))
+plt.scatter(x_train, y_train, s=25, label="data")
+plt.plot(x_grid, 1 / (1 + 12 * x_grid**2), label="true function", linewidth=2)
+for lam in [0.0, 1e-5, 1e-2, 1.0]:
+    beta = ridge_fit(x_train, y_train, degree=15, lam=lam)
+    plt.plot(x_grid, predict_poly(beta, x_grid), label=f"lambda={lam:g}")
+plt.ylim(-0.4, 1.3)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Regularization reduces unstable oscillation")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+Regularization is a modern version of a classical mathematical habit: do not only fit values; control complexity.
+
+## 26.9 Activation functions and series approximation
+
+Neural networks use nonlinear activation functions. Common examples include
+
+$$
+\sigma(x)=\frac{1}{1+e^{-x}},
+$$
+
+called the sigmoid function,
+
+$$
+\tanh x=\frac{e^x-e^{-x}}{e^x+e^{-x}},
+$$
+
+and the softplus function
+
+$$
+\operatorname{softplus}(x)=\ln(1+e^x).
+$$
+
+The rectified linear unit is
+
+$$
+\operatorname{ReLU}(x)=\max(0,x).
+$$
+
+Activation functions are usually evaluated by numerical routines, but series and polynomial approximations are important in hardware acceleration, privacy-preserving computation, quantized networks, and theoretical analysis.
+
+### Example 26.8: Local polynomial approximation to sigmoid
+
+The sigmoid function satisfies
+
+$$
+\sigma(x)=\frac12+\frac{x}{4}-\frac{x^3}{48}+\frac{x^5}{480}-\cdots
+$$
+
+near $x=0$. This approximation is local. It is useful for understanding behavior near the origin, but it is not accurate for large $|x|$.
+
+```{python}
+#| label: fig-ch26-sigmoid-approximation
+#| fig-cap: "Polynomial approximations to the sigmoid function"
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-6, 6, 800)
+sigmoid = 1 / (1 + np.exp(-x))
+taylor5 = 0.5 + x / 4 - x**3 / 48 + x**5 / 480
+
+# Interval least-squares polynomial approximation of degree 5.
+coef = np.polyfit(x, sigmoid, deg=5)
+fit5 = np.polyval(coef, x)
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, sigmoid, label="sigmoid", linewidth=2)
+plt.plot(x, taylor5, label="Taylor degree 5 at 0")
+plt.plot(x, fit5, label="interval fit degree 5")
+plt.ylim(-0.5, 1.5)
+plt.xlabel("x")
+plt.ylabel("value")
+plt.title("Local and interval approximations to sigmoid")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+This example reinforces a key theme: the best approximation depends on the task. A Taylor polynomial explains local behavior; an interval approximation may be better for implementation over a range; a piecewise approximation may be even better in production systems.
+
+### Stable softplus computation
+
+The expression
+
+$$
+\ln(1+e^x)
+$$
+
+can overflow if $x$ is large and positive, because $e^x$ may exceed the largest representable floating-point number. A stable identity is
+
+$$
+\ln(1+e^x)=\max(0,x)+\ln(1+e^{-|x|}).
+$$
+
+This identity is widely used in logistic regression and neural networks.
+
+```{python}
+#| label: fig-ch26-stable-softplus
+#| fig-cap: "Stable computation of the softplus function"
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-50, 50, 1000)
+softplus_stable = np.maximum(0, x) + np.log1p(np.exp(-np.abs(x)))
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, softplus_stable, linewidth=2)
+plt.xlabel("x")
+plt.ylabel("softplus(x)")
+plt.title("Softplus computed by a stable formula")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+Taylor series, logarithm identities, and numerical stability are not separate topics. They work together in modern algorithms.
+
+## 26.10 Power series methods for differential equations
+
+Series also solve differential equations. Suppose a solution has the form
+
+$$
+y(x)=\sum_{k=0}^{\infty}a_k x^k.
+$$
+
+Then
+
+$$
+y'(x)=\sum_{k=1}^{\infty}k a_k x^{k-1}
+=\sum_{k=0}^{\infty}(k+1)a_{k+1}x^k.
+$$
+
+Substituting these expressions into a differential equation can give recurrence relations for the coefficients $a_k$.
+
+### Example 26.9: Solving $y'=xy$, $y(0)=1$
+
+Assume
+
+$$
+y(x)=\sum_{k=0}^{\infty}a_k x^k.
+$$
+
+The equation $y'=xy$ becomes
+
+$$
+\sum_{k=0}^{\infty}(k+1)a_{k+1}x^k
+=
+x\sum_{k=0}^{\infty}a_kx^k
+=\sum_{k=1}^{\infty}a_{k-1}x^k.
+$$
+
+Matching coefficients gives
+
+$$
+a_1=0,
+$$
+
+and for $k\geq 1$,
+
+$$
+(k+1)a_{k+1}=a_{k-1}.
+$$
+
+Since $y(0)=1$, we have $a_0=1$. This recurrence gives
+
+$$
+a_2=\frac12,\qquad a_4=\frac18,\qquad a_6=\frac{1}{48},\qquad \ldots
+$$
+
+and all odd coefficients are zero. The solution is
+
+$$
+y(x)=1+\frac{x^2}{2}+\frac{x^4}{8}+\frac{x^6}{48}+\cdots=e^{x^2/2}.
+$$
+
+```{python}
+#| label: fig-ch26-power-series-ode
+#| fig-cap: "Power series solution of a differential equation"
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Coefficients for y' = x y, y(0)=1.
+N = 18
+coeffs = np.zeros(N + 1)
+coeffs[0] = 1.0
+coeffs[1] = 0.0
+for k in range(1, N):
+    coeffs[k + 1] = coeffs[k - 1] / (k + 1)
+
+x = np.linspace(-2.5, 2.5, 500)
+y_series = sum(coeffs[k] * x**k for k in range(N + 1))
+y_true = np.exp(x**2 / 2)
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, y_true, label="exp(x^2/2)", linewidth=2)
+plt.plot(x, y_series, label=f"series through degree {N}")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Series solution from coefficient recurrence")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+Power series methods generalize this example. They are especially important when a differential equation has variable coefficients and elementary closed-form solutions are unavailable.
+
+## 26.11 Fourier-type series and signals
+
+Taylor and power series use powers of $x$ as building blocks. Another important class of series uses sine and cosine waves. A periodic signal can often be approximated by a trigonometric partial sum
+
+$$
+f(x)\approx a_0+\sum_{k=1}^{N}\left(a_k\cos(kx)+b_k\sin(kx)\right).
+$$
+
+This is the beginning of Fourier analysis. Fourier ideas underlie signal processing, image compression, audio analysis, partial differential equations, and many machine-learning feature maps.
+
+In a single-variable calculus course, the most important message is conceptual: complicated signals can be decomposed into simpler waves. This is another series method. Instead of powers $1,x,x^2,\ldots$, the basis functions are
+
+$$
+1,\cos x,\sin x,\cos 2x,\sin 2x,\ldots.
+$$
+
+### Example 26.10: Approximating a square wave
+
+The square wave has the Fourier sine series
+
+$$
+\operatorname{square}(x)\sim \frac{4}{\pi}\left(\sin x+\frac{\sin 3x}{3}+\frac{\sin 5x}{5}+\cdots\right).
+$$
+
+Only odd sine terms appear. Near jump discontinuities, the partial sums overshoot; this is a visible sign that global series approximation has its own limitations.
+
+```{python}
+#| label: fig-ch26-fourier-square-wave
+#| fig-cap: "Fourier partial sums for a square wave"
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-np.pi, np.pi, 1200)
+plt.figure(figsize=(7, 4.5))
+for N in [1, 3, 9, 25]:
+    s = np.zeros_like(x)
+    for m in range(N):
+        k = 2 * m + 1
+        s += np.sin(k * x) / k
+    s *= 4 / np.pi
+    plt.plot(x, s, label=f"{N} odd terms")
+plt.axhline(1, linestyle="--", linewidth=1)
+plt.axhline(-1, linestyle="--", linewidth=1)
+plt.xlabel("x")
+plt.ylabel("partial sum")
+plt.title("Series approximation of a discontinuous signal")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+Fourier series are not the main subject of this book, but they provide a bridge to later courses in linear algebra, differential equations, signal processing, and data science. The central pattern is familiar: choose basis functions, compute coefficients, form partial sums, estimate error, and interpret the approximation.
+
+## 26.12 Series methods in the AI age
+
+Series methods appear throughout modern computation. The following examples show why classical calculus remains relevant.
+
+### Numerical libraries
+
+Functions such as $e^x$, $\sin x$, $\cos x$, $\ln(1+x)$, and $\arctan x$ are not evaluated by magic. Real libraries combine range reduction, polynomial or rational approximations, table lookup, and careful error analysis.
+
+### Machine learning features
+
+Polynomial features create nonlinear models from simple inputs. Fourier features represent periodic and high-frequency behavior. Kernel methods can be understood as using very large or infinite feature expansions without explicitly listing every feature.
+
+### Neural networks
+
+Activation functions may be approximated by polynomials or piecewise formulas for speed, hardware efficiency, or compatibility with secure computation. Stability identities such as stable softplus are essential in training.
+
+### Differential equations and scientific machine learning
+
+Power series methods approximate solutions to differential equations. Modern scientific machine learning often combines differential equations, data, optimization, and approximation theory.
+
+### Probability and statistics
+
+Moment-generating functions, probability-generating functions, asymptotic expansions, and likelihood approximations all use series ideas. Even the normal approximation can be studied through expansion methods.
+
+::: {.callout-important}
+## The recurring computational pattern
+Many AI-era methods follow the same structure:
+
+1. choose building blocks;
+2. expand a complicated object in those building blocks;
+3. truncate or regularize the expansion;
+4. compute coefficients from formulas or data;
+5. measure error on the task that matters.
+:::
+
+## Chapter summary
+
+This chapter developed series as computational tools rather than only theoretical objects.
+
+- A partial sum is a finite algorithm for approximating an infinite expression.
+- Efficient series evaluation usually uses recurrence relations for terms.
+- Truncation error and roundoff error must both be considered.
+- Taylor polynomials are local approximations; interval approximations solve a different problem.
+- Polynomial feature maps turn nonlinear one-variable patterns into linear parameter-fitting problems.
+- Overfitting occurs when too many terms fit noise rather than structure.
+- Regularization controls coefficient size and improves numerical behavior.
+- Activation functions can be approximated by series, polynomial, rational, or piecewise methods.
+- Stable formulas such as `expm1`, `log1p`, and stable softplus are motivated by Taylor expansions and cancellation analysis.
+- Power series methods solve differential equations through coefficient recurrences.
+- Fourier-type series use sine and cosine building blocks and connect calculus to signals, compression, and data science.
+
+The main lesson is that series connect pure calculus to practical computation: they explain how infinite mathematical ideas become finite algorithms.
+
+## Exercises
+
+### Conceptual questions
+
+1. Explain why a partial sum is an algorithm, not just a mathematical expression.
+2. What is the difference between truncation error and roundoff error?
+3. Why is the first omitted term often a useful error estimate for an alternating series?
+4. Give an example of a convergent series that may still be inefficient for computation.
+5. Why is a Taylor polynomial usually most accurate near its center?
+6. What is uniform error on an interval?
+7. State the Weierstrass approximation theorem in your own words.
+8. Why does the Weierstrass theorem not automatically give a practical algorithm?
+9. What is a polynomial feature map?
+10. Explain why polynomial regression is linear in its coefficients but nonlinear in its input.
+11. What is overfitting?
+12. Why can high-degree polynomials oscillate badly?
+13. What does regularization control in a polynomial model?
+14. Why might an interval least-squares polynomial approximate $\tanh x$ better on $[-3,3]$ than a Taylor polynomial centered at $0$?
+15. Explain catastrophic cancellation using the expression $e^x-1$.
+16. Why is `log1p(x)` more stable than computing $\ln(1+x)$ directly for small $x$?
+17. What is the softplus function, and why does it need a stable formula?
+18. How does a power series method solve a differential equation?
+19. What are the basis functions in a Fourier-type series?
+20. Name three places where series methods appear in modern AI-era computation.
+
+### Hand calculation and symbolic practice
+
+21. Compute the degree-$4$ Maclaurin polynomial for $e^x$.
+22. Use the degree-$4$ Maclaurin polynomial for $e^x$ to approximate $e^{0.2}$.
+23. Estimate the error in Exercise 22 using the next term.
+24. Compute the degree-$5$ Maclaurin polynomial for $\sin x$.
+25. Use the degree-$5$ Maclaurin polynomial for $\sin x$ to approximate $\sin(0.3)$.
+26. Compute the degree-$4$ Maclaurin polynomial for $\cos x$.
+27. Use the series for $\ln(1+x)$ to approximate $\ln(1.1)$ through the $x^4$ term.
+28. Use the alternating-series estimate to bound the error in Exercise 27.
+29. Use the series for $\arctan x$ to approximate $\arctan(0.5)$ through the $x^7$ term.
+30. Write a recurrence for the terms $x^k/k!$ in the exponential series.
+31. Write a recurrence for the terms $(-1)^k x^{2k+1}/(2k+1)!$ in the sine series.
+32. Determine how many terms of the alternating harmonic series are needed to guarantee error below $0.01$.
+33. Determine how many terms of the alternating harmonic series are needed to guarantee error below $0.001$.
+34. Use the first four nonzero terms of the series for $\tanh x$ to approximate $\tanh(0.2)$.
+35. Use the sigmoid expansion $\sigma(x)=1/2+x/4-x^3/48+x^5/480+\cdots$ to approximate $\sigma(0.4)$.
+36. Show that $\sigma'(0)=1/4$ directly from $\sigma(x)=1/(1+e^{-x})$.
+37. Show that $\operatorname{softplus}'(x)=\sigma(x)$.
+38. Prove the stable softplus identity $\ln(1+e^x)=\max(0,x)+\ln(1+e^{-|x|})$ by considering the cases $x\geq 0$ and $x<0$.
+39. Find the first five nonzero coefficients of the power series solution to $y'=2xy$, $y(0)=1$.
+40. Identify the closed-form solution of Exercise 39.
+
+### Approximation and error
+
+41. For $e^x$ at $x=1$, compute partial sums $E_N(1)$ for $N=1,2,3,4$ by hand.
+42. Compare the errors in Exercise 41 with the first omitted term.
+43. For $\cos x$ at $x=0.5$, compute the degree-$2$ and degree-$4$ Maclaurin approximations.
+44. Which approximation in Exercise 43 is more accurate? Explain.
+45. For $\ln(1+x)$ at $x=0.9$, explain why convergence is slower than at $x=0.1$.
+46. Estimate how many terms of the $\ln(1+x)$ series are needed for error below $10^{-4}$ at $x=1$.
+47. Find an interval on which the degree-$3$ Taylor polynomial for $\sin x$ has error less than $0.01$ using the Lagrange remainder.
+48. Use a Taylor estimate to bound the error in approximating $e^{0.1}$ by $1+0.1$.
+49. Explain why approximating $e^8$ directly by its Maclaurin series may require many terms.
+50. Use the identity $e^8=(e^1)^8$ to describe a range-reduction strategy.
+51. Compare the local goals of Taylor approximation with the global goals of minimax or least-squares approximation.
+52. Give a continuous function on $[-1,1]$ that is harder for a polynomial to approximate smoothly than $e^x$.
+53. Explain why $|x|$ is continuous but not differentiable at $0$.
+54. Why might approximating $|x|$ by polynomials require higher degree near $0$?
+55. Explain why discontinuous functions create overshoot in Fourier partial sums.
+
+### Modeling and data questions
+
+56. A data set appears roughly quadratic. What polynomial degree would you try first, and why?
+57. A degree-$12$ polynomial has almost zero training error but poor test error. Interpret this outcome.
+58. What does ridge regularization do to a high-degree polynomial fit?
+59. Why might scaling $x$ to the interval $[-1,1]$ improve polynomial fitting?
+60. Explain why powers $1,x,x^2,\ldots,x^d$ can become numerically unstable when $|x|$ is large.
+61. What is the difference between interpolation and regression?
+62. Why is a polynomial model sometimes a poor choice for extrapolation?
+63. Describe a real data set where a periodic feature might be useful.
+64. How could sine and cosine features represent time-of-day effects?
+65. Why are polynomial and Fourier features both examples of feature engineering?
+66. In logistic regression, why is stable softplus useful for computing loss?
+67. Why might polynomial approximations to activation functions be useful on specialized hardware?
+68. What is a risk of replacing an activation function by a low-degree polynomial?
+69. How does regularization relate to the idea of stopping a series early?
+70. Describe a situation where a simple lower-degree model is better than a complex high-degree model.
+
+### Python exercises
+
+71. Write a function `exp_partial(x, N)` that computes $\sum_{k=0}^{N}x^k/k!$ using a recurrence for terms.
+72. Test your function from Exercise 71 for $x=1,2,5$ and compare with `np.exp`.
+73. Write an adaptive function for $e^x$ that stops when the next term has magnitude below $10^{-10}$.
+74. Plot the error of the exponential partial sum as a function of $N$ for $x=1$ and $x=5$.
+75. Write a function that computes the $\ln(1+x)$ series through $N$ terms.
+76. Plot the convergence of the $\ln(1+x)$ series for $x=0.25,0.75,1$.
+77. Use Python to compare `np.exp(x)-1` and `np.expm1(x)` for $x=10^{-k}$, $k=1,2,\ldots,16$.
+78. Use Python to compare `np.log(1+x)` and `np.log1p(x)` for $x=10^{-k}$, $k=1,2,\ldots,16$.
+79. Fit polynomial models of degrees $1$ through $10$ to noisy samples from $\sin x$ on $[-\pi,\pi]$.
+80. Plot training error and test error for the models in Exercise 79.
+81. Implement ridge polynomial regression for degree $12$ using NumPy.
+82. Investigate how the ridge parameter $\lambda$ changes the fitted curve in Exercise 81.
+83. Fit a degree-$5$ polynomial to approximate $\tanh x$ on $[-3,3]$ using least squares.
+84. Compare the maximum error in Exercise 83 with the degree-$5$ Taylor polynomial for $\tanh x$.
+85. Plot the sigmoid function and its degree-$5$ Taylor polynomial on $[-6,6]$.
+86. Find an interval around $0$ where the sigmoid Taylor approximation has error below $0.01$.
+87. Implement stable softplus and compare it with the direct formula for $x=10,100,1000$.
+88. Use a coefficient recurrence to approximate the solution of $y'=xy$, $y(0)=1$.
+89. Use a coefficient recurrence to approximate the solution of $y''+y=0$, $y(0)=0$, $y'(0)=1$.
+90. Plot Fourier partial sums for a square wave using $1,3,9,25$ odd terms.
+
+### Challenge problems
+
+91. Derive a recurrence for the power series solution of $y'=x^2y$, $y(0)=1$.
+92. Identify the closed-form solution in Exercise 91 and compare coefficients.
+93. Derive the first six nonzero terms of the power series solution to $y''=xy$, with $y(0)=1$ and $y'(0)=0$.
+94. Explain why the Taylor series for $\ln(1+x)$ is a poor way to compute $\ln(1.99)$ directly.
+95. Use the identity $\ln(1+x)=2\left(z+z^3/3+z^5/5+\cdots\right)$ with $z=x/(2+x)$ to design a faster logarithm method.
+96. Investigate polynomial approximation of $|x|$ on $[-1,1]$ and compare degrees $2,4,8,16$.
+97. Research, summarize, and test the Runge function $f(x)=1/(1+25x^2)$ as a polynomial interpolation example.
+98. Compare polynomial interpolation at equally spaced points with interpolation at Chebyshev-like points for the Runge function.
+99. Explain how a kernel method can be viewed as using many features without explicitly computing all of them.
+100. Write a short essay explaining how the phrase “choose a basis, compute coefficients, truncate, and estimate error” connects Taylor series, Fourier series, polynomial regression, and neural-network approximation.
+
+## Python lab
+
+**Lab file:** [calculus-single-chapter-26-lab.ipynb](../labs/calculus-single-chapter-26-lab.ipynb)
+
+Lab theme: use polynomial regression, stable special-function computation, activation-function approximation, and series solutions of differential equations.
+
+## Interactive HTML page
+
+**Interactive page:** [calculus-single-chapter-26-interactive.html](../htmls/calculus-single-chapter-26-interactive.html)
+
+The interactive page should let students vary the number of terms, approximation interval, polynomial degree, noise level, and regularization strength to see how series methods behave computationally.

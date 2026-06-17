@@ -1,0 +1,21 @@
+\contentsline {chapter}{\numberline {23}Infinite Series}{1}{chapter.23}%
+\contentsline {section}{\numberline {23.1}From sequences to infinite sums}{1}{section.23.1}%
+\contentsline {section}{\numberline {23.2}Geometric series}{3}{section.23.2}%
+\contentsline {section}{\numberline {23.3}Telescoping series}{5}{section.23.3}%
+\contentsline {section}{\numberline {23.4}The $n$th-term test for divergence}{6}{section.23.4}%
+\contentsline {section}{\numberline {23.5}$p$-series: the basic scale of convergence}{7}{section.23.5}%
+\contentsline {section}{\numberline {23.6}Direct comparison}{8}{section.23.6}%
+\contentsline {section}{\numberline {23.7}Limit comparison}{9}{section.23.7}%
+\contentsline {section}{\numberline {23.8}The integral test}{10}{section.23.8}%
+\contentsline {section}{\numberline {23.9}Remainder estimates from the integral test}{12}{section.23.9}%
+\contentsline {section}{\numberline {23.10}Alternating series}{12}{section.23.10}%
+\contentsline {section}{\numberline {23.11}Absolute and conditional convergence}{14}{section.23.11}%
+\contentsline {section}{\numberline {23.12}Ratio and root tests}{14}{section.23.12}%
+\contentsline {section}{\numberline {23.13}Strategy for testing series}{16}{section.23.13}%
+\contentsline {section}{\numberline {23.14}Infinite series in probability and statistics}{18}{section.23.14}%
+\contentsline {section}{\numberline {23.15}Infinite series in computation and AI}{19}{section.23.15}%
+\contentsline {section}{\numberline {23.16}Numerical experiments with convergence speed}{20}{section.23.16}%
+\contentsline {section}{\numberline {23.17}Python exploration}{21}{section.23.17}%
+\contentsline {section}{\numberline {23.18}A compact map of common tests}{22}{section.23.18}%
+\contentsline {section}{\numberline {23.19}Summary}{22}{section.23.19}%
+\contentsline {section}{\numberline {23.20}Exercises}{23}{section.23.20}%

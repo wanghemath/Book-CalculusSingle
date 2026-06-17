@@ -1,0 +1,20 @@
+\contentsline {chapter}{\numberline {22}Sequences and Recursion}{1}{chapter.22}%
+\contentsline {section}{\numberline {22.1}What Is a Sequence?}{2}{section.22.1}%
+\contentsline {section}{\numberline {22.2}Limits of Sequences}{3}{section.22.2}%
+\contentsline {section}{\numberline {22.3}Limit Laws for Sequences}{4}{section.22.3}%
+\contentsline {section}{\numberline {22.4}Squeeze Arguments and Indeterminate Forms}{6}{section.22.4}%
+\contentsline {section}{\numberline {22.5}Monotone and Bounded Sequences}{7}{section.22.5}%
+\contentsline {section}{\numberline {22.6}Subsequences and Detecting Divergence}{9}{section.22.6}%
+\contentsline {section}{\numberline {22.7}First-Order Linear Recurrences}{10}{section.22.7}%
+\contentsline {section}{\numberline {22.8}Fixed Points and Recursive Iteration}{11}{section.22.8}%
+\contentsline {section}{\numberline {22.9}Cobweb Diagrams}{13}{section.22.9}%
+\contentsline {section}{\numberline {22.10}Newton's Method as a Sequence}{14}{section.22.10}%
+\contentsline {section}{\numberline {22.11}Gradient Descent as a Sequence}{15}{section.22.11}%
+\contentsline {section}{\numberline {22.12}Euler's Method as a Recurrence}{15}{section.22.12}%
+\contentsline {section}{\numberline {22.13}Logistic Recursion and Nonlinear Behavior}{16}{section.22.13}%
+\contentsline {section}{\numberline {22.14}Fibonacci Recursion and Ratios}{17}{section.22.14}%
+\contentsline {section}{\numberline {22.15}Sequences of Functions and Approximation}{18}{section.22.15}%
+\contentsline {section}{\numberline {22.16}Numerical Stopping Criteria}{19}{section.22.16}%
+\contentsline {section}{\numberline {22.17}AI-Age Connection: Iteration Is Learning}{20}{section.22.17}%
+\contentsline {section}{\numberline {22.18}Chapter Summary}{21}{section.22.18}%
+\contentsline {section}{\numberline {22.19}Exercises}{22}{section.22.19}%

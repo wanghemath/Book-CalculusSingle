@@ -1,0 +1,43 @@
+---
+title: "Formula Sheet"
+---
+
+# Formula Sheet
+
+## Derivative rules
+
+$$
+\frac{d}{dx}x^n = nx^{n-1}
+$$
+
+$$
+\frac{d}{dx}\left(f(x)g(x)\right)=f'(x)g(x)+f(x)g'(x)
+$$
+
+$$
+\frac{d}{dx}f(g(x))=f'(g(x))g'(x)
+$$
+
+## Basic integrals
+
+$$
+\int x^p\,dx = \frac{x^{p+1}}{p+1}+C, \qquad p\neq -1
+$$
+
+$$
+\int \frac{1}{x}\,dx = \ln |x|+C
+$$
+
+## Fundamental theorem of calculus
+
+If $F'(x)=f(x)$, then
+
+$$
+\int_a^b f(x)\,dx = F(b)-F(a).
+$$
+
+## Taylor approximation
+
+$$
+f(x) \approx f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots+\frac{f^{(n)}(a)}{n!}(x-a)^n.
+$$

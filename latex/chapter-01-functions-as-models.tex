@@ -1,0 +1,1150 @@
+% Chapter 1 LaTeX source generated from chapter-01-functions-as-models.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{booktabs,array,tabularx,multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,shapes.geometric,fit,backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+
+\pgfplotsset{compat=1.18}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 1: Functions as Models}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.15em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox{definitionbox}[1]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{examplebox}[1]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles
+% ------------------------------------------------------------
+\tikzset{
+  modelbox/.style={draw=chapterblue, fill=softblue, very thick, rounded corners=2pt, align=center, minimum height=1cm, minimum width=2.8cm},
+  data/.style={circle, draw=chapterorange, fill=softorange, very thick, inner sep=2pt},
+  arrow/.style={-Latex, very thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\dom}{dom}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{1.2in}
+{\Huge\bfseries Functions as Models\\[4pt] From Formulas to Data\par}
+\vspace{0.3in}
+{\Large Chapter 1\par}
+\vspace{0.45in}
+\begin{tikzpicture}[scale=1.0]
+  \node[modelbox, minimum width=3.6cm, minimum height=1.35cm] (f) at (0,0) {function\\$y=f(x)$};
+  \node[left=2.4cm of f, callnode, minimum width=2.4cm] (input) {input\\$x$};
+  \node[right=2.4cm of f, callnode, minimum width=2.4cm] (output) {output\\$y$};
+  \draw[arrow] (input) -- (f);
+  \draw[arrow] (f) -- (output);
+  \node[smalllabel, above=0.85cm of f] {a rule, model, algorithm, table, or learned relation};
+  \draw[chapterorange, thick, domain=-2.2:2.2, samples=80] plot ({\x},{-2.2+0.25*(\x)^2});
+  \foreach \x in {-1.6,-0.8,0,0.8,1.6}{\fill[chapterpurple] (\x,{-2.2+0.25*(\x)^2}) circle (1.5pt);}
+\end{tikzpicture}
+\vfill
+{\large A textbook-style LaTeX chapter with TikZ figures\par}
+\end{titlepage}
+
+\tableofcontents
+\mainmatter
+
+\chapter{Functions as Models: From Formulas to Data}
+
+Calculus begins with a simple but powerful idea: one quantity can depend on another. The cost of a ride depends on distance. Distance traveled depends on time. A predicted probability depends on a score. A loss function in machine learning depends on a parameter. In each case, we organize dependence by using a \emph{function}.
+
+This chapter develops functions as the language of one-variable modeling. The goal is not only to review formulas and graphs, but also to build the way of thinking used throughout the course: every calculus concept has a verbal meaning, a numerical meaning, a graphical meaning, an algebraic meaning, and a computational meaning.
+
+\begin{chaptertheme}
+A function is not just a formula. A function is a rule, model, or mechanism that assigns outputs to inputs. In modern applied mathematics, statistics, data science, and artificial intelligence, functions may come from formulas, tables, measurements, simulations, algorithms, or fitted models.
+\end{chaptertheme}
+
+\section*{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{enumerate}
+  \item explain what a function is and distinguish input, output, domain, codomain, and range;
+  \item represent a function verbally, numerically, graphically, algebraically, and computationally;
+  \item identify and interpret the main families of one-variable functions used in calculus and modeling;
+  \item determine natural domains from formulas and meaningful domains from applications;
+  \item use transformations, composition, and inverse functions to build new models from old ones;
+  \item understand data as sampled information from an unknown or imperfectly known function;
+  \item use computation to plot functions, create tables, simulate noisy observations, and fit simple models;
+  \item recognize why functions are the foundation for limits, derivatives, integrals, differential equations, series, optimization, and machine learning.
+\end{enumerate}
+
+\section{The modeling problem}
+
+Suppose that a small sensor records the temperature of a device every minute after it is turned on. The data look like this:
+
+\begin{center}
+\begin{tabular}{c|rrrrrrr}
+\toprule
+Time $t$ in minutes & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Temperature $T$ in $^\circ\mathrm{C}$ & 22.0 & 28.6 & 33.1 & 36.5 & 38.9 & 40.8 & 42.1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are several possible questions:
+\begin{itemize}
+  \item What is the temperature after $10$ minutes?
+  \item How fast is the temperature increasing at $t=3$?
+  \item Will the temperature approach a limiting value?
+  \item Can we fit a model to the data?
+  \item Can a computer predict future temperatures from past data?
+\end{itemize}
+
+Before answering any of these, we decide what kind of mathematical object relates time to temperature. The natural object is a function,
+\[
+T=f(t).
+\]
+The input is time $t$. The output is temperature $T$. The function $f$ encodes the relationship between them. A possible model is
+\[
+T(t)=45-23e^{-0.35t}.
+\]
+This model says that the device begins near $22^\circ\mathrm{C}$, warms quickly at first, and approaches $45^\circ\mathrm{C}$ over time. It is not merely a curve on a graph; it is a compact description of a physical process.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=6.0cm,
+  xmin=0, xmax=12, ymin=20, ymax=46,
+  xlabel={time $t$ in minutes}, ylabel={temperature $T$ in $^\circ\mathrm{C}$},
+  grid=both, minor tick num=1,
+  axis line style={chapterdark}, tick style={chapterdark},
+  legend style={draw=none, fill=white, at={(0.98,0.22)}, anchor=east}
+]
+\addplot+[only marks, mark=*, mark size=2.4pt, color=chapterorange] coordinates {(0,22.0) (1,28.6) (2,33.1) (3,36.5) (4,38.9) (5,40.8) (6,42.1)};
+\addlegendentry{sensor data}
+\addplot[very thick, color=chapterblue, domain=0:12, samples=160] {45-23*exp(-0.35*x)};
+\addlegendentry{$45-23e^{-0.35t}$}
+\draw[dashed, chaptergreen, thick] (axis cs:0,45) -- (axis cs:12,45);
+\node[anchor=west, chaptergreen!60!black] at (axis cs:6.7,44.1) {limiting value $45$};
+\end{axis}
+\end{tikzpicture}
+\caption{A temperature data set and a smooth model for the warming process. The dots are measurements; the curve is a proposed function.}
+\label{fig:temperature-model}
+\end{figure}
+
+\begin{principlebox}{The central question of single variable calculus}
+Given a function $y=f(x)$, how does the output change as the input changes?
+
+Differential calculus studies local change. Integral calculus studies accumulated change. Series study approximation. Numerical methods study computation. All of them begin with functions.
+\end{principlebox}
+
+\section{Quantities, variables, and units}
+
+A \textbf{quantity} is something that can be measured, counted, or assigned a value. Examples include time, length, mass, temperature, price, probability, error, and loss.
+
+A \textbf{variable} is a symbol used to represent a quantity whose value may change. In a function $y=f(x)$, the variable $x$ usually represents the input and $y$ represents the output.
+
+Units are part of meaning. If $t$ is measured in seconds and $s(t)$ is measured in meters, then
+\[
+s(t)=5t^2
+\]
+means something different from the same formula with $t$ measured in hours and $s$ measured in kilometers.
+
+\begin{definitionbox}{Definition 1.1: Function}
+A \textbf{function} from a set $D$ to a set $C$ is a rule $f$ that assigns to each input $x\in D$ exactly one output $f(x)\in C$.
+
+The set $D$ is the \textbf{domain}. The set $C$ is a \textbf{codomain}. The set of outputs that actually occur,
+\[
+\{f(x):x\in D\},
+\]
+is the \textbf{range} or \textbf{image} of the function.
+\end{definitionbox}
+
+The phrase \emph{exactly one output} is essential. A rule that assigns two possible outputs to the same input is not a function unless an additional choice rule is supplied.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.05cm]
+  \node[modelbox, minimum width=3.2cm, minimum height=1.2cm] (rule) {rule $f$\\assigns exactly one output};
+  \node[left=2.8cm of rule, draw=chaptergreen, fill=softgreen, thick, rounded corners=2pt, minimum width=2.0cm, minimum height=3.0cm] (domain) {};
+  \node[above=0.15cm of domain] {Domain $D$};
+  \node[right=2.8cm of rule, draw=chapterpurple, fill=softpurple, thick, rounded corners=2pt, minimum width=2.0cm, minimum height=3.0cm] (codomain) {};
+  \node[above=0.15cm of codomain] {Codomain $C$};
+  \foreach \i/\y in {1/0.95,2/0.35,3/-0.25,4/-0.85}{
+    \node[data, fill=white] (x\i) at ($(domain)+(-0.35,\y)$) {};
+  }
+  \foreach \i/\y in {1/0.80,2/0.15,3/-0.55}{
+    \node[data, draw=chapterpurple, fill=white] (y\i) at ($(codomain)+(0.35,\y)$) {};
+  }
+  \draw[arrow, chaptergreen] (x1) .. controls +(0.75,0.2) and +(-0.75,0.3) .. (rule.west);
+  \draw[arrow, chaptergreen] (x2) .. controls +(0.75,0.0) and +(-0.75,0.0) .. (rule.west);
+  \draw[arrow, chaptergreen] (x3) .. controls +(0.75,-0.1) and +(-0.75,-0.1) .. (rule.west);
+  \draw[arrow, chaptergreen] (x4) .. controls +(0.75,-0.2) and +(-0.75,-0.3) .. (rule.west);
+  \draw[arrow, chapterpurple] (rule.east) .. controls +(0.75,0.35) and +(-0.75,0.2) .. (y1);
+  \draw[arrow, chapterpurple] (rule.east) .. controls +(0.75,0.05) and +(-0.75,0.0) .. (y2);
+  \draw[arrow, chapterpurple] (rule.east) .. controls +(0.75,-0.25) and +(-0.75,-0.1) .. (y3);
+  \node[smalllabel, below=0.3cm of rule] {Inputs may share an output, but one input cannot produce two outputs.};
+\end{tikzpicture}
+\caption{A function as an input-output assignment. The codomain is the set where outputs are allowed to live; the range is the part actually reached.}
+\label{fig:function-machine}
+\end{figure}
+
+\begin{examplebox}{Example 1.1: A cost function}
+A cloud computing service charges a fixed monthly fee of $12$ dollars plus $0.08$ dollars per compute-hour. If $h$ denotes the number of compute-hours used in a month, the monthly cost is
+\[
+C(h)=12+0.08h.
+\]
+Here $h$ is measured in compute-hours and $C(h)$ is measured in dollars. A natural modeling domain is $h\ge 0$.
+\end{examplebox}
+
+\begin{examplebox}{Example 1.2: A probability function}
+A simple model for converting a score $z$ into a probability is the logistic function
+\[
+p(z)=\frac{1}{1+e^{-z}}.
+\]
+The input $z$ can be any real number, but the output always lies between $0$ and $1$:
+\[
+0<p(z)<1.
+\]
+This type of function appears in statistics and machine learning, especially in logistic regression and neural networks.
+\end{examplebox}
+
+\begin{warningbox}{Common mistake}
+Do not confuse the input variable with the function value. In $p(z)=1/(1+e^{-z})$, the input is $z$, while the output is $p(z)$. The symbol $p$ names the function; $p(z)$ is the value of the function at input $z$.
+\end{warningbox}
+
+\section{Five representations of a function}
+
+A function can be represented in several ways. Strong mathematical thinking means moving among these representations.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\bfseries}l X X}
+\toprule
+Representation & What it shows & Example\\
+\midrule
+Verbal & A description in words & Cost equals fixed fee plus usage charge.\\
+Numerical & A table of input-output values & $h=0,10,20$ and $C=12,12.80,13.60$\\
+Graphical & The shape of the relationship & A line, curve, or scatterplot\\
+Algebraic & A formula & $C(h)=12+0.08h$\\
+Computational & Code or algorithm & \texttt{C = lambda h: 12 + 0.08*h}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A formula is often the most compact representation, but it is not always available. In data science, we often begin with a table. In scientific computing, we may begin with an algorithm. In machine learning, a fitted model may be a complicated function whose formula is not easy to read.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.4cm]
+  \node[modelbox, fill=chapterblue!10, minimum width=2.6cm] (center) {$f$};
+  \node[callnode, above=of center, fill=softorange, draw=chapterorange] (verbal) {verbal\\meaning};
+  \node[callnode, below=of center, fill=softgreen, draw=chaptergreen] (graph) {graphical\\shape};
+  \node[callnode, left=2.2cm of center, fill=chaptergray, draw=chapterdark] (table) {numerical\\table};
+  \node[callnode, right=2.2cm of center, fill=softblue, draw=chapterblue] (formula) {algebraic\\formula};
+  \node[callnode, below right=1.1cm and 1.6cm of center, fill=softpurple, draw=chapterpurple] (code) {computational\\code};
+  \foreach \a/\b in {center/verbal,center/graph,center/table,center/formula,center/code}{\draw[arrow] (\a) -- (\b);\draw[arrow] (\b) -- (\a);}
+\end{tikzpicture}
+\caption{The same function can be understood through five complementary representations. Calculus uses all of them.}
+\label{fig:five-representations}
+\end{figure}
+
+\begin{examplebox}{Example 1.3: The same function in five forms}
+Consider
+\[
+f(x)=x^2-4x+5.
+\]
+Verbally, $f$ is a quadratic function. Numerically, it can be represented by the table
+\[
+\begin{array}{c|ccccc}
+x&0&1&2&3&4\\\hline
+f(x)&5&2&1&2&5
+\end{array}
+\]
+Graphically, it is a parabola opening upward. Algebraically, completing the square gives
+\[
+f(x)=(x-2)^2+1.
+\]
+The completed-square form reveals the vertex $(2,1)$ and the minimum value $1$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth, height=6cm,
+  xmin=-1, xmax=5, ymin=0, ymax=8,
+  xlabel={$x$}, ylabel={$f(x)$},
+  axis lines=middle,
+  grid=both, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.98,0.93)}, anchor=north east}
+]
+\addplot[very thick, chapterblue, domain=-0.7:4.7, samples=160] {x^2-4*x+5};
+\addlegendentry{$x^2-4x+5$}
+\addplot+[only marks, mark=*, mark size=2.4pt, chapterorange] coordinates {(0,5) (1,2) (2,1) (3,2) (4,5)};
+\addlegendentry{table values}
+\draw[dashed, chaptergreen, thick] (axis cs:2,0) -- (axis cs:2,1);
+\node[anchor=west, chaptergreen!60!black] at (axis cs:2.15,1.15) {vertex $(2,1)$};
+\end{axis}
+\end{tikzpicture}
+\caption{A quadratic function represented algebraically, numerically, and graphically.}
+\label{fig:quadratic-representation}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle, caption={Computational representation of the same quadratic function.}]
+import numpy as np
+
+def f(x):
+    return x**2 - 4*x + 5
+
+x_values = np.array([0, 1, 2, 3, 4])
+y_values = f(x_values)
+\end{lstlisting}
+
+\section{Domain, codomain, and range}
+
+The \textbf{domain} answers the question: what inputs are allowed? There are two types of domain questions.
+\begin{enumerate}
+  \item The \textbf{formula domain} is determined by algebraic restrictions.
+  \item The \textbf{modeling domain} is determined by the meaning of the problem.
+\end{enumerate}
+
+\subsection*{Formula domain}
+For
+\[
+g(x)=\sqrt{x-3},
+\]
+the expression under the square root must be nonnegative. Hence $x-3\ge 0$, so the formula domain is $[3,\infty)$.
+
+For
+\[
+h(x)=\frac{1}{x^2-9},
+\]
+the denominator cannot be zero. Since $x^2-9=(x-3)(x+3)$, the formula domain is
+\[
+(-\infty,-3)\cup(-3,3)\cup(3,\infty).
+\]
+
+For
+\[
+r(x)=\ln(5-x),
+\]
+the logarithm requires $5-x>0$, so the formula domain is $(-\infty,5)$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.82cm,y=0.75cm]
+  % sqrt domain
+  \node[anchor=east] at (-5.2,2) {$\sqrt{x-3}$};
+  \draw[chapterdark, thick] (-4.6,2) -- (4.6,2);
+  \foreach \x/\lab in {-4/-1,0/3,4/7}{\draw[chapterdark] (\x,1.88)--(\x,2.12) node[below=5pt] {\small $\lab$};}
+  \draw[chaptergreen, ultra thick, -{Latex[length=3mm]}] (0,2) -- (4.5,2);
+  \fill[chaptergreen] (0,2) circle (2.5pt);
+  \node[chaptergreen!50!black, above] at (2.2,2) {$[3,\infty)$};
+  % rational domain
+  \node[anchor=east] at (-5.2,0) {$1/(x^2-9)$};
+  \draw[chapterdark, thick] (-4.6,0) -- (4.6,0);
+  \foreach \x/\lab in {-3/-3,0/0,3/3}{\draw[chapterdark] (\x,-0.12)--(\x,0.12) node[below=5pt] {\small $\lab$};}
+  \draw[chapterblue, ultra thick] (-4.5,0) -- (-3.15,0);
+  \draw[chapterblue, ultra thick] (-2.85,0) -- (2.85,0);
+  \draw[chapterblue, ultra thick] (3.15,0) -- (4.5,0);
+  \draw[chapterblue, thick, fill=white] (-3,0) circle (2.5pt);
+  \draw[chapterblue, thick, fill=white] (3,0) circle (2.5pt);
+  \node[chapterblue!70!black, above] at (0,0) {$\R\setminus\{-3,3\}$};
+  % log domain
+  \node[anchor=east] at (-5.2,-2) {$\ln(5-x)$};
+  \draw[chapterdark, thick] (-4.6,-2) -- (4.6,-2);
+  \foreach \x/\lab in {-4/1,0/5,4/9}{\draw[chapterdark] (\x,-2.12)--(\x,-1.88) node[below=5pt] {\small $\lab$};}
+  \draw[chapterorange, ultra thick, {Latex[length=3mm]}-] (-4.5,-2) -- (0,-2);
+  \draw[chapterorange, thick, fill=white] (0,-2) circle (2.5pt);
+  \node[chapterorange!70!black, above] at (-2.3,-2) {$(-\infty,5)$};
+\end{tikzpicture}
+\caption{Formula domains displayed on number lines. Closed dots mean included; open dots mean excluded.}
+\label{fig:domain-numberlines}
+\end{figure}
+
+\subsection*{Modeling domain}
+Suppose
+\[
+A(r)=\pi r^2
+\]
+models the area of a circular biological colony with radius $r$ centimeters. The formula $\pi r^2$ is defined for every real number $r$, but a radius cannot be negative. A meaningful modeling domain is $r\ge 0$. If the experiment is run only for colonies with radius at most $10$ cm, then a better modeling domain is $0\le r\le 10$.
+
+\begin{principlebox}{Principle: Domain comes from both algebra and meaning}
+A formula may allow more inputs than the real situation allows. In applications, always ask two questions:
+\begin{enumerate}
+  \item For which inputs is the formula mathematically defined?
+  \item For which inputs does the model make sense?
+\end{enumerate}
+\end{principlebox}
+
+\begin{examplebox}{Example 1.4: Revenue from price}
+A simple demand model says that when the price of a product is $p$ dollars, the number of units sold is
+\[
+q(p)=500-20p.
+\]
+Revenue is price times quantity:
+\[
+R(p)=p q(p)=500p-20p^2.
+\]
+The formula is defined for all real $p$, but negative price is not meaningful. Also, the demand model gives negative quantity if $p>25$. A natural modeling domain is $0\le p\le 25$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth, height=5.8cm,
+  xmin=-3, xmax=28, ymin=-200, ymax=3400,
+  xlabel={price $p$}, ylabel={revenue $R(p)$},
+  grid=both, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.97,0.93)}, anchor=north east}
+]
+\addplot[name path=axis, draw=none, domain=0:25] {0};
+\addplot[name path=rev, very thick, chapterblue, domain=0:25, samples=160] {500*x-20*x^2};
+\addlegendentry{$R(p)=500p-20p^2$ on $0\le p\le 25$}
+\addplot[chapterblue!15] fill between[of=axis and rev];
+\addplot[very thick, chapterblue, domain=0:25, samples=160] {500*x-20*x^2};
+\draw[dashed, chaptergreen, thick] (axis cs:12.5,0) -- (axis cs:12.5,3125);
+\node[anchor=west, chaptergreen!60!black] at (axis cs:13,3050) {maximum revenue};
+\addplot+[only marks, mark=*, mark size=2.2pt, chapterorange] coordinates {(0,0) (25,0) (12.5,3125)};
+\end{axis}
+\end{tikzpicture}
+\caption{The revenue model is algebraically defined for all $p$, but economically meaningful only on $0\le p\le 25$.}
+\label{fig:revenue-domain}
+\end{figure}
+
+\section{Essential families of functions}
+
+Single variable calculus studies many functions, but several families appear repeatedly in applications.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\bfseries}l l X}
+\toprule
+Family & Typical form & Modeling meaning\\
+\midrule
+Linear & $f(x)=mx+b$ & constant rate of change\\
+Power & $f(x)=ax^p$ & scaling laws, geometry, allometry\\
+Polynomial & $a_0+a_1x+\cdots+a_nx^n$ & approximation, smooth trends\\
+Rational & $p(x)/q(x)$ & ratios, rates, saturation, asymptotes\\
+Exponential & $ae^{kx}$ & growth, decay, compounding\\
+Logarithmic & $a+b\ln x$ & diminishing returns, log scales\\
+Trigonometric & $A\sin(\omega x+\phi)$ & periodic behavior, waves\\
+Logistic & $L/(1+Ae^{-kx})$ & bounded growth, probabilities\\
+Piecewise & different rules on intervals & thresholds, policies, discontinuities\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Linear functions}
+A linear function has the form
+\[
+f(x)=mx+b.
+\]
+The number $m$ is the slope and $b$ is the vertical intercept. Linear functions are the simplest models of constant change. If $x$ increases by $\Delta x$, then
+\[
+f(x+\Delta x)-f(x)=m\Delta x.
+\]
+
+\subsection*{Power functions}
+A power function has the form $f(x)=ax^p$. Power functions describe scaling. For example, the area of a circle scales like $r^2$, while the volume of a sphere scales like $r^3$. If $x$ is multiplied by $c$, then
+\[
+f(cx)=a(cx)^p=c^p ax^p=c^p f(x).
+\]
+
+\subsection*{Exponential and logistic functions}
+An exponential function has the form $f(t)=ae^{kt}$. If $k>0$, it grows exponentially. If $k<0$, it decays exponentially. The defining feature is multiplicative change over equal input intervals:
+\[
+f(t+h)=ae^{k(t+h)}=e^{kh}f(t).
+\]
+The logistic function
+\[
+L(t)=\frac{K}{1+Ae^{-kt}}
+\]
+models growth that begins approximately exponentially but eventually levels off near a carrying capacity $K$. The special case
+\[
+\sigma(z)=\frac{1}{1+e^{-z}}
+\]
+maps real-valued scores to probabilities.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 2, horizontal sep=1.2cm, vertical sep=1.0cm},
+  width=0.42\textwidth, height=4.2cm,
+  xmin=-4, xmax=4,
+  grid=both, minor tick num=1,
+  tick label style={font=\scriptsize},
+  label style={font=\small},
+  title style={font=\small\bfseries},
+]
+\nextgroupplot[title={Linear}, ymin=-2, ymax=5]
+\addplot[very thick, chapterblue, domain=-4:4, samples=100] {0.7*x+1};
+\nextgroupplot[title={Quadratic}, ymin=-0.5, ymax=5]
+\addplot[very thick, chaptergreen, domain=-4:4, samples=100] {0.25*x^2};
+\nextgroupplot[title={Exponential}, ymin=0, ymax=7]
+\addplot[very thick, chapterorange, domain=-4:4, samples=100] {exp(0.45*x)};
+\nextgroupplot[title={Logistic}, ymin=-0.1, ymax=1.1]
+\addplot[very thick, chapterpurple, domain=-4:4, samples=160] {1/(1+exp(-x))};
+\draw[dashed, chapterdark!50] (axis cs:-4,1) -- (axis cs:4,1);
+\draw[dashed, chapterdark!50] (axis cs:-4,0) -- (axis cs:4,0);
+\end{groupplot}
+\end{tikzpicture}
+\caption{Four common function families: linear, quadratic, exponential, and logistic. Each family has a characteristic shape and modeling interpretation.}
+\label{fig:function-families}
+\end{figure}
+
+\begin{aibox}{AI-age connection: simple families as building blocks}
+Many complicated functions are understood by comparing them to simpler families. Near a point, a differentiable function looks approximately linear. Over a small region, a smooth function can be approximated by a polynomial. Many early-stage growth processes are compared with exponential models, while probability scores are often transformed by logistic functions.
+\end{aibox}
+
+\section{Piecewise functions and thresholds}
+
+Many real systems change rules at thresholds. Tax brackets, shipping rates, clinical risk categories, pricing systems, and digital activation functions are often piecewise.
+
+\begin{definitionbox}{Definition 1.2: Piecewise function}
+A \textbf{piecewise function} is a function defined by different formulas on different parts of its domain.
+\end{definitionbox}
+
+For example, suppose a shipping company charges $5$ dollars for packages up to $2$ kg and then $1.50$ dollars for each additional kg. The cost function is
+\[
+C(w)=
+\begin{cases}
+5, & 0<w\le 2,\\
+5+1.5(w-2), & w>2.
+\end{cases}
+\]
+Piecewise functions are important because they may have corners, jumps, or other behavior that affects limits and derivatives.
+
+\begin{examplebox}{Example 1.5: The ReLU function}
+A simple piecewise function used in neural networks is the rectified linear unit, or ReLU:
+\[
+R(x)=\max\{0,x\}=\begin{cases}0,&x<0,\\ x,&x\ge 0.\end{cases}
+\]
+This function is linear on each side of $0$, but its behavior changes at $0$. It is continuous, but it has a corner.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth, height=4.8cm,
+  xmin=0, xmax=6, ymin=0, ymax=12,
+  xlabel={$w$ kg}, ylabel={$C(w)$ dollars},
+  grid=both, title={Shipping threshold}
+]
+\addplot[very thick, chapterblue, domain=0.05:2, samples=2] {5};
+\addplot[very thick, chapterblue, domain=2:6, samples=80] {5+1.5*(x-2)};
+\addplot+[only marks, mark=*, chapterorange] coordinates {(2,5)};
+\draw[dashed, chapterred] (axis cs:2,0) -- (axis cs:2,5);
+\node[anchor=west, chapterred!70!black] at (axis cs:2.05,2.3) {threshold};
+\end{axis}
+\end{tikzpicture}
+\caption{A rule changes at $w=2$.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth, height=4.8cm,
+  xmin=-3, xmax=3, ymin=-0.5, ymax=3.2,
+  xlabel={$x$}, ylabel={$R(x)$},
+  axis lines=middle, grid=both, title={ReLU activation}
+]
+\addplot[very thick, chapterpurple, domain=-3:0, samples=2] {0};
+\addplot[very thick, chapterpurple, domain=0:3, samples=2] {x};
+\addplot+[only marks, mark=*, chapterorange] coordinates {(0,0)};
+\node[anchor=west, chapterred!70!black] at (axis cs:0.12,0.45) {corner};
+\end{axis}
+\end{tikzpicture}
+\caption{$R(x)=\max\{0,x\}$.}
+\end{subfigure}
+\caption{Piecewise functions encode threshold behavior.}
+\label{fig:piecewise-thresholds}
+\end{figure}
+
+\section{Transformations of functions}
+
+Once we understand one function, we can create many new functions by shifting, stretching, reflecting, or rescaling. Suppose $y=f(x)$.
+
+\begin{center}
+\begin{tabular}{>{\bfseries}l l}
+\toprule
+New function & Effect on graph\\
+\midrule
+$f(x)+c$ & shift vertically by $c$\\
+$f(x-c)$ & shift horizontally right by $c$\\
+$af(x)$ & stretch vertically by factor $a$ if $a>1$\\
+$f(ax)$ & compress horizontally by factor $a$ if $a>1$\\
+$-f(x)$ & reflect across the $x$-axis\\
+$f(-x)$ & reflect across the $y$-axis\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{examplebox}{Example 1.6: Scaling a Gaussian-shaped curve}
+The function
+\[
+f(x)=e^{-x^2}
+\]
+has a peak at $x=0$. The transformed function
+\[
+g(x)=3e^{-\left(\frac{x-2}{0.5}\right)^2}+1
+\]
+is shifted right by $2$, compressed horizontally, stretched vertically, and shifted up by $1$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=5.8cm,
+  xmin=-3, xmax=5, ymin=-0.2, ymax=4.4,
+  xlabel={$x$}, ylabel={output},
+  grid=both, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+]
+\addplot[very thick, chapterblue, domain=-3:5, samples=240] {exp(-x^2)};
+\addlegendentry{$f(x)=e^{-x^2}$}
+\addplot[very thick, chapterorange, domain=-3:5, samples=240] {3*exp(-((x-2)/0.5)^2)+1};
+\addlegendentry{$g(x)=3e^{-((x-2)/0.5)^2}+1$}
+\draw[dashed, chapterblue!60] (axis cs:0,0) -- (axis cs:0,1);
+\draw[dashed, chapterorange!80!black] (axis cs:2,0) -- (axis cs:2,4);
+\node[chapterorange!80!black, anchor=west] at (axis cs:2.1,3.75) {new peak};
+\end{axis}
+\end{tikzpicture}
+\caption{Transformations move and rescale graphs while preserving recognizable structure.}
+\label{fig:transformations}
+\end{figure}
+
+\subsection*{Scaling and normalized variables}
+In data analysis, inputs are often transformed before modeling. A common transformation is standardization:
+\[
+z=\frac{x-\mu}{s},\qquad s>0.
+\]
+This creates a dimensionless variable $z$. Standardization helps compare quantities with different units, such as height in centimeters, income in dollars, and age in years.
+
+\begin{aibox}{AI-age connection: feature scaling}
+Many optimization algorithms behave better when input features have comparable scales. Feature scaling is not a calculus theorem, but it is closely connected to rates of change, conditioning, and gradient-based learning.
+\end{aibox}
+
+\section{Composition of functions}
+
+Many models are built in stages. A measurement is converted, transformed, normalized, fed into a scoring function, and finally converted into a decision or probability. Mathematically, this is \textbf{composition}.
+
+\begin{definitionbox}{Definition 1.3: Composition}
+If $f$ and $g$ are functions, the composition $f\circ g$ is defined by
+\[
+(f\circ g)(x)=f(g(x)),
+\]
+for all $x$ such that $g(x)$ is in the domain of $f$.
+\end{definitionbox}
+
+The order matters. In general,
+\[
+f(g(x))\ne g(f(x)).
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.0cm]
+  \node[callnode, draw=chapterorange, fill=softorange] (raw) {raw input\\$x$};
+  \node[modelbox, right=1.0cm of raw] (standard) {standardize\\$z=(x-\mu)/s$};
+  \node[modelbox, right=1.0cm of standard, draw=chapterpurple, fill=softpurple] (score) {logistic\\$\sigma(z)$};
+  \node[callnode, right=1.0cm of score, draw=chaptergreen, fill=softgreen] (prob) {probability\\$p$};
+  \draw[arrow] (raw) -- (standard);
+  \draw[arrow] (standard) -- (score);
+  \draw[arrow] (score) -- (prob);
+  \draw[decorate, decoration={brace, amplitude=6pt}, chapterblue, thick] ($(standard.north west)+(0,0.25)$) -- ($(score.north east)+(0,0.25)$) node[midway, above=8pt, chapterblue] {$p(x)=\sigma\left(\frac{x-\mu}{s}\right)$};
+\end{tikzpicture}
+\caption{A composition pipeline: the output of one function becomes the input to the next.}
+\label{fig:composition-pipeline}
+\end{figure}
+
+\begin{examplebox}{Example 1.7: Score to probability}
+Suppose a model first standardizes an input $x$:
+\[
+z=\frac{x-\mu}{s},
+\]
+then converts the standardized value to a probability using
+\[
+\sigma(z)=\frac{1}{1+e^{-z}}.
+\]
+The resulting model is
+\[
+p(x)=\sigma\left(\frac{x-\mu}{s}\right).
+\]
+For example, if $\mu=70$ and $s=10$, then
+\[
+p(x)=\frac{1}{1+e^{-(x-70)/10}}.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Example 1.8: A simple neural-network-shaped function}
+A one-input neural network layer can be written as
+\[
+h(x)=\sigma(wx+b).
+\]
+Two layers give a composition such as
+\[
+y(x)=\sigma\left(w_2\sigma(w_1x+b_1)+b_2\right).
+\]
+The notation may look different from classical calculus notation, but the mathematical object is still a function of one variable.
+\end{examplebox}
+
+\begin{warningbox}{Common mistake}
+Composition is not multiplication. The expression $f(g(x))$ means ``apply $g$ first, then apply $f$.'' It does not mean $f(x)g(x)$.
+\end{warningbox}
+
+\section{Inverse functions}
+
+An inverse function reverses the effect of a function. If $f$ sends $x$ to $y$, then $f^{-1}$ sends $y$ back to $x$.
+
+\begin{definitionbox}{Definition 1.4: One-to-one function and inverse function}
+A function $f$ is \textbf{one-to-one} on a domain $D$ if different inputs always give different outputs:
+\[
+x_1\ne x_2\quad\Longrightarrow\quad f(x_1)\ne f(x_2).
+\]
+If $f$ is one-to-one, then it has an \textbf{inverse function} $f^{-1}$ on its range, defined by
+\[
+f^{-1}(y)=x\quad\text{exactly when}\quad f(x)=y.
+\]
+\end{definitionbox}
+
+The inverse relationships are
+\[
+f^{-1}(f(x))=x,\qquad f(f^{-1}(y))=y,
+\]
+whenever the expressions are defined.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth, height=6.2cm,
+  xmin=-1, xmax=9, ymin=-1, ymax=9,
+  xlabel={$x$}, ylabel={$y$},
+  axis lines=middle, axis equal image,
+  grid=both, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+]
+\addplot[thick, chapterdark!55, domain=-1:9, samples=2] {x};
+\addlegendentry{$y=x$}
+\addplot[very thick, chapterblue, domain=0:3, samples=100] {x^2};
+\addlegendentry{$y=x^2$, $x\ge0$}
+\addplot[very thick, chapterorange, domain=0:9, samples=120] {sqrt(x)};
+\addlegendentry{$y=\sqrt{x}$}
+\addplot+[only marks, mark=*, chapterblue] coordinates {(2,4)};
+\addplot+[only marks, mark=*, chapterorange] coordinates {(4,2)};
+\draw[dashed, chaptergreen!70!black] (axis cs:2,4) -- (axis cs:4,2);
+\node[anchor=west, chaptergreen!60!black] at (axis cs:4.2,2.1) {reflected points};
+\end{axis}
+\end{tikzpicture}
+\caption{The graph of an inverse function is the reflection of the original graph across the line $y=x$. The restriction $x\ge0$ makes $x^2$ one-to-one.}
+\label{fig:inverse-reflection}
+\end{figure}
+
+\begin{examplebox}{Example 1.9: Temperature conversion}
+The conversion from Celsius to Fahrenheit is
+\[
+F(C)=\frac{9}{5}C+32.
+\]
+Solving for $C$ gives
+\[
+C=\frac{5}{9}(F-32).
+\]
+Thus the inverse conversion is
+\[
+F^{-1}(F)=\frac{5}{9}(F-32).
+\]
+The inverse changes not only the formula but also the interpretation of input and output.
+\end{examplebox}
+
+\begin{examplebox}{Example 1.10: Restricted inverse}
+The function $f(x)=x^2$ is not one-to-one on the full real line because $f(2)=f(-2)=4$. However, if we restrict the domain to $x\ge0$, then $f$ is one-to-one and its inverse is $f^{-1}(x)=\sqrt{x}$. If we restrict the domain to $x\le0$, then the inverse is $f^{-1}(x)=-\sqrt{x}$.
+\end{examplebox}
+
+\section{Data as samples from a function}
+
+In a pure mathematics problem, a function may be given exactly by a formula. In data science, the function is often unknown. We observe samples
+\[
+(x_1,y_1),(x_2,y_2),\ldots,(x_n,y_n).
+\]
+A useful statistical model is
+\[
+y_i=f(x_i)+\varepsilon_i,
+\]
+where $f$ is the underlying signal and $\varepsilon_i$ is noise or measurement error. The goal is often to estimate $f$ from the data. This is the beginning of regression, smoothing, interpolation, and machine learning.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=5.8cm,
+  xmin=0, xmax=10, ymin=1, ymax=8,
+  xlabel={$x$}, ylabel={$y$},
+  grid=both, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+]
+\addplot+[only marks, mark=*, mark size=1.8pt, chapterorange] coordinates {(0.00,2.14) (0.34,2.04) (0.69,3.32) (1.03,3.80) (1.38,2.79) (1.72,3.26) (2.07,3.97) (2.41,3.73) (2.76,3.75) (3.10,3.21) (3.45,3.82) (3.79,3.64) (4.14,3.26) (4.48,3.77) (4.83,3.63) (5.17,3.30) (5.52,4.23) (5.86,4.09) (6.21,5.42) (6.55,5.52) (6.90,5.94) (7.24,6.13) (7.59,7.31) (7.93,6.89) (8.28,6.86) (8.62,6.87) (8.97,7.17) (9.31,6.93) (9.66,6.78) (10.00,6.65)};
+\addlegendentry{observed data}
+\addplot[very thick, chapterblue, domain=0:10, samples=220] {2+0.5*x+sin(deg(x))};
+\addlegendentry{underlying function}
+\end{axis}
+\end{tikzpicture}
+\caption{Noisy observations sampled from a smooth underlying function. In real applications, the smooth curve is usually unknown.}
+\label{fig:noisy-samples}
+\end{figure}
+
+\section{Interpolation, extrapolation, and model risk}
+
+When using data, two different prediction tasks must be distinguished.
+
+\begin{definitionbox}{Definition 1.5: Interpolation and extrapolation}
+\textbf{Interpolation} means estimating values between observed inputs. \textbf{Extrapolation} means estimating values outside the observed input range.
+\end{definitionbox}
+
+If data are observed for $0\le x\le 10$, then predicting at $x=6$ is interpolation, while predicting at $x=20$ is extrapolation. Extrapolation is often risky because different functions can agree closely on observed data but behave very differently outside the observed range.
+
+\begin{examplebox}{Example 1.11: Two models that agree locally and disagree globally}
+Consider
+\[
+f(x)=1+x,\qquad g(x)=1+x+0.01x^3.
+\]
+For small $x$, the functions are close. For larger $x$, the cubic term becomes important.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=5.8cm,
+  xmin=-8, xmax=8, ymin=-10, ymax=12,
+  xlabel={$x$}, ylabel={output},
+  grid=both, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+]
+\addplot[draw=none, fill=chaptergreen!15] coordinates {(-2,-10) (2,-10) (2,12) (-2,12)} -- cycle;
+\addlegendentry{observed region}
+\addplot[very thick, chapterblue, domain=-8:8, samples=2] {1+x};
+\addlegendentry{$f(x)=1+x$}
+\addplot[very thick, chapterorange, domain=-8:8, samples=200] {1+x+0.01*x^3};
+\addlegendentry{$g(x)=1+x+0.01x^3$}
+\end{axis}
+\end{tikzpicture}
+\caption{Two functions can look similar on a small interval but diverge outside it. This is the basic risk of extrapolation.}
+\label{fig:extrapolation-risk}
+\end{figure}
+
+\begin{warningbox}{Modeling warning}
+A good fit on observed data does not guarantee reliable prediction outside the observed range. Calculus can describe a model's behavior, but it cannot by itself prove that the model is appropriate for a new situation.
+\end{warningbox}
+
+\section{Building models from data}
+
+One of the simplest ways to fit a model is least squares. Suppose we have data points
+\[
+(x_1,y_1),\ldots,(x_n,y_n)
+\]
+and we want to fit a line
+\[
+\widehat y=mx+b.
+\]
+The residual at data point $i$ is
+\[
+r_i=y_i-(mx_i+b).
+\]
+The least-squares loss is
+\[
+L(m,b)=\sum_{i=1}^n\left(y_i-(mx_i+b)\right)^2.
+\]
+This is a function of the model parameters $m$ and $b$. Later, derivatives will be used to minimize such functions. For now, the key point is that a data-fitting problem becomes a function problem.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=6.0cm,
+  xmin=0, xmax=8.2, ymin=2, ymax=15.5,
+  xlabel={$x$}, ylabel={$y$},
+  grid=both, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+]
+\addplot+[only marks, mark=*, mark size=1.8pt, chapterorange] coordinates {(0.00,3.00) (0.33,3.83) (0.67,3.60) (1.00,3.33) (1.33,4.32) (1.67,4.14) (2.00,5.87) (2.33,7.87) (2.67,6.14) (3.00,6.46) (3.33,8.25) (3.67,8.56) (4.00,8.73) (4.33,7.95) (4.67,9.50) (5.00,10.83) (5.33,8.85) (5.67,10.38) (6.00,9.12) (6.33,10.32) (6.67,10.12) (7.00,12.52) (7.33,11.75) (7.67,14.06) (8.00,14.39)};
+\addlegendentry{data}
+\addplot[very thick, chapterblue, domain=0:8, samples=2] {1.294*x+2.979};
+\addlegendentry{$\widehat y=1.294x+2.979$}
+% residual segments for selected points
+\draw[chapterred, thick] (axis cs:1.00,3.33) -- (axis cs:1.00,4.27);
+\draw[chapterred, thick] (axis cs:2.33,7.87) -- (axis cs:2.33,5.99);
+\draw[chapterred, thick] (axis cs:4.33,7.95) -- (axis cs:4.33,8.58);
+\draw[chapterred, thick] (axis cs:6.00,9.12) -- (axis cs:6.00,10.74);
+\draw[chapterred, thick] (axis cs:7.67,14.06) -- (axis cs:7.67,12.90);
+\node[anchor=west, chapterred!70!black] at (axis cs:5.3,12.8) {vertical residuals};
+\end{axis}
+\end{tikzpicture}
+\caption{A simple linear function fitted to noisy data. Least squares chooses the line by making the residuals small in aggregate.}
+\label{fig:linear-fit}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle, caption={A short Python workflow for fitting a line.}]
+import numpy as np
+
+x = np.linspace(0, 8, 25)
+y = 3 + 1.4*x + noise
+m, b = np.polyfit(x, y, deg=1)
+y_fit = m*x + b
+\end{lstlisting}
+
+\section{Functions and the rest of calculus}
+
+This book develops several major questions about functions.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\bfseries}l X}
+\toprule
+Calculus topic & Question about a function\\
+\midrule
+Limits & What does $f(x)$ approach as $x$ approaches a point or infinity?\\
+Derivatives & How fast does $f(x)$ change near a point?\\
+Optimization & Where is $f(x)$ largest or smallest?\\
+Integrals & What does $f(x)$ accumulate over an interval?\\
+Differential equations & What function has a specified rate of change?\\
+Series & How can $f(x)$ be approximated by simpler functions?\\
+Numerical methods & How can values of $f$ be computed reliably?\\
+Machine learning & How can data be used to choose a useful function?\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.05cm]
+  \node[modelbox, minimum width=3.0cm, minimum height=1.2cm] (f) {function\\$y=f(x)$};
+  \node[callnode, above left=1.0cm and 1.4cm of f, draw=chapterblue, fill=softblue] (limits) {limits};
+  \node[callnode, above=1.15cm of f, draw=chaptergreen, fill=softgreen] (deriv) {derivatives};
+  \node[callnode, above right=1.0cm and 1.4cm of f, draw=chapterorange, fill=softorange] (opt) {optimization};
+  \node[callnode, below left=1.0cm and 1.4cm of f, draw=chapterpurple, fill=softpurple] (int) {integrals};
+  \node[callnode, below=1.15cm of f, draw=chapterred, fill=softred] (de) {differential\\equations};
+  \node[callnode, below right=1.0cm and 1.4cm of f, draw=chapterteal, fill=chapterteal!10] (ml) {data and ML};
+  \foreach \n in {limits,deriv,opt,int,de,ml}{\draw[arrow] (f) -- (\n);}
+\end{tikzpicture}
+\caption{Every major topic in single variable calculus asks a different question about functions.}
+\label{fig:functions-rest-calculus}
+\end{figure}
+
+\section{Chapter summary}
+
+A function assigns exactly one output to each allowed input. Functions can be represented verbally, numerically, graphically, algebraically, and computationally. The domain of a function must be understood both algebraically and contextually. Standard function families provide reusable models for change, scaling, growth, periodicity, thresholds, and probability. Transformations, compositions, and inverse functions allow us to build complicated models from simpler ones. Data can be viewed as noisy samples from an underlying function, and fitting a model to data turns an empirical problem into a mathematical one.
+
+The rest of calculus studies how functions behave.
+
+\section{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item In your own words, explain what it means for a rule to assign exactly one output to each input.
+  \item Give an example of a relationship from everyday life that is a function and one that is not naturally a function.
+  \item Explain the difference between the domain and the range of a function.
+  \item Explain why the formula domain and modeling domain may differ.
+  \item Describe five ways to represent a function.
+  \item Why is a table of values usually not enough to determine a unique function?
+  \item Explain why extrapolation is usually riskier than interpolation.
+  \item What does it mean to say that a model is useful but not exact?
+  \item Explain why the logistic function is suitable for modeling probabilities.
+  \item Why are piecewise functions important in applications?
+\end{enumerate}
+
+\subsection*{Skills and computation}
+\begin{enumerate}[label=\textbf{\arabic*.}, resume]
+  \item Find the formula domain of $f(x)=\sqrt{2x-7}$.
+  \item Find the formula domain of $g(x)=1/(x^2-5x+6)$.
+  \item Find the formula domain of $h(x)=\ln(x+4)$.
+  \item Find the formula domain of $r(x)=\sqrt{9-x^2}$.
+  \item Let $f(x)=3x-5$. Compute $f(-2)$, $f(0)$, and $f(4)$.
+  \item Let $g(x)=x^2+2x+1$. Rewrite $g(x)$ in factored form and identify its minimum value.
+  \item Let $p(t)=100e^{0.03t}$. Compute $p(0)$ and $p(10)$.
+  \item Let $q(t)=50e^{-0.2t}$. Explain whether $q$ represents growth or decay.
+  \item Let $f(x)=x^2$ and $g(x)=x+1$. Compute $f(g(x))$ and $g(f(x))$.
+  \item Let $f(x)=2x+3$. Find $f^{-1}(x)$.
+  \item Let $f(x)=\sqrt{x-1}$. Find the domain and range.
+  \item Let $f(x)=1/(1+e^{-x})$. Show that $0<f(x)<1$ for every real $x$.
+  \item Let $f(x)=|x|$. Write $f$ as a piecewise function.
+  \item Let $R(x)=\max\{0,x\}$. Compute $R(-3)$, $R(0)$, and $R(5)$.
+  \item Let $f(x)=x^2-4x+5$. Complete the square and use the result to identify the vertex of the graph.
+\end{enumerate}
+
+\subsection*{Modeling exercises}
+\begin{enumerate}[label=\textbf{\arabic*.}, resume]
+  \item A subscription costs $15$ dollars per month plus $0.02$ dollars per API call. Write a function $C(n)$ for the monthly cost after $n$ API calls. Give a reasonable domain.
+  \item A car travels at a constant speed of $65$ miles per hour. Write a distance function $d(t)$, where $t$ is measured in hours. Include units.
+  \item A bacteria population begins at $1000$ and doubles every $3$ hours. Write an exponential model for the population after $t$ hours.
+  \item A medicine concentration starts at $80$ mg/L and decays by $12\%$ each hour. Write a model for concentration after $t$ hours.
+  \item A product has demand $q(p)=1200-30p$, where $p$ is price in dollars. Write the revenue function and determine a meaningful domain.
+  \item The area of a square is $A(s)=s^2$. Explain why the formula domain and modeling domain differ.
+  \item A sensor converts Celsius temperature to voltage by $V(C)=0.02C+0.5$. Find the inverse function and interpret it.
+  \item A model maps a raw score $x$ to a standardized score $z=(x-70)/10$, then maps $z$ to a probability $p=1/(1+e^{-z})$. Write $p$ as a function of $x$.
+  \item A parking garage charges $4$ dollars for the first hour and $2$ dollars for each additional hour or part of an hour. Is the exact cost naturally modeled by a continuous function or a step function? Explain.
+  \item A machine learning model fits the data well for ages between $20$ and $60$. Explain why using it to predict outcomes for age $95$ may be risky.
+\end{enumerate}
+
+\subsection*{Python exercises}
+\begin{enumerate}[label=\textbf{\arabic*.}, resume]
+  \item Use Python to create a table of values for $f(x)=x^3-3x$ for $x=-3,-2,-1,0,1,2,3$.
+  \item Plot $f(x)=x^2$, $g(x)=x^3$, and $h(x)=e^x$ on the interval $[-2,2]$.
+  \item Generate noisy data from $y=2+0.5x$ for $0\le x\le 10$ and fit a line using \texttt{numpy.polyfit}.
+  \item Plot the logistic function $\sigma(x)=1/(1+e^{-x})$ on the interval $[-8,8]$.
+  \item Create a plot showing $f(x)=\sin x$ and $g(x)=2\sin(3x)$ on the interval $[0,2\pi]$. Describe the effect of the transformations.
+  \item Generate data from $y=x^2$ on $[-2,2]$. Fit both a line and a quadratic polynomial. Which model is more appropriate? Explain.
+\end{enumerate}
+
+\subsection*{Challenge exercises}
+\begin{enumerate}[label=\textbf{\arabic*.}, resume]
+  \item Suppose $f$ and $g$ are increasing functions. Is $f\circ g$ necessarily increasing? Prove your answer.
+  \item Give an example of two different functions that agree at $x=0,1,2$ but disagree elsewhere.
+  \item Suppose $f(x)=ax+b$ with $a\ne0$. Prove that $f$ is one-to-one and find its inverse.
+  \item Suppose $f$ is one-to-one and $f(a)=b$. Explain why $f^{-1}(b)=a$.
+  \item Let $f(x)=x^2$ on the domain $[0,\infty)$. Prove directly that $f$ is one-to-one on this restricted domain.
+  \item Let $f(x)=e^x$. Explain why the range is $(0,\infty)$ and why the inverse function is $\ln x$.
+  \item Suppose a data set has inputs only in the interval $[a,b]$. Explain, with an example, why infinitely many functions can fit the data exactly but behave differently outside $[a,b]$.
+\end{enumerate}
+
+\section*{Looking ahead}
+The next chapter studies \textbf{limits and continuity}. Functions allow us to ask what output corresponds to a given input. Limits ask a subtler question: what output does a function approach as the input approaches a value?
+
+\end{document}

@@ -1,0 +1,19 @@
+\contentsline {chapter}{\numberline {27}Parametric and Polar Curves}{1}{chapter.27}%
+\contentsline {section}{\numberline {27.1}Why curves need more than $y=f(x)$}{1}{section.27.1}%
+\contentsline {section}{\numberline {27.2}Parametric curves}{3}{section.27.2}%
+\contentsline {section}{\numberline {27.3}Tangents and slope for parametric curves}{4}{section.27.3}%
+\contentsline {section}{\numberline {27.4}Motion, velocity, acceleration, and speed}{6}{section.27.4}%
+\contentsline {section}{\numberline {27.5}Arc length of parametric curves}{7}{section.27.5}%
+\contentsline {section}{\numberline {27.6}Curvature and turning}{9}{section.27.6}%
+\contentsline {section}{\numberline {27.7}Reparametrization}{10}{section.27.7}%
+\contentsline {section}{\numberline {27.8}Polar coordinates}{11}{section.27.8}%
+\contentsline {section}{\numberline {27.9}Graphing polar curves}{12}{section.27.9}%
+\contentsline {section}{\numberline {27.10}Slope and tangent lines in polar coordinates}{13}{section.27.10}%
+\contentsline {section}{\numberline {27.11}Area in polar coordinates}{14}{section.27.11}%
+\contentsline {section}{\numberline {27.12}Arc length in polar coordinates}{15}{section.27.12}%
+\contentsline {section}{\numberline {27.13}Intersections and multiple representations}{16}{section.27.13}%
+\contentsline {section}{\numberline {27.14}Parametric and polar data in computation}{17}{section.27.14}%
+\contentsline {section}{\numberline {27.15}AI-age connection: curves as representations}{19}{section.27.15}%
+\contentsline {section}{\numberline {27.16}Chapter summary}{20}{section.27.16}%
+\contentsline {section}{\numberline {27.17}Python lab and interactive page}{21}{section.27.17}%
+\contentsline {section}{\numberline {27.18}Exercises}{21}{section.27.18}%

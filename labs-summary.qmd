@@ -1,0 +1,93 @@
+---
+title: "Python Computer Labs"
+subtitle: "Single Variable Calculus: Independent Study with Computation"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+---
+
+# Python Computer Labs
+
+These independent-study Python labs accompany the chapters of the single-variable calculus text. Each notebook is designed to help students learn the chapter ideas through computation, visualization, symbolic checking, and guided exercises.
+
+The labs use standard Python tools such as `numpy`, `matplotlib`, and `sympy`. They are intended to run in Google Colab or a local Jupyter environment.
+
+## How to Use These Labs
+
+1. Open the notebook for the chapter you are studying.
+2. Read the short conceptual explanations before running code.
+3. Run each code cell and modify parameters to test your understanding.
+4. Complete the practice tasks before checking the provided answer or verification cell.
+5. Use the mini-project at the end of each lab as a synthesis exercise.
+
+## Lab Index
+
+| Chapter | Topic | Open in Colab | Notebook |
+|---:|---|---|---|
+| 1 | Functions as Models | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-01-lab.ipynb) | [Notebook](labs/calculus-single-chapter-01-lab.ipynb) |
+| 2 | Limits and Continuity | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-02-lab.ipynb) | [Notebook](labs/calculus-single-chapter-02-lab.ipynb) |
+| 3 | Derivative as Local Change | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-03-lab.ipynb) | [Notebook](labs/calculus-single-chapter-03-lab.ipynb) |
+| 4 | Differentiation Rules | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-04-lab.ipynb) | [Notebook](labs/calculus-single-chapter-04-lab.ipynb) |
+| 5 | Transcendental Functions | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-05-lab.ipynb) | [Notebook](labs/calculus-single-chapter-05-lab.ipynb) |
+| 6 | Linear Approximation and Error | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-06-lab.ipynb) | [Notebook](labs/calculus-single-chapter-06-lab.ipynb) |
+| 7 | Higher Derivatives, Shape, and Convexity | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-07-lab.ipynb) | [Notebook](labs/calculus-single-chapter-07-lab.ipynb) |
+| 8 | Implicit Differentiation, Inverse Functions, and Related Rates | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-08-lab.ipynb) | [Notebook](labs/calculus-single-chapter-08-lab.ipynb) |
+| 9 | Optimization in One Variable | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-09-lab.ipynb) | [Notebook](labs/calculus-single-chapter-09-lab.ipynb) |
+| 10 | Newton's Method and Root Finding | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-10-lab.ipynb) | [Notebook](labs/calculus-single-chapter-10-lab.ipynb) |
+| 11 | Calculus for Data and Learning | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-11-lab.ipynb) | [Notebook](labs/calculus-single-chapter-11-lab.ipynb) |
+| 12 | Antiderivatives and Indefinite Integrals | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-12-lab.ipynb) | [Notebook](labs/calculus-single-chapter-12-lab.ipynb) |
+| 13 | Riemann Sums and the Definite Integral | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-13-lab.ipynb) | [Notebook](labs/calculus-single-chapter-13-lab.ipynb) |
+| 14 | Fundamental Theorem of Calculus | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-14-lab.ipynb) | [Notebook](labs/calculus-single-chapter-14-lab.ipynb) |
+| 15 | Numerical Integration | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-15-lab.ipynb) | [Notebook](labs/calculus-single-chapter-15-lab.ipynb) |
+| 16 | Applications of Integration | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-16-lab.ipynb) | [Notebook](labs/calculus-single-chapter-16-lab.ipynb) |
+| 17 | Probability Densities and Expected Value | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-17-lab.ipynb) | [Notebook](labs/calculus-single-chapter-17-lab.ipynb) |
+| 18 | Techniques of Integration | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-18-lab.ipynb) | [Notebook](labs/calculus-single-chapter-18-lab.ipynb) |
+| 19 | Improper Integrals and Tail Behavior | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-19-lab.ipynb) | [Notebook](labs/calculus-single-chapter-19-lab.ipynb) |
+| 20 | First-Order Differential Equations | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-20-lab.ipynb) | [Notebook](labs/calculus-single-chapter-20-lab.ipynb) |
+| 21 | Modeling with Differential Equations | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-21-lab.ipynb) | [Notebook](labs/calculus-single-chapter-21-lab.ipynb) |
+| 22 | Sequences and Recursion | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-22-lab.ipynb) | [Notebook](labs/calculus-single-chapter-22-lab.ipynb) |
+| 23 | Infinite Series | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-23-lab.ipynb) | [Notebook](labs/calculus-single-chapter-23-lab.ipynb) |
+| 24 | Power Series | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-24-lab.ipynb) | [Notebook](labs/calculus-single-chapter-24-lab.ipynb) |
+| 25 | Taylor Polynomials and Taylor Series | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-25-lab.ipynb) | [Notebook](labs/calculus-single-chapter-25-lab.ipynb) |
+| 26 | Series Methods, Computation, and AI | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-26-lab.ipynb) | [Notebook](labs/calculus-single-chapter-26-lab.ipynb) |
+| 27 | Parametric and Polar Curves | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-27-lab.ipynb) | [Notebook](labs/calculus-single-chapter-27-lab.ipynb) |
+| 28 | From One Variable to Many | [Open in Colab](https://colab.research.google.com/github/wanghemath/CalculusSingle/blob/main/labs/calculus-single-chapter-28-lab.ipynb) | [Notebook](labs/calculus-single-chapter-28-lab.ipynb) |
+
+## Suggested Learning Path
+
+The labs are cumulative. Chapters 1--11 build the differential calculus foundation, Chapters 12--19 develop integral calculus, Chapters 20--21 introduce differential equations, Chapters 22--26 study sequences and series, and Chapters 27--28 connect single-variable calculus to parametric, polar, and multivariable ideas.
+
+For independent study, students should keep a separate notebook or digital document where they record:
+
+- the main mathematical idea of each lab;
+- one graph or computation that changed their understanding;
+- one question they still have after completing the lab;
+- one example they can explain without looking at the solution.
+
+## Local Jupyter Instructions
+
+To run the notebooks locally, place all `.ipynb` files in a folder named `labs/`, then install the basic scientific Python stack:
+
+```bash
+pip install numpy matplotlib sympy pandas
+```
+
+Then start Jupyter:
+
+```bash
+jupyter notebook
+```
+
+## Notes for Instructors
+
+These labs can be used in several ways:
+
+- as independent-study companions to the textbook chapters;
+- as weekly computational homework;
+- as in-class guided exploration worksheets;
+- as review activities before exams;
+- as preparation for later courses in differential equations, probability, data science, optimization, and multivariable calculus.
+
+Each lab emphasizes the same four representations used throughout calculus: verbal, graphical, numerical, and algebraic. The goal is not only to compute answers, but also to see how calculus concepts behave dynamically.

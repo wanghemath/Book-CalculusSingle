@@ -1,0 +1,43 @@
+---
+title: "Python Reference"
+---
+
+# Python Reference
+
+## Standard imports
+
+```{python}
+#| eval: false
+import numpy as np
+import matplotlib.pyplot as plt
+import sympy as sp
+```
+
+## Plotting a function
+
+```{python}
+#| eval: false
+x = np.linspace(-2, 2, 400)
+y = x**2
+plt.plot(x, y)
+plt.axhline(0, linewidth=0.8)
+plt.axvline(0, linewidth=0.8)
+plt.show()
+```
+
+## Symbolic differentiation
+
+```{python}
+#| eval: false
+x = sp.symbols('x')
+f = sp.exp(-x**2)
+sp.diff(f, x)
+```
+
+## Numerical integration
+
+```{python}
+#| eval: false
+from scipy.integrate import quad
+value, error = quad(lambda x: np.exp(-x**2), 0, 1)
+```

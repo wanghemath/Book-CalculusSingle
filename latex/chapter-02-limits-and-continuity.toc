@@ -1,0 +1,17 @@
+\contentsline {chapter}{\numberline {2}Limits and Continuity}{1}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Why limits are needed}{2}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Numerical, graphical, algebraic, and verbal evidence}{3}{section.2.2}%
+\contentsline {section}{\numberline {2.3}One-sided limits}{5}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Limit laws}{7}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Indeterminate forms and algebraic strategy}{8}{section.2.5}%
+\contentsline {section}{\numberline {2.6}The Squeeze Theorem}{10}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Infinite limits and vertical asymptotes}{11}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Limits at infinity and horizontal asymptotes}{12}{section.2.8}%
+\contentsline {section}{\numberline {2.9}Continuity}{14}{section.2.9}%
+\contentsline {section}{\numberline {2.10}Continuity of common functions}{16}{section.2.10}%
+\contentsline {section}{\numberline {2.11}The Intermediate Value Theorem}{17}{section.2.11}%
+\contentsline {section}{\numberline {2.12}The precise definition of a limit}{19}{section.2.12}%
+\contentsline {section}{\numberline {2.13}Limits and numerical stability}{20}{section.2.13}%
+\contentsline {section}{\numberline {2.14}Limits in data science and AI}{21}{section.2.14}%
+\contentsline {section}{\numberline {2.15}Chapter summary}{22}{section.2.15}%
+\contentsline {section}{\numberline {2.16}Exercises}{23}{section.2.16}%

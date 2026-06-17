@@ -1,0 +1,167 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - labs/*.ipynb
+    - htmls/*.html
+    - assets/*
+
+book:
+  title: "Single Variable Calculus in the Age of AI"
+  subtitle: "Differential, Integral, and Series Methods with Python"
+  author: "He Wang"
+  date: today
+  repo-url: "https://github.com/wanghemath/Book-CalculusSingle"
+  repo-actions: [edit, issue]
+  site-url: "https://wanghemath.github.io/Book-CalculusSingle/"
+  page-navigation: true
+  reader-mode: true
+  search: true
+  downloads: [pdf]
+  sharing: [twitter, linkedin]
+
+  navbar:
+    background: primary
+    left:
+      - text: "Book"
+        href: index.qmd
+      - text: "Python Labs"
+        href: labs-summary.qmd
+      - text: "Interactive HTMLs"
+        href: htmls-summary.qmd
+      - text: "References"
+        href: references.qmd
+      - text: "GitHub"
+        href: "https://github.com/wanghemath/Book-CalculusSingle"
+
+  sidebar:
+    style: docked
+    search: true
+    collapse-level: 1
+    border: true
+    pinned: true
+
+  page-footer:
+    left: "Single Variable Calculus in the Age of AI"
+    right:
+      - text: "GitHub"
+        href: "https://github.com/wanghemath/Book-CalculusSingle"
+      - text: "Python Labs"
+        href: labs-summary.qmd
+      - text: "Interactive HTMLs"
+        href: htmls-summary.qmd
+
+  chapters:
+    - index.qmd
+    - introduction.qmd
+    - roadmap.qmd
+
+    - part: "Part I. Functions, Limits, and Local Change"
+      chapters:
+        - chapters/chapter-01-functions-as-models.qmd
+        - chapters/chapter-02-limits-and-continuity.qmd
+        - chapters/chapter-03-derivative-as-local-change.qmd
+        - chapters/chapter-04-differentiation-rules.qmd
+        - chapters/chapter-05-transcendental-functions.qmd
+        - chapters/chapter-06-linear-approximation-error.qmd
+
+    - part: "Part II. Shape, Inverses, Optimization, and Learning"
+      chapters:
+        - chapters/chapter-07-higher-derivatives-shape-convexity.qmd
+        - chapters/chapter-08-implicit-inverse-related-rates.qmd
+        - chapters/chapter-09-optimization-one-variable.qmd
+        - chapters/chapter-10-newtons-method-root-finding.qmd
+        - chapters/chapter-11-calculus-for-data-learning.qmd
+
+    - part: "Part III. Antiderivatives, Definite Integrals, and Accumulation"
+      chapters:
+        - chapters/chapter-12-antiderivatives-indefinite-integrals.qmd
+        - chapters/chapter-13-riemann-sums-definite-integral.qmd
+        - chapters/chapter-14-fundamental-theorem-calculus.qmd
+        - chapters/chapter-15-numerical-integration.qmd
+        - chapters/chapter-16-applications-of-integration.qmd
+
+    - part: "Part IV. Probability, Improper Integrals, and Differential Equations"
+      chapters:
+        - chapters/chapter-17-probability-densities-expected-value.qmd
+        - chapters/chapter-18-techniques-of-integration.qmd
+        - chapters/chapter-19-improper-integrals-tail-behavior.qmd
+        - chapters/chapter-20-first-order-differential-equations.qmd
+        - chapters/chapter-21-modeling-with-differential-equations.qmd
+
+    - part: "Part V. Sequences, Series, and Computational Approximation"
+      chapters:
+        - chapters/chapter-22-sequences-and-recursion.qmd
+        - chapters/chapter-23-infinite-series.qmd
+        - chapters/chapter-24-power-series.qmd
+        - chapters/chapter-25-taylor-polynomials-series.qmd
+        - chapters/chapter-26-series-methods-computation-ai.qmd
+
+    - part: "Part VI. Curves, Coordinates, and the Bridge to Several Variables"
+      chapters:
+        - chapters/chapter-27-parametric-and-polar-curves.qmd
+        - chapters/chapter-28-from-one-variable-to-many.qmd
+
+    - part: "Course Resources"
+      chapters:
+        - labs-summary.qmd
+        - htmls-summary.qmd
+
+  appendices:
+    - appendices/formula-sheet.qmd
+    - appendices/python-reference.qmd
+    - appendices/proof-techniques.qmd
+    - appendices/projects.qmd
+    - references.qmd
+
+bibliography: references.bib
+# csl: https://www.zotero.org/styles/american-mathematical-society
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: assets/styles.css
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    number-depth: 3
+    code-fold: false
+    code-tools: true
+    code-copy: true
+    smooth-scroll: true
+    link-external-newwindow: true
+    callout-appearance: simple
+    fig-align: center
+  pdf:
+    documentclass: scrbook
+    classoption: [oneside]
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    number-depth: 3
+    colorlinks: true
+    geometry:
+      - margin=1in
+    include-in-header:
+      text: |
+        \usepackage{amsmath, amssymb, amsthm, mathtools}
+        \usepackage{booktabs}
+        \usepackage{tikz}
+        \usepackage{microtype}
+        \usepackage{enumitem}
+
+execute:
+  freeze: auto
+  warning: false
+  message: false
+
+crossref:
+  chapters: true
+  fig-title: "Figure"
+  tbl-title: "Table"
+  eq-prefix: "Equation"
+  sec-prefix: "Section"
+
+lang: en

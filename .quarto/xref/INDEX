@@ -1,0 +1,119 @@
+{
+  "index.qmd": {
+    "index.html": "b0ffd666"
+  },
+  "introduction.qmd": {
+    "introduction.html": "3ef0562f"
+  },
+  "roadmap.qmd": {
+    "roadmap.html": "92042687"
+  },
+  "chapters/chapter-01-functions-as-models.qmd": {
+    "chapter-01-functions-as-models.html": "68d7c650"
+  },
+  "chapters/chapter-02-limits-and-continuity.qmd": {
+    "chapter-02-limits-and-continuity.html": "b29d394e"
+  },
+  "chapters/chapter-03-derivative-as-local-change.qmd": {
+    "chapter-03-derivative-as-local-change.html": "acf2e1e8"
+  },
+  "chapters/chapter-04-differentiation-rules.qmd": {
+    "chapter-04-differentiation-rules.html": "33bc83f5"
+  },
+  "chapters/chapter-05-transcendental-functions.qmd": {
+    "chapter-05-transcendental-functions.html": "36984d7d"
+  },
+  "chapters/chapter-06-linear-approximation-error.qmd": {
+    "chapter-06-linear-approximation-error.html": "7b7fc4c3"
+  },
+  "chapters/chapter-07-higher-derivatives-shape-convexity.qmd": {
+    "chapter-07-higher-derivatives-shape-convexity.html": "5e2c7fe9"
+  },
+  "chapters/chapter-08-implicit-inverse-related-rates.qmd": {
+    "chapter-08-implicit-inverse-related-rates.html": "e36e4aa3"
+  },
+  "chapters/chapter-09-optimization-one-variable.qmd": {
+    "chapter-09-optimization-one-variable.html": "90eaece2"
+  },
+  "chapters/chapter-10-newtons-method-root-finding.qmd": {
+    "chapter-10-newtons-method-root-finding.html": "0ee63bec"
+  },
+  "chapters/chapter-11-calculus-for-data-learning.qmd": {
+    "chapter-11-calculus-for-data-learning.html": "d869b225"
+  },
+  "chapters/chapter-12-antiderivatives-indefinite-integrals.qmd": {
+    "chapter-12-antiderivatives-indefinite-integrals.html": "d7229e7a"
+  },
+  "chapters/chapter-13-riemann-sums-definite-integral.qmd": {
+    "chapter-13-riemann-sums-definite-integral.html": "9708e054"
+  },
+  "chapters/chapter-14-fundamental-theorem-calculus.qmd": {
+    "chapter-14-fundamental-theorem-calculus.html": "1d6fb1d9"
+  },
+  "chapters/chapter-15-numerical-integration.qmd": {
+    "chapter-15-numerical-integration.html": "84d60073"
+  },
+  "chapters/chapter-16-applications-of-integration.qmd": {
+    "chapter-16-applications-of-integration.html": "11648572"
+  },
+  "chapters/chapter-17-probability-densities-expected-value.qmd": {
+    "chapter-17-probability-densities-expected-value.html": "59fde1d6"
+  },
+  "chapters/chapter-18-techniques-of-integration.qmd": {
+    "chapter-18-techniques-of-integration.html": "04cc74d2"
+  },
+  "chapters/chapter-19-improper-integrals-tail-behavior.qmd": {
+    "chapter-19-improper-integrals-tail-behavior.html": "95e38081"
+  },
+  "chapters/chapter-20-first-order-differential-equations.qmd": {
+    "chapter-20-first-order-differential-equations.html": "5303bc23"
+  },
+  "chapters/chapter-21-modeling-with-differential-equations.qmd": {
+    "chapter-21-modeling-with-differential-equations.html": "6279a7d4"
+  },
+  "chapters/chapter-22-sequences-and-recursion.qmd": {
+    "chapter-22-sequences-and-recursion.html": "a9235773"
+  },
+  "chapters/chapter-23-infinite-series.qmd": {
+    "chapter-23-infinite-series.html": "b0af8f64"
+  },
+  "chapters/chapter-24-power-series.qmd": {
+    "chapter-24-power-series.html": "c6071330"
+  },
+  "chapters/chapter-25-taylor-polynomials-series.qmd": {
+    "chapter-25-taylor-polynomials-series.html": "4b640f52"
+  },
+  "chapters/chapter-26-series-methods-computation-ai.qmd": {
+    "chapter-26-series-methods-computation-ai.html": "33215e66"
+  },
+  "chapters/chapter-27-parametric-and-polar-curves.qmd": {
+    "chapter-27-parametric-and-polar-curves.html": "a8553f71"
+  },
+  "chapters/chapter-28-from-one-variable-to-many.qmd": {
+    "chapter-28-from-one-variable-to-many.html": "2bb2f724"
+  },
+  "labs-summary.qmd": {
+    "labs-summary.html": "2ecf6e4a"
+  },
+  "htmls-summary.qmd": {
+    "htmls-summary.html": "8ca57d95"
+  },
+  "appendices/formula-sheet.qmd": {
+    "formula-sheet.html": "e1af04a6"
+  },
+  "appendices/python-reference.qmd": {
+    "python-reference.html": "7568d917"
+  },
+  "appendices/proof-techniques.qmd": {
+    "proof-techniques.html": "40df8c4a"
+  },
+  "appendices/projects.qmd": {
+    "projects.html": "04eff445"
+  },
+  "references.qmd": {
+    "references.html": "d2bd444d"
+  },
+  "latex_pdf.qmd": {
+    "latex_pdf.html": "387f820a"
+  }
+}

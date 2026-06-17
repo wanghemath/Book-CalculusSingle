@@ -1,0 +1,1471 @@
+
+% Chapter 21 LaTeX source generated from chapter-21-modeling-with-differential-equations.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol,makecell}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,patterns.meta,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings,matrix,shapes.misc}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 21: Modeling with Differential Equations}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinarrow/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm},
+  tank/.style={draw=chapterblue!70!black, thick, fill=softblue},
+  fluid/.style={fill=chapterteal!25, draw=none}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\dt}{\,dt}
+\newcommand{\dy}{\,dy}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\deriv}[2]{\frac{d#1}{d#2}}
+\newcommand{\pderiv}[2]{\frac{\partial #1}{\partial #2}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.05in}
+{\Huge\bfseries Modeling with Differential Equations\par}
+\vspace{0.15in}
+{\Large Chapter 21\par}
+\vspace{0.25in}
+
+\begin{tikzpicture}[scale=1]
+  \node[process, minimum width=3.2cm, minimum height=0.9cm] (assume) at (0,1.5) {verbal assumption\\about change};
+  \node[process, minimum width=3.2cm, minimum height=0.9cm] (rate) at (4.3,1.5) {rate law\\$y'=F(t,y;\theta)$};
+  \node[goodnode, minimum width=3.2cm, minimum height=0.9cm] (solve) at (8.6,1.5) {solution or\\simulation};
+  \node[ainode, minimum width=3.2cm, minimum height=0.9cm] (data) at (8.6,-1.0) {data, residuals,\\and criticism};
+  \node[callnode, minimum width=3.2cm, minimum height=0.9cm] (revise) at (4.3,-1.0) {revise assumptions\\and parameters};
+  \node[warnnode, minimum width=3.2cm, minimum height=0.9cm] (check) at (0,-1.0) {units, signs,\\and domain};
+  \draw[arrow] (assume)--(rate);
+  \draw[arrow] (rate)--(solve);
+  \draw[arrow] (solve)--(data);
+  \draw[arrow] (data)--(revise);
+  \draw[arrow] (revise)--(check);
+  \draw[arrow] (check)--(assume);
+  \node[smalllabel, text=chapterdark] at (4.3,0.25) {local rates produce global behavior};
+\end{tikzpicture}
+
+\vfill
+\begin{chaptertheme}
+A differential-equation model converts a verbal assumption about change into a mathematical rule. The central question is: \emph{what assumptions about local rates produce the global behavior we observe?}
+\end{chaptertheme}
+\vfill
+{\large Single Variable Calculus: Modeling, Computation, and Interpretation\par}
+\end{titlepage}
+
+\tableofcontents
+
+\mainmatter
+\setcounter{chapter}{20}
+\chapter{Modeling with Differential Equations}
+
+A differential equation becomes powerful when it is used as a \emph{model}.  A model is not just an equation to solve.  It is a mathematical story about how a quantity changes, why it changes, what assumptions are being made, what parameters mean, and what predictions should be trusted.
+
+In the previous chapter, we studied slope fields, separable equations, linear equations, logistic growth, equilibria, and Euler's method.  In this chapter we use those tools to build models.  The emphasis is not on a long list of formulas to memorize.  The emphasis is on a repeatable modeling process:
+\[
+\text{state} \longrightarrow \text{rate law} \longrightarrow \text{parameters} \longrightarrow \text{solve/simulate} \longrightarrow \text{interpret} \longrightarrow \text{revise}.
+\]
+
+This is the same cycle used in physics, biology, chemistry, finance, epidemiology, data science, and machine learning.  A single differential equation can represent cooling coffee, drug concentration in the bloodstream, capital in an account, pollution in a lake, population under resource limits, and the training dynamics of a simple learning algorithm.
+
+\section*{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{multicols}{2}
+\begin{enumerate}
+  \item translate verbal assumptions into first-order differential equations;
+  \item identify state variables, parameters, inputs, outputs, and units;
+  \item derive Newton cooling and warming models;
+  \item build and solve simple mixing models;
+  \item model finance, compounding, and repayment;
+  \item analyze population models with immigration, harvesting, and carrying capacity;
+  \item construct epidemic, adoption, and learning-curve models;
+  \item model one-compartment drug concentration;
+  \item estimate parameters from data using linearization;
+  \item simulate models with Euler and Runge--Kutta ideas;
+  \item interpret equilibria, stability, time constants, and sensitivity;
+  \item critique models in scientific and AI-age applications.
+\end{enumerate}
+\end{multicols}
+
+\section{From rates to models}
+
+A differential-equation model begins with a quantity that changes.  We call this quantity the \emph{state variable}.  If $y(t)$ is the state, then $dy/dt$ is the rate at which the state changes.  A first-order model has the form
+\[
+\deriv{y}{t}=F(t,y;\theta),
+\]
+where $\theta$ denotes one or more parameters.  The function $F$ is the \emph{rate law}.  It encodes the assumptions of the model.
+
+\begin{definitionbox}{State variable, parameter, input, and output}
+A \textbf{state variable} is the quantity whose evolution is being modeled, such as temperature, concentration, population, balance, or error.
+
+A \textbf{parameter} is a constant that controls the behavior of the model, such as a cooling rate, growth rate, carrying capacity, volume, or interest rate.
+
+An \textbf{input} is an externally specified function of time that affects the system, such as a forcing term, inflow rate, medication dose, or scheduled payment.  An \textbf{output} is a quantity predicted or measured from the state, such as concentration $C=A/V$ when $A$ is amount and $V$ is volume.
+\end{definitionbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.25cm]
+  \node[process, minimum width=3.0cm] (state) {state\\$y(t)$};
+  \node[process, right=1.6cm of state, minimum width=3.0cm] (rate) {rate law\\$F(t,y;\theta)$};
+  \node[process, right=1.6cm of rate, minimum width=3.0cm] (traj) {trajectory\\$y(t)$};
+  \node[goodnode, below=0.9cm of rate, minimum width=3.2cm] (params) {parameters\\$\theta$};
+  \node[callnode, above=0.9cm of rate, minimum width=3.2cm] (input) {input\\$u(t)$};
+  \node[ainode, below=0.9cm of traj, minimum width=3.2cm] (output) {output\\prediction};
+  \draw[arrow] (state)--(rate);
+  \draw[arrow] (rate)--(traj);
+  \draw[thinarrow] (params)--(rate);
+  \draw[thinarrow] (input)--(rate);
+  \draw[thinarrow] (traj)--(output);
+\end{tikzpicture}
+\caption{Ingredients of a first-order differential-equation model.}
+\end{figure}
+
+\begin{examplebox}{Four different stories with the same equation}
+The equation
+\[
+\deriv{y}{t}=ky
+\]
+can mean many things.  If $y(t)$ is money in an account, then $k$ is the continuous interest rate.  If $y(t)$ is a population in an unlimited environment, then $k$ is the per-capita growth rate.  If $y(t)$ is the amount of radioactive material, then $k<0$ is the decay rate.  If $y(t)$ is the error of a stable algorithm, then $k<0$ is a convergence rate.
+
+The mathematics gives
+\[
+y(t)=y_0\e^{kt}.
+\]
+The interpretation depends on the modeling context.  This is why solving equations is only one part of modeling.
+\end{examplebox}
+
+\subsection*{Units as a modeling check}
+Units often catch incorrect equations before any computation is done.  Suppose $y$ is measured in grams and $t$ is measured in hours.  Then $dy/dt$ has units grams per hour.  In the model $dy/dt=ky$, the parameter $k$ must have units $1/$hour.  In the model
+\[
+\deriv{y}{t}=a-by,
+\]
+$a$ must have units grams per hour, while $b$ has units $1/$hour.
+
+\begin{warningbox}{Common modeling error}
+Never add quantities with different units.  An equation such as
+\[
+\deriv{y}{t}=y+t
+\]
+is meaningless unless $y$ and $t$ have compatible units after constants with appropriate units have been included.  A corrected version might be
+\[
+\deriv{y}{t}=ay+bt,
+\]
+where $a$ and $b$ have units chosen so that both terms have units of $y$ per unit time.
+\end{warningbox}
+
+\section{The modeling cycle}
+
+A differential-equation model is best built in stages.
+
+\begin{methodbox}{Modeling cycle for first-order differential equations}
+\begin{enumerate}
+  \item \textbf{Choose the state.} Decide what quantity $y(t)$ represents.
+  \item \textbf{Choose the time scale.} Decide whether $t$ is measured in seconds, days, years, epochs, or iterations.
+  \item \textbf{List mechanisms.} Identify processes that increase or decrease $y$.
+  \item \textbf{Write a rate law.} Translate each mechanism into a term in $dy/dt$.
+  \item \textbf{Check units and signs.} Confirm that every term has the correct units and direction.
+  \item \textbf{Add initial conditions.} Specify $y(t_0)=y_0$.
+  \item \textbf{Solve, approximate, or simulate.} Use exact methods when possible and numerical methods otherwise.
+  \item \textbf{Interpret and validate.} Compare predictions with data, constraints, and qualitative expectations.
+\end{enumerate}
+\end{methodbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \foreach \ang/\txt/\sty in {90/Choose state/process,38/List mechanisms/callnode,-15/Write rate law/process,-68/Solve or simulate/goodnode,-122/Compare with data/ainode,-175/Revise assumptions/warnnode,148/Check units/callnode}{
+    \node[\sty, minimum width=2.55cm, minimum height=0.8cm] (n\ang) at (\ang:3.2) {\txt};
+  }
+  \draw[arrow] (n90) to[bend left=12] (n38);
+  \draw[arrow] (n38) to[bend left=12] (n-15);
+  \draw[arrow] (n-15) to[bend left=12] (n-68);
+  \draw[arrow] (n-68) to[bend left=12] (n-122);
+  \draw[arrow] (n-122) to[bend left=12] (n-175);
+  \draw[arrow] (n-175) to[bend left=12] (n148);
+  \draw[arrow] (n148) to[bend left=12] (n90);
+  \node[font=\bfseries\sffamily, align=center] at (0,0) {modeling\\cycle};
+\end{tikzpicture}
+\caption{Modeling is an iterative process, not a single formula.}
+\end{figure}
+
+\begin{examplebox}{A generic inflow--outflow model}
+Suppose $y(t)$ is the amount of a substance in a tank.  The amount increases due to an inflow and decreases due to an outflow.  A natural model is
+\[
+\deriv{y}{t}=\text{rate in}-\text{rate out}.
+\]
+If the input rate is constant $a$ and the outflow is proportional to the current amount, then
+\[
+\deriv{y}{t}=a-by.
+\]
+The equilibrium satisfies $0=a-by$, so
+\[
+y^*=\frac{a}{b}.
+\]
+Solving the equation gives
+\[
+y(t)=y^*+(y_0-y^*)\e^{-bt}.
+\]
+The state moves exponentially toward its equilibrium.  The parameter $1/b$ is a time scale.  After one time constant, the distance from equilibrium has been multiplied by $\e^{-1}$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={$t$}, ylabel={$y(t)$},
+  xmin=0,xmax=18,ymin=0,ymax=38,
+  grid=both,
+  legend style={font=\scriptsize, at={(0.98,0.02)}, anchor=south east},
+  title={$y'=a-by$, $a=8$, $b=0.4$}
+]
+  \addplot[very thick, chapterblue, domain=0:18, samples=120] {20 + (0-20)*exp(-0.4*x)};
+  \addlegendentry{$y_0=0$}
+  \addplot[very thick, chaptergreen, domain=0:18, samples=120] {20 + (5-20)*exp(-0.4*x)};
+  \addlegendentry{$y_0=5$}
+  \addplot[very thick, chapterorange, domain=0:18, samples=120] {20 + (35-20)*exp(-0.4*x)};
+  \addlegendentry{$y_0=35$}
+  \addplot[thick, dashed, chapterred, domain=0:18] {20};
+  \addlegendentry{$y^*=20$}
+\end{axis}
+\end{tikzpicture}
+\caption{Solutions approach equilibrium.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=middle,
+  xlabel={$y$}, ylabel={$y'=a-by$},
+  xmin=0,xmax=40,ymin=-8,ymax=10,
+  grid=both,
+  xtick={0,20,40}, ytick={-8,0,8},
+  title={Sign diagram in the phase line}
+]
+  \addplot[very thick, chapterpurple, domain=0:40, samples=100] {8 - 0.4*x};
+  \addplot[only marks, mark=*, mark size=2.2pt, chapterred] coordinates {(20,0)};
+  \node[smalllabel, chaptergreen!70!black] at (axis cs:8,5) {$y'>0$};
+  \node[smalllabel, chapterred] at (axis cs:32,-5) {$y'<0$};
+  \draw[thinarrow, chaptergreen!70!black] (axis cs:5,-6) -- (axis cs:15,-6);
+  \draw[thinarrow, chapterred] (axis cs:35,-6) -- (axis cs:25,-6);
+\end{axis}
+\end{tikzpicture}
+\caption{The vector field points toward $y^*$.}
+\end{subfigure}
+\caption{The inflow--outflow model is both solvable and qualitatively interpretable.}
+\end{figure}
+
+\section{Newton's law of cooling and warming}
+
+Newton's law of cooling is a classic model because it is simple, solvable, and interpretable.  Let $T(t)$ be the temperature of an object and let $A$ be the ambient temperature.  The modeling assumption is:
+\begin{quote}
+The rate at which the object temperature changes is proportional to the difference between the ambient temperature and the object temperature.
+\end{quote}
+Thus
+\[
+\deriv{T}{t}=k(A-T), \qquad k>0.
+\]
+If $T>A$, then $A-T<0$ and the object cools.  If $T<A$, then $A-T>0$ and the object warms.  The equilibrium is $T=A$.
+
+Solving by separation or by the linear-equation method gives
+\[
+T(t)=A+(T_0-A)\e^{-kt}.
+\]
+The distance from the ambient temperature decays exponentially:
+\[
+T(t)-A=(T_0-A)\e^{-kt}.
+\]
+
+\begin{tipbox}{Time constant}
+For the model $T'=k(A-T)$, the quantity $1/k$ is the time constant.  Every time interval of length $1/k$ multiplies the temperature difference $T-A$ by $\e^{-1}$.
+\end{tipbox}
+
+\begin{examplebox}{Estimating the cooling constant from one measurement}
+Suppose a cup of coffee is placed in a room at $22^\circ$C.  The coffee begins at $90^\circ$C and after $10$ minutes its temperature is $62^\circ$C.  The model gives
+\[
+62-22=(90-22)\e^{-10k}.
+\]
+Therefore
+\[
+\e^{-10k}=\frac{40}{68},\qquad
+k=-\frac{1}{10}\ln\left(\frac{40}{68}\right)\approx 0.0531.
+\]
+Once $k$ is known, the whole curve is predicted.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={minutes}, ylabel={$T$ in $^\circ$C},
+  xmin=0,xmax=60,ymin=15,ymax=95,
+  grid=both,
+  legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east},
+  title={Cooling fitted from one point}
+]
+  \addplot[very thick, chapterblue, domain=0:60, samples=160] {22 + 68*exp(-0.0531*x)};
+  \addlegendentry{$22+68e^{-0.0531t}$}
+  \addplot[thick, dashed, chapterred, domain=0:60] {22};
+  \addlegendentry{ambient $A=22$}
+  \addplot[only marks, mark=*, mark size=2pt, chapterorange] coordinates {(0,90) (10,62)};
+  \addlegendentry{data}
+\end{axis}
+\end{tikzpicture}
+\caption{Cooling curve in physical units.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={$t$}, ylabel={$\ln(T-A)$},
+  xmin=0,xmax=45,ymin=2.3,ymax=4.5,
+  grid=both,
+  title={Linearized cooling data}
+]
+  \addplot[only marks, mark=*, mark size=2pt, chapterblue] coordinates {(0,4.20) (5,3.92) (10,3.72) (15,3.42) (20,3.18) (25,2.96) (30,2.75) (35,2.58) (40,2.40)};
+  \addplot[very thick, chapterorange, domain=0:40, samples=80] {4.20 - 0.045*x};
+  \node[smalllabel, fill=white, draw=chapterorange] at (axis cs:26,3.55) {slope $\approx -k$};
+\end{axis}
+\end{tikzpicture}
+\caption{A log transform turns exponential decay into a line.}
+\end{subfigure}
+\caption{Newton cooling is a model, a solution formula, and a way to estimate parameters.}
+\end{figure}
+
+With noisy data, one point is not enough.  Since
+\[
+T(t)-A=(T_0-A)\e^{-kt},
+\]
+taking logarithms gives
+\[
+\ln\abs{T(t)-A}=\ln\abs{T_0-A}-kt.
+\]
+This is a line in $t$ with slope $-k$.  Thus the cooling constant can be estimated by linear regression on transformed data.
+
+\begin{warningbox}{Model criticism}
+Newton's law of cooling assumes that the ambient temperature is constant and the heat-transfer coefficient is constant.  The model may fail if the object changes phase, if the environment changes, if airflow varies strongly, or if the object has a nonuniform internal temperature.
+\end{warningbox}
+
+\section{Mixing models}
+
+Mixing problems are a standard source of first-order linear differential equations.  They also teach an important modeling pattern: amount equals concentration times volume.
+
+Suppose a tank initially contains $V$ liters of liquid with $y(t)$ grams of dissolved salt.  Brine flows in at rate $r_{\text{in}}$ liters per minute with concentration $c_{\text{in}}$ grams per liter.  The solution is well mixed and flows out at rate $r_{\text{out}}$ liters per minute.  If the volume stays constant, then $r_{\text{in}}=r_{\text{out}}=r$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[tank] (-2.2,-1.6) rectangle (2.2,1.5);
+  \fill[fluid] (-2.1,-1.5) rectangle (2.1,0.7);
+  \draw[chapterteal!70!black, thick] (-2.1,0.7) -- (2.1,0.7);
+  \node[smalllabel] at (0,-0.4) {well mixed\\amount $y(t)$\\volume $V$};
+  \draw[arrow, chaptergreen!70!black] (-5,0.7) -- (-2.2,0.7);
+  \node[smalllabel, above] at (-3.6,0.7) {inflow $r$\\conc. $c_{\text{in}}$};
+  \draw[arrow, chapterred] (2.2,-0.3) -- (5,-0.3);
+  \node[smalllabel, above] at (3.6,-0.3) {outflow $r$\\conc. $y/V$};
+  \draw[decorate, decoration={brace, amplitude=5pt}, thick] (2.45,-1.5)--(2.45,1.5) node[midway,right=7pt,smalllabel] {$V$};
+\end{tikzpicture}
+\caption{A well-mixed tank: rate in minus rate out.}
+\end{figure}
+
+The rate in is
+\[
+\text{rate in}=r c_{\text{in}}.
+\]
+The concentration in the tank is $y/V$, so the rate out is
+\[
+\text{rate out}=r\frac{y}{V}.
+\]
+Therefore
+\[
+\deriv{y}{t}=r c_{\text{in}}-\frac{r}{V}y.
+\]
+This is the inflow--outflow model $y'=a-by$ with $a=r c_{\text{in}}$ and $b=r/V$.  The equilibrium amount is
+\[
+y^*=V c_{\text{in}},
+\]
+which is exactly the amount of salt that would be present if the whole tank eventually had the inflow concentration.
+
+\begin{examplebox}{Salt tank}
+A tank contains $100$ liters of pure water.  Brine with concentration $0.3$ grams per liter flows in at $5$ liters per minute and the mixture flows out at the same rate.  Let $y(t)$ be grams of salt.  Then
+\[
+\deriv{y}{t}=5(0.3)-\frac{5}{100}y=1.5-0.05y,\qquad y(0)=0.
+\]
+The equilibrium is $30$ grams and
+\[
+y(t)=30(1-\e^{-0.05t}).
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={minutes}, ylabel={grams},
+  xmin=0,xmax=120,ymin=0,ymax=33,
+  grid=both,
+  title={Salt amount}
+]
+  \addplot[very thick, chapterblue, domain=0:120, samples=160] {30*(1-exp(-0.05*x))};
+  \addplot[thick, dashed, chapterred, domain=0:120] {30};
+  \node[smalllabel, fill=white] at (axis cs:65,31.5) {$y^*=30$ grams};
+\end{axis}
+\end{tikzpicture}
+\caption{$y(t)=30(1-e^{-0.05t})$.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={minutes}, ylabel={grams/liter},
+  xmin=0,xmax=120,ymin=0,ymax=0.33,
+  grid=both,
+  title={Tank concentration}
+]
+  \addplot[very thick, chapterteal, domain=0:120, samples=160] {0.3*(1-exp(-0.05*x))};
+  \addplot[thick, dashed, chapterred, domain=0:120] {0.3};
+  \node[smalllabel, fill=white] at (axis cs:68,0.315) {$c_{\text{in}}=0.3$};
+\end{axis}
+\end{tikzpicture}
+\caption{Concentration approaches the inflow concentration.}
+\end{subfigure}
+\caption{Amount and concentration are different outputs of the same model.}
+\end{figure}
+
+\subsection*{Variable volume}
+If $r_{\text{in}}\ne r_{\text{out}}$, then the volume is not constant.  If $V(0)=V_0$, then
+\[
+V(t)=V_0+(r_{\text{in}}-r_{\text{out}})t.
+\]
+The rate law becomes
+\[
+\deriv{y}{t}=r_{\text{in}}c_{\text{in}}-r_{\text{out}}\frac{y}{V(t)}.
+\]
+This is still a first-order differential equation, but the coefficient depends on time.  Many realistic systems have time-dependent coefficients because the environment, volume, demand, or input changes.
+
+\section{Finance, compounding, and repayment}
+
+Continuous compounding is another first-order differential equation.  Let $B(t)$ be the balance of an account, measured in dollars.  If money earns interest at annual rate $r$, then
+\[
+\deriv{B}{t}=rB.
+\]
+With $B(0)=B_0$, the solution is $B(t)=B_0\e^{rt}$.  If deposits are made continuously at rate $s$ dollars per year, then
+\[
+\deriv{B}{t}=rB+s,
+\]
+and
+\[
+B(t)=\left(B_0+\frac{s}{r}\right)\e^{rt}-\frac{s}{r},\qquad r\ne 0.
+\]
+If instead withdrawals or loan payments are made continuously at rate $p$, then
+\[
+\deriv{B}{t}=rB-p.
+\]
+The equilibrium is
+\[
+B^*=\frac{p}{r}.
+\]
+If a debt balance starts below this equilibrium, payments overpower interest and the balance decreases.  If it starts above this equilibrium, interest grows faster than the payment and the debt increases.
+
+\begin{principlebox}{Interpretation of the loan equilibrium}
+For $B'=rB-p$, the number $p/r$ is not a desired balance.  It is a threshold.  Below it, the debt decreases.  Above it, the debt increases.  The sign diagram of a differential equation can be more informative than the formula alone.
+\end{principlebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={years}, ylabel={$B(t)$},
+  xmin=0,xmax=20,ymin=0,ymax=230000,
+  ytick={0,50000,100000,150000,200000},
+  scaled y ticks=false,
+  grid=both,
+  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west},
+  title={$B'=0.06B-6000$}
+]
+  \addplot[very thick, chapterblue, domain=0:20, samples=100] {100000 + (40000-100000)*exp(0.06*x)};
+  \addlegendentry{$B_0=40{,}000$}
+  \addplot[very thick, chaptergreen, domain=0:20, samples=100] {100000 + (80000-100000)*exp(0.06*x)};
+  \addlegendentry{$B_0=80{,}000$}
+  \addplot[very thick, chapterorange, domain=0:20, samples=100] {100000 + (140000-100000)*exp(0.06*x)};
+  \addlegendentry{$B_0=140{,}000$}
+  \addplot[thick, dashed, chapterred, domain=0:20] {100000};
+  \addlegendentry{$p/r$}
+\end{axis}
+\end{tikzpicture}
+\caption{Debt decreases below the threshold and increases above it.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=middle,
+  xlabel={$B$}, ylabel={$B'$},
+  xmin=0,xmax=200000,ymin=-7000,ymax=7000,
+  xtick={0,100000,200000}, ytick={-6000,0,6000},
+  scaled x ticks=false, scaled y ticks=false,
+  grid=both,
+  title={Threshold phase line}
+]
+  \addplot[very thick, chapterpurple, domain=0:200000, samples=100] {0.06*x - 6000};
+  \addplot[only marks, mark=*, chapterred] coordinates {(100000,0)};
+  \node[smalllabel, fill=white] at (axis cs:60000,-4200) {$B'<0$};
+  \node[smalllabel, fill=white] at (axis cs:150000,4200) {$B'>0$};
+\end{axis}
+\end{tikzpicture}
+\caption{The sign of $B'$ tells the qualitative story.}
+\end{subfigure}
+\caption{A continuous repayment model explains a repayment threshold.}
+\end{figure}
+
+\section{Population models beyond simple logistic growth}
+
+The simplest population model is exponential growth:
+\[
+\deriv{P}{t}=rP.
+\]
+The logistic model adds a resource limit:
+\[
+\deriv{P}{t}=rP\left(1-\frac{P}{K}\right),
+\]
+where $K$ is carrying capacity.  Real populations may also include immigration, harvesting, environmental change, or management decisions.
+
+\subsection*{Immigration and harvesting}
+If individuals enter the population at a constant rate $m$, a simple model is
+\[
+\deriv{P}{t}=rP\left(1-\frac{P}{K}\right)+m.
+\]
+If individuals are removed at constant rate $h$, then
+\[
+\deriv{P}{t}=rP\left(1-\frac{P}{K}\right)-h.
+\]
+Equilibria satisfy
+\[
+rP\left(1-\frac{P}{K}\right)=h.
+\]
+The left side is a downward-opening parabola with maximum $rK/4$.  Therefore:
+\begin{itemize}
+  \item if $h<rK/4$, there are two equilibria;
+  \item if $h=rK/4$, there is one repeated equilibrium;
+  \item if $h>rK/4$, there is no equilibrium and the model predicts collapse.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.3cm,
+  axis lines=left,
+  xlabel={$P$}, ylabel={rate},
+  xmin=0,xmax=1000,ymin=0,ymax=150,
+  grid=both,
+  legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east},
+  title={Harvesting threshold}
+]
+  \addplot[very thick, chapterblue, domain=0:1000, samples=160] {0.5*x*(1-x/1000)};
+  \addlegendentry{$rP(1-P/K)$}
+  \addplot[thick, dashed, chaptergreen, domain=0:1000] {50};
+  \addlegendentry{$h<rK/4$}
+  \addplot[thick, dashed, chapterorange, domain=0:1000] {125};
+  \addlegendentry{$h=rK/4$}
+  \addplot[thick, dashed, chapterred, domain=0:1000] {150};
+  \addlegendentry{$h>rK/4$}
+\end{axis}
+\end{tikzpicture}
+\caption{The maximum sustainable constant harvest is $rK/4$.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.3cm,
+  axis lines=left,
+  xlabel={time}, ylabel={$P(t)$},
+  xmin=0,xmax=30,ymin=0,ymax=1000,
+  grid=both,
+  legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east},
+  title={Qualitative trajectories}
+]
+  \addplot[very thick, chaptergreen, domain=0:30, samples=120] {723 - (723-800)*exp(-0.18*x)};
+  \addlegendentry{small harvest}
+  \addplot[very thick, chapterorange, domain=0:30, samples=120] {500 + (800-500)*exp(-0.08*x)};
+  \addlegendentry{critical harvest}
+  \addplot[very thick, chapterred, domain=0:18, samples=120] {max(0,800*(1-x/18)^2)};
+  \addlegendentry{excess harvest}
+\end{axis}
+\end{tikzpicture}
+\caption{The same initial population can survive or collapse depending on $h$.}
+\end{subfigure}
+\caption{Logistic growth with constant harvesting is a model where qualitative analysis is essential.}
+\end{figure}
+
+\begin{warningbox}{Modeling warning}
+A differential equation can predict negative population if it is used outside its meaningful range.  When a model produces impossible values, do not simply accept the graph.  Revisit the assumptions, domain, or numerical method.
+\end{warningbox}
+
+\section{Epidemic, adoption, and diffusion models}
+
+Some of the most important modern differential-equation models describe spread: the spread of a disease, rumor, technology, idea, product, or behavior.  A simple model begins with a population of fixed size $N$.  Let $I(t)$ be the number of infected or adopting individuals.  If spread requires contact between adopters and non-adopters, then the rate should be proportional to both $I$ and $N-I$:
+\[
+\deriv{I}{t}=\beta I(N-I).
+\]
+This is a logistic-type equation.  It grows slowly when $I$ is small, quickly in the middle, and slowly again as the population saturates.
+
+For disease modeling, recovery may also occur.  A simple infected-only model is
+\[
+\deriv{I}{t}=\beta I(N-I)-\gamma I.
+\]
+The term $\gamma I$ removes infected individuals at a rate proportional to $I$.  More realistic epidemic models separate susceptible, infected, and recovered compartments; those are systems of differential equations and belong naturally to later courses.  Still, the one-variable model already teaches the key modeling principle: contact creates a nonlinear rate.
+
+\begin{examplebox}{Adoption curve}
+Suppose a new app spreads through a population of $N=10000$ potential users.  Let $I(t)$ be the number of adopters.  The model $I'=\beta I(N-I)$ has the same shape as logistic growth.  The growth rate is largest around $I=N/2$, where there are many adopters and many non-adopters.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={time}, ylabel={fraction adopted},
+  xmin=0,xmax=10,ymin=0,ymax=1.05,
+  grid=both,
+  title={S-shaped adoption}
+]
+  \addplot[very thick, chapterblue, domain=0:10, samples=160] {1/(1+49*exp(-0.8*x))};
+  \addplot[thick, dashed, chapterred, domain=0:10] {0.5};
+  \node[smalllabel, fill=white] at (axis cs:5.7,0.58) {$I\approx N/2$};
+\end{axis}
+\end{tikzpicture}
+\caption{Adoption is slow--fast--slow.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={fraction adopted}, ylabel={scaled rate},
+  xmin=0,xmax=1,ymin=0,ymax=0.27,
+  grid=both,
+  title={Contact rate $I(1-I)$}
+]
+  \addplot[very thick, chapterpurple, domain=0:1, samples=120] {x*(1-x)};
+  \addplot[only marks, mark=*, chapterred] coordinates {(0.5,0.25)};
+  \node[smalllabel, fill=white] at (axis cs:0.64,0.23) {maximum};
+\end{axis}
+\end{tikzpicture}
+\caption{Spread is fastest when both groups are large.}
+\end{subfigure}
+\caption{Contact-based models explain S-shaped diffusion.}
+\end{figure}
+
+This model connects directly to data science.  Adoption curves, diffusion curves, and saturation curves are often fit to user growth, technology adoption, product demand, and cumulative views.  The same S-shaped curve appears in learning curves, neural activation functions, and probabilistic classification.
+
+\section{Learning curves and error decay}
+
+Differential equations can model improvement.  Let $E(t)$ represent error after $t$ units of practice, training time, or computation.  A simple assumption is:
+\begin{quote}
+Error decreases at a rate proportional to the remaining reducible error.
+\end{quote}
+If the irreducible error floor is $E_\infty$, then
+\[
+\deriv{E}{t}=-k(E-E_\infty).
+\]
+Solving gives
+\[
+E(t)=E_\infty+(E_0-E_\infty)\e^{-kt}.
+\]
+This model appears in learning curves, relaxation processes, exponential smoothing, and convergence of stable algorithms.
+
+\begin{examplebox}{Time to reach a target error}
+Suppose $E_0=0.50$, $E_\infty=0.08$, and $k=0.3$.  To find the time when $E(t)=0.12$, solve
+\[
+0.12=0.08+(0.50-0.08)\e^{-0.3t}.
+\]
+Thus
+\[
+t=-\frac{1}{0.3}\ln\left(\frac{0.04}{0.42}\right)\approx 7.84.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\linewidth,height=6cm,
+  axis lines=left,
+  xlabel={training time}, ylabel={error},
+  xmin=0,xmax=20,ymin=0,ymax=0.55,
+  grid=both,
+  legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east},
+  title={Learning curve as error decay}
+]
+  \addplot[very thick, chapterblue, domain=0:20, samples=160] {0.08+(0.50-0.08)*exp(-0.30*x)};
+  \addlegendentry{$E_\infty+(E_0-E_\infty)e^{-kt}$}
+  \addplot[thick, dashed, chapterred, domain=0:20] {0.08};
+  \addlegendentry{error floor}
+  \addplot[thick, dotted, chapterorange, domain=0:20] {0.12};
+  \addlegendentry{target}
+  \addplot[thick, dotted, chapterorange] coordinates {(7.84,0) (7.84,0.12)};
+\end{axis}
+\end{tikzpicture}
+\caption{A one-variable differential equation can model plateaus and time constants.}
+\end{figure}
+
+\begin{aibox}{AI-age connection}
+A training curve for a machine learning model is not usually governed by a simple one-variable differential equation.  But simple differential equations are useful local models.  They explain exponential convergence, plateaus, saturation, instability, and the role of step size in iterative algorithms.
+\end{aibox}
+
+\section{Drug concentration and compartment models}
+
+A \emph{compartment model} treats a system as one or more well-mixed compartments.  In one variable, the most common example is a drug concentration model.
+
+Let $A(t)$ be the amount of drug in the body.  Suppose the drug is eliminated at a rate proportional to the current amount.  Then
+\[
+\deriv{A}{t}=-kA,
+\]
+and
+\[
+A(t)=A_0\e^{-kt}.
+\]
+The half-life $H$ is the time required for the amount to drop by half:
+\[
+\frac{1}{2}=\e^{-kH}.
+\]
+Therefore
+\[
+H=\frac{\ln 2}{k}.
+\]
+
+\subsection*{Constant infusion}
+If the drug enters at constant rate $R$ and is eliminated proportionally, then
+\[
+\deriv{A}{t}=R-kA.
+\]
+The steady-state amount is
+\[
+A^*=\frac{R}{k}.
+\]
+If the volume of distribution is $V$, the concentration is $C=A/V$.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.43\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \node[process, minimum width=2.7cm, minimum height=1.0cm] (body) at (0,0) {body compartment\\amount $A(t)$};
+  \draw[arrow, chaptergreen!70!black] (-4,0.45)--(body.west);
+  \node[smalllabel, above] at (-2.25,0.45) {infusion $R$};
+  \draw[arrow, chapterred] (body.east)--(4,0.45);
+  \node[smalllabel, above] at (2.25,0.45) {elimination $kA$};
+  \node[goodnode, below=1.0cm of body, minimum width=3cm] {steady state\\$A^*=R/k$};
+\end{tikzpicture}
+\caption{One-compartment structure.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.53\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={hours}, ylabel={amount},
+  xmin=0,xmax=24,ymin=0,ymax=55,
+  grid=both,
+  legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east},
+  title={$A'=12-0.35A$}
+]
+  \addplot[very thick, chapterblue, domain=0:24, samples=120] {34.286 + (0-34.286)*exp(-0.35*x)};
+  \addlegendentry{$A_0=0$}
+  \addplot[very thick, chaptergreen, domain=0:24, samples=120] {34.286 + (10-34.286)*exp(-0.35*x)};
+  \addlegendentry{$A_0=10$}
+  \addplot[very thick, chapterorange, domain=0:24, samples=120] {34.286 + (50-34.286)*exp(-0.35*x)};
+  \addlegendentry{$A_0=50$}
+  \addplot[thick, dashed, chapterred, domain=0:24] {34.286};
+\end{axis}
+\end{tikzpicture}
+\caption{Drug amount approaches steady state.}
+\end{subfigure}
+\caption{Constant infusion is another inflow--outflow model.}
+\end{figure}
+
+This model is intentionally simplified.  Real pharmacokinetics may require absorption delay, multiple compartments, nonlinear elimination, and patient-specific parameters.  The one-compartment model is still valuable because it teaches the inflow--outflow structure and the meaning of half-life and steady state.
+
+\section{Parameter estimation and inverse modeling}
+
+A direct modeling problem asks: given the equation and parameters, what solution follows?  An inverse modeling problem asks: given observed behavior, what parameters produced it?
+
+For exponential models, logarithms often turn parameter estimation into a linear problem.  If
+\[
+y(t)=C\e^{-kt},
+\]
+then
+\[
+\ln y(t)=\ln C-kt.
+\]
+The slope of the log-transformed data estimates $-k$.  This is the same idea used in the cooling model.
+
+For a model with equilibrium
+\[
+y(t)=y^*+(y_0-y^*)\e^{-kt},
+\]
+we can transform
+\[
+\ln\abs{y(t)-y^*}=\ln\abs{y_0-y^*}-kt,
+\]
+provided $y^*$ is known or estimated.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={time}, ylabel={amount},
+  xmin=0,xmax=12,ymin=0,ymax=90,
+  grid=both,
+  title={Observed exponential decay}
+]
+  \addplot[only marks, mark=*, mark size=2pt, chapterblue] coordinates {(0,82) (1,63) (2,52) (3,41) (4,32) (5,27) (6,21) (7,17) (8,14) (9,11) (10,9) (11,7.2) (12,5.9)};
+  \addplot[very thick, chapterorange, domain=0:12, samples=120] {80*exp(-0.22*x)};
+\end{axis}
+\end{tikzpicture}
+\caption{Decay data in original scale.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={time}, ylabel={log amount},
+  xmin=0,xmax=12,ymin=1.5,ymax=4.6,
+  grid=both,
+  title={Log-linear fit}
+]
+  \addplot[only marks, mark=*, mark size=2pt, chapterblue] coordinates {(0,4.41) (1,4.14) (2,3.95) (3,3.71) (4,3.47) (5,3.30) (6,3.04) (7,2.83) (8,2.64) (9,2.40) (10,2.20) (11,1.97) (12,1.77)};
+  \addplot[very thick, chapterorange, domain=0:12, samples=80] {4.382 - 0.22*x};
+  \node[smalllabel, fill=white] at (axis cs:8,3.6) {slope $=-k$};
+\end{axis}
+\end{tikzpicture}
+\caption{The fitted slope estimates clearance.}
+\end{subfigure}
+\caption{Parameter estimation turns a modeling question into a data question.}
+\end{figure}
+
+\begin{warningbox}{Linearization changes the error model}
+When we fit $\ln y$ instead of $y$, we are assuming errors are more natural on a multiplicative scale.  This may be appropriate for exponential growth and decay, but it is not always correct.  Good modeling requires thinking about the data-generating process, not only the algebra.
+\end{warningbox}
+
+\section{Numerical simulation and model comparison}
+
+Not every model has a convenient exact solution.  Even when exact solutions exist, numerical simulation is often the fastest way to explore parameters, compare assumptions, and generate predictions.
+
+Euler's method approximates
+\[
+y(t+h)\approx y(t)+hF(t,y(t)).
+\]
+A more accurate common method is the fourth-order Runge--Kutta method, often called RK4.  For $y'=F(t,y)$ with step size $h$, define
+\[
+\begin{aligned}
+k_1 &= F(t_n,y_n),\\
+k_2 &= F\left(t_n+\frac{h}{2},y_n+\frac{h}{2}k_1\right),\\
+k_3 &= F\left(t_n+\frac{h}{2},y_n+\frac{h}{2}k_2\right),\\
+k_4 &= F(t_n+h,y_n+hk_3).
+\end{aligned}
+\]
+Then
+\[
+y_{n+1}=y_n+\frac{h}{6}(k_1+2k_2+2k_3+k_4).
+\]
+You do not need to memorize RK4 in a first calculus course, but you should understand its purpose: it uses more local slope information to produce a better global trajectory.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.43\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \draw[->, thick] (-0.4,0)--(5.4,0) node[right] {$t$};
+  \draw[->, thick] (0,-0.4)--(0,3.5) node[above] {$y$};
+  \draw[very thick, chapterblue, domain=0:5, samples=100] plot (\x,{0.6+0.35*\x+0.12*\x*\x-0.015*\x*\x*\x});
+  \coordinate (p0) at (1,1.03);
+  \coordinate (p1) at (2.2,1.72);
+  \draw[thick, chapterorange] (p0)--(p1);
+  \fill[chapterblue] (p0) circle (2pt) node[below right,smalllabel] {$(t_n,y_n)$};
+  \fill[chapterorange] (p1) circle (2pt) node[above,smalllabel] {Euler step};
+  \draw[dashed] (p0)--(1,0) node[below,smalllabel] {$t_n$};
+  \draw[dashed] (p1)--(2.2,0) node[below,smalllabel] {$t_n+h$};
+  \node[smalllabel, fill=white, draw=chapterorange] at (3.6,2.3) {$y_{n+1}=y_n+hF(t_n,y_n)$};
+\end{tikzpicture}
+\caption{Euler follows the local tangent direction.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.53\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={time}, ylabel={population},
+  xmin=0,xmax=10,ymin=0,ymax=105,
+  grid=both,
+  legend style={font=\scriptsize, at={(0.98,0.02)}, anchor=south east},
+  title={Logistic simulation}
+]
+  \addplot[very thick, chapterblue, domain=0:10, samples=160] {100/(1+19*exp(-0.8*x))};
+  \addlegendentry{exact}
+  \addplot[thick, mark=o, chapterorange] coordinates {(0,5) (0.5,6.9) (1,9.5) (1.5,13.1) (2,18.1) (2.5,24.8) (3,33.2) (3.5,43.9) (4,56.2) (4.5,68.0) (5,78.0) (5.5,85.0) (6,90.0) (6.5,93.5) (7,95.8) (7.5,97.2) (8,98.1) (8.5,98.8) (9,99.2) (9.5,99.5) (10,99.7)};
+  \addlegendentry{Euler (coarse)}
+  \addplot[thick, mark=square*, chaptergreen] coordinates {(0,5) (0.5,7.1) (1,10.0) (1.5,14.1) (2,19.8) (2.5,27.7) (3,38.0) (3.5,50.0) (4,62.0) (4.5,72.3) (5,80.2) (5.5,85.9) (6,90.0) (6.5,92.9) (7,95.0) (7.5,96.5) (8,97.5) (8.5,98.2) (9,98.8) (9.5,99.1) (10,99.3)};
+  \addlegendentry{RK4 (coarse)}
+\end{axis}
+\end{tikzpicture}
+\caption{Higher-order methods use more slope information.}
+\end{subfigure}
+\caption{Numerical methods connect rate laws to computable predictions.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle, caption={Minimal Euler and RK4 code for a scalar model.}]
+def euler(F, y0, t):
+    y = [y0]
+    for n in range(len(t)-1):
+        h = t[n+1] - t[n]
+        y.append(y[-1] + h*F(t[n], y[-1]))
+    return y
+
+def rk4(F, y0, t):
+    y = [y0]
+    for n in range(len(t)-1):
+        h = t[n+1] - t[n]
+        tn, yn = t[n], y[-1]
+        k1 = F(tn, yn)
+        k2 = F(tn+h/2, yn+h*k1/2)
+        k3 = F(tn+h/2, yn+h*k2/2)
+        k4 = F(tn+h, yn+h*k3)
+        y.append(yn + h*(k1 + 2*k2 + 2*k3 + k4)/6)
+    return y
+\end{lstlisting}
+
+\subsection*{Residual thinking}
+When data are available, the question is not only whether a model can be solved.  The question is whether the model is a reasonable explanation of the data.  If $y_{\text{obs}}(t_i)$ are observations and $y_{\text{model}}(t_i)$ are model predictions, the residuals are
+\[
+r_i=y_{\text{obs}}(t_i)-y_{\text{model}}(t_i).
+\]
+Residuals should be examined for systematic patterns.  A model may have a small average error but still fail because errors are consistently positive early and negative later.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={time}, ylabel={residual},
+  xmin=0,xmax=12,ymin=-6,ymax=6,
+  grid=both,
+  title={Residuals can reveal missing mechanisms}
+]
+  \addplot[thick, dashed, chapterdark, domain=0:12] {0};
+  \addplot[very thick, mark=*, chapterred] coordinates {(0,-2.0) (1,-1.2) (2,-0.5) (3,0.4) (4,1.2) (5,2.0) (6,2.5) (7,2.7) (8,2.3) (9,1.4) (10,0.2) (11,-1.0) (12,-2.4)};
+  \node[smalllabel, fill=white, draw=chapterred] at (axis cs:6,4.7) {pattern: not just random noise};
+\end{axis}
+\end{tikzpicture}
+\caption{A residual plot is a model criticism tool.}
+\end{figure}
+
+\section{Sensitivity and nondimensional thinking}
+
+A model prediction depends on parameters.  Sensitivity asks: how much does the prediction change when a parameter changes?
+
+For exponential decay
+\[
+y(t)=y_0\e^{-kt},
+\]
+the derivative with respect to $k$ is
+\[
+\pderiv{y}{k}=-t y_0\e^{-kt}.
+\]
+Although this derivative uses partial derivative notation from multivariable calculus, the idea is simple: $k$ is another variable in the formula.  The magnitude of sensitivity increases with time at first because uncertainty in the decay rate accumulates.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={time}, ylabel={$y(t)$},
+  xmin=0,xmax=25,ymin=0,ymax=105,
+  grid=both,
+  title={$y=100e^{-0.2t}$}
+]
+  \addplot[very thick, chapterblue, domain=0:25, samples=160] {100*exp(-0.2*x)};
+\end{axis}
+\end{tikzpicture}
+\caption{Exponential decay.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.2cm,
+  axis lines=left,
+  xlabel={time}, ylabel={$\partial y/\partial k$},
+  xmin=0,xmax=25,ymin=-190,ymax=20,
+  grid=both,
+  title={Sensitivity to $k$}
+]
+  \addplot[very thick, chapterorange, domain=0:25, samples=160] {-x*100*exp(-0.2*x)};
+  \addplot[thick, dashed, chapterdark, domain=0:25] {0};
+\end{axis}
+\end{tikzpicture}
+\caption{Uncertainty in $k$ has time-dependent impact.}
+\end{subfigure}
+\caption{Sensitivity analysis treats parameters as variables in the prediction formula.}
+\end{figure}
+
+\subsection*{Nondimensional variables}
+Nondimensionalization rewrites a model using scaled variables without units.  For the cooling model
+\[
+T(t)=A+(T_0-A)\e^{-kt},
+\]
+define
+\[
+u=\frac{T-A}{T_0-A},\qquad \tau=kt.
+\]
+Then
+\[
+\deriv{u}{\tau}=-u,
+\]
+and
+\[
+u=\e^{-\tau}.
+\]
+All cooling curves with constant ambient temperature have the same nondimensional shape.  Parameters determine how the universal curve is scaled back into physical units.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.68\linewidth,height=5.6cm,
+  axis lines=left,
+  xlabel={$\tau=kt$}, ylabel={$u=(T-A)/(T_0-A)$},
+  xmin=0,xmax=5,ymin=0,ymax=1.05,
+  grid=both,
+  title={Universal nondimensional cooling curve}
+]
+  \addplot[very thick, chapterpurple, domain=0:5, samples=160] {exp(-x)};
+  \addplot[thick, dotted, chapterred] coordinates {(1,0) (1,0.3679)};
+  \addplot[thick, dotted, chapterred] coordinates {(0,0.3679) (1,0.3679)};
+  \node[smalllabel, fill=white] at (axis cs:1.75,0.45) {$u(1)=e^{-1}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Different physical cooling problems collapse to the same nondimensional curve.}
+\end{figure}
+
+\begin{tipbox}{Why nondimensionalization matters}
+Nondimensional variables reveal which parameters truly control behavior.  They also improve numerical stability and make models easier to compare across different units, systems, and data sets.
+\end{tipbox}
+
+\section{Differential equations in the age of AI}
+
+Modern AI systems are full of rates and flows.  Gradient descent updates parameters by moving opposite the derivative of a loss.  In small step-size limits, discrete optimization can resemble a differential equation called a gradient flow.  Diffusion models use stochastic differential equations and related reverse-time dynamics.  Neural ordinary differential equations represent continuous-depth transformations.  Epidemic and information-spread models describe networks and social systems.  Continuous-time reinforcement learning uses differential equations to model value changes and controlled dynamics.
+
+A first calculus course cannot cover all of these topics rigorously.  But it can teach the core language:
+\begin{center}
+\begin{tikzpicture}[node distance=0.9cm and 0.8cm]
+  \node[process] (s) {state};
+  \node[process, right=of s] (r) {rate law};
+  \node[process, right=of r] (e) {equilibrium};
+  \node[process, right=of e] (st) {stability};
+  \node[ainode, below=of r] (sim) {simulation};
+  \node[ainode, below=of e] (val) {validation};
+  \draw[arrow] (s)--(r);
+  \draw[arrow] (r)--(e);
+  \draw[arrow] (e)--(st);
+  \draw[arrow] (r)--(sim);
+  \draw[arrow] (sim)--(val);
+  \draw[arrow] (val.east) .. controls +(1.2,0.4) and +(0,-1.2) .. (st.south);
+\end{tikzpicture}
+\end{center}
+
+\begin{aibox}{Simple equations, modern discipline}
+The equations in this chapter are simple, but the modeling discipline is modern.  Good applied mathematics requires clear variables, units, assumptions, parameter interpretation, numerical exploration, and comparison with data.
+\end{aibox}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+A differential-equation model translates a statement about rates into a prediction about behavior.  Newton cooling, mixing, compounding, repayment, population growth, harvesting, adoption, learning curves, drug concentration, and parameter estimation all follow from the same principle: local change determines global behavior.  A good model requires more than algebra.  It requires clear variables, units, assumptions, parameter interpretation, numerical exploration, and comparison with data.  In modern applied mathematics and AI, this modeling viewpoint is as important as exact solution formulas.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{0.96\textwidth}{>{\bfseries}p{0.22\textwidth}X>{\raggedright\arraybackslash}p{0.30\textwidth}}
+\toprule
+Model type & Differential equation & Interpretation \\
+\midrule
+Exponential growth/decay & $y'=ky$ & Proportional rate of change. \\
+Approach to equilibrium & $y'=a-by$ & Stable equilibrium $y^*=a/b$. \\
+Cooling/warming & $T'=k(A-T)$ & Temperature approaches ambient temperature. \\
+Mixing & $y'=rc_{\rm in}-(r/V)y$ & Amount equals concentration times volume. \\
+Repayment & $B'=rB-p$ & Threshold $B^*=p/r$. \\
+Logistic growth & $P'=rP(1-P/K)$ & Carrying capacity $K$. \\
+Harvesting & $P'=rP(1-P/K)-h$ & Collapse if $h>rK/4$. \\
+Adoption & $I'=\beta I(N-I)$ & Contact between adopters and non-adopters. \\
+Learning curve & $E'=-k(E-E_\infty)$ & Error decays toward a floor. \\
+Drug infusion & $A'=R-kA$ & Amount approaches $R/k$. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}[label=\arabic*.]
+\item Explain the difference between solving a differential equation and building a differential-equation model.
+\item What is a state variable?  Give three examples from different application areas.
+\item What is a parameter?  How is a parameter different from a state variable?
+\item Why should units be checked before solving a model?
+\item In the model $y'=a-by$, what units must $a$ and $b$ have if $y$ is measured in kilograms and $t$ in days?
+\item Explain why $y'=ky$ can describe both growth and decay.
+\item What is an equilibrium solution?  What does it mean for an equilibrium to be stable?
+\item Why does the model $T'=k(A-T)$ cool an object when $T>A$?
+\item Why is the time constant $1/k$ useful in exponential approach models?
+\item In a mixing problem, why is the outflow concentration usually $y/V$?
+\item What assumption is represented by the phrase ``well mixed''?
+\item Explain why a debt model $B'=rB-p$ has a threshold equilibrium.
+\item Why can a logistic model with constant harvesting predict collapse?
+\item What is the difference between constant harvesting and proportional harvesting?
+\item Why does an adoption model often grow slowly at first and slowly again near saturation?
+\item What is an irreducible error floor in a learning curve?
+\item Why is a one-compartment drug model usually an approximation?
+\item What is an inverse modeling problem?
+\item Why can logarithms help estimate exponential decay rates?
+\item Why should residuals be plotted after fitting a model?
+\item What is sensitivity analysis?
+\item What is nondimensionalization?
+\item Why might nondimensionalization improve model interpretation?
+\item Explain how Euler's method reflects the definition of a differential equation.
+\item Why can a numerically simulated model produce impossible values such as negative population?
+\end{enumerate}
+
+\subsection*{Hand-calculation exercises}
+\begin{enumerate}[label=\arabic*., start=26]
+\item Solve $y'=6-2y$ with $y(0)=1$.  Find the equilibrium and determine whether the solution increases or decreases initially.
+\item Solve $y'=3-y/4$ with $y(0)=20$.  Interpret the equilibrium.
+\item A coffee cup has temperature $85^\circ$C in a room at $20^\circ$C.  The cooling constant is $k=0.04$ per minute.  Find $T(t)$.
+\item For the coffee in Exercise 28, find the time when the temperature reaches $50^\circ$C.
+\item A metal object warms in a room at $25^\circ$C.  Its initial temperature is $5^\circ$C and $k=0.1$ per minute.  Find the temperature after 15 minutes.
+\item A tank contains $200$ liters of water.  Brine with concentration $0.5$ grams per liter enters at $4$ liters per minute and leaves at the same rate.  Write the differential equation for salt amount.
+\item Solve the mixing model in Exercise 31 if the initial salt amount is $0$.
+\item Find the equilibrium salt amount in Exercise 31 and interpret it.
+\item An account earns continuous interest at rate $5\%$ and receives continuous deposits of $2000$ dollars per year.  Write and solve the differential equation for $B(t)$ with $B(0)=10000$.
+\item A debt balance satisfies $B'=0.07B-7000$.  Find the threshold balance.
+\item For Exercise 35, determine whether a starting debt of $80000$ increases or decreases initially.
+\item A population satisfies $P'=0.2P(1-P/500)$.  Find the equilibria and determine their stability.
+\item A population satisfies $P'=0.2P(1-P/500)-20$.  Find the equilibrium equation.
+\item In Exercise 38, determine whether two, one, or no positive equilibria exist.
+\item For $I'=0.0001I(1000-I)$ with $I(0)=10$, find the exact logistic solution.
+\item For $E'= -0.4(E-0.05)$ and $E(0)=0.4$, find $E(t)$.
+\item In Exercise 41, find the time when $E(t)=0.1$.
+\item A drug amount satisfies $A'=-0.25A$ with $A(0)=100$.  Find the half-life.
+\item A drug amount satisfies $A'=10-0.2A$ with $A(0)=0$.  Find the steady-state amount.
+\item For $y=80e^{-0.3t}$, compute $\partial y/\partial k$ when $k=0.3$ and $t=5$ treating $k$ as the parameter.
+\end{enumerate}
+
+\subsection*{Modeling exercises}
+\begin{enumerate}[label=\arabic*., start=46]
+\item A cup of tea cools from $92^\circ$C to $70^\circ$C in 8 minutes in a room at $22^\circ$C.  Estimate the cooling constant.
+\item Using the model in Exercise 46, predict the temperature after 20 minutes.
+\item A forensic investigator measures a body temperature of $30^\circ$C in a room at $18^\circ$C.  Assume normal body temperature is $37^\circ$C and $k=0.12$ per hour.  Estimate time since death using Newton cooling.
+\item A tank initially contains $50$ liters and $10$ grams of salt.  Pure water enters at $2$ liters per minute and leaves at $2$ liters per minute.  Model and solve for the salt amount.
+\item A lake contains pollutant amount $P(t)$.  Pollution enters at constant rate $a$ and is removed at rate proportional to $P$.  Write the model, find the equilibrium, and interpret the time constant.
+\item A reservoir receives pollutant for the first 10 days and then the inflow stops.  Describe how to model this with two differential equations on two time intervals.
+\item A savings account begins with $5000$ dollars, earns $4\%$ continuous interest, and receives continuous deposits.  Find the deposit rate needed to reach $20000$ dollars in 10 years.
+\item A loan balance begins at $120000$ dollars with continuous interest rate $6\%$.  Find the continuous payment rate needed to pay the loan down to $0$ in 20 years.
+\item A population follows logistic growth with $r=0.3$ and $K=1000$.  What constant harvest rate produces the critical threshold between survival and collapse?
+\item Explain why constant harvesting is more dangerous at low population levels than proportional harvesting.
+\item Write a model for a population with logistic growth and constant immigration.
+\item Write a model for a population with logistic growth and proportional harvesting.
+\item A rumor spreads through a group of $500$ people.  Let $I(t)$ be the number who have heard the rumor.  Write a contact-based model.
+\item Modify the rumor model in Exercise 58 to include forgetting at rate proportional to $I$.
+\item A product adoption curve is S-shaped.  Explain why a logistic-type differential equation is plausible.
+\item A student learns a skill with score $S(t)$ approaching a maximum score $M$.  Write a differential equation assuming improvement is proportional to remaining possible improvement.
+\item A machine learning validation error approaches a nonzero floor.  Write a differential-equation model for the error.
+\item A medication is infused at constant rate and eliminated proportionally.  Write the amount equation and concentration equation.
+\item A patient takes a single dose of medication.  If the half-life is 6 hours, find the elimination constant.
+\item A model predicts negative concentration after numerical simulation.  List three possible causes.
+\end{enumerate}
+
+\subsection*{Data and interpretation exercises}
+\begin{enumerate}[label=\arabic*., start=66]
+\item Temperature data are collected from a cooling object.  Describe how to estimate $k$ if the ambient temperature is known.
+\item Explain why estimating ambient temperature and cooling rate simultaneously is harder than estimating only $k$.
+\item Suppose $y(t)=Ce^{-kt}$ and observations have multiplicative noise.  Why might fitting $\ln y$ be appropriate?
+\item Suppose observations have additive noise in $y$.  Why might fitting $\ln y$ be inappropriate?
+\item A residual plot shows errors increasing over time.  What might this suggest about the model?
+\item A residual plot shows periodic oscillation.  What kind of missing mechanism might this indicate?
+\item Two models fit early data equally well but have very different long-term predictions.  How should a modeler respond?
+\item Why is extrapolation beyond the observed time range risky for differential-equation models?
+\item Explain how parameter uncertainty can grow into prediction uncertainty.
+\item Give an example where qualitative behavior is more important than exact numerical prediction.
+\end{enumerate}
+
+\subsection*{Python exercises}
+\begin{enumerate}[label=\arabic*., start=76]
+\item Write Python code to plot solutions of $y'=a-by$ for several initial values.
+\item Simulate Newton cooling using Euler's method and compare with the exact solution.
+\item Generate noisy cooling data and estimate the cooling constant by linear regression after logarithmic transformation.
+\item Simulate a mixing tank with constant volume and plot amount and concentration.
+\item Simulate a variable-volume mixing tank using Euler's method.
+\item Plot the debt model $B'=rB-p$ for initial balances below and above the threshold.
+\item Simulate logistic growth with harvesting for several harvest rates.
+\item Numerically estimate the collapse threshold for a logistic harvesting model.
+\item Plot an adoption curve $I'=\beta I(N-I)$ for several values of $\beta$.
+\item Simulate the infected-only model $I'=\beta I(N-I)-\gamma I$ and compare different $\gamma$ values.
+\item Plot learning curves for several values of the convergence rate $k$.
+\item Simulate a drug infusion model and estimate the time to reach $90\%$ of steady state.
+\item Generate noisy exponential decay data and estimate half-life.
+\item Implement Euler's method and RK4 for the same model and compare errors.
+\item Plot residuals for a fitted exponential model.
+\item Create a sensitivity plot showing how a model prediction changes as a parameter varies.
+\item Use a loop to compute the final population in a harvesting model for many harvest rates.
+\item Use bisection to estimate the harvest rate that separates survival from collapse.
+\item Build a model comparison table containing parameter values, final state, equilibrium, and qualitative behavior.
+\item Write code that checks whether a numerical solution has left its meaningful domain, such as becoming negative.
+\end{enumerate}
+
+\subsection*{Challenge exercises}
+\begin{enumerate}[label=\arabic*., start=96]
+\item Derive the solution of $y'=a-by$ using an integrating factor and interpret every constant in the solution.
+\item For the harvesting model $P'=rP(1-P/K)-h$, derive the two positive equilibria when $0<h<rK/4$.
+\item Determine the stability of the equilibria in Exercise 97 using a sign diagram.
+\item A model has the form $y'=a(t)-by$, where $a(t)$ is a known seasonal input.  Explain why numerical simulation may be preferable to an exact formula.
+\item Construct a model for a reservoir where pollutant enters periodically, leaves proportionally, and has a legal concentration threshold.  Describe how you would use simulation to estimate threshold violations.
+\item A learning curve appears to have two phases: rapid early improvement and slow later improvement.  Propose a differential-equation model more flexible than a single exponential decay.
+\item A population is managed by harvesting only when it exceeds a threshold.  Write a piecewise differential equation for this policy.
+\item Discuss how a one-variable model could be expanded into a system of equations for a more realistic epidemic model.
+\item Explain the connection between gradient descent and a continuous-time differential equation in one dimension.
+\item Choose one real process from science, finance, or AI and write a complete modeling plan: variables, assumptions, equation, parameters, data needed, numerical method, and validation strategy.
+\end{enumerate}
+
+\section*{Computational resources}
+\addcontentsline{toc}{section}{Computational resources}
+\begin{itemize}
+  \item Python lab: \texttt{calculus-single-chapter-21-lab.ipynb}
+  \item Interactive page: \texttt{calculus-single-chapter-21-interactive.html}
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,1542 @@
+---
+title: "Chapter 22: Sequences and Recursion"
+---
+
+# Sequences and Recursion {#sec-sequences-and-recursion}
+
+Calculus is often introduced as the mathematics of continuously varying quantities, but many modern computations happen step by step.  A learning algorithm updates its parameters after seeing data.  A numerical method improves an approximation one iteration at a time.  A simulation advances from time $t_n$ to time $t_{n+1}$.  A probability model generates one sample after another.  A discretized differential equation becomes a recurrence.
+
+A **sequence** is the mathematical language for this step-by-step world.  Instead of asking how a function behaves as a continuous input $x$ changes, we ask how a list
+
+$$
+a_1,a_2,a_3,\ldots
+$$
+
+behaves as the integer index $n$ becomes large.  The central question is convergence: do the terms settle toward a limiting value, grow without bound, oscillate forever, or behave chaotically?
+
+Sequences connect several earlier chapters.  Limits from Chapter 2 reappear in discrete form.  Newton's method from Chapter 10 is a recursive sequence.  Euler's method from Chapter 20 is a recurrence approximation to a differential equation.  Numerical integration and numerical optimization both use sequences of approximations.  Infinite series, studied in the next chapter, are built from sequences of partial sums.
+
+Classical calculus texts introduce sequences before infinite series because convergence of series is really convergence of a related sequence [@stewart2012single; @massey2014integral].  We follow that path, but we also emphasize recursion, fixed points, computational stability, and iterative learning.
+
+::: {.callout-note}
+## Chapter theme
+A sequence is a function whose inputs are integers.  Recursion is a rule for producing the next term from previous terms.
+
+The central question is:
+
+> What happens after many steps?
+:::
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. define sequences explicitly and recursively;
+2. compute and interpret limits of sequences;
+3. distinguish convergence, divergence, oscillation, and unbounded growth;
+4. use algebraic limit laws, squeeze arguments, and growth comparisons for sequences;
+5. identify monotone and bounded sequences;
+6. apply the Monotone Convergence Theorem;
+7. analyze first-order linear recurrences;
+8. understand recursive iteration and fixed points;
+9. use derivative information to test local stability of fixed points;
+10. connect recursion to Newton's method, Euler's method, and gradient descent;
+11. use Python to explore convergence, instability, and oscillation;
+12. explain why sequences are fundamental to numerical computation, simulation, and machine learning.
+
+## 22.1 What is a sequence?
+
+A sequence is an ordered infinite list of numbers.  More formally, it is a function whose domain is the positive integers, the nonnegative integers, or some tail of the integers.
+
+::: {.callout-tip}
+## Definition: sequence
+A **sequence** is a function
+
+$$
+a:\mathbb N \to \mathbb R,
+$$
+
+usually written as
+
+$$
+a_n=a(n).
+$$
+
+The number $a_n$ is called the **$n$th term** of the sequence.
+:::
+
+Some sequences are given by explicit formulas:
+
+$$
+a_n=\frac{1}{n}, \qquad b_n=\frac{n}{n+1}, \qquad c_n=(-1)^n.
+$$
+
+Other sequences are given recursively:
+
+$$
+x_{n+1}=\frac{1}{2}\left(x_n+\frac{2}{x_n}\right), \qquad x_0>0.
+$$
+
+The recursive formula does not give $x_n$ directly.  It tells us how to compute the next term from the current term.  Recursion is the language of iterative algorithms.
+
+### Example 22.1: explicit and recursive descriptions
+
+The sequence
+
+$$
+a_n=2+\frac{3}{n}
+$$
+
+starts as
+
+$$
+5,\ \frac{7}{2},\ 3,\ \frac{11}{4},\ \frac{13}{5},\ldots.
+$$
+
+It approaches $2$ as $n$ becomes large.
+
+The sequence defined by
+
+$$
+x_0=10, \qquad x_{n+1}=\frac{x_n+2}{2}
+$$
+
+starts as
+
+$$
+10,\ 6,\ 4,\ 3,\ 2.5,\ldots.
+$$
+
+It also approaches $2$.  The limiting value appears as a fixed point of the recursive rule:
+
+$$
+L=\frac{L+2}{2}.
+$$
+
+Solving gives $L=2$.
+
+::: {.callout-warning}
+## Indexing convention
+Some sequences start at $n=1$, while many computational sequences start at $n=0$.  Both are acceptable.  What matters is consistency.  In algorithms, $x_0$ often means the initial guess, and $x_n$ means the value after $n$ updates.
+:::
+
+```{python}
+#| label: fig-ch22-basic-sequences
+#| fig-cap: "Three basic sequence behaviors: convergence, approach from below, and oscillation."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+n = np.arange(1, 41)
+a = 1 / n
+b = n / (n + 1)
+c = (-1) ** n
+
+plt.figure()
+plt.scatter(n, a, label="1/n")
+plt.scatter(n, b, label="n/(n+1)")
+plt.scatter(n, c, label="(-1)^n")
+plt.axhline(0, linewidth=1)
+plt.axhline(1, linewidth=1)
+plt.xlabel("n")
+plt.ylabel("sequence value")
+plt.title("Convergent and oscillatory sequences")
+plt.legend()
+plt.show()
+```
+
+## 22.2 Limits of sequences
+
+The main question about a sequence is what happens eventually.  We say that $a_n$ converges to $L$ if the terms become arbitrarily close to $L$ and stay close.
+
+::: {.callout-tip}
+## Definition: convergence of a sequence
+A sequence $a_n$ **converges** to $L$ if for every $\epsilon>0$, there exists an integer $N$ such that
+
+$$
+|a_n-L|<\epsilon \quad \text{whenever } n\ge N.
+$$
+
+In this case we write
+
+$$
+\lim_{n\to\infty} a_n=L.
+$$
+
+If no finite number $L$ satisfies this condition, the sequence **diverges**.
+:::
+
+This definition is the sequence version of the limit definition from Chapter 2.  The difference is that $n$ is restricted to integers and tends to infinity.
+
+### Example 22.2: proving $1/n \to 0$
+
+We claim that
+
+$$
+\lim_{n\to\infty}\frac{1}{n}=0.
+$$
+
+Let $\epsilon>0$.  We need $|1/n-0|<\epsilon$, which means $1/n<\epsilon$.  This is true when $n>1/\epsilon$.  Choose an integer $N>1/\epsilon$.  Then for all $n\ge N$,
+
+$$
+\left|\frac{1}{n}-0\right|=\frac{1}{n}\le \frac{1}{N}<\epsilon.
+$$
+
+Therefore $1/n\to 0$.
+
+### Example 22.3: a sequence may be bounded but divergent
+
+The sequence
+
+$$
+a_n=(-1)^n
+$$
+
+is bounded between $-1$ and $1$, but it does not converge.  Its terms jump forever between $-1$ and $1$.  Being bounded is not enough for convergence.
+
+### Example 22.4: a sequence may be monotone but divergent
+
+The sequence
+
+$$
+a_n=n
+$$
+
+is increasing, but it does not converge to a finite number.  It diverges to infinity.  Being monotone is not enough for convergence.
+
+## 22.3 Limit laws for sequences
+
+Most basic sequence limits can be computed using algebraic limit laws.
+
+::: {.callout-tip}
+## Theorem: algebraic limit laws
+Suppose $a_n\to A$ and $b_n\to B$.  Then:
+
+$$
+\lim_{n\to\infty}(a_n+b_n)=A+B,
+$$
+
+$$
+\lim_{n\to\infty}(a_n b_n)=AB,
+$$
+
+and if $B\ne 0$,
+
+$$
+\lim_{n\to\infty}\frac{a_n}{b_n}=\frac{A}{B}.
+$$
+
+If $f$ is continuous at $A$, then
+
+$$
+\lim_{n\to\infty} f(a_n)=f(A).
+$$
+:::
+
+### Example 22.5: rational functions of $n$
+
+Find
+
+$$
+\lim_{n\to\infty}\frac{3n^2-5n+7}{2n^2+n-4}.
+$$
+
+Divide numerator and denominator by $n^2$:
+
+$$
+\frac{3n^2-5n+7}{2n^2+n-4}
+=
+\frac{3-5/n+7/n^2}{2+1/n-4/n^2}.
+$$
+
+Since $1/n\to 0$ and $1/n^2\to 0$,
+
+$$
+\lim_{n\to\infty}\frac{3n^2-5n+7}{2n^2+n-4}
+=
+\frac{3}{2}.
+$$
+
+### Example 22.6: exponential beats polynomial
+
+For any fixed power $p>0$ and any fixed $r>1$,
+
+$$
+\frac{n^p}{r^n}\to 0.
+$$
+
+This expresses the idea that exponential growth eventually dominates polynomial growth.  For example,
+
+$$
+\frac{n^5}{2^n}\to 0.
+$$
+
+This comparison is important in algorithms.  A polynomial-time method is eventually much smaller than an exponential-time method, even when the exponential method seems harmless for small inputs.
+
+```{python}
+#| label: fig-ch22-growth-comparison
+#| fig-cap: "Exponential growth eventually dominates polynomial growth."
+#| fig-width: 7
+#| fig-height: 4.5
+
+n = np.arange(1, 81)
+poly = n**5
+expo = 2.0**n
+ratio = poly / expo
+
+plt.figure()
+plt.semilogy(n, poly, label="n^5")
+plt.semilogy(n, expo, label="2^n")
+plt.xlabel("n")
+plt.ylabel("value on log scale")
+plt.title("Polynomial versus exponential growth")
+plt.legend()
+plt.show()
+
+plt.figure()
+plt.plot(n, ratio)
+plt.xlabel("n")
+plt.ylabel("n^5 / 2^n")
+plt.title("The ratio eventually tends to zero")
+plt.show()
+```
+
+## 22.4 Squeeze arguments and common indeterminate forms
+
+The Squeeze Theorem has a sequence version.
+
+::: {.callout-tip}
+## Theorem: Squeeze Theorem for sequences
+If
+
+$$
+b_n\le a_n\le c_n
+$$
+
+for all sufficiently large $n$, and if
+
+$$
+\lim_{n\to\infty} b_n=\lim_{n\to\infty} c_n=L,
+$$
+
+then
+
+$$
+\lim_{n\to\infty} a_n=L.
+$$
+:::
+
+### Example 22.7: oscillation with shrinking amplitude
+
+Find
+
+$$
+\lim_{n\to\infty}\frac{\sin n}{n}.
+$$
+
+Since
+
+$$
+-1\le \sin n\le 1,
+$$
+
+we have
+
+$$
+-\frac{1}{n}\le \frac{\sin n}{n}\le \frac{1}{n}.
+$$
+
+Both endpoints tend to $0$, so
+
+$$
+\frac{\sin n}{n}\to 0.
+$$
+
+The terms oscillate, but the amplitude shrinks to zero.
+
+### Example 22.8: a misleading expression
+
+The sequence
+
+$$
+a_n=\left(1+\frac{1}{n}\right)^n
+$$
+
+has the indeterminate form $1^\infty$.  It does not converge to $1$.  Instead,
+
+$$
+\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n=e.
+$$
+
+Similarly,
+
+$$
+\lim_{n\to\infty}\left(1+\frac{x}{n}\right)^n=e^x.
+$$
+
+This limit is one of the bridges between sequences, exponential functions, compound interest, and numerical computation.
+
+```{python}
+#| label: fig-ch22-e-limit
+#| fig-cap: "The sequence (1 + 1/n)^n approaches Euler's number."
+#| fig-width: 7
+#| fig-height: 4.5
+
+n = np.arange(1, 101)
+a = (1 + 1/n) ** n
+
+plt.figure()
+plt.plot(n, a, marker="o", markersize=3, label="(1 + 1/n)^n")
+plt.axhline(np.e, linewidth=1, label="e")
+plt.xlabel("n")
+plt.ylabel("value")
+plt.title("A sequence definition of e")
+plt.legend()
+plt.show()
+```
+
+## 22.5 Monotone and bounded sequences
+
+A sequence can approach its limit from one side.  This gives a powerful convergence criterion.
+
+::: {.callout-tip}
+## Definition: monotone sequence
+A sequence $a_n$ is **increasing** if
+
+$$
+a_{n+1}\ge a_n
+$$
+
+for all $n$.  It is **decreasing** if
+
+$$
+a_{n+1}\le a_n
+$$
+
+for all $n$.
+
+A sequence is **monotone** if it is increasing or decreasing.
+:::
+
+::: {.callout-tip}
+## Definition: bounded sequence
+A sequence $a_n$ is **bounded above** if there exists $M$ such that
+
+$$
+a_n\le M
+$$
+
+for all $n$.  It is **bounded below** if there exists $m$ such that
+
+$$
+m\le a_n
+$$
+
+for all $n$.  It is **bounded** if it is bounded above and below.
+:::
+
+::: {.callout-important}
+## Theorem: Monotone Convergence Theorem
+Every increasing sequence that is bounded above converges.
+
+Every decreasing sequence that is bounded below converges.
+:::
+
+This theorem is an existence theorem.  It tells us that a limit exists even when we may not yet know its value.
+
+### Proof sketch
+
+Suppose $a_n$ is increasing and bounded above.  The set of all terms has a least upper bound $L$.  Since $L$ is the smallest upper bound, values of the sequence must get arbitrarily close to $L$ from below.  Because the sequence is increasing, once a term is close to $L$, all later terms remain close to $L$.  Therefore $a_n\to L$.
+
+The decreasing case is similar, using the greatest lower bound.
+
+### Example 22.9: a monotone bounded recursive sequence
+
+Let
+
+$$
+a_1=1, \qquad a_{n+1}=\sqrt{2+a_n}.
+$$
+
+We expect the sequence to converge.  If $a_n\le 2$, then
+
+$$
+a_{n+1}=\sqrt{2+a_n}\le \sqrt{4}=2.
+$$
+
+Thus the sequence is bounded above by $2$.  Also,
+
+$$
+a_{n+1}\ge a_n
+$$
+
+is equivalent, for nonnegative $a_n$, to
+
+$$
+2+a_n\ge a_n^2,
+$$
+
+or
+
+$$
+(a_n-2)(a_n+1)\le 0.
+$$
+
+This holds when $0\le a_n\le 2$.  Therefore the sequence is increasing and bounded above, so it converges.  Let the limit be $L$.  Passing to the limit in
+
+$$
+a_{n+1}=\sqrt{2+a_n}
+$$
+
+gives
+
+$$
+L=\sqrt{2+L}.
+$$
+
+Thus
+
+$$
+L^2=2+L,
+$$
+
+so
+
+$$
+L=2 \quad \text{or} \quad L=-1.
+$$
+
+Since all terms are positive, the limit is $2$.
+
+```{python}
+#| label: fig-ch22-monotone-recursion
+#| fig-cap: "A monotone bounded recursive sequence converging to a fixed point."
+#| fig-width: 7
+#| fig-height: 4.5
+
+terms = [1.0]
+for _ in range(30):
+    terms.append(np.sqrt(2 + terms[-1]))
+
+plt.figure()
+plt.plot(range(len(terms)), terms, marker="o")
+plt.axhline(2, linewidth=1)
+plt.xlabel("n")
+plt.ylabel("a_n")
+plt.title("The recurrence a_{n+1} = sqrt(2 + a_n)")
+plt.show()
+```
+
+## 22.6 Subsequences and detecting divergence
+
+A **subsequence** is a sequence formed by selecting terms from another sequence while preserving their order.  For example, the even-indexed terms $a_{2n}$ and odd-indexed terms $a_{2n-1}$ are subsequences of $a_n$.
+
+::: {.callout-tip}
+## Theorem: subsequences of a convergent sequence
+If $a_n\to L$, then every subsequence of $a_n$ also converges to $L$.
+:::
+
+This gives a practical way to show divergence.  If two subsequences approach different limits, then the original sequence cannot converge.
+
+### Example 22.10: $(-1)^n$ diverges
+
+Let
+
+$$
+a_n=(-1)^n.
+$$
+
+The even subsequence is
+
+$$
+a_{2n}=1,
+$$
+
+while the odd subsequence is
+
+$$
+a_{2n-1}=-1.
+$$
+
+These subsequences have different limits.  Therefore $a_n$ diverges.
+
+### Example 22.11: oscillation does not always prevent convergence
+
+The sequence
+
+$$
+a_n=\frac{(-1)^n}{n}
+$$
+
+oscillates in sign, but it converges to $0$ because
+
+$$
+\left|\frac{(-1)^n}{n}\right|=\frac{1}{n}\to 0.
+$$
+
+The amplitude matters.  Persistent oscillation prevents convergence; shrinking oscillation may still converge.
+
+## 22.7 First-order linear recurrences
+
+A common recursive model has the form
+
+$$
+x_{n+1}=a x_n+b.
+$$
+
+This is the discrete analogue of a first-order linear differential equation.  It appears in finance, population models, numerical methods, and iterative learning.
+
+::: {.callout-tip}
+## Theorem: solution of a first-order linear recurrence
+If
+
+$$
+x_{n+1}=a x_n+b,
+$$
+
+with $a\ne 1$, then the fixed point is
+
+$$
+x^*=\frac{b}{1-a},
+$$
+
+and the solution is
+
+$$
+x_n=x^*+a^n(x_0-x^*).
+$$
+
+If $|a|<1$, then $x_n\to x^*$.
+
+If $|a|>1$ and $x_0\ne x^*$, then $x_n$ diverges in magnitude.
+
+If $a=-1$, the sequence usually oscillates and does not converge.
+:::
+
+### Example 22.12: savings with monthly deposits
+
+Suppose an account earns monthly interest rate $r$, and a deposit $d$ is made at the end of each month.  If $B_n$ is the balance after $n$ months, then
+
+$$
+B_{n+1}=(1+r)B_n+d.
+$$
+
+This recurrence has $a=1+r>1$, so it grows without a finite fixed point in the practical sense of convergence.  Solving gives
+
+$$
+B_n=(1+r)^nB_0+d\frac{(1+r)^n-1}{r}.
+$$
+
+This is the familiar future-value formula for an annuity.
+
+### Example 22.13: adjustment toward equilibrium
+
+Suppose a sensor estimate $x_n$ is updated by blending the old estimate with a target value $T$:
+
+$$
+x_{n+1}=(1-\alpha)x_n+\alpha T,
+$$
+
+where $0<\alpha<1$.  Then
+
+$$
+x_n=T+(1-\alpha)^n(x_0-T),
+$$
+
+so $x_n\to T$.  The parameter $\alpha$ controls the speed of adaptation.  Large $\alpha$ reacts quickly but may be noisy; small $\alpha$ smooths more heavily.
+
+```{python}
+#| label: fig-ch22-linear-recurrences
+#| fig-cap: "First-order linear recurrences can converge, oscillate, or diverge depending on the multiplier."
+#| fig-width: 7
+#| fig-height: 4.5
+
+def linear_recurrence(a, b, x0, steps=30):
+    xs = [x0]
+    for _ in range(steps):
+        xs.append(a * xs[-1] + b)
+    return np.array(xs)
+
+settings = [
+    (0.7, 1.0, 8.0, "a = 0.7"),
+    (-0.7, 1.0, 8.0, "a = -0.7"),
+    (1.1, 1.0, 8.0, "a = 1.1"),
+]
+
+plt.figure()
+for a, b, x0, label in settings:
+    xs = linear_recurrence(a, b, x0)
+    plt.plot(xs, marker="o", markersize=3, label=label)
+plt.xlabel("n")
+plt.ylabel("x_n")
+plt.title("Behavior of x_{n+1} = a x_n + b")
+plt.legend()
+plt.show()
+```
+
+## 22.8 Fixed points and recursive iteration
+
+Many recurrences have the form
+
+$$
+x_{n+1}=g(x_n).
+$$
+
+A number $x^*$ is a **fixed point** if
+
+$$
+g(x^*)=x^*.
+$$
+
+A fixed point is an equilibrium of the recursion.  If the sequence converges to $L$ and if $g$ is continuous, then
+
+$$
+L=g(L),
+$$
+
+so the limit must be a fixed point.
+
+::: {.callout-tip}
+## Definition: fixed point
+A number $x^*$ is a **fixed point** of $g$ if
+
+$$
+g(x^*)=x^*.
+$$
+
+The iteration
+
+$$
+x_{n+1}=g(x_n)
+$$
+
+is called **fixed-point iteration**.
+:::
+
+### Local stability from the derivative
+
+Suppose $g$ is differentiable and $x^*$ is a fixed point.  For $x_n$ close to $x^*$, linear approximation gives
+
+$$
+g(x_n)-g(x^*)\approx g'(x^*)(x_n-x^*).
+$$
+
+Since $g(x^*)=x^*$, this becomes
+
+$$
+x_{n+1}-x^*\approx g'(x^*)(x_n-x^*).
+$$
+
+Therefore:
+
+- if $|g'(x^*)|<1$, errors shrink locally and the fixed point is attracting;
+- if $|g'(x^*)|>1$, errors grow locally and the fixed point is repelling;
+- if $g'(x^*)<0$, errors alternate sign, producing oscillation around the fixed point;
+- if $|g'(x^*)|=1$, the linear test is inconclusive.
+
+::: {.callout-important}
+## Fixed-point stability test
+For the iteration $x_{n+1}=g(x_n)$, a fixed point $x^*$ is locally attracting if
+
+$$
+|g'(x^*)|<1.
+$$
+
+It is locally repelling if
+
+$$
+|g'(x^*)|>1.
+$$
+:::
+
+### Example 22.14: square-root iteration
+
+Consider
+
+$$
+x_{n+1}=\frac{1}{2}\left(x_n+\frac{2}{x_n}\right).
+$$
+
+A fixed point satisfies
+
+$$
+x=\frac{1}{2}\left(x+\frac{2}{x}\right),
+$$
+
+so
+
+$$
+x^2=2.
+$$
+
+For positive initial guesses, the relevant fixed point is $\sqrt{2}$.  This recurrence is Newton's method for solving $x^2-2=0$.  It converges rapidly when started with a positive value.
+
+```{python}
+#| label: fig-ch22-sqrt2-newton
+#| fig-cap: "Newton iteration for square root of 2 converges rapidly."
+#| fig-width: 7
+#| fig-height: 4.5
+
+x = 10.0
+xs = [x]
+for _ in range(8):
+    x = 0.5 * (x + 2 / x)
+    xs.append(x)
+
+errors = np.abs(np.array(xs) - np.sqrt(2))
+
+plt.figure()
+plt.semilogy(range(len(errors)), errors, marker="o")
+plt.xlabel("iteration n")
+plt.ylabel("absolute error")
+plt.title("Error in Newton iteration for sqrt(2)")
+plt.show()
+
+for i, val in enumerate(xs):
+    print(i, val)
+```
+
+## 22.9 Cobweb diagrams
+
+A cobweb diagram visualizes a recurrence
+
+$$
+x_{n+1}=g(x_n).
+$$
+
+The graph of $y=g(x)$ is drawn together with the line $y=x$.  Starting at $x_0$, move vertically to the graph, then horizontally to the line $y=x$, then repeat.  This turns the sequence into a geometric path.
+
+Cobweb diagrams show whether an iteration approaches a fixed point, alternates around it, or moves away.
+
+```{python}
+#| label: fig-ch22-cobweb
+#| fig-cap: "Cobweb diagram for a stable fixed-point iteration."
+#| fig-width: 6
+#| fig-height: 6
+
+def g(x):
+    return np.cos(x)
+
+xgrid = np.linspace(0, 1.2, 400)
+x0 = 1.2
+steps = 18
+
+plt.figure()
+plt.plot(xgrid, g(xgrid), label="y = cos(x)")
+plt.plot(xgrid, xgrid, label="y = x")
+
+x = x0
+for _ in range(steps):
+    y = g(x)
+    plt.plot([x, x], [x, y], linewidth=1)
+    plt.plot([x, y], [y, y], linewidth=1)
+    x = y
+
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Cobweb iteration for x_{n+1} = cos(x_n)")
+plt.legend()
+plt.axis("equal")
+plt.show()
+```
+
+For $g(x)=\cos x$, the fixed point satisfies
+
+$$
+x=\cos x.
+$$
+
+The solution is approximately $0.739085$.  Since
+
+$$
+g'(x)=-\sin x,
+$$
+
+and $|g'(0.739085)|<1$, the fixed point is attracting.
+
+## 22.10 Newton's method as a sequence
+
+Newton's method produces a sequence
+
+$$
+x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.
+$$
+
+This is a fixed-point iteration with
+
+$$
+g(x)=x-\frac{f(x)}{f'(x)}.
+$$
+
+When the method works well, the sequence $x_n$ converges to a root of $f$.  However, Chapter 10 showed that Newton's method can fail if the initial guess is poor, if $f'(x_n)$ is close to zero, or if the geometry sends the tangent line far away.
+
+Sequences give us a precise way to describe the method:
+
+- $x_n$ is the current approximation;
+- $x_{n+1}$ is the updated approximation;
+- $|x_{n+1}-x_n|$ is a step size;
+- $|f(x_n)|$ is a residual;
+- convergence means $x_n\to r$, where $f(r)=0$.
+
+### Example 22.15: convergence to a root
+
+For
+
+$$
+f(x)=x^3-x-1,
+$$
+
+Newton's method gives
+
+$$
+x_{n+1}=x_n-\frac{x_n^3-x_n-1}{3x_n^2-1}.
+$$
+
+Starting at $x_0=1.5$, the sequence converges quickly to the real root.
+
+```{python}
+#| label: tbl-ch22-newton-sequence
+#| tbl-cap: "Newton sequence for x^3 - x - 1 starting from x0 = 1.5."
+
+import pandas as pd
+
+def f(x):
+    return x**3 - x - 1
+
+def fp(x):
+    return 3*x**2 - 1
+
+x = 1.5
+rows = []
+for k in range(8):
+    rows.append({"k": k, "x_k": x, "residual": f(x)})
+    x = x - f(x) / fp(x)
+
+pd.DataFrame(rows)
+```
+
+## 22.11 Gradient descent as a sequence
+
+In Chapter 11, we studied loss functions and optimization.  Gradient descent in one variable has the recurrence
+
+$$
+x_{n+1}=x_n-\eta L'(x_n),
+$$
+
+where $\eta>0$ is the learning rate.  This is a sequence of parameter values.  The goal is for $x_n$ to converge to a minimizer of the loss function $L$.
+
+For the quadratic loss
+
+$$
+L(x)=\frac{1}{2}\lambda x^2,
+$$
+
+with $\lambda>0$, gradient descent gives
+
+$$
+x_{n+1}=x_n-\eta \lambda x_n=(1-\eta\lambda)x_n.
+$$
+
+This is a linear recurrence.  It converges to $0$ precisely when
+
+$$
+|1-\eta\lambda|<1.
+$$
+
+Therefore
+
+$$
+0<\eta<\frac{2}{\lambda}.
+$$
+
+This simple result explains a deep computational lesson: the learning rate must be chosen relative to curvature.  If the learning rate is too large, iteration may oscillate or diverge.
+
+```{python}
+#| label: fig-ch22-gradient-descent-sequence
+#| fig-cap: "Gradient descent on a quadratic loss for different learning rates."
+#| fig-width: 7
+#| fig-height: 4.5
+
+lam = 4.0
+x0 = 3.0
+etas = [0.1, 0.3, 0.49, 0.55]
+steps = 25
+
+plt.figure()
+for eta in etas:
+    xs = [x0]
+    for _ in range(steps):
+        xs.append(xs[-1] - eta * lam * xs[-1])
+    plt.plot(xs, marker="o", markersize=3, label=f"eta = {eta}")
+plt.axhline(0, linewidth=1)
+plt.xlabel("iteration n")
+plt.ylabel("x_n")
+plt.title("Learning-rate stability for gradient descent")
+plt.legend()
+plt.show()
+```
+
+In higher dimensions, the same idea becomes more subtle because curvature can differ by direction.  This is one reason feature scaling, preconditioning, adaptive methods, and second-order information matter in machine learning.
+
+## 22.12 Euler's method as a recurrence
+
+Euler's method for the differential equation
+
+$$
+y'=F(t,y), \qquad y(t_0)=y_0,
+$$
+
+is the recurrence
+
+$$
+y_{n+1}=y_n+hF(t_n,y_n), \qquad t_{n+1}=t_n+h.
+$$
+
+Thus a continuous model becomes a sequence of numerical approximations.  The step size $h$ controls accuracy and stability.
+
+### Example 22.16: discrete approximation to exponential decay
+
+For
+
+$$
+y'=-ky,
+$$
+
+Euler's method gives
+
+$$
+y_{n+1}=y_n-hk y_n=(1-hk)y_n.
+$$
+
+This is the same linear recurrence studied earlier.  It converges to $0$ when
+
+$$
+|1-hk|<1,
+$$
+
+or
+
+$$
+0<h<\frac{2}{k}.
+$$
+
+If $h$ is too large, the numerical method may oscillate or diverge even though the true solution $y(t)=y_0e^{-kt}$ decays smoothly to $0$.
+
+```{python}
+#| label: fig-ch22-euler-stability
+#| fig-cap: "Euler's method can be unstable when the step size is too large."
+#| fig-width: 7
+#| fig-height: 4.5
+
+k = 5.0
+y0 = 1.0
+T = 3.0
+h_values = [0.1, 0.3, 0.45]
+
+def euler_decay(h):
+    n_steps = int(T / h)
+    t = np.arange(n_steps + 1) * h
+    y = [y0]
+    for _ in range(n_steps):
+        y.append(y[-1] - h * k * y[-1])
+    return t, np.array(y)
+
+plt.figure()
+for h in h_values:
+    t, y = euler_decay(h)
+    plt.plot(t, y, marker="o", markersize=3, label=f"h = {h}")
+
+t_exact = np.linspace(0, T, 300)
+y_exact = y0 * np.exp(-k * t_exact)
+plt.plot(t_exact, y_exact, label="exact")
+plt.axhline(0, linewidth=1)
+plt.xlabel("t")
+plt.ylabel("y")
+plt.title("Euler approximation to y' = -5y")
+plt.legend()
+plt.show()
+```
+
+This example is a preview of numerical analysis.  Convergence of a sequence of approximations depends not only on the original mathematical problem but also on the algorithm used to approximate it.
+
+## 22.13 Logistic recursion and nonlinear behavior
+
+Linear recurrences are predictable.  Nonlinear recurrences can be much richer.
+
+A famous example is the logistic map
+
+$$
+x_{n+1}=r x_n(1-x_n),
+$$
+
+where $0\le x_n\le 1$ and $r$ is a parameter.  This is not the same as the logistic differential equation from Chapter 20, but it is a discrete analogue used to study population dynamics and nonlinear systems.
+
+The fixed points satisfy
+
+$$
+x=r x(1-x).
+$$
+
+Thus
+
+$$
+x=0
+$$
+
+or, if $x\ne 0$,
+
+$$
+x=1-\frac{1}{r}.
+$$
+
+The stability of these fixed points depends on $r$.  As $r$ changes, the sequence may converge to a fixed point, settle into a cycle, or behave chaotically.
+
+```{python}
+#| label: fig-ch22-logistic-map
+#| fig-cap: "The logistic map shows fixed-point convergence, cycles, and irregular behavior."
+#| fig-width: 7
+#| fig-height: 4.5
+
+r_values = [2.5, 3.2, 3.5, 3.9]
+steps = 80
+x0 = 0.2
+
+plt.figure()
+for r in r_values:
+    xs = [x0]
+    for _ in range(steps):
+        xs.append(r * xs[-1] * (1 - xs[-1]))
+    plt.plot(xs, marker="o", markersize=2, label=f"r = {r}")
+plt.xlabel("n")
+plt.ylabel("x_n")
+plt.title("Logistic recursion x_{n+1} = r x_n(1 - x_n)")
+plt.legend()
+plt.show()
+```
+
+::: {.callout-warning}
+## Nonlinear warning
+A nonlinear recurrence may behave very differently from a nonlinear differential equation with a similar formula.  Discretization is not neutral.  Step size, parameter value, and update rule can create oscillation or chaos.
+:::
+
+## 22.14 Fibonacci recursion and ratios
+
+A recurrence may depend on more than one previous term.  The Fibonacci sequence is defined by
+
+$$
+F_0=0, \qquad F_1=1, \qquad F_{n+1}=F_n+F_{n-1}.
+$$
+
+It begins
+
+$$
+0,1,1,2,3,5,8,13,21,34,\ldots.
+$$
+
+The ratios
+
+$$
+\frac{F_{n+1}}{F_n}
+$$
+
+approach the golden ratio
+
+$$
+\varphi=\frac{1+\sqrt{5}}{2}.
+$$
+
+This can be seen by assuming the ratio converges to $L$.  Since
+
+$$
+\frac{F_{n+1}}{F_n}=1+\frac{F_{n-1}}{F_n}=1+\frac{1}{F_n/F_{n-1}},
+$$
+
+passing to the limit gives
+
+$$
+L=1+\frac{1}{L}.
+$$
+
+Thus
+
+$$
+L^2=L+1,
+$$
+
+so
+
+$$
+L=\frac{1+\sqrt{5}}{2}.
+$$
+
+```{python}
+#| label: fig-ch22-fibonacci-ratios
+#| fig-cap: "Ratios of consecutive Fibonacci numbers approach the golden ratio."
+#| fig-width: 7
+#| fig-height: 4.5
+
+F = [0, 1]
+for _ in range(2, 25):
+    F.append(F[-1] + F[-2])
+F = np.array(F, dtype=float)
+ratios = F[2:] / F[1:-1]
+phi = (1 + np.sqrt(5)) / 2
+
+plt.figure()
+plt.plot(np.arange(1, len(ratios) + 1), ratios, marker="o")
+plt.axhline(phi, linewidth=1, label="golden ratio")
+plt.xlabel("n")
+plt.ylabel("F_{n+1} / F_n")
+plt.title("Fibonacci ratios")
+plt.legend()
+plt.show()
+```
+
+The Fibonacci recurrence is an example of a linear recurrence of order two.  Such recurrences are closely related to eigenvalues of matrices, which become central in linear algebra and data science.
+
+## 22.15 Sequences of functions and approximation
+
+In this book we mostly study sequences of numbers.  However, computation often produces sequences of functions.  Examples include:
+
+- polynomial approximations to a complicated function;
+- iterates of an optimization algorithm;
+- partial sums of a Fourier series;
+- neural-network models during training;
+- numerical solutions on finer and finer grids.
+
+For example, the sequence
+
+$$
+p_n(x)=\sum_{k=0}^n \frac{x^k}{k!}
+$$
+
+approaches $e^x$ for each fixed $x$.  We will study such approximations in Chapters 24 and 25.  The key idea is already present: a complicated object is approached by a sequence of simpler objects.
+
+```{python}
+#| label: fig-ch22-exp-polynomial-approximations
+#| fig-cap: "A sequence of polynomial approximations to the exponential function."
+#| fig-width: 7
+#| fig-height: 4.5
+
+x = np.linspace(-2, 2, 400)
+true = np.exp(x)
+
+plt.figure()
+plt.plot(x, true, label="exp(x)")
+for degree in [1, 2, 3, 5, 8]:
+    approx = np.zeros_like(x)
+    factorial = 1
+    for k in range(degree + 1):
+        if k > 0:
+            factorial *= k
+        approx += x**k / factorial
+    plt.plot(x, approx, label=f"degree {degree}")
+plt.xlabel("x")
+plt.ylabel("value")
+plt.title("Polynomial approximations to exp(x)")
+plt.legend()
+plt.show()
+```
+
+This example prepares us for power series.  A power series is an infinite polynomial, and its meaning depends on convergence of a sequence of partial sums.
+
+## 22.16 Numerical stopping criteria
+
+In exact mathematics, we ask whether $a_n\to L$ as $n\to\infty$.  In computation, we cannot run infinitely many steps.  Instead, we choose a stopping rule.
+
+Common stopping criteria include:
+
+$$
+|x_{n+1}-x_n|<\text{tolerance},
+$$
+
+$$
+|f(x_n)|<\text{tolerance},
+$$
+
+or
+
+$$
+n \ge \text{maximum number of iterations}.
+$$
+
+Each criterion measures something different.  A small step size does not always mean the current value is accurate.  A small residual does not always mean the root is well-conditioned.  A maximum iteration count prevents infinite loops but may stop before convergence.
+
+::: {.callout-warning}
+## Computational warning
+Do not confuse mathematical convergence with numerical success.  A recursive method may converge in theory but fail in floating-point arithmetic because of roundoff error, overflow, underflow, poor scaling, or an unstable update rule.
+:::
+
+### Example 22.17: stopping Newton iteration
+
+A practical Newton solver often records both the residual and the step size.  The table below shows a typical trace.
+
+```{python}
+#| label: tbl-ch22-stopping-trace
+#| tbl-cap: "Newton iteration trace with step sizes and residuals."
+
+x = 1.5
+rows = []
+for k in range(10):
+    fx = f(x)
+    step = -fx / fp(x)
+    rows.append({
+        "k": k,
+        "x_k": x,
+        "abs_residual": abs(fx),
+        "abs_step": abs(step),
+    })
+    x = x + step
+    if abs(step) < 1e-12 and abs(f(x)) < 1e-12:
+        break
+
+pd.DataFrame(rows)
+```
+
+A responsible numerical method reports how it stopped, not merely the final answer.
+
+## 22.17 AI-age connection: iteration is learning
+
+Many algorithms in data science and AI are sequences in disguise.
+
+### Training as recursion
+
+A parameter vector $\theta_n$ is updated repeatedly:
+
+$$
+\theta_{n+1}=\theta_n-\eta_n \nabla L(\theta_n).
+$$
+
+In one variable this becomes
+
+$$
+x_{n+1}=x_n-\eta_n L'(x_n).
+$$
+
+The training process is a sequence of models.  Convergence means the model parameters stabilize or the loss stops decreasing significantly.
+
+### Streaming averages
+
+Given data values $z_1,z_2,z_3,\ldots$, the running average satisfies
+
+$$
+m_{n+1}=m_n+\frac{1}{n+1}(z_{n+1}-m_n).
+$$
+
+This is a recurrence.  It updates the current average using a correction term.  Many online algorithms have this structure.
+
+### Exponential moving averages
+
+Optimization algorithms such as momentum and adaptive gradient methods use recurrences similar to
+
+$$
+v_{n+1}=\beta v_n+(1-\beta)g_n,
+$$
+
+where $g_n$ is a new gradient observation and $0<\beta<1$.  This recurrence smooths noisy information.  The closer $\beta$ is to $1$, the longer the memory.
+
+### Fixed points as learned equilibria
+
+Some algorithms search for a fixed point rather than a root or minimum.  Examples include PageRank, value iteration in reinforcement learning, expectation-maximization, and iterative solvers for linear systems.  The same core question appears again:
+
+$$
+x_{n+1}=g(x_n), \qquad \text{does } x_n \text{ converge?}
+$$
+
+The language of sequences is therefore not an isolated topic.  It is the grammar of iterative computation.
+
+```{python}
+#| label: fig-ch22-running-average
+#| fig-cap: "A running average is a recursive sequence that stabilizes as more data arrive."
+#| fig-width: 7
+#| fig-height: 4.5
+
+rng = np.random.default_rng(123)
+data = rng.normal(loc=2.0, scale=1.5, size=300)
+
+running = []
+m = 0.0
+for i, z in enumerate(data, start=1):
+    m = m + (z - m) / i
+    running.append(m)
+
+plt.figure()
+plt.plot(running, label="running average")
+plt.axhline(2.0, linewidth=1, label="true mean")
+plt.xlabel("number of observations")
+plt.ylabel("average")
+plt.title("Recursive running average")
+plt.legend()
+plt.show()
+```
+
+## 22.18 Chapter summary
+
+A sequence is a function with integer input.  It may be given explicitly, such as $a_n=1/n$, or recursively, such as $x_{n+1}=g(x_n)$.  The most important concept is convergence: $a_n\to L$ if the terms become arbitrarily close to $L$ and stay close.
+
+The main tools of this chapter are:
+
+- algebraic limit laws;
+- squeeze arguments;
+- growth comparisons;
+- monotonicity and boundedness;
+- subsequences;
+- fixed-point equations;
+- derivative-based stability tests;
+- recurrence solutions.
+
+A monotone bounded sequence converges.  A convergent recursive sequence must converge to a fixed point of the update rule, provided the rule is continuous.  For the iteration $x_{n+1}=g(x_n)$, a fixed point is locally attracting when $|g'(x^*)|<1$.
+
+Sequences unify many themes of the book.  Newton's method, gradient descent, Euler's method, running averages, logistic recursion, polynomial approximation, and numerical stopping rules are all sequence ideas.  In the next chapter, we use sequences to define and analyze infinite series.
+
+## 22.19 Exercises
+
+### Conceptual exercises
+
+1. Explain why a sequence can be viewed as a function.
+2. Give an example of a convergent sequence that is not monotone.
+3. Give an example of a bounded sequence that does not converge.
+4. Give an example of a monotone sequence that does not converge to a finite number.
+5. Explain the difference between an explicit formula and a recursive definition.
+6. Why does $a_n\to L$ imply that every subsequence also converges to $L$?
+7. Explain why $(-1)^n$ diverges.
+8. Explain why $(-1)^n/n$ converges.
+9. What does it mean for a recursive sequence to have a fixed point?
+10. Why must the limit of $x_{n+1}=g(x_n)$ be a fixed point of $g$, assuming $g$ is continuous?
+11. Explain why boundedness alone does not imply convergence.
+12. Explain why monotonicity alone does not imply convergence.
+13. State the Monotone Convergence Theorem in your own words.
+14. Why is the Monotone Convergence Theorem an existence theorem?
+15. Explain the role of the derivative in fixed-point stability.
+16. What does it mean for a fixed point to be attracting?
+17. What does it mean for a fixed point to be repelling?
+18. How can a negative derivative at a fixed point create oscillation?
+19. Why is a stopping criterion necessary in computation?
+20. Explain why mathematical convergence and numerical success are not identical.
+
+### Basic limit exercises
+
+Find the limit or state that the sequence diverges.
+
+21. $a_n=\frac{3}{n}$.
+22. $a_n=\frac{n}{n+4}$.
+23. $a_n=\frac{5n^2+1}{2n^2-7}$.
+24. $a_n=\frac{n^2}{n^3+1}$.
+25. $a_n=\frac{4n^3-n}{9n^3+2n^2+1}$.
+26. $a_n=(-1)^n$.
+27. $a_n=\frac{(-1)^n}{\sqrt n}$.
+28. $a_n=\sin n$.
+29. $a_n=\frac{\sin n}{n}$.
+30. $a_n=\frac{\cos(n^2)}{\sqrt n}$.
+31. $a_n=\left(1+\frac{1}{n}\right)^n$.
+32. $a_n=\left(1+\frac{2}{n}\right)^n$.
+33. $a_n=\left(1-\frac{3}{n}\right)^n$.
+34. $a_n=\frac{n^3}{2^n}$.
+35. $a_n=\frac{\log n}{n}$.
+36. $a_n=\sqrt{n+1}-\sqrt n$.
+37. $a_n=\frac{\sqrt{n^2+3n}}{n}$.
+38. $a_n=n\left(\sqrt{1+\frac{1}{n}}-1\right)$.
+39. $a_n=\frac{2^n+3^n}{4^n}$.
+40. $a_n=\frac{3^n+5^n}{5^n-2^n}$.
+
+### Proof and reasoning exercises
+
+41. Use the $\epsilon$ definition to prove that $2/n\to 0$.
+42. Use the $\epsilon$ definition to prove that $1/(n+3)\to 0$.
+43. Prove that if $a_n\to 0$ and $b_n$ is bounded, then $a_n b_n\to 0$.
+44. Use the Squeeze Theorem to prove that $\cos n/n\to 0$.
+45. Prove that $n/(n+1)\to 1$.
+46. Prove that if $a_n\to A$ and $b_n\to B$, then $a_n+b_n\to A+B$.
+47. Show that the sequence $a_n=1-1/n$ is increasing and bounded above.
+48. Show that the sequence $a_n=1+1/n$ is decreasing and bounded below.
+49. Give an example of two divergent sequences whose sum converges.
+50. Give an example of two divergent sequences whose product converges.
+51. Suppose $a_n\to L$ and $a_n\ge 0$ for all $n$.  Must $L\ge 0$?  Justify your answer.
+52. Suppose $a_n\le b_n$ for all $n$, $a_n\to A$, and $b_n\to B$.  Prove that $A\le B$.
+53. Show that $a_n=(-1)^n+1/n$ diverges by using subsequences.
+54. Show that if $a_n$ is increasing and $a_n\le 10$ for all $n$, then $a_n$ converges.
+55. Explain why the Monotone Convergence Theorem does not tell you the value of the limit.
+
+### Recursive sequence exercises
+
+56. Let $x_0=0$ and $x_{n+1}=\frac{x_n+4}{2}$.  Compute the first five terms and find the limit.
+57. Let $x_0=10$ and $x_{n+1}=0.8x_n+3$.  Find the fixed point and determine whether the sequence converges.
+58. Let $x_0=1$ and $x_{n+1}=-0.5x_n+2$.  Find the fixed point and describe the convergence pattern.
+59. Let $x_0=1$ and $x_{n+1}=1.2x_n+1$.  Determine whether the sequence converges.
+60. Solve the recurrence $x_{n+1}=0.6x_n+5$ with initial value $x_0=2$.
+61. Solve the recurrence $x_{n+1}=a x_n+b$ for $a\ne 1$.
+62. For what values of $a$ does $x_{n+1}=a x_n+b$ converge for every initial value?
+63. Let $x_{n+1}=\sqrt{3+x_n}$ with $x_0=1$.  If the sequence converges, find its possible limit.
+64. Let $x_{n+1}=\frac{1}{2}(x_n+3/x_n)$ with $x_0>0$.  What value is this recurrence designed to compute?
+65. Let $x_{n+1}=\cos x_n$.  Use the fixed-point equation to describe the limiting value.
+66. Let $x_{n+1}=1/x_n$ with $x_0=2$.  Does the sequence converge?
+67. Let $x_{n+1}=2-x_n$ with $x_0=0.3$.  Does the sequence converge?
+68. Let $x_{n+1}=x_n^2$ with $0<x_0<1$.  Find the limit.
+69. Let $x_{n+1}=x_n^2$ with $x_0>1$.  Describe the behavior.
+70. Let $x_{n+1}=r x_n(1-x_n)$.  Find all fixed points.
+
+### Fixed-point stability exercises
+
+71. For $g(x)=\cos x$, find $g'(x)$ and explain why the fixed point is attracting.
+72. For $g(x)=x^2$, analyze the stability of fixed points $0$ and $1$.
+73. For $g(x)=2x(1-x)$, find the fixed points and analyze their stability.
+74. For $g(x)=3x(1-x)$, find the fixed points and analyze their stability.
+75. For $g(x)=\frac{x+2}{3}$, find the fixed point and determine whether it is attracting.
+76. For $g(x)=4-2x$, find the fixed point and determine whether it is attracting.
+77. Give an example of an attracting fixed point where convergence alternates around the fixed point.
+78. Give an example of a repelling fixed point.
+79. Explain why $|g'(x^*)|=1$ is inconclusive.
+80. Construct a fixed-point iteration for solving $x^2=5$.
+
+### Numerical method exercises
+
+81. Write Newton's method as a recurrence for solving $x^2-7=0$.
+82. Starting with $x_0=3$, compute three Newton iterates for $x^2-7=0$.
+83. Write Newton's method as a recurrence for solving $\cos x=x$.
+84. Write Euler's method as a recurrence for $y'=-2y$.
+85. For $y'=-2y$, determine for which step sizes Euler's method is stable.
+86. Apply Euler's method with $h=0.25$ to $y'=-2y$, $y_0=1$, for four steps.
+87. Apply Euler's method with $h=1.1$ to $y'=-2y$, $y_0=1$, for four steps.  Describe what goes wrong.
+88. For gradient descent on $L(x)=3x^2/2$, find the range of stable learning rates.
+89. For gradient descent on $L(x)=x^2$, compute the first five iterates with $x_0=5$ and $\eta=0.4$.
+90. Repeat the previous exercise with $\eta=1.2$ and describe the behavior.
+
+### Modeling and AI-age exercises
+
+91. A running average is updated by $m_{n+1}=m_n+(z_{n+1}-m_n)/(n+1)$.  Derive this formula from the definition of an average.
+92. An exponential moving average is defined by $v_{n+1}=0.9v_n+0.1g_n$.  Explain what happens when $g_n$ is constant.
+93. A model parameter is updated by $\theta_{n+1}=\theta_n-\eta(2\theta_n-6)$.  Find the limiting value for stable $\eta$.
+94. In a data stream, why might a moving average be preferred to storing all observations?
+95. Explain how early stopping in machine learning is a stopping criterion for a sequence.
+96. Give an example of an algorithm that produces a sequence of approximations.
+97. Explain why choosing a learning rate too large may cause divergence.
+98. Suppose a training loss decreases for many iterations and then increases on validation data.  What sequence behavior is being observed?
+99. Explain how recurrence appears in simulation of differential equations.
+100. Explain why a chaotic recurrence can be deterministic but still hard to predict.
+
+### Python exercises
+
+101. Use Python to plot the first 100 terms of $a_n=\sin(n)/n$.
+102. Use Python to compare $n^3$ and $2^n$ for $1\le n\le 50$.
+103. Use Python to compute $\left(1+1/n\right)^n$ for $n=10,100,1000,10000$.
+104. Use Python to iterate $x_{n+1}=\cos x_n$ from several different initial values.
+105. Use Python to create a cobweb diagram for $x_{n+1}=0.5x_n+1$.
+106. Use Python to explore the logistic map for $r=2.8,3.2,3.6,3.9$.
+107. Use Python to compare Euler's method for $y'=-y$ using $h=0.1$ and $h=1.5$.
+108. Use Python to simulate gradient descent on $L(x)=x^4-x^2$ from several initial points.
+109. Use Python to compute Fibonacci ratios up to $n=30$.
+110. Use Python to simulate a running average for random data and describe its behavior.
+
+## Python lab
+
+**Lab file:** [calculus-single-chapter-22-lab.ipynb](../labs/calculus-single-chapter-22-lab.ipynb)
+
+In the lab, you will explore sequence convergence, recursive iteration, fixed-point stability, Newton iteration, gradient descent, Euler stability, the logistic map, Fibonacci ratios, running averages, and polynomial approximation.
+
+## Interactive HTML page
+
+**Interactive page:** [calculus-single-chapter-22-interactive.html](../htmls/calculus-single-chapter-22-interactive.html)
+
+The interactive page includes sliders for recursive sequences, fixed-point iteration, logistic maps, and learning-rate stability.

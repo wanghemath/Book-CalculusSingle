@@ -1,0 +1,30 @@
+/* Custom styles for Single Variable Calculus in the Age of AI */
+
+:root {
+  --calculus-accent: #1f5fbf;
+}
+
+.navbar-title {
+  font-weight: 700;
+}
+
+.sidebar-title {
+  font-weight: 700;
+}
+
+.callout-note.callout {
+  border-left-color: var(--calculus-accent);
+}
+
+.theorem, .definition, .example {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.math.display {
+  overflow-x: auto;
+}
+
+code {
+  border-radius: 0;
+}

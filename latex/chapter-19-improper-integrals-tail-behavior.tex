@@ -1,0 +1,1344 @@
+
+% Chapter 19 LaTeX source generated from chapter-19-improper-integrals-tail-behavior.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol,makecell}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,patterns.meta,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings,matrix}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 19: Improper Integrals and Tail Behavior}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinarrow/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm},
+  cutoff/.style={draw=chapterred, dashed, very thick},
+  tailshade/.style={chapterblue!15, draw=none},
+  spikefill/.style={chapterorange!18, draw=none}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\dx}{\,dx}
+\newcommand{\dt}{\,dt}
+\newcommand{\dy}{\,dy}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\limb}{\lim_{b\to\infty}}
+\newcommand{\limc}{\lim_{c\to 0^+}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.06in}
+{\Huge\bfseries Improper Integrals and Tail Behavior\par}
+\vspace{0.15in}
+{\Large Chapter 19\par}
+\vspace{0.22in}
+
+\begin{tikzpicture}[scale=0.85, transform shape]
+  \node[process, minimum width=4.2cm] (ordinary) at (0,5.7) {ordinary definite integral\\finite interval, bounded integrand};
+  \node[process, minimum width=4.2cm] (improper) at (0,3.9) {improper integral\\ordinary integral $+$ limit};
+  \node[goodnode, minimum width=3.8cm] (infinite) at (-4.8,2.0) {infinite interval\\$\int_a^\infty f(x)\dx$};
+  \node[warnnode, minimum width=3.8cm] (singular) at (4.8,2.0) {unbounded integrand\\$\int_a^b f(x)\dx$ with a spike};
+  \node[callnode, minimum width=3.6cm] (test) at (0,0.2) {converges?\\does the limit become finite?};
+  \draw[arrow] (ordinary) -- (improper);
+  \draw[arrow] (improper) -- (infinite);
+  \draw[arrow] (improper) -- (singular);
+  \draw[arrow] (infinite) -- (test);
+  \draw[arrow] (singular) -- (test);
+
+  \begin{scope}[shift={(-6.2,-2.0)}, scale=0.55]
+    \draw[->] (-0.2,0)--(5.4,0) node[right] {$x$};
+    \draw[->] (0,-0.1)--(0,2.6) node[above] {$y$};
+    \draw[domain=0:5,samples=120,very thick,chapterblue] plot (\x,{2.2*exp(-0.8*\x)});
+    \fill[chapterblue!15, domain=0:5, variable=\x] (0,0) -- plot ({\x},{2.2*exp(-0.8*\x)}) -- (5,0) -- cycle;
+    \node[smalllabel, chapterblue] at (3.0,1.35) {$e^{-x}$ tail};
+  \end{scope}
+  \begin{scope}[shift={(2.4,-2.0)}, scale=0.55]
+    \draw[->] (-0.2,0)--(5.4,0) node[right] {$x$};
+    \draw[->] (0,-0.1)--(0,2.8) node[above] {$y$};
+    \draw[domain=0.25:5,samples=160,very thick,chapterorange] plot (\x,{0.8/sqrt(\x)});
+    \fill[chapterorange!18, domain=0.25:5, variable=\x] (0.25,0) -- plot ({\x},{0.8/sqrt(\x)}) -- (5,0) -- cycle;
+    \draw[cutoff] (0.25,0)--(0.25,2.6) node[above,smalllabel] {$c\to0^+$};
+    \node[smalllabel, chapterorange!80!black] at (2.8,1.45) {integrable spike};
+  \end{scope}
+\end{tikzpicture}
+
+\vfill
+{\large A visually rich LaTeX chapter with TikZ/PGFPlots figures, examples, theorem boxes, computational notes, and exercises.\par}
+\end{titlepage}
+
+\tableofcontents
+\mainmatter
+\setcounter{chapter}{18}
+
+\chapter{Improper Integrals and Tail Behavior}
+
+\begin{chaptertheme}
+An improper integral is an ordinary definite integral together with a limiting process.  The word \emph{improper} does not mean incorrect.  It means that one of the assumptions behind a proper definite integral has failed: either the interval is infinite, or the integrand becomes unbounded.  The central question is:
+\[
+\textbf{Does the limiting accumulated quantity approach a finite number?}
+\]
+\end{chaptertheme}
+
+A definite integral such as
+\[
+\int_a^b f(x)\dx
+\]
+accumulates a quantity over a finite interval.  Many important models do not fit this finite-and-bounded picture.  A probability density may live on the whole real line.  A force law may become unbounded near a singularity.  A loss function may be averaged over infinitely many possible errors.  A statistical model may have a long tail, so rare but large values still contribute substantially to total probability or expected loss.
+
+Improper integrals therefore connect integral calculus to real analysis, probability, statistics, stochastic processes, optimization, and machine learning.  They explain why some densities can be normalized, why some expected values do not exist, why heavy-tailed data behave differently from light-tailed data, and why numerical integration over large domains is more delicate than simply asking a computer for a number.
+
+\section{Learning goals}
+
+By the end of this chapter, you should be able to:
+\begin{multicols}{2}
+\begin{enumerate}
+  \item define improper integrals over infinite intervals;
+  \item define improper integrals with unbounded integrands;
+  \item distinguish convergence from divergence;
+  \item evaluate standard improper integrals using limits;
+  \item use $p$-integrals as benchmark examples;
+  \item apply direct comparison and limit comparison tests;
+  \item analyze exponential, polynomial, and logarithmic tails;
+  \item determine whether a probability density is normalizable;
+  \item determine whether moments such as expectation and variance exist;
+  \item recognize numerical instability caused by infinite domains, singularities, oscillation, or heavy tails.
+\end{enumerate}
+\end{multicols}
+
+\section{Why improper integrals arise}
+
+Consider the exponential density
+\[
+f(x)=e^{-x}, \qquad x\ge 0.
+\]
+Its total mass is written
+\[
+\int_0^\infty e^{-x}\dx.
+\]
+The symbol $\infty$ is not a number and cannot be substituted as an endpoint.  The correct meaning is
+\[
+\int_0^\infty e^{-x}\dx
+=
+\lim_{b\to\infty}\int_0^b e^{-x}\dx.
+\]
+Since
+\[
+\int_0^b e^{-x}\dx=1-e^{-b},
+\]
+we get
+\[
+\int_0^\infty e^{-x}\dx=
+\lim_{b\to\infty}(1-e^{-b})=1.
+\]
+An infinite interval can have finite area if the function decays sufficiently fast.
+
+\begin{warningbox}{Infinity is not a number}
+Do not evaluate
+\[
+\int_0^\infty e^{-x}\dx
+\]
+by simply plugging $\infty$ into an antiderivative.  Informal notation such as
+\[
+[-e^{-x}]_0^\infty
+\]
+is common, but it must mean
+\[
+\lim_{b\to\infty}[-e^{-x}]_0^b.
+\]
+The limit is part of the definition, not an optional afterthought.
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.86\textwidth,height=0.43\textwidth,
+  xmin=0,xmax=8,ymin=0,ymax=1.15,
+  axis lines=left,
+  xlabel={$b$}, ylabel={$A(b)=\int_0^b e^{-x}\,dx$},
+  title={Accumulated area under $e^{-x}$ approaches a finite limit},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.98,0.22)}, anchor=east},
+]
+\addplot[very thick,chapterblue,domain=0:8,samples=200] {1-exp(-x)};
+\addlegendentry{$A(b)=1-e^{-b}$}
+\addplot[very thick,chapterred,dashed,domain=0:8,samples=2] {1};
+\addlegendentry{limit $=1$}
+\draw[chapterorange,very thick,-Latex] (axis cs:4.5,0.70) -- (axis cs:7.4,0.98);
+\node[smalllabel, fill=softorange, draw=chapterorange, rounded corners=2pt] at (axis cs:4.55,0.62) {tail still remains,\\but tends to $0$};
+\end{axis}
+\end{tikzpicture}
+\caption{The truncated area $A(b)$ is an ordinary definite integral.  The improper integral is the limit of these ordinary integrals as $b\to\infty$.}
+\end{figure}
+
+\section{Infinite intervals}
+
+\begin{definitionbox}{Improper integrals over infinite intervals}
+Suppose $f$ is integrable on every finite interval $[a,b]$ with $b>a$.
+\[
+\int_a^\infty f(x)\dx
+=
+\lim_{b\to\infty}\int_a^b f(x)\dx,
+\]
+provided the limit exists as a finite real number.  If this finite limit exists, the improper integral \textbf{converges}; otherwise it \textbf{diverges}.
+
+Similarly,
+\[
+\int_{-\infty}^b f(x)\dx
+=
+\lim_{a\to -\infty}\int_a^b f(x)\dx.
+\]
+For the whole real line, choose any real number $c$ and define
+\[
+\int_{-\infty}^{\infty} f(x)\dx
+=
+\int_{-\infty}^{c} f(x)\dx+\int_c^{\infty} f(x)\dx,
+\]
+provided both improper integrals on the right converge.
+\end{definitionbox}
+
+The last condition prevents false convergence by cancellation.  Both one-sided infinite pieces must make sense separately.
+
+\begin{examplebox}{A convergent integral on an infinite interval}
+Evaluate
+\[
+\int_2^\infty \frac{1}{x^2}\dx.
+\]
+By definition,
+\[
+\int_2^\infty \frac{1}{x^2}\dx
+=
+\lim_{b\to\infty}\int_2^b x^{-2}\dx.
+\]
+Since $\int x^{-2}\dx=-x^{-1}+C$,
+\[
+\int_2^b x^{-2}\dx
+=\left[-\frac{1}{x}\right]_2^b
+=-\frac{1}{b}+\frac{1}{2}.
+\]
+Taking the limit gives
+\[
+\int_2^\infty \frac{1}{x^2}\dx=\frac12.
+\]
+\end{examplebox}
+
+\begin{examplebox}{A divergent integral on an infinite interval}
+Evaluate
+\[
+\int_1^\infty \frac{1}{x}\dx.
+\]
+The limiting definition gives
+\[
+\int_1^\infty \frac{1}{x}\dx
+=\lim_{b\to\infty}\int_1^b \frac{1}{x}\dx
+=\lim_{b\to\infty}\ln b.
+\]
+This limit is infinite, so the improper integral diverges.  The function $1/x$ approaches $0$, but its accumulated area grows without bound.
+\end{examplebox}
+
+\begin{principlebox}{Slow decay can still diverge}
+For convergence on an infinite interval, it is not enough that $f(x)\to0$.  The function must approach $0$ fast enough for the accumulated tail area to be finite.
+\end{principlebox}
+
+\section{The $p$-integral at infinity}
+
+The benchmark family for polynomial tails is
+\[
+\int_1^\infty \frac{1}{x^p}\dx.
+\]
+This family separates polynomial decay rates into convergent and divergent cases.
+
+\begin{theorembox}{$p$-integral at infinity}
+For real $p$,
+\[
+\int_1^\infty \frac{1}{x^p}\dx
+\]
+converges if and only if $p>1$.  More precisely,
+\[
+\int_1^\infty \frac{1}{x^p}\dx=\frac{1}{p-1},\qquad p>1.
+\]
+For $p\le1$, the integral diverges.
+\end{theorembox}
+
+\textbf{Proof.}  If $p\ne1$, then
+\[
+\int_1^b x^{-p}\dx
+=\left[\frac{x^{1-p}}{1-p}\right]_1^b
+=\frac{b^{1-p}-1}{1-p}.
+\]
+If $p>1$, then $1-p<0$, so $b^{1-p}\to0$ and
+\[
+\lim_{b\to\infty}\frac{b^{1-p}-1}{1-p}=\frac{1}{p-1}.
+\]
+If $p<1$, then $b^{1-p}\to\infty$, so the integral diverges.  If $p=1$, then
+\[
+\int_1^b \frac{1}{x}\dx=\ln b\to\infty.
+\]
+This proves the theorem. \(\square\)
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.86\textwidth,height=0.46\textwidth,
+  xmin=1,xmax=80,ymin=0,ymax=5.0,
+  axis lines=left,
+  xlabel={$b$}, ylabel={$\int_1^b x^{-p}\,dx$},
+  title={Partial integrals for $p$-integrals at infinity},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.98,0.98)}, anchor=north east},
+]
+\addplot[very thick,chapterred,domain=1:80,samples=200] {(x^(1-0.75)-1)/(1-0.75)};
+\addlegendentry{$p=0.75$ diverges}
+\addplot[very thick,chapterorange,domain=1:80,samples=200] {ln(x)};
+\addlegendentry{$p=1$ diverges}
+\addplot[very thick,chapterteal,domain=1:80,samples=200] {(1-x^(1-1.25))/(1.25-1)};
+\addlegendentry{$p=1.25$ converges}
+\addplot[very thick,chapterblue,domain=1:80,samples=200] {1-1/x};
+\addlegendentry{$p=2$ converges}
+\end{axis}
+\end{tikzpicture}
+\caption{The exponent $p=1$ is the threshold at infinity.  Above it, partial integrals level off; at or below it, they continue growing.}
+\end{figure}
+
+\section{Unbounded integrands}
+
+Improper integrals also arise on finite intervals when the function becomes unbounded near an endpoint or at an interior point.  For instance,
+\[
+\int_0^1 \frac{1}{\sqrt{x}}\dx
+\]
+is not a proper Riemann integral because $1/\sqrt{x}$ becomes unbounded as $x\to0^+$.  Nevertheless, the area may be finite if the singularity is mild.
+
+\begin{definitionbox}{Improper integrals with unbounded integrands}
+Suppose $f$ is integrable on every interval $[c,b]$ with $a<c<b$.  If $f$ is unbounded as $x\to a^+$, define
+\[
+\int_a^b f(x)\dx
+=
+\lim_{c\to a^+}\int_c^b f(x)\dx,
+\]
+provided this limit exists as a finite real number.
+
+If $f$ is unbounded as $x\to b^-$, define
+\[
+\int_a^b f(x)\dx
+=
+\lim_{c\to b^-}\int_a^c f(x)\dx.
+\]
+If $f$ is unbounded at an interior point $d\in(a,b)$, split the integral:
+\[
+\int_a^b f(x)\dx
+=
+\int_a^d f(x)\dx+\int_d^b f(x)\dx,
+\]
+provided both improper integrals converge.
+\end{definitionbox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth,height=0.72\textwidth,
+  xmin=0,xmax=1.05,ymin=0,ymax=5,
+  axis lines=left,
+  xlabel={$x$}, ylabel={$y$},
+  title={$x^{-1/2}$: finite area},
+  grid=both, grid style={chaptergray},
+]
+\addplot[name path=A, very thick,chapterblue,domain=0.04:1,samples=200] {1/sqrt(x)};
+\path[name path=B] (axis cs:0.04,0) -- (axis cs:1,0);
+\addplot[chapterblue!18] fill between[of=A and B];
+\draw[cutoff] (axis cs:0.04,0)--(axis cs:0.04,5);
+\node[smalllabel, fill=white] at (axis cs:0.33,3.6) {$\displaystyle\lim_{c\to0^+}\int_c^1 x^{-1/2}\,dx=2$};
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth,height=0.72\textwidth,
+  xmin=0,xmax=1.05,ymin=0,ymax=12,
+  axis lines=left,
+  xlabel={$x$}, ylabel={$y$},
+  title={$x^{-1}$: infinite area},
+  grid=both, grid style={chaptergray},
+]
+\addplot[name path=C, very thick,chapterred,domain=0.08:1,samples=200] {1/x};
+\path[name path=D] (axis cs:0.08,0) -- (axis cs:1,0);
+\addplot[chapterred!16] fill between[of=C and D];
+\draw[cutoff] (axis cs:0.08,0)--(axis cs:0.08,12);
+\node[smalllabel, fill=white] at (axis cs:0.48,8.5) {$\displaystyle\lim_{c\to0^+}\int_c^1 x^{-1}\,dx=\infty$};
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\caption{An infinite spike may or may not have finite area.  The rate of blow-up near the singular endpoint determines convergence.}
+\end{figure}
+
+\begin{examplebox}{A finite area under an infinite spike}
+Evaluate
+\[
+\int_0^1 \frac{1}{\sqrt{x}}\dx.
+\]
+By definition,
+\[
+\int_0^1 x^{-1/2}\dx
+=
+\lim_{c\to0^+}\int_c^1 x^{-1/2}\dx.
+\]
+Since $\int x^{-1/2}\dx=2\sqrt{x}+C$,
+\[
+\int_c^1 x^{-1/2}\dx=2-2\sqrt{c}.
+\]
+Therefore
+\[
+\int_0^1 \frac{1}{\sqrt{x}}\dx=2.
+\]
+The function grows without bound near $0$, but the area is finite.
+\end{examplebox}
+
+\begin{examplebox}{A divergent singular integral}
+Evaluate
+\[
+\int_0^1 \frac{1}{x}\dx.
+\]
+By definition,
+\[
+\int_0^1 \frac{1}{x}\dx
+=\lim_{c\to0^+}\int_c^1 \frac{1}{x}\dx
+=\lim_{c\to0^+}(-\ln c).
+\]
+As $c\to0^+$, $-\ln c\to\infty$.  Thus the integral diverges.
+\end{examplebox}
+
+\section{The $p$-integral near zero}
+
+\begin{theorembox}{$p$-integral near zero}
+For real $p$,
+\[
+\int_0^1 \frac{1}{x^p}\dx
+\]
+converges if and only if $p<1$.  More precisely,
+\[
+\int_0^1 \frac{1}{x^p}\dx=\frac{1}{1-p},\qquad p<1.
+\]
+For $p\ge1$, the integral diverges.
+\end{theorembox}
+
+This theorem looks similar to the $p$-integral at infinity, but the inequality is reversed.  Near infinity, $x^{-p}$ must decay faster than $1/x$.  Near zero, $x^{-p}$ must blow up more slowly than $1/x$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[->, thick] (-4.6,0)--(4.6,0) node[right] {$p$};
+  \foreach \x/\lab in {-3/-3,-2/-2,-1/-1,0/0,1/1,2/2,3/3}
+    \draw (\x,-0.08)--(\x,0.08) node[below=4pt] {\lab};
+  \draw[very thick,chapterred] (-4.2,0.85)--(1,0.85);
+  \draw[very thick,chaptergreen] (1,0.85)--(4.2,0.85);
+  \node[smalllabel,chapterred] at (-1.6,1.25) {$\displaystyle\int_1^\infty x^{-p}\,dx$ diverges};
+  \node[smalllabel,chaptergreen!70!black] at (2.75,1.25) {converges};
+  \draw[fill=white, draw=chapterdark, thick] (1,0.85) circle (2.5pt);
+  \node[smalllabel] at (1,0.45) {$p=1$};
+
+  \draw[very thick,chaptergreen] (-4.2,-0.95)--(1,-0.95);
+  \draw[very thick,chapterred] (1,-0.95)--(4.2,-0.95);
+  \node[smalllabel,chaptergreen!70!black] at (-2.0,-1.35) {$\displaystyle\int_0^1 x^{-p}\,dx$ converges};
+  \node[smalllabel,chapterred] at (2.7,-1.35) {diverges};
+  \draw[fill=white, draw=chapterdark, thick] (1,-0.95) circle (2.5pt);
+  \draw[decorate,decoration={brace,amplitude=5pt}] (-4.2,-1.75)--(4.2,-1.75) node[midway,below=6pt,smalllabel] {same formula, opposite limiting regions};
+\end{tikzpicture}
+\caption{The threshold value $p=1$ appears in both tests, but the direction of the inequality depends on where the problem occurs.}
+\end{figure}
+
+\begin{examplebox}{A density with an integrable singularity}
+Let
+\[
+f(x)=\frac{1}{2\sqrt{x}},\qquad 0<x<1.
+\]
+Although $f(x)\to\infty$ as $x\to0^+$, it is a valid probability density because
+\[
+\int_0^1 \frac{1}{2\sqrt{x}}\dx=\frac12\cdot2=1.
+\]
+The singularity is integrable.
+\end{examplebox}
+
+\section{Comparison tests}
+
+Most improper integrals cannot be evaluated exactly.  In many applications, convergence is more important than an explicit formula.  Comparison tests help us decide convergence by comparing a complicated function to a simpler benchmark.
+
+\begin{theorembox}{Direct comparison test}
+Suppose $0\le f(x)\le g(x)$ for all sufficiently large $x$.
+\begin{enumerate}
+  \item If $\int_a^\infty g(x)\dx$ converges, then $\int_a^\infty f(x)\dx$ converges.
+  \item If $\int_a^\infty f(x)\dx$ diverges, then $\int_a^\infty g(x)\dx$ diverges.
+\end{enumerate}
+The same idea applies near singular endpoints.
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.84\textwidth,height=0.42\textwidth,
+  xmin=1,xmax=8,ymin=0,ymax=1.1,
+  axis lines=left,
+  xlabel={$x$}, ylabel={value},
+  title={Comparison: a smaller nonnegative tail is controlled by a convergent larger tail},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white},
+]
+\addplot[name path=f, very thick,chapterblue,domain=1:8,samples=200] {1/(x^2+1)};
+\addlegendentry{$f(x)=1/(x^2+1)$}
+\addplot[name path=g, very thick,chapterorange,dashed,domain=1:8,samples=200] {1/x^2};
+\addlegendentry{$g(x)=1/x^2$}
+\path[name path=axisline] (axis cs:1,0) -- (axis cs:8,0);
+\addplot[chapterblue!12] fill between[of=f and axisline];
+\node[smalllabel, fill=softgreen, draw=chaptergreen, rounded corners=2pt] at (axis cs:5.2,0.55) {$0\le f(x)\le g(x)$\\and $\int_1^\infty g<\infty$};
+\end{axis}
+\end{tikzpicture}
+\caption{Direct comparison turns a difficult integral into a comparison with a known benchmark.}
+\end{figure}
+
+\begin{examplebox}{Convergence by comparison}
+Show that
+\[
+\int_1^\infty \frac{1}{x^2+1}\dx
+\]
+converges.  For $x\ge1$,
+\[
+0\le \frac{1}{x^2+1}\le \frac{1}{x^2}.
+\]
+Since $\int_1^\infty x^{-2}\dx$ converges, the comparison test implies that the given integral converges.
+\end{examplebox}
+
+\begin{examplebox}{Divergence by comparison}
+Show that
+\[
+\int_1^\infty \frac{1}{\sqrt{x}+1}\dx
+\]
+diverges.  For $x\ge1$, we have $\sqrt{x}+1\le2\sqrt{x}$, so
+\[
+\frac{1}{\sqrt{x}+1}\ge\frac{1}{2\sqrt{x}}.
+\]
+But $\int_1^\infty (2\sqrt{x})^{-1}\dx$ diverges because it is a constant multiple of $\int_1^\infty x^{-1/2}\dx$.  Therefore the original integral diverges.
+\end{examplebox}
+
+\begin{theorembox}{Limit comparison test}
+Suppose $f(x)>0$ and $g(x)>0$ for all sufficiently large $x$, and suppose
+\[
+\lim_{x\to\infty}\frac{f(x)}{g(x)}=L,
+\]
+where $0<L<\infty$.  Then
+\[
+\int_a^\infty f(x)\dx
+\qquad\text{and}\qquad
+\int_a^\infty g(x)\dx
+\]
+both converge or both diverge.
+\end{theorembox}
+
+Limit comparison captures the idea that only the dominant tail behavior matters.
+
+\begin{examplebox}{Tail behavior of a rational function}
+Determine whether
+\[
+\int_2^\infty \frac{3x^2+7x+1}{x^5-4x+9}\dx
+\]
+converges.  For large $x$, the integrand behaves like
+\[
+\frac{3x^2}{x^5}=\frac{3}{x^3}.
+\]
+Use $g(x)=1/x^3$.  Then
+\[
+\lim_{x\to\infty}
+\frac{(3x^2+7x+1)/(x^5-4x+9)}{1/x^3}
+=
+\lim_{x\to\infty}\frac{x^3(3x^2+7x+1)}{x^5-4x+9}=3.
+\]
+Since $\int_2^\infty x^{-3}\dx$ converges, the given integral converges.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.84\textwidth,height=0.42\textwidth,
+  xmin=2,xmax=35,ymin=0,ymax=0.12,
+  axis lines=left,
+  xlabel={$x$}, ylabel={value},
+  title={A rational integrand becomes comparable to $3/x^3$},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white},
+]
+\addplot[very thick,chapterblue,domain=2:35,samples=300] {(3*x^2+7*x+1)/(x^5-4*x+9)};
+\addlegendentry{$(3x^2+7x+1)/(x^5-4x+9)$}
+\addplot[very thick,chapterorange,dashed,domain=2:35,samples=300] {3/x^3};
+\addlegendentry{$3/x^3$}
+\end{axis}
+\end{tikzpicture}
+\caption{The graph confirms the algebraic tail comparison: the two curves become close for large $x$.}
+\end{figure}
+
+\section{Absolute convergence and oscillation}
+
+For nonnegative functions, convergence means that accumulated area is finite.  For functions that change sign, positive and negative regions may cancel.  This creates a distinction between ordinary convergence and absolute convergence.
+
+\begin{definitionbox}{Absolute convergence}
+The improper integral
+\[
+\int_a^\infty f(x)\dx
+\]
+converges absolutely if
+\[
+\int_a^\infty \abs{f(x)}\dx
+\]
+converges.  Absolute convergence implies convergence.
+\end{definitionbox}
+
+\begin{examplebox}{Absolute convergence}
+Consider
+\[
+\int_0^\infty e^{-x}\cos x\dx.
+\]
+Since $\abs{\cos x}\le1$,
+\[
+\abs{e^{-x}\cos x}\le e^{-x}.
+\]
+Because $\int_0^\infty e^{-x}\dx$ converges, comparison implies that
+\[
+\int_0^\infty \abs{e^{-x}\cos x}\dx
+\]
+converges.  Hence $\int_0^\infty e^{-x}\cos x\dx$ converges absolutely.
+\end{examplebox}
+
+\begin{examplebox}{Conditional convergence}
+The integral
+\[
+\int_1^\infty \frac{\sin x}{x}\dx
+\]
+converges, but not absolutely.  Oscillation creates cancellation, while the envelope $1/x$ decays too slowly to make absolute area finite.  A full proof uses Dirichlet's test, usually studied in a more advanced course.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth,height=0.44\textwidth,
+  xmin=1,xmax=50,ymin=-1.1,ymax=1.1,
+  axis lines=middle,
+  xlabel={$x$}, ylabel={$y$},
+  title={Oscillatory decay and the $1/x$ envelope},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.98,0.98)}, anchor=north east},
+]
+\addplot[very thick,chapterblue,domain=1:50,samples=1200] {sin(x)/x};
+\addlegendentry{$\sin x/x$}
+\addplot[thick,chapterorange,dashed,domain=1:50,samples=300] {1/x};
+\addlegendentry{$1/x$}
+\addplot[thick,chapterorange,dashed,domain=1:50,samples=300] {-1/x};
+\addlegendentry{$-1/x$}
+\node[smalllabel, fill=softpurple, draw=chapterpurple, rounded corners=2pt] at (axis cs:26,0.55) {cancellation can help\\ordinary convergence};
+\end{axis}
+\end{tikzpicture}
+\caption{Oscillation can make an improper integral converge even when the absolute integral diverges.}
+\end{figure}
+
+\section{Probability densities and normalization}
+
+Improper integrals are essential in probability because many random variables have infinite support.  A probability density $f$ on $[a,\infty)$ must satisfy
+\[
+f(x)\ge0,
+\qquad
+\int_a^\infty f(x)\dx=1.
+\]
+If the integral is finite but not equal to $1$, we can often normalize the density.  If the integral is infinite, no finite normalizing constant can fix the problem.
+
+\begin{examplebox}{Normalizing a Pareto-type density}
+For $x\ge1$, consider
+\[
+f_p(x)=\frac{C}{x^p}.
+\]
+We want $f_p$ to be a probability density on $[1,\infty)$.  This requires
+\[
+1=\int_1^\infty \frac{C}{x^p}\dx.
+\]
+The integral converges only when $p>1$.  In that case,
+\[
+\int_1^\infty \frac{C}{x^p}\dx=C\cdot\frac{1}{p-1}.
+\]
+Therefore $C=p-1$, and
+\[
+f_p(x)=\frac{p-1}{x^p},\qquad x\ge1,
+\]
+is a probability density exactly when $p>1$.
+\end{examplebox}
+
+For a continuous random variable with density $f$, the expected value is
+\[
+\E[X]=\int_{-\infty}^{\infty} x f(x)\dx,
+\]
+provided the integral converges appropriately.  The variance is
+\[
+\Var(X)=\E[(X-\E[X])^2],
+\]
+when the required integrals exist.  A density can be perfectly valid even if its expected value or variance does not exist.
+
+\begin{examplebox}{A valid density with infinite mean}
+Let
+\[
+f(x)=\frac{1}{x^2},\qquad x\ge1.
+\]
+This is a probability density because
+\[
+\int_1^\infty \frac{1}{x^2}\dx=1.
+\]
+But the expected value is
+\[
+\E[X]=\int_1^\infty x\cdot\frac{1}{x^2}\dx
+=
+\int_1^\infty \frac{1}{x}\dx,
+\]
+which diverges.  Thus the distribution has total probability $1$ but infinite mean.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[->, thick] (0,0)--(9.2,0) node[right] {$p$};
+  \foreach \x/\lab in {1/1,2/2,3/3,4/4,5/5}
+    \draw ({1.6*\x-1.0},-0.08)--({1.6*\x-1.0},0.08) node[below=4pt] {\lab};
+  \node[smalllabel, anchor=east] at (-0.1,1.4) {normalization};
+  \node[smalllabel, anchor=east] at (-0.1,0.45) {mean};
+  \node[smalllabel, anchor=east] at (-0.1,-0.5) {variance};
+  \draw[very thick,chaptergreen] (0.6,1.4)--(8.8,1.4);
+  \draw[very thick,chapterred] (0.0,1.4)--(0.6,1.4);
+  \draw[very thick,chaptergreen] (2.2,0.45)--(8.8,0.45);
+  \draw[very thick,chapterred] (0.0,0.45)--(2.2,0.45);
+  \draw[very thick,chaptergreen] (3.8,-0.5)--(8.8,-0.5);
+  \draw[very thick,chapterred] (0.0,-0.5)--(3.8,-0.5);
+  \node[smalllabel,chaptergreen!70!black] at (6.8,1.72) {$p>1$};
+  \node[smalllabel,chaptergreen!70!black] at (6.8,0.78) {$p>2$};
+  \node[smalllabel,chaptergreen!70!black] at (6.8,-0.18) {$p>3$};
+  \node[smalllabel, fill=softyellow, draw=chapterorange, rounded corners=2pt] at (4.7,-1.35) {heavier tails require stronger decay\\for higher moments to exist};
+\end{tikzpicture}
+\caption{For a Pareto-type density $(p-1)x^{-p}$ on $[1,\infty)$, normalization, mean, and variance require increasingly large tail exponent $p$.}
+\end{figure}
+
+\section{Light tails, heavy tails, and data}
+
+A distribution is often called \textbf{light-tailed} if its tail decays at least exponentially fast, and \textbf{heavy-tailed} if its tail decays more slowly, often polynomially.  The terminology is informal, but the distinction is important.
+
+The exponential density $f(x)=e^{-x}$, $x\ge0$, has tail probability
+\[
+\Prob(X>t)=\int_t^\infty e^{-x}\dx=e^{-t}.
+\]
+A Pareto-type density
+\[
+f_p(x)=\frac{p-1}{x^p},\qquad x\ge1,
+\]
+has tail probability
+\[
+\Prob(X>t)=\int_t^\infty \frac{p-1}{x^p}\dx=t^{1-p},\qquad t\ge1.
+\]
+Polynomial decay can make extreme observations much more common than they would be under an exponential or normal model.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+  width=\textwidth,height=0.75\textwidth,
+  xmin=1,xmax=25,ymin=1e-10,ymax=1,
+  axis lines=left,
+  xlabel={$t$}, ylabel={tail probability},
+  title={Tail probabilities},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white},
+]
+\addplot[very thick,chapterblue,domain=1:25,samples=300] {exp(-x)};
+\addlegendentry{$e^{-t}$}
+\addplot[very thick,chapterorange,dashed,domain=1:25,samples=300] {1/x^2};
+\addlegendentry{$t^{-2}$}
+\addplot[very thick,chapterpurple,dotted,domain=1:25,samples=300] {1/x^4};
+\addlegendentry{$t^{-4}$}
+\end{semilogyaxis}
+\end{tikzpicture}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth,height=0.75\textwidth,
+  xmin=0,xmax=60,ymin=-1.1,ymax=1.1,
+  axis lines=left,
+  xlabel={sample size}, ylabel={running mean},
+  title={Schematic running means},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white},
+]
+\addplot[very thick,chapterblue,domain=1:60,samples=250] {0.45*sin(0.55*x)/(sqrt(x))};
+\addlegendentry{light-tailed}
+\addplot[very thick,chapterred,domain=1:60,samples=250] {0.8*sin(0.42*x)+0.25*cos(1.7*x)};
+\addlegendentry{heavy-tailed schematic}
+\addplot[chapterdark,dashed,domain=0:60,samples=2] {0};
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\caption{Heavy tails decay slowly and can make sample averages much less stable.  The right panel is schematic: it illustrates instability rather than displaying a particular random sample.}
+\end{figure}
+
+\begin{aibox}{Why tail behavior matters in statistics and machine learning}
+Heavy tails affect estimation of means and variances, confidence intervals, rare-event risk, stochastic optimization, gradient noise, outlier sensitivity in regression, and Monte Carlo accuracy.  Squared loss heavily penalizes large errors.  If the error distribution has a heavy tail, the expected squared loss may be extremely large or even infinite.  In that setting, robust losses such as absolute loss or Huber loss can be more stable.
+\end{aibox}
+
+The Cauchy distribution is a classic warning example.  Its density is
+\[
+f(x)=\frac{1}{\pi(1+x^2)},\qquad -\infty<x<\infty.
+\]
+It is a valid probability density because
+\[
+\int_{-\infty}^{\infty}\frac{1}{\pi(1+x^2)}\dx=1.
+\]
+However, its expected value does not exist as an improper integral in the required sense.  This is one reason Cauchy samples can produce unstable averages.
+
+\section{Numerical integration on improper domains}
+
+Improper integrals are defined by limits, but computers use finite arithmetic.  Numerically approximating an improper integral requires additional choices.
+
+\begin{methodbox}{Strategy 1: truncate the domain}
+Approximate
+\[
+\int_a^\infty f(x)\dx
+\]
+by
+\[
+\int_a^B f(x)\dx
+\]
+for a large finite $B$.  The error is the tail
+\[
+\int_B^\infty f(x)\dx.
+\]
+This works well if the tail can be estimated.  For example,
+\[
+\int_B^\infty e^{-x}\dx=e^{-B},
+\qquad
+\int_B^\infty x^{-p}\dx=\frac{B^{1-p}}{p-1}\quad(p>1).
+\]
+\end{methodbox}
+
+\begin{methodbox}{Strategy 2: change variables}
+The substitution
+\[
+x=\frac{t}{1-t},\qquad 0<t<1,
+\]
+maps $[0,\infty)$ to $[0,1)$.  Since
+\[
+\frac{dx}{dt}=\frac{1}{(1-t)^2},
+\]
+we get
+\[
+\int_0^\infty f(x)\dx
+=
+\int_0^1 f\!\left(\frac{t}{1-t}\right)\frac{1}{(1-t)^2}\dt,
+\]
+provided the transformed integral behaves well.
+\end{methodbox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.50\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[->, thick] (0,0)--(6,0) node[right] {$t$};
+  \foreach \x/\lab in {0/0,5/1}
+    \draw (\x,-0.08)--(\x,0.08) node[below=4pt] {$\lab$};
+  \draw[very thick,chapterblue] (0,0)--(5,0);
+  \node[smalllabel] at (2.5,0.55) {finite interval $0<t<1$};
+  \draw[arrow] (5.2,0.45) to[out=35,in=145] (7.6,0.45);
+\end{tikzpicture}
+\end{subfigure}
+\begin{subfigure}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[->, thick] (0,0)--(6,0) node[right] {$x$};
+  \draw (0,-0.08)--(0,0.08) node[below=4pt] {$0$};
+  \draw[very thick,chapterorange] (0,0)--(5.4,0);
+  \draw[->, very thick,chapterorange] (5.4,0)--(6,0);
+  \node[smalllabel] at (2.7,0.55) {infinite interval $0\le x<\infty$};
+\end{tikzpicture}
+\end{subfigure}
+\caption{The substitution $x=t/(1-t)$ compresses an infinite interval into a finite one.}
+\end{figure}
+
+\begin{methodbox}{Strategy 3: adaptive quadrature with caution}
+Scientific libraries often adaptively subdivide intervals and estimate error.  These methods are powerful, but they are not magic.  They may struggle with sharp singularities, oscillation, cancellation, or extremely heavy tails.  Always combine numerical output with mathematical tail analysis.
+\end{methodbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+  width=0.84\textwidth,height=0.43\textwidth,
+  xmin=1,xmax=40,ymin=1e-18,ymax=1,
+  axis lines=left,
+  xlabel={truncation point $B$}, ylabel={tail integral},
+  title={Tail truncation error},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white},
+]
+\addplot[very thick,chapterblue,domain=1:40,samples=300] {exp(-x)};
+\addlegendentry{$\int_B^\infty e^{-x}\,dx=e^{-B}$}
+\addplot[very thick,chapterorange,dashed,domain=1:40,samples=300] {1/x};
+\addlegendentry{$\int_B^\infty x^{-2}\,dx=1/B$}
+\addplot[very thick,chapterpurple,dotted,domain=1:40,samples=300] {1/(2*x^2)};
+\addlegendentry{$\int_B^\infty x^{-3}\,dx=1/(2B^2)$}
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{Two improper integrals may both converge, but their truncation errors can decay at dramatically different rates.}
+\end{figure}
+
+\begin{examplebox}{Numerical comparison of tails}
+Both integrals
+\[
+\int_0^\infty e^{-x}\dx=1,
+\qquad
+\int_1^\infty \frac{1}{x^2}\dx=1
+\]
+converge to the same value.  But their truncation errors behave very differently.  To make $\int_B^\infty e^{-x}\dx<10^{-6}$, it is enough to take $B\approx14$.  To make $\int_B^\infty x^{-2}\dx<10^{-6}$, one needs $B>10^6$.  Heavy-tailed integrals can be numerically difficult even when they converge.
+\end{examplebox}
+
+\begin{lstlisting}[style=pythonstyle,caption={A cautious truncation experiment for improper integrals.}]
+import numpy as np
+from scipy.integrate import quad
+
+def truncate_integral(f, a, B):
+    value, error = quad(f, a, B)
+    return value, error
+
+# Two integrals with exact value 1, but very different tails.
+for B in [10, 100, 1000]:
+    exp_value, _ = truncate_integral(lambda x: np.exp(-x), 0, B)
+    poly_value, _ = truncate_integral(lambda x: x**(-2), 1, B)
+    print(B, 1 - exp_value, 1 - poly_value)
+\end{lstlisting}
+
+\section{Improper integrals and expected loss}
+
+In statistics and machine learning, we often minimize an expected loss
+\[
+R(\theta)=\E[L(Y,m_\theta(X))].
+\]
+A one-variable simplified version is
+\[
+R(a)=\int_{-\infty}^{\infty} L(y,a) f(y)\dy.
+\]
+This integral may be improper because the data distribution has infinite support.  Before differentiating, optimizing, or approximating $R(a)$, we should ask whether the integral is finite.
+
+\begin{examplebox}{Squared loss may fail for heavy tails}
+Suppose $Y$ has density
+\[
+f_p(y)=\frac{p-1}{2(1+\abs{y})^p},\qquad -\infty<y<\infty,
+\]
+where $p>1$.  This is a symmetric heavy-tailed density.  Consider squared loss at $a=0$:
+\[
+R(0)=\E[Y^2]=\int_{-\infty}^{\infty}y^2 f_p(y)\dy.
+\]
+For large $\abs{y}$, the integrand behaves like
+\[
+y^2\cdot \frac{C}{\abs{y}^p}=C\abs{y}^{2-p}.
+\]
+The integral over the tail converges only when
+\[
+2-p<-1,
+\]
+or $p>3$.  Thus a distribution can have a valid density for $p>1$, a finite mean for $p>2$, and finite squared-loss risk only for $p>3$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth,height=0.42\textwidth,
+  xmin=-4,xmax=4,ymin=0,ymax=16,
+  axis lines=middle,
+  xlabel={$e$}, ylabel={loss},
+  title={Loss functions react differently to large errors},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white},
+]
+\addplot[very thick,chapterred,domain=-4:4,samples=200] {x^2};
+\addlegendentry{squared loss $e^2$}
+\addplot[very thick,chapterblue,dashed,domain=-4:4,samples=200] {abs(x)};
+\addlegendentry{absolute loss $|e|$}
+\addplot[very thick,chapterpurple,dotted,domain=-4:4,samples=200] {ifthenelse(abs(x)<=1,0.5*x^2,abs(x)-0.5)};
+\addlegendentry{Huber-type loss}
+\end{axis}
+\end{tikzpicture}
+\caption{Heavy-tailed errors make the choice of loss function a mathematical question about improper integrals.}
+\end{figure}
+
+\section{Summary of convergence patterns}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}X}
+\toprule
+Integral type & Convergence condition & Meaning \\
+\midrule
+$\displaystyle \int_1^\infty x^{-p}\dx$ & $p>1$ & polynomial tail decays fast enough \\
+$\displaystyle \int_0^1 x^{-p}\dx$ & $p<1$ & singularity is mild enough \\
+$\displaystyle \int_0^\infty e^{-ax}\dx$, $a>0$ & always converges & exponential decay is fast \\
+$\displaystyle \int_1^\infty \frac{1}{x}\dx$ & diverges & harmonic tail is too slow \\
+$\displaystyle \int_0^1 \frac{1}{x}\dx$ & diverges & logarithmic blow-up at zero \\
+$\displaystyle \int_0^\infty e^{-x}\cos x\dx$ & absolutely convergent & exponential decay controls oscillation \\
+$\displaystyle \int_1^\infty \frac{\sin x}{x}\dx$ & conditionally convergent & oscillation creates cancellation \\
+\bottomrule
+\end{tabularx}
+\caption{Common improper-integral patterns.}
+\end{table}
+
+\begin{principlebox}{What to remember}
+Improper integrals are not evaluated by wishful substitution of infinite endpoints.  They are evaluated, estimated, or classified through limits.  The two most important benchmarks are
+\[
+\int_1^\infty \frac{1}{x^p}\dx \text{ converges if and only if } p>1,
+\]
+and
+\[
+\int_0^1 \frac{1}{x^p}\dx \text{ converges if and only if } p<1.
+\]
+\end{principlebox}
+
+\section{Chapter exercises}
+
+\subsection*{Conceptual questions}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Explain why $\int_0^\infty f(x)\dx$ is not an ordinary definite integral.
+\item What does it mean for an improper integral to converge?
+\item What does it mean for an improper integral to diverge?
+\item Explain why $\infty$ should not be treated as a number when evaluating an integral.
+\item Give an example of a function that approaches $0$ as $x\to\infty$ but whose integral over $[1,\infty)$ diverges.
+\item Give an example of a function that becomes unbounded at $0$ but whose integral over $(0,1]$ converges.
+\item Explain the difference between an infinite interval and an unbounded integrand.
+\item Why must $\int_{-\infty}^{\infty} f(x)\dx$ be split into two separate improper integrals?
+\item Explain why cancellation alone is not enough to define convergence over $(-\infty,\infty)$.
+\item In your own words, explain the meaning of tail behavior.
+\end{enumerate}
+
+\subsection*{Basic improper integrals}
+Determine whether each integral converges.  If it converges, evaluate it.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item $\displaystyle \int_1^\infty \frac{1}{x^2}\dx$
+\item $\displaystyle \int_1^\infty \frac{1}{x^3}\dx$
+\item $\displaystyle \int_1^\infty \frac{1}{\sqrt{x}}\dx$
+\item $\displaystyle \int_2^\infty \frac{1}{x}\dx$
+\item $\displaystyle \int_0^\infty e^{-2x}\dx$
+\item $\displaystyle \int_0^\infty 5e^{-5x}\dx$
+\item $\displaystyle \int_{-\infty}^0 e^{3x}\dx$
+\item $\displaystyle \int_{-\infty}^{\infty} e^{-\abs{x}}\dx$
+\item $\displaystyle \int_0^1 x^{-1/2}\dx$
+\item $\displaystyle \int_0^1 x^{-2/3}\dx$
+\item $\displaystyle \int_0^1 x^{-1}\dx$
+\item $\displaystyle \int_0^1 x^{-3/2}\dx$
+\item $\displaystyle \int_0^4 \frac{1}{\sqrt{x}}\dx$
+\item $\displaystyle \int_1^4 \frac{1}{\sqrt{x-1}}\dx$
+\item $\displaystyle \int_0^1 \ln x\dx$
+\item $\displaystyle \int_1^\infty \frac{\ln x}{x^2}\dx$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{$p$-integrals and benchmarks}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item For which values of $p$ does $\displaystyle \int_1^\infty x^{-p}\dx$ converge?
+\item For which values of $p$ does $\displaystyle \int_0^1 x^{-p}\dx$ converge?
+\item Determine whether $\displaystyle \int_1^\infty \frac{1}{x^{1.01}}\dx$ converges, and evaluate it if it does.
+\item Determine whether $\displaystyle \int_1^\infty \frac{1}{x^{0.99}}\dx$ converges.
+\item Determine whether $\displaystyle \int_0^1 \frac{1}{x^{0.99}}\dx$ converges, and evaluate it if it does.
+\item Determine whether $\displaystyle \int_0^1 \frac{1}{x^{1.01}}\dx$ converges.
+\item Compare the convergence behavior of $\int_1^\infty x^{-p}\dx$ and $\int_0^1 x^{-p}\dx$.
+\item Explain why $p=1$ is the borderline case in both the infinity and near-zero $p$-tests.
+\item Find $p$ such that $\displaystyle \int_1^\infty x^{-p}\dx=4$.
+\item Find $p$ such that $\displaystyle \int_0^1 x^{-p}\dx=5$.
+\end{enumerate}
+
+\subsection*{Comparison tests}
+Use comparison or limit comparison to determine convergence.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item $\displaystyle \int_1^\infty \frac{1}{x^2+5}\dx$
+\item $\displaystyle \int_1^\infty \frac{x+1}{x^3+7}\dx$
+\item $\displaystyle \int_1^\infty \frac{4x^2+1}{x^4+x+1}\dx$
+\item $\displaystyle \int_1^\infty \frac{x^3+1}{x^4+2}\dx$
+\item $\displaystyle \int_2^\infty \frac{1}{\sqrt{x^2-1}}\dx$
+\item $\displaystyle \int_1^\infty \frac{1}{x+\sqrt{x}}\dx$
+\item $\displaystyle \int_1^\infty \frac{\sin^2 x}{x^2}\dx$
+\item $\displaystyle \int_1^\infty \frac{2+\cos x}{x^2}\dx$
+\item $\displaystyle \int_1^\infty \frac{2+\cos x}{x}\dx$
+\item $\displaystyle \int_0^1 \frac{1}{\sqrt{x}+x}\dx$
+\item $\displaystyle \int_0^1 \frac{1}{x^{1/3}+x^{2/3}}\dx$
+\item $\displaystyle \int_0^1 \frac{1}{x+x^2}\dx$
+\item $\displaystyle \int_0^1 \frac{\sin x}{x^{1/2}}\dx$
+\item $\displaystyle \int_0^1 \frac{\sin x}{x^{3/2}}\dx$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Probability and density problems}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Find $C$ so that $f(x)=Ce^{-3x}$ is a probability density on $[0,\infty)$.
+\item Find $C$ so that $f(x)=C/(1+x)^3$ is a probability density on $[0,\infty)$.
+\item For which values of $p$ is $f(x)=C/x^p$ normalizable on $[1,\infty)$?
+\item For $p>1$, find $C$ so that $f(x)=C/x^p$ is a density on $[1,\infty)$.
+\item For the density in the previous exercise, determine for which $p$ the mean exists.
+\item For the density in the previous exercise, determine for which $p$ the variance exists.
+\item Show that $f(x)=1/(\pi(1+x^2))$ is a probability density on $(-\infty,\infty)$.
+\item Explain why the mean of the Cauchy density in the previous exercise does not exist as an improper integral.
+\item Let $f(x)=2/x^3$ for $x\ge1$.  Verify that $f$ is a density and compute $\E[X]$.
+\item For the density in the previous exercise, determine whether $\E[X^2]$ exists.
+\item Let $X$ have exponential density $f(x)=\lambda e^{-\lambda x}$ for $x\ge0$.  Show that $f$ integrates to $1$.
+\item For the density in the previous exercise, compute $\Prob(X>t)$.
+\item For $f_p(x)=(p-1)x^{-p}$ on $[1,\infty)$, compute $\Prob(X>t)$ for $t\ge1$.
+\item Compare the exponential and Pareto tail probabilities.
+\end{enumerate}
+
+\subsection*{Numerical and computational exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Use Python to plot $A(b)=\int_0^b e^{-x}\dx$ for $0\le b\le10$.
+\item Use Python to plot $A(b)=\int_1^b x^{-p}\dx$ for $p=0.8,1,1.2,2$.
+\item Numerically approximate $\int_0^\infty e^{-x^2}\dx$ using a large cutoff $B$.
+\item Compare your answer with $\sqrt{\pi}/2$.
+\item Estimate how large $B$ must be so that $\int_B^\infty e^{-x}\dx<10^{-8}$.
+\item Estimate how large $B$ must be so that $\int_B^\infty x^{-2}\dx<10^{-8}$.
+\item Compare the truncation errors in the previous two exercises.
+\item Approximate $\int_0^1 x^{-1/2}\dx$ by integrating from $c$ to $1$ for decreasing values of $c$.
+\item Repeat the previous exercise for $x^{-1}$ and explain the difference.
+\item Simulate samples from a standard normal distribution and plot the running sample mean.
+\item Simulate samples from a Cauchy distribution and plot the running sample mean.
+\item Explain why the running mean for Cauchy samples is less stable.
+\item Use numerical integration to approximate the normalization constant for $f(x)=1/(1+x^4)$ on $(-\infty,\infty)$.
+\item Use a change of variables to approximate $\int_0^\infty 1/(1+x^2)\dx$ using an integral over $(0,1)$.
+\item Write a Python function that estimates $\int_a^\infty f(x)\dx$ by truncation at $B$.
+\item Test your function on $e^{-x}$ and $x^{-2}$.
+\end{enumerate}
+
+\subsection*{Modeling and AI-age exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Suppose prediction errors have density proportional to $1/(1+\abs{e})^p$.  For which $p$ is mean absolute error finite?
+\item For the density in the previous exercise, for which $p$ is mean squared error finite?
+\item Explain why squared loss is sensitive to heavy-tailed errors.
+\item Explain why absolute loss may be more robust than squared loss for heavy-tailed errors.
+\item A financial loss variable has tail probability approximately $\Prob(X>t)=t^{-2}$ for $t\ge1$.  Estimate $\Prob(X>100)$.
+\item A second loss variable has tail probability approximately $\Prob(X>t)=e^{-t}$.  Estimate $\Prob(X>100)$.
+\item Compare the answers to the previous two exercises.
+\item In Monte Carlo simulation, why are rare events difficult to estimate accurately?
+\item Suppose a gradient estimate occasionally has very large values.  Explain how this resembles heavy-tailed data.
+\item Explain why clipping extreme gradients may stabilize training but also changes the mathematical objective.
+\end{enumerate}
+
+\subsection*{Proof and challenge problems}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Prove the $p$-integral test at infinity.
+\item Prove the $p$-integral test near zero.
+\item Prove the direct comparison test for nonnegative functions on $[a,\infty)$.
+\item Prove the limit comparison test using the definition of a limit.
+\item Show that if $\int_a^\infty \abs{f(x)}\dx$ converges, then $\int_a^\infty f(x)\dx$ converges.
+\item Show that $\int_0^\infty e^{-ax}\dx=1/a$ for $a>0$.
+\item Show that $\int_{-\infty}^{\infty} e^{-a\abs{x}}\dx=2/a$ for $a>0$.
+\item Determine for which $p$ the integral $\int_1^\infty \frac{\ln x}{x^p}\dx$ converges.
+\item Determine for which $p$ the integral $\int_0^1 x^p\ln x\dx$ converges.
+\item Show that $\int_1^\infty \frac{1}{x(\ln x)^p}\dx$, interpreted from a point greater than $1$, converges if and only if $p>1$.
+\item Use numerical integration to investigate convergence of $\int_1^B \sin(x)/x\dx$ as $B$ grows.
+\item Use numerical integration to investigate divergence of $\int_1^B \abs{\sin x}/x\dx$ as $B$ grows.
+\item Suppose $f$ and $g$ are nonnegative and $f(x)\sim g(x)$ as $x\to\infty$.  Explain why $\int_a^\infty f$ and $\int_a^\infty g$ should have the same convergence behavior.
+\item Find a function $f$ such that $\int_1^\infty f(x)\dx$ converges but $f(x)$ does not approach $0$ as $x\to\infty$.  Hint: use narrow spikes.
+\item Write a short essay explaining how improper integrals connect calculus to probability, statistics, and machine learning.
+\end{enumerate}
+
+\end{document}

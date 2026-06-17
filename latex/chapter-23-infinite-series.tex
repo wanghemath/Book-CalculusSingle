@@ -1,0 +1,1429 @@
+
+% Chapter 23 LaTeX source generated from chapter-23-infinite-series.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol,makecell}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,patterns.meta,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings,matrix,shapes.misc}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 23: Infinite Series}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinarrow/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\dd}{\,d}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\limn}{\lim_{n\to\infty}}
+\newcommand{\sumn}{\sum_{n=1}^{\infty}}
+\newcommand{\sumN}{\sum_{n=1}^{N}}
+\newcommand{\partials}{\left(s_N\right)_{N=1}^{\infty}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.05in}
+{\Huge\bfseries Infinite Series\par}
+\vspace{0.15in}
+{\Large Chapter 23\par}
+\vspace{0.25in}
+
+\begin{tikzpicture}[scale=1]
+  \node[process, minimum width=2.8cm] (seq) at (0,2.1) {terms\\$a_1,a_2,a_3,\ldots$};
+  \node[process, minimum width=2.8cm] (sum) at (4.1,2.1) {partial sums\\$s_N=\sum_{n=1}^N a_n$};
+  \node[goodnode, minimum width=2.8cm] (lim) at (8.2,2.1) {limit?\\$\lim_{N\to\infty}s_N$};
+  \draw[arrow] (seq) -- (sum);
+  \draw[arrow] (sum) -- (lim);
+
+  \begin{scope}[shift={(0,-1.3)}]
+  \begin{axis}[
+      width=0.88\textwidth, height=4.3cm,
+      xmin=1, xmax=30, ymin=0, ymax=4.2,
+      axis lines=left,
+      xlabel={number of terms $N$}, ylabel={partial sum},
+      legend style={at={(0.98,0.05)},anchor=south east, font=\footnotesize, draw=none, fill=white},
+      grid=both, minor tick num=1,
+      every axis plot/.append style={very thick}
+    ]
+    \addplot[chapterblue, domain=1:30, samples=120] {1-2^(-x)};
+    \addlegendentry{$\sum 2^{-n}$ approaches $1$}
+    \addplot[chapterred, domain=1:30, samples=120] {ln(x)+0.5772};
+    \addlegendentry{harmonic partial sums keep growing}
+    \addplot[chapterblue, dashed, domain=1:30] {1};
+  \end{axis}
+  \end{scope}
+\end{tikzpicture}
+
+\vfill
+{\large A textbook-style chapter built from the Quarto source, with TikZ and PGFPlots visualizations.\par}
+\end{titlepage}
+
+\tableofcontents
+\mainmatter
+
+\setcounter{chapter}{22}
+\chapter{Infinite Series}
+
+\begin{chaptertheme}
+A sequence lists numbers one at a time. A series adds them forever. Infinite series are the mathematical language of accumulated small effects: interest payments, numerical approximations, probability tails, signal expansions, repeated corrections, and the small updates used in computation and learning.
+\end{chaptertheme}
+
+\section*{Learning goals}
+By the end of this chapter, students should be able to:
+\begin{multicols}{2}
+\begin{itemize}
+\item define an infinite series as a limit of partial sums;
+\item distinguish convergence of terms from convergence of a series;
+\item compute sums of geometric and telescoping series;
+\item use the $n$th-term test to detect divergence;
+\item analyze $p$-series and use them as comparison standards;
+\item apply comparison, integral, ratio, root, and alternating series tests;
+\item distinguish absolute convergence, conditional convergence, and divergence;
+\item estimate truncation errors;
+\item connect series to probability, computation, and AI-era numerical methods.
+\end{itemize}
+\end{multicols}
+
+\section{From sequences to infinite sums}
+In Chapter 22, a sequence $a_1,a_2,a_3,\ldots$ was studied one term at a time. A series asks a different question: what happens when the terms are accumulated?
+\[
+  a_1+a_2+a_3+\cdots.
+\]
+The dots do not mean that an infinite addition is completed by hand. They mean that we study the finite partial sums
+\[
+  s_N=a_1+a_2+\cdots+a_N=\sum_{n=1}^N a_n.
+\]
+
+\begin{definitionbox}{Infinite series and partial sums}
+Let $\{a_n\}$ be a sequence. The infinite series with terms $a_n$ is written
+\[
+  \sum_{n=1}^\infty a_n.
+\]
+Its $N$th partial sum is
+\[
+  s_N=\sum_{n=1}^N a_n.
+\]
+The series converges to $S$ if
+\[
+  \lim_{N\to\infty} s_N=S
+\]
+for some finite number $S$. In that case,
+\[
+  \sum_{n=1}^\infty a_n=S.
+\]
+If the partial sums do not approach a finite limit, the series diverges.
+\end{definitionbox}
+
+The key point is that a series is judged by the accumulated partial sums, not by a single term.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\textwidth, height=6.2cm,
+    xmin=1, xmax=100, ymin=0, ymax=5.25,
+    xlabel={$N$}, ylabel={partial sum $s_N$},
+    title={A convergent series versus a slowly divergent series},
+    grid=both,
+    legend style={at={(0.03,0.97)},anchor=north west, draw=none, fill=white},
+    every axis plot/.append style={very thick}
+]
+\addplot[chapterblue, domain=1:100, samples=200] {1-2^(-x)};
+\addlegendentry{$\sum_{n=1}^\infty 2^{-n}$}
+\addplot[chapterred, domain=1:100, samples=200] {ln(x)+0.5772};
+\addlegendentry{$\sum_{n=1}^\infty 1/n$}
+\addplot[chapterblue, dashed, domain=1:100] {1};
+\node[smalllabel, fill=white, draw=chapterblue!50] at (axis cs:78,1.25) {$s_N\to 1$};
+\node[smalllabel, fill=white, draw=chapterred!50] at (axis cs:54,4.65) {keeps growing};
+\end{axis}
+\end{tikzpicture}
+\caption{Partial sums make the difference visible: the geometric series approaches a finite height, while the harmonic series keeps rising.}
+\end{figure}
+
+\begin{examplebox}{A convergent series}
+Consider
+\[
+  \sum_{n=1}^\infty \frac1{2^n}.
+\]
+The partial sums are
+\[
+  s_1=\frac12,\qquad s_2=\frac12+\frac14=\frac34,\qquad
+  s_3=\frac78.
+\]
+In general,
+\[
+  s_N=1-\frac1{2^N}.
+\]
+Therefore $\lim_{N\to\infty}s_N=1$, and hence
+\[
+  \sum_{n=1}^\infty \frac1{2^n}=1.
+\]
+\end{examplebox}
+
+\begin{warningbox}{The first warning about infinite sums}
+For a series $\sum a_n$ to converge, it is necessary that $a_n\to 0$. But this condition is not sufficient. The terms can become small and still accumulate without bound, as the harmonic series $\sum 1/n$ does.
+\end{warningbox}
+
+\section{Geometric series}
+Geometric series are the first complete family of infinite series we can sum exactly. They appear whenever a quantity is repeatedly multiplied by the same factor: compound discounting, radioactive decay, feedback loops, repeated reflections, and simple iterative algorithms.
+
+\begin{definitionbox}{Geometric series}
+A geometric series has the form
+\[
+  \sum_{n=0}^\infty ar^n=a+ar+ar^2+ar^3+\cdots,
+\]
+where $a$ is the initial term and $r$ is the common ratio.
+\end{definitionbox}
+
+The $N$th partial sum is
+\[
+  s_N=a+ar+ar^2+\cdots+ar^N.
+\]
+Multiplying by $r$ gives
+\[
+  rs_N=ar+ar^2+\cdots+ar^N+ar^{N+1}.
+\]
+Subtracting produces the finite-sum formula
+\[
+  (1-r)s_N=a(1-r^{N+1}),
+  \qquad
+  s_N=\frac{a(1-r^{N+1})}{1-r}\quad (r\ne 1).
+\]
+
+\begin{theorembox}{Geometric series test and sum}
+The geometric series
+\[
+  \sum_{n=0}^\infty ar^n
+\]
+converges exactly when $|r|<1$. In that case,
+\[
+  \sum_{n=0}^\infty ar^n=\frac{a}{1-r}.
+\]
+If $|r|\ge 1$ and $a\ne 0$, the series diverges.
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\textwidth, height=6.3cm,
+    xmin=0, xmax=20, ymin=0, ymax=5.3,
+    xlabel={$N$}, ylabel={$s_N=\sum_{n=0}^N r^n$},
+    title={Geometric partial sums for several ratios},
+    grid=both,
+    legend style={at={(0.98,0.98)},anchor=north east, draw=none, fill=white},
+    every axis plot/.append style={very thick, mark=*, mark size=1.5pt}
+]
+\addplot[chapterblue, domain=0:20, samples=21] {(1-0.25^(x+1))/(1-0.25)};
+\addlegendentry{$r=0.25$}
+\addplot[chaptergreen, domain=0:20, samples=21] {(1-0.5^(x+1))/(1-0.5)};
+\addlegendentry{$r=0.5$}
+\addplot[chapterorange, domain=0:20, samples=21] {(1-0.8^(x+1))/(1-0.8)};
+\addlegendentry{$r=0.8$}
+\addplot[chapterpurple] coordinates {(0,1.000000) (1,0.300000) (2,0.790000) (3,0.447000) (4,0.687100) (5,0.519030) (6,0.636679) (7,0.554325) (8,0.611973) (9,0.571619) (10,0.599867) (11,0.580093) (12,0.593935) (13,0.584246) (14,0.591028) (15,0.586280) (16,0.589604) (17,0.587277) (18,0.588906) (19,0.587766) (20,0.588564)};
+\addlegendentry{$r=-0.7$}
+\addplot[chapterorange, dashed, domain=0:20] {5};
+\node[smalllabel, fill=white, draw=chapterorange!50] at (axis cs:15,4.62) {$1/(1-0.8)=5$};
+\end{axis}
+\end{tikzpicture}
+\caption{Ratios closer to $1$ converge more slowly; negative ratios make partial sums oscillate.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \draw[thick] (0,0) rectangle (9.6,1.4);
+  \foreach \x in {4.8,7.2,8.4,9.0,9.3} {\draw[chapterblue!70] (\x,0)--(\x,1.4);}
+  \fill[chapterblue!20] (0,0) rectangle (4.8,1.4);
+  \fill[chaptergreen!20] (4.8,0) rectangle (7.2,1.4);
+  \fill[chapterorange!25] (7.2,0) rectangle (8.4,1.4);
+  \fill[chapterpurple!20] (8.4,0) rectangle (9.0,1.4);
+  \fill[chapterred!15] (9.0,0) rectangle (9.3,1.4);
+  \node at (2.4,0.7) {$\frac12$};
+  \node at (6.0,0.7) {$\frac14$};
+  \node at (7.8,0.7) {$\frac18$};
+  \node at (8.7,0.7) {$\frac1{16}$};
+  \node[smalllabel] at (9.45,0.7) {$\cdots$};
+  \draw[decorate, decoration={brace, amplitude=5pt}, thick] (0,-0.18)--(9.6,-0.18) node[midway, below=5pt] {total length $1$};
+  \node[smalllabel, align=center] at (4.8,2.0) {A visual sum:\\ $\frac12+\frac14+\frac18+\cdots=1$};
+\end{tikzpicture}
+\caption{A geometric series as a partition of a finite interval.}
+\end{figure}
+
+\begin{examplebox}{Discounted present value}
+Suppose a payment of $\$100$ is received at the end of every year forever, and future money is discounted by a factor $0.95$ per year. The present value is
+\[
+  100(0.95)+100(0.95)^2+100(0.95)^3+\cdots.
+\]
+This is geometric with first term $100(0.95)$ and ratio $0.95$. Hence
+\[
+  S=\frac{100(0.95)}{1-0.95}=1900.
+\]
+Discounting turns infinitely many future contributions into a finite present value.
+\end{examplebox}
+
+\section{Telescoping series}
+Some series converge because nearly all terms cancel. These are telescoping series.
+
+\begin{definitionbox}{Telescoping series}
+A telescoping series is a series whose partial sums simplify because consecutive terms cancel. A common form is
+\[
+  \sum_{n=1}^\infty (b_n-b_{n+1}).
+\]
+The partial sums are
+\[
+  s_N=(b_1-b_2)+(b_2-b_3)+\cdots+(b_N-b_{N+1})=b_1-b_{N+1}.
+\]
+\end{definitionbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node[opnode] (b1) {$b_1$};
+  \node[opnode, right=of b1] (mb2) {$-b_2$};
+  \node[opnode, right=of mb2] (pb2) {$+b_2$};
+  \node[opnode, right=of pb2] (mb3) {$-b_3$};
+  \node[opnode, right=of mb3] (dots) {$\cdots$};
+  \node[opnode, right=of dots] (pbN) {$+b_N$};
+  \node[opnode, right=of pbN] (mbNp) {$-b_{N+1}$};
+  \draw[chapterred, very thick] (mb2.south west)--(pb2.north east);
+  \draw[chapterred, very thick] (mb2.north west)--(pb2.south east);
+  \draw[chapterred, very thick] (mb3.south west)--($(dots.north west)+(-0.05,0)$);
+  \draw[chapterred, very thick] (mb3.north west)--($(dots.south west)+(-0.05,0)$);
+  \draw[decorate, decoration={brace, amplitude=5pt}, thick] ($(b1.north west)+(0,0.25)$)--($(mbNp.north east)+(0,0.25)$)
+    node[midway, above=5pt] {partial sum $s_N$};
+  \node[goodnode, below=1.0cm of mb3, minimum width=4.5cm] {$s_N=b_1-b_{N+1}$};
+  \draw[thinarrow] (b1.south) |- ($(mb3.south)+(0,-0.55)$) -- (mb3.south);
+\end{tikzpicture}
+\caption{The middle terms cancel; only the first and final boundary terms remain.}
+\end{figure}
+
+\begin{examplebox}{A rational telescoping series}
+Compute
+\[
+  \sum_{n=1}^\infty \frac1{n(n+1)}.
+\]
+Using partial fractions,
+\[
+  \frac1{n(n+1)}=\frac1n-\frac1{n+1}.
+\]
+Therefore
+\[
+  \sum_{n=1}^N \frac1{n(n+1)}
+  =\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\cdots+
+  \left(\frac1N-\frac1{N+1}\right)=1-\frac1{N+1}.
+\]
+Letting $N\to\infty$ gives
+\[
+  \sum_{n=1}^\infty \frac1{n(n+1)}=1.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Cancellation with two-step gaps}
+For
+\[
+  \sum_{n=1}^\infty \frac1{n(n+2)},
+\]
+we write
+\[
+  \frac1{n(n+2)}=\frac12\left(\frac1n-\frac1{n+2}\right).
+\]
+The partial sums are
+\[
+  \frac12\left(1+\frac12-\frac1{N+1}-\frac1{N+2}\right),
+\]
+so the infinite sum is $\frac12(1+\frac12)=\frac34$.
+\end{examplebox}
+
+\section{\texorpdfstring{The $n$th-term test for divergence}{The nth-term test for divergence}}
+Before using more sophisticated tests, always check the simplest necessary condition.
+
+\begin{theorembox}{Nth-term test for divergence}
+If
+\[
+  \lim_{n\to\infty} a_n\ne 0
+\]
+or if the limit does not exist, then the series
+\[
+  \sum_{n=1}^\infty a_n
+\]
+diverges.
+\end{theorembox}
+
+This test can prove divergence only. It cannot prove convergence. If $\sum a_n$ converges, then its partial sums $s_n$ approach a finite limit $S$. Since
+\[
+  a_n=s_n-s_{n-1},
+\]
+we get $\lim a_n=S-S=0$.
+
+\begin{examplebox}{Divergence by the nth-term test}
+The series
+\[
+  \sum_{n=1}^\infty \frac{3n+1}{2n+5}
+\]
+diverges because
+\[
+  \lim_{n\to\infty}\frac{3n+1}{2n+5}=\frac32\ne 0.
+\]
+For the harmonic series, however, $1/n\to 0$, so the test is inconclusive even though the series diverges.
+\end{examplebox}
+
+\begin{warningbox}{A common mistake}
+Never conclude that $\sum a_n$ converges merely because $a_n\to 0$. That is a necessary condition, not a sufficient condition.
+\end{warningbox}
+
+\section{\texorpdfstring{$p$-series: the basic scale of convergence}{p-series: the basic scale of convergence}}
+One of the most important benchmark families is the $p$-series.
+
+\begin{definitionbox}{$p$-series}
+A $p$-series is a series of the form
+\[
+  \sum_{n=1}^\infty \frac1{n^p}.
+\]
+\end{definitionbox}
+
+\begin{theorembox}{$p$-series test}
+The series
+\[
+  \sum_{n=1}^\infty \frac1{n^p}
+\]
+converges if $p>1$ and diverges if $p\le 1$.
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\textwidth, height=6.1cm,
+    xmode=log,
+    xmin=1, xmax=5000, ymin=0, ymax=19,
+    xlabel={$N$}, ylabel={approximate partial sum},
+    title={The boundary $p=1$ separates convergence from divergence},
+    grid=both,
+    legend style={at={(0.03,0.97)},anchor=north west, draw=none, fill=white},
+    every axis plot/.append style={very thick}
+]
+\addplot[chapterred, domain=1:5000, samples=200] {(x^(0.2)-1)/0.2 + 1};
+\addlegendentry{$p=0.8$}
+\addplot[chapterorange, domain=1:5000, samples=200] {ln(x)+0.5772};
+\addlegendentry{$p=1$}
+\addplot[chaptergreen, domain=1:5000, samples=200] {5 - 5/(x^0.2)};
+\addlegendentry{$p=1.2$}
+\addplot[chapterblue, domain=1:5000, samples=200] {1.644934 - 1/x};
+\addlegendentry{$p=2$}
+\end{axis}
+\end{tikzpicture}
+\caption{The curves are drawn from integral approximations to highlight the long-run trend: $p\le 1$ grows without bound, while $p>1$ levels off.}
+\end{figure}
+
+\begin{examplebox}{Classifying $p$-series}
+\[
+  \sum_{n=1}^\infty \frac1{n^2}
+\]
+converges because $p=2>1$. The series
+\[
+  \sum_{n=1}^\infty \frac1{\sqrt n}
+\]
+diverges because $p=1/2\le 1$. The series
+\[
+  \sum_{n=2}^\infty \frac1{n\ln n}
+\]
+is not a $p$-series and requires a different test.
+\end{examplebox}
+
+\section{Direct comparison}
+Many series cannot be summed exactly. Instead, we compare them to known benchmark series.
+
+\begin{theorembox}{Direct comparison test}
+Suppose $0\le a_n\le b_n$ for all sufficiently large $n$.
+\begin{enumerate}
+\item If $\sum b_n$ converges, then $\sum a_n$ converges.
+\item If $\sum a_n$ diverges, then $\sum b_n$ diverges.
+\end{enumerate}
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[->, thick] (0,0)--(8.7,0) node[right] {$N$};
+  \draw[->, thick] (0,0)--(0,3.2) node[above] {partial sums};
+  \draw[chapterblue, very thick] plot[smooth] coordinates {(0.4,0.3)(1.4,0.9)(2.4,1.25)(3.4,1.48)(4.6,1.62)(6,1.72)(8,1.78)};
+  \draw[chaptergreen, very thick] plot[smooth] coordinates {(0.4,0.5)(1.4,1.3)(2.4,1.72)(3.4,2.0)(4.6,2.14)(6,2.23)(8,2.29)};
+  \node[smalllabel, draw=chapterblue, fill=softblue] at (6.6,1.35) {$\sum a_n$ below};
+  \node[smalllabel, draw=chaptergreen, fill=softgreen] at (6.6,2.65) {$\sum b_n$ convergent above};
+  \draw[thinarrow, chapterdark!70] (5.6,2.45)--(5.6,2.22);
+  \draw[thinarrow, chapterdark!70] (5.6,1.55)--(5.6,1.70);
+  \node[smalllabel, align=center] at (3.6,2.85) {If the upper accumulation stays finite,\\the lower one must also stay finite.};
+\end{tikzpicture}
+\caption{Direct comparison transfers convergence downward and divergence upward.}
+\end{figure}
+
+\begin{examplebox}{Comparison with a convergent $p$-series}
+Determine whether
+\[
+  \sum_{n=1}^\infty \frac1{n^2+5}
+\]
+converges. Since
+\[
+  0\le \frac1{n^2+5}\le \frac1{n^2},
+\]
+and $\sum 1/n^2$ converges, the given series converges by direct comparison.
+\end{examplebox}
+
+\begin{examplebox}{Comparison with a divergent harmonic series}
+For
+\[
+  \sum_{n=1}^\infty \frac{n+2}{n^2+1},
+\]
+observe that for $n\ge 1$,
+\[
+  \frac{n+2}{n^2+1}\ge \frac10{n^2+n^2}=\frac1{2n}.
+\]
+Since $\sum 1/(2n)$ diverges, the original series diverges.
+\end{examplebox}
+
+\begin{tipbox}{How to choose a comparison}
+For rational expressions in $n$, compare using the highest powers of $n$ in the numerator and denominator. For example,
+\[
+  \frac{3n^2+1}{5n^5-7}\sim \frac{3n^2}{5n^5}=\frac3{5n^3}.
+\]
+This suggests comparison with a convergent $p$-series.
+\end{tipbox}
+
+\section{Limit comparison}
+Direct comparison can be difficult when inequalities are not obvious. Limit comparison formalizes the idea of comparing dominant behavior.
+
+\begin{theorembox}{Limit comparison test}
+Suppose $a_n>0$ and $b_n>0$ for all sufficiently large $n$. If
+\[
+  \lim_{n\to\infty}\frac{a_n}{b_n}=c,
+\]
+where $0<c<\infty$, then $\sum a_n$ and $\sum b_n$ either both converge or both diverge.
+\end{theorembox}
+
+\begin{examplebox}{Rational expression}
+Determine whether
+\[
+  \sum_{n=1}^\infty \frac{4n^3+2n}{7n^5+9}
+\]
+converges. The term behaves like
+\[
+  \frac{4n^3}{7n^5}=\frac4{7n^2}.
+\]
+Let $b_n=1/n^2$. Then
+\[
+  \lim_{n\to\infty}\frac{(4n^3+2n)/(7n^5+9)}{1/n^2}
+  =\lim_{n\to\infty}\frac{4n^5+2n^3}{7n^5+9}=\frac47.
+\]
+Since $\sum 1/n^2$ converges, the given series converges.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth, height=5.8cm,
+    xmin=1, xmax=220, ymin=0.4, ymax=0.75,
+    xlabel={$n$}, ylabel={$a_n/b_n$},
+    title={Limit comparison ratio},
+    grid=both,
+    legend style={at={(0.98,0.97)},anchor=north east, draw=none, fill=white},
+    every axis plot/.append style={very thick}
+]
+\addplot[chapterblue, domain=1:220, samples=300] {(4*x^5+2*x^3)/(7*x^5+9)};
+\addlegendentry{$\frac{a_n}{1/n^2}$}
+\addplot[chapterred, dashed, domain=1:220] {4/7};
+\addlegendentry{$4/7$}
+\end{axis}
+\end{tikzpicture}
+\caption{The ratio stabilizes at a positive finite constant, so the two series have the same convergence behavior.}
+\end{figure}
+
+\section{The integral test}
+Series and improper integrals both measure infinite accumulation. The integral test uses area to decide whether a positive decreasing series converges.
+
+\begin{theorembox}{Integral test}
+Let $f$ be positive, continuous, and decreasing for $x\ge N$, and suppose $a_n=f(n)$. Then
+\[
+  \sum_{n=N}^\infty a_n
+  \quad\text{and}\quad
+  \int_N^\infty f(x)\,\dd x
+\]
+both converge or both diverge.
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth, height=6.0cm,
+    xmin=0.8, xmax=8.5, ymin=0, ymax=1.1,
+    xlabel={$x$}, ylabel={$f(x)$},
+    title={Integral test geometry for a decreasing function},
+    axis lines=left,
+    grid=both,
+    every axis plot/.append style={very thick}
+]
+\addplot[name path=f, chapterblue, domain=1:8.3, samples=200] {1/x^1.35};
+\foreach \n in {1,2,...,8} {
+  \addplot[draw=chapterorange!75!black, fill=chapterorange!18, ybar interval, mark=none] coordinates {(\n,{1/(\n^1.35)}) (\n+1,{1/(\n^1.35)})};
+}
+\addplot[chapterblue, domain=1:8.3, samples=200] {1/x^1.35};
+\node[smalllabel, draw=chapterblue, fill=white] at (axis cs:5.7,0.68) {curve $f(x)$};
+\node[smalllabel, draw=chapterorange, fill=white] at (axis cs:4.3,0.28) {rectangles compare to area};
+\end{axis}
+\end{tikzpicture}
+\caption{For a positive decreasing function, sums of rectangles and improper integrals bound each other.}
+\end{figure}
+
+\begin{examplebox}{A logarithmic series}
+Determine whether
+\[
+  \sum_{n=2}^\infty \frac1{n(\ln n)^2}
+\]
+converges. Use $f(x)=1/[x(\ln x)^2]$. With $u=\ln x$, $du=dx/x$, so
+\[
+  \int_2^\infty \frac1{x(\ln x)^2}\,\dd x
+  =\int_{\ln 2}^\infty u^{-2}\,\dd u.
+\]
+The last improper integral converges, so the series converges.
+\end{examplebox}
+
+\begin{examplebox}{A similar series that diverges}
+The series
+\[
+  \sum_{n=2}^\infty \frac1{n\ln n}
+\]
+diverges because
+\[
+  \int_2^\infty \frac1{x\ln x}\,\dd x
+  =\int_{\ln 2}^\infty \frac1u\,\dd u
+\]
+diverges.
+\end{examplebox}
+
+\begin{tipbox}{Slowly varying factors matter}
+The difference between $1/[n\ln n]$ and $1/[n(\ln n)^2]$ is small for moderate $n$, but it changes convergence. Infinite series reveal long-run effects that short numerical experiments may hide.
+\end{tipbox}
+
+\section{Remainder estimates from the integral test}
+If a positive decreasing series converges, the error after $N$ terms is
+\[
+  R_N=\sum_{n=N+1}^\infty a_n=S-s_N.
+\]
+For $a_n=f(n)$ with $f$ positive and decreasing,
+\[
+  \int_{N+1}^\infty f(x)\,\dd x\le R_N\le \int_N^\infty f(x)\,\dd x.
+\]
+These inequalities answer a computational question: how many terms are enough?
+
+\begin{examplebox}{Error for a $p$-series}
+For
+\[
+  \sum_{n=1}^\infty \frac1{n^2},
+\]
+we have $f(x)=1/x^2$ and
+\[
+  R_N\le \int_N^\infty \frac1{x^2}\,\dd x=\frac1N.
+\]
+After $1000$ terms, the error is at most $0.001$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth, height=5.7cm,
+    xmode=log, ymode=log,
+    xmin=10, xmax=10000, ymin=0.00008, ymax=0.15,
+    xlabel={$N$}, ylabel={bound on $R_N$},
+    title={Integral-test remainder bounds for $\sum 1/n^2$},
+    grid=both,
+    legend style={at={(0.98,0.98)},anchor=north east, draw=none, fill=white},
+    every axis plot/.append style={very thick}
+]
+\addplot[chapterred, domain=10:10000, samples=200] {1/x};
+\addlegendentry{upper bound $1/N$}
+\addplot[chapterblue, domain=10:10000, samples=200] {1/(x+1)};
+\addlegendentry{lower bound $1/(N+1)$}
+\end{axis}
+\end{tikzpicture}
+\caption{Remainder estimates turn convergence into a quantitative accuracy guarantee.}
+\end{figure}
+
+\section{Alternating series}
+Many important series have signs that alternate:
+\[
+  a_1-a_2+a_3-a_4+\cdots.
+\]
+Sign cancellation can make a series converge even when the corresponding positive-term series diverges.
+
+\begin{theorembox}{Alternating series test}
+Suppose $b_n>0$, $b_{n+1}\le b_n$ for all sufficiently large $n$, and $b_n\to 0$. Then the alternating series
+\[
+  \sum_{n=1}^\infty (-1)^{n+1}b_n
+\]
+converges.
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth, height=6.0cm,
+    xmin=1, xmax=50, ymin=0.45, ymax=1.05,
+    xlabel={$N$}, ylabel={partial sum $s_N$},
+    title={Alternating harmonic partial sums},
+    grid=both,
+    legend style={at={(0.98,0.97)},anchor=north east, draw=none, fill=white},
+    every axis plot/.append style={very thick}
+]
+\addplot[chapterpurple, mark=*, mark size=1.5pt] coordinates {(1,1.000000) (2,0.500000) (3,0.833333) (4,0.583333) (5,0.783333) (6,0.616667) (7,0.759524) (8,0.634524) (9,0.745635) (10,0.645635) (11,0.736544) (12,0.653211) (13,0.730134) (14,0.658705) (15,0.725372) (16,0.662872) (17,0.721695) (18,0.666140) (19,0.718771) (20,0.668771) (21,0.716390) (22,0.670936) (23,0.714414) (24,0.672747) (25,0.712747) (26,0.674286) (27,0.711323) (28,0.675609) (29,0.710091) (30,0.676758) (31,0.709016) (32,0.677766) (33,0.708069) (34,0.678657) (35,0.707229) (36,0.679451) (37,0.706478) (38,0.680162) (39,0.705803) (40,0.680803) (41,0.705194) (42,0.681384) (43,0.704640) (44,0.681913) (45,0.704135) (46,0.682396) (47,0.703672) (48,0.682839) (49,0.703247) (50,0.683247)};
+\addlegendentry{$1-\frac12+\frac13-\frac14+\cdots$}
+\addplot[chapterblue, dashed, domain=1:50] {ln(2)};
+\addlegendentry{$\ln 2$}
+\end{axis}
+\end{tikzpicture}
+\caption{The alternating partial sums oscillate around the limit, with shrinking jumps.}
+\end{figure}
+
+\begin{theorembox}{Alternating series error bound}
+If $S$ is the sum of an alternating series satisfying the hypotheses of the alternating series test, and $s_N$ is the $N$th partial sum, then
+\[
+  |S-s_N|\le b_{N+1}.
+\]
+The true sum lies between two consecutive partial sums.
+\end{theorembox}
+
+\begin{examplebox}{Alternating harmonic series}
+The alternating harmonic series
+\[
+  \sum_{n=1}^\infty (-1)^{n+1}\frac1n
+  =1-\frac12+\frac13-\frac14+\cdots
+\]
+converges because $b_n=1/n$ decreases to $0$. It converges even though the ordinary harmonic series diverges. The error after $N$ terms satisfies
+\[
+  |S-s_N|\le \frac1{N+1}.
+\]
+To guarantee error less than $0.001$, it is enough to take $N\ge 1000$.
+\end{examplebox}
+
+\section{Absolute and conditional convergence}
+Alternating signs can create convergence through cancellation. Absolute convergence separates convergence due to small magnitudes from convergence due to cancellation.
+
+\begin{definitionbox}{Absolute and conditional convergence}
+A series $\sum a_n$ is absolutely convergent if
+\[
+  \sum |a_n|
+\]
+converges. A series is conditionally convergent if $\sum a_n$ converges but $\sum |a_n|$ diverges.
+\end{definitionbox}
+
+\begin{theorembox}{Absolute convergence implies convergence}
+If $\sum |a_n|$ converges, then $\sum a_n$ converges.
+\end{theorembox}
+
+\begin{examplebox}{Absolute versus conditional convergence}
+The series
+\[
+  \sum_{n=1}^\infty (-1)^n\frac1{n^2}
+\]
+is absolutely convergent because $\sum 1/n^2$ converges. The alternating harmonic series
+\[
+  \sum_{n=1}^\infty (-1)^{n+1}\frac1n
+\]
+converges by the alternating series test, but its absolute value series is the divergent harmonic series. It is conditionally convergent.
+\end{examplebox}
+
+\begin{warningbox}{Conditional convergence is delicate}
+Absolutely convergent series behave much like finite sums. Conditionally convergent series are more fragile. Rearranging the terms can change the sum. This phenomenon is one reason infinite sums require careful definitions.
+\end{warningbox}
+
+\section{Ratio and root tests}
+The ratio and root tests are especially useful for series involving exponentials, factorials, or powers of $n$. They will become even more important for power series.
+
+\begin{theorembox}{Ratio test}
+Let $\sum a_n$ be a series with nonzero terms, and suppose
+\[
+  L=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|.
+\]
+If $L<1$, then $\sum a_n$ converges absolutely. If $L>1$ or $L=\infty$, then $\sum a_n$ diverges. If $L=1$, the test is inconclusive.
+\end{theorembox}
+
+\begin{theorembox}{Root test}
+Let $\sum a_n$ be a series and suppose
+\[
+  L=\lim_{n\to\infty}\sqrt[n]{|a_n|}.
+\]
+If $L<1$, then $\sum a_n$ converges absolutely. If $L>1$ or $L=\infty$, then $\sum a_n$ diverges. If $L=1$, the test is inconclusive.
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[->, thick] (0,0)--(10,0) node[right] {$L$};
+  \draw[very thick, chaptergreen] (0.5,0)--(4.7,0);
+  \draw[very thick, chapterred] (5.3,0)--(9.5,0);
+  \draw[very thick, chapterorange] (5, -0.22)--(5,0.22);
+  \node[goodnode] at (2.6,1.0) {$L<1$\\absolute convergence};
+  \node[warnnode] at (7.4,1.0) {$L>1$\\divergence};
+  \node[process] at (5,-1.0) {$L=1$\\inconclusive};
+  \node[smalllabel] at (0.5,-0.35) {$0$};
+  \node[smalllabel] at (5,-0.35) {$1$};
+  \draw[thinarrow] (2.6,0.65)--(2.6,0.05);
+  \draw[thinarrow] (7.4,0.65)--(7.4,0.05);
+  \draw[thinarrow] (5,-0.63)--(5,-0.05);
+\end{tikzpicture}
+\caption{The ratio and root tests measure the exponential rate of the terms. The boundary value $L=1$ requires another test.}
+\end{figure}
+
+\begin{examplebox}{Factorials}
+For
+\[
+  \sum_{n=1}^\infty \frac{n!}{5^n},
+\]
+let $a_n=n!/5^n$. Then
+\[
+  \left|\frac{a_{n+1}}{a_n}\right|
+  =\frac{(n+1)!}{5^{n+1}}\frac{5^n}{n!}
+  =\frac{n+1}5\to\infty.
+\]
+The series diverges.
+\end{examplebox}
+
+\begin{examplebox}{Factorial in the denominator}
+For
+\[
+  \sum_{n=0}^\infty \frac{3^n}{n!},
+\]
+we compute
+\[
+  \left|\frac{a_{n+1}}{a_n}\right|
+  =\frac{3^{n+1}}{(n+1)!}\frac{n!}{3^n}=\frac3{n+1}\to 0.
+\]
+The series converges absolutely.
+\end{examplebox}
+
+\begin{examplebox}{Root test with powers}
+For
+\[
+  \sum_{n=1}^\infty \left(\frac{2n+1}{5n-3}\right)^n,
+\]
+we have
+\[
+  \sqrt[n]{|a_n|}=\frac{2n+1}{5n-3}\to \frac25.
+\]
+Since $2/5<1$, the series converges absolutely.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth, height=5.8cm,
+    xmin=1, xmax=40, ymin=0, ymax=8.5,
+    xlabel={$n$}, ylabel={$|a_{n+1}/a_n|$},
+    title={Ratio-test quantities for two factorial series},
+    grid=both,
+    legend style={at={(0.03,0.97)},anchor=north west, draw=none, fill=white},
+    every axis plot/.append style={very thick, mark=*, mark size=1.5pt}
+]
+\addplot[chapterred, domain=1:40, samples=40] {(x+1)/5};
+\addlegendentry{$n!/5^n$}
+\addplot[chaptergreen, domain=1:40, samples=40] {3/(x+1)};
+\addlegendentry{$3^n/n!$}
+\addplot[chapterdark, dashed, domain=1:40] {1};
+\addlegendentry{threshold $1$}
+\end{axis}
+\end{tikzpicture}
+\caption{One ratio eventually exceeds $1$ and grows; the other tends to $0$.}
+\end{figure}
+
+\section{Strategy for testing series}
+There is no universal test that is best for every series. The following decision process is a practical guide.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.85cm and 1.1cm]
+  \node[process, minimum width=3.3cm] (start) {Given $\sum a_n$};
+  \node[process, below=of start, minimum width=3.3cm] (term) {Does $a_n\to 0$?};
+  \node[warnnode, right=2.7cm of term] (div) {No: diverges};
+  \node[process, below=of term, minimum width=3.3cm] (structure) {Geometric or telescoping?};
+  \node[process, below left=0.9cm and 1.5cm of structure, minimum width=3.1cm] (positive) {Positive terms?};
+  \node[process, below right=0.9cm and 1.5cm of structure, minimum width=3.1cm] (signs) {Alternating signs?};
+  \node[goodnode, below=of positive, minimum width=3.2cm] (compare) {Comparison / integral test};
+  \node[goodnode, below=of signs, minimum width=3.2cm] (alt) {Alternating test; then absolute?};
+  \node[ainode, below=1.0cm of structure, minimum width=3.4cm] (ratio) {Factorials, exponentials, $n$th powers?\\Ratio/root test};
+  \draw[arrow] (start)--(term);
+  \draw[arrow] (term)--node[smalllabel,left] {yes} (structure);
+  \draw[arrow] (term)--node[smalllabel,above] {no} (div);
+  \draw[arrow] (structure)--node[smalllabel,left] {no exact form} (positive);
+  \draw[arrow] (structure)--node[smalllabel,right] {sign cancellation} (signs);
+  \draw[arrow] (positive)--(compare);
+  \draw[arrow] (signs)--(alt);
+  \draw[arrow] (structure)--(ratio);
+\end{tikzpicture}
+\caption{A practical workflow: simple tests first, structural tests next, and ratio/root tests when terms contain factorials, exponentials, or $n$th powers.}
+\end{figure}
+
+\begin{methodbox}{Series testing strategy}
+\begin{enumerate}
+\item Check whether $a_n\to 0$. If not, the series diverges.
+\item Look for a geometric or telescoping structure.
+\item If the terms are positive and resemble $1/n^p$, try comparison or limit comparison.
+\item If the terms are positive, decreasing, and related to an integrable function, try the integral test.
+\item If signs alternate, try the alternating series test and then check absolute convergence.
+\item If factorials, exponentials, or powers appear, try the ratio test or root test.
+\item If a test is inconclusive, choose another test.
+\end{enumerate}
+\end{methodbox}
+
+\begin{examplebox}{A mixed expression}
+Determine whether
+\[
+  \sum_{n=2}^\infty \frac{n^2+\ln n}{n^4+3n}
+\]
+converges. The dominant behavior is $n^2/n^4=1/n^2$. With $b_n=1/n^2$,
+\[
+  \lim_{n\to\infty}
+  \frac{(n^2+\ln n)/(n^4+3n)}{1/n^2}
+  =\lim_{n\to\infty}\frac{n^4+n^2\ln n}{n^4+3n}=1.
+\]
+Since $\sum 1/n^2$ converges, the original series converges.
+\end{examplebox}
+
+\begin{examplebox}{An alternating series with conditional convergence}
+Consider
+\[
+  \sum_{n=2}^\infty (-1)^n\frac1{\ln n}.
+\]
+The terms $1/\ln n$ decrease to $0$, so the alternating series converges. But the absolute value series $\sum 1/\ln n$ diverges because its terms are eventually larger than $1/n$. Therefore the original series is conditionally convergent.
+\end{examplebox}
+
+\section{Infinite series in probability and statistics}
+Series appear naturally in discrete probability. If $X$ is a discrete random variable with possible values $x_1,x_2,x_3,\ldots$, then probabilities must satisfy
+\[
+  \sum_{n=1}^\infty P(X=x_n)=1.
+\]
+Expected values are also series:
+\[
+  E[X]=\sum_{n=1}^\infty x_nP(X=x_n),
+\]
+provided the series converges absolutely in the appropriate sense.
+
+\begin{examplebox}{A geometric distribution}
+Suppose $X$ is the number of trials needed to get the first success, where each trial succeeds with probability $p$. Then
+\[
+  P(X=n)=(1-p)^{n-1}p,\qquad n=1,2,3,\ldots.
+\]
+The total probability is
+\[
+  \sum_{n=1}^\infty (1-p)^{n-1}p=p\sum_{k=0}^\infty (1-p)^k
+  =p\cdot\frac1{1-(1-p)}=1.
+\]
+\end{examplebox}
+
+\begin{examplebox}{A heavy-tailed discrete distribution}
+For $p>1$, define
+\[
+  P(X=n)=\frac1{C n^p},\qquad C=\sum_{n=1}^\infty \frac1{n^p}.
+\]
+The constant $C$ is finite exactly when $p>1$. The expected value involves
+\[
+  E[X]=\frac1C\sum_{n=1}^\infty \frac1{n^{p-1}}.
+\]
+This mean is finite only when $p-1>1$, meaning $p>2$. Thus a distribution can have total probability $1$ but infinite mean.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.88\textwidth, height=5.8cm,
+    ybar, bar width=7pt,
+    xmin=0.3, xmax=10.7, ymin=0, ymax=1.05,
+    xlabel={$n$}, ylabel={relative mass},
+    title={A discrete power-law tail with weights $1/n^{1.5}$},
+    grid=major,
+    every axis plot/.append style={fill=chapterpurple!45, draw=chapterpurple!90}
+]
+\addplot coordinates {(1,1.00000) (2,0.35355) (3,0.19245) (4,0.12500) (5,0.08944) (6,0.06804) (7,0.05399) (8,0.04419) (9,0.03704) (10,0.03162)};
+\end{axis}
+\end{tikzpicture}
+\caption{Even though each term shrinks, the tail can still strongly affect averages and risk.}
+\end{figure}
+
+\section{Infinite series in computation and AI}
+Modern computation often replaces a difficult object by a sequence of simpler approximations. Infinite series explain why these approximations work and how errors accumulate.
+
+\begin{aibox}{Iterative corrections}
+Suppose a model improves by adding smaller and smaller corrections:
+\[
+  \text{model}=\text{first guess}+\text{correction}_1+\text{correction}_2+\cdots.
+\]
+If the corrections form a convergent series, the process approaches a stable limit. If not, the iterative procedure may drift, oscillate, or explode.
+\end{aibox}
+
+Gradient-based optimization also involves accumulated updates. In one dimension,
+\[
+  x_{k+1}=x_k-\eta_k f'(x_k).
+\]
+The total movement after many iterations is a series of update sizes. In advanced optimization theory, conditions such as
+\[
+  \sum_{k=1}^\infty \eta_k=\infty,
+  \qquad
+  \sum_{k=1}^\infty \eta_k^2<\infty
+\]
+appear frequently. These say that the steps are large enough to keep learning but small enough to control accumulated noise.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth, height=5.8cm,
+    xmode=log,
+    xmin=1, xmax=5000, ymin=0, ymax=10,
+    xlabel={$K$}, ylabel={partial sum},
+    title={A common optimization step-size pattern: $\eta_k=1/k$},
+    grid=both,
+    legend style={at={(0.03,0.97)},anchor=north west, draw=none, fill=white},
+    every axis plot/.append style={very thick}
+]
+\addplot[chapterred, domain=1:5000, samples=200] {ln(x)+0.5772};
+\addlegendentry{$\sum_{k=1}^K \eta_k$ diverges slowly}
+\addplot[chapterblue, domain=1:5000, samples=200] {1.644934 - 1/x};
+\addlegendentry{$\sum_{k=1}^K \eta_k^2$ converges}
+\end{axis}
+\end{tikzpicture}
+\caption{This pair of conditions is common in stochastic approximation: enough total movement, but controlled squared movement.}
+\end{figure}
+
+A computer never adds infinitely many terms. It computes a partial sum
+\[
+  s_N=\sum_{n=1}^N a_n.
+\]
+The useful question is the truncation error $R_N=S-s_N$. A series representation is practical only when $R_N$ can be made small with feasible $N$.
+
+\section{Numerical experiments with convergence speed}
+Convergence is not just a yes-or-no property. Speed matters. A series may converge but require millions of terms to obtain modest accuracy.
+
+\begin{examplebox}{Comparing convergence speeds}
+The series $\sum 1/n^2$ converges slowly, with error roughly on the order of $1/N$. The geometric series $\sum_{n=0}^\infty (1/2)^n$ converges much faster, with error on the order of $(1/2)^N$.
+\end{examplebox}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{rcc}
+\toprule
+$N$ & $p$-series error bound for $\sum 1/n^2$ & geometric actual error for $\sum_{n=0}^\infty (1/2)^n$ \\
+\midrule
+10 & $1.0e-01$ & $9.8e-04$ \\
+100 & $1.0e-02$ & $7.9e-31$ \\
+1000 & $1.0e-03$ & $9.3e-302$ \\
+10000 & $1.0e-04$ & $<10^{-3000}$ \\
+\bottomrule
+\end{tabular}
+\caption{Convergence alone is not enough. We also need rates of convergence.}
+\end{table}
+
+\begin{tipbox}{Numerical caution}
+A mathematically convergent series can still be numerically inefficient. For example, the alternating harmonic series for $\ln 2$ converges very slowly. Faster equivalent formulas are often preferred in computation.
+\end{tipbox}
+
+\section{Python exploration}
+The following short program reproduces the basic partial-sum experiment and can be adapted for many series in this chapter.
+
+\begin{lstlisting}[style=pythonstyle, caption={Partial sums for geometric and harmonic series}]
+import numpy as np
+import matplotlib.pyplot as plt
+
+N = 100
+n = np.arange(1, N + 1)
+
+geometric_terms = 1 / 2.0**n
+harmonic_terms = 1 / n
+
+geometric_sums = np.cumsum(geometric_terms)
+harmonic_sums = np.cumsum(harmonic_terms)
+
+plt.plot(n, geometric_sums, label="geometric")
+plt.plot(n, harmonic_sums, label="harmonic")
+plt.axhline(1, linestyle="--", label="limit of geometric")
+plt.xlabel("n")
+plt.ylabel("partial sum")
+plt.legend()
+plt.grid(True)
+plt.show()
+\end{lstlisting}
+
+\section{A compact map of common tests}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}X}
+\toprule
+Series pattern & Typical test & Main idea \\
+\midrule
+$a_n$ does not approach $0$ & nth-term test & convergence is impossible \\
+$ar^n$ & geometric series & converges exactly when $|r|<1$ \\
+Cancellation like $b_n-b_{n+1}$ & telescoping & most terms cancel in partial sums \\
+Resembles $1/n^p$ & $p$-series or comparison & boundary is $p=1$ \\
+Positive and comparable to known series & direct comparison & bound by a known series \\
+Same dominant behavior as known series & limit comparison & compare ratio of terms \\
+Positive decreasing terms from $f(n)$ & integral test & compare sum to area \\
+Alternating decreasing terms & alternating series test & cancellation forces convergence \\
+Factorials or exponentials & ratio test & compare consecutive terms \\
+Terms raised to the $n$th power & root test & extract the exponential rate \\
+\bottomrule
+\end{tabularx}
+\caption{A decision map for common convergence tests.}
+\end{table}
+
+\section{Summary}
+An infinite series is the limit of its partial sums. This definition turns infinite addition into a sequence problem. Some series can be summed exactly, especially geometric and telescoping series. Many others cannot be summed exactly, so convergence tests become essential.
+
+\begin{principlebox}{Main principles}
+\begin{itemize}
+\item If $a_n$ does not approach $0$, then $\sum a_n$ diverges.
+\item Geometric series converge exactly when $|r|<1$.
+\item $p$-series converge exactly when $p>1$.
+\item Comparison tests transfer known convergence behavior to new series.
+\item The integral test connects infinite sums to improper integrals.
+\item Alternating signs can produce conditional convergence.
+\item Absolute convergence is stronger and more stable than conditional convergence.
+\item Ratio and root tests are powerful for factorials, exponentials, and powers.
+\item Remainder estimates turn convergence theory into computational accuracy.
+\end{itemize}
+\end{principlebox}
+
+Infinite series are central to later work on power series and Taylor series. They are also central to modern computation, where complicated objects are approximated by finite truncations of infinite processes.
+
+\section{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Explain the difference between a sequence and a series.
+\item What is the sequence of partial sums for $\sum_{n=1}^\infty a_n$?
+\item Give an example of a sequence $a_n$ such that $a_n\to 0$ but $\sum a_n$ diverges.
+\item Explain why the nth-term test can prove divergence but not convergence.
+\item Explain in words why a geometric series with $|r|<1$ converges.
+\item What does it mean for a series to telescope?
+\item Why are $p$-series important as comparison standards?
+\item Explain the difference between direct comparison and limit comparison.
+\item Why does the integral test require the function to be positive and decreasing?
+\item What is the difference between absolute and conditional convergence?
+\item Why is conditional convergence more delicate than absolute convergence?
+\item Give an example of a series for which the ratio test is inconclusive.
+\item Give an example of a series for which the root test is useful.
+\item Explain why convergence speed matters in numerical computation.
+\end{enumerate}
+
+\subsection*{Basic computational exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Find the first five partial sums of $\sum_{n=1}^\infty 1/3^n$.
+\item Find the first five partial sums of $\sum_{n=1}^\infty (-1)^{n+1}/n$.
+\item Determine whether $\sum_{n=0}^\infty 4(1/5)^n$ converges, and find its sum if it converges.
+\item Determine whether $\sum_{n=0}^\infty 7(-3/4)^n$ converges, and find its sum if it converges.
+\item Determine whether $\sum_{n=0}^\infty 2(5/4)^n$ converges.
+\item Compute $\sum_{n=1}^\infty 1/[n(n+1)]$.
+\item Compute $\sum_{n=2}^\infty 1/[n(n-1)]$.
+\item Compute $\sum_{n=1}^\infty 2/[n(n+2)]$.
+\item Determine whether $\sum_{n=1}^\infty (n+1)/(3n+2)$ converges.
+\item Determine whether $\sum_{n=1}^\infty \sin(n)/n$ can be decided by the nth-term test.
+\end{enumerate}
+
+\subsection*{$p$-series and comparison exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Determine whether $\sum_{n=1}^\infty 1/n^{3/2}$ converges.
+\item Determine whether $\sum_{n=1}^\infty 1/n^{0.9}$ converges.
+\item Determine whether $\sum_{n=1}^\infty 1/\sqrt{n^3}$ converges.
+\item Determine whether $\sum_{n=1}^\infty 1/(n^2+1)$ converges.
+\item Determine whether $\sum_{n=1}^\infty 1/(n+5)$ converges.
+\item Determine whether $\sum_{n=1}^\infty (2n+1)/(n^3+4)$ converges.
+\item Determine whether $\sum_{n=1}^\infty (n^2+3)/(n^4+n)$ converges.
+\item Determine whether $\sum_{n=1}^\infty \sqrt n/(n^2+1)$ converges.
+\item Determine whether $\sum_{n=2}^\infty 1/[n(\ln n)^2]$ converges.
+\item Determine whether $\sum_{n=2}^\infty 1/[n\ln n]$ converges.
+\end{enumerate}
+
+\subsection*{Integral-test exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Use the integral test to decide whether $\sum_{n=1}^\infty 1/(n+1)^2$ converges.
+\item Use the integral test to decide whether $\sum_{n=2}^\infty 1/[n(\ln n)^3]$ converges.
+\item Use the integral test to decide whether $\sum_{n=3}^\infty 1/[n\ln n\ln(\ln n)]$ converges.
+\item Use the integral test to estimate the error after $100$ terms of $\sum 1/n^2$.
+\item Use the integral test to find $N$ such that the tail of $\sum 1/n^3$ after $N$ terms is less than $10^{-4}$.
+\item Explain why numerical partial sums may be misleading for slowly divergent series.
+\item Compare the first $1000$ partial sums of $\sum 1/n$ and $\sum 1/[n\ln n]$.
+\item For $p>1$, derive an upper bound for the remainder of $\sum 1/n^p$.
+\item For $p=2$, compare the actual numerical tail after $N=100$ terms with the integral bound using Python.
+\item Give an example of a positive decreasing sequence where the integral test applies.
+\end{enumerate}
+
+\subsection*{Alternating-series exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Determine whether $\sum_{n=1}^\infty (-1)^{n+1}/\sqrt n$ converges.
+\item Determine whether $\sum_{n=1}^\infty (-1)^n/n^2$ converges absolutely, conditionally, or diverges.
+\item Determine whether $\sum_{n=2}^\infty (-1)^n/\ln n$ converges absolutely, conditionally, or diverges.
+\item Determine whether $\sum_{n=1}^\infty (-1)^n n/(n^2+1)$ converges absolutely, conditionally, or diverges.
+\item Estimate how many terms are needed to approximate $\sum (-1)^{n+1}/n$ within $0.0001$.
+\item Estimate how many terms are needed to approximate $\sum (-1)^{n+1}/n^2$ within $0.0001$.
+\item Explain why the alternating series test does not apply to $\sum (-1)^n(2+1/n)$.
+\item Find an alternating series whose terms go to zero but are not eventually decreasing.
+\item Does the alternating series test prove convergence for $\sum (-1)^n\sin(1/n)$? Explain.
+\item Use Python to plot partial sums of an alternating convergent series and describe the oscillation.
+\end{enumerate}
+
+\subsection*{Ratio and root test exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Use the ratio test on $\sum n!/10^n$.
+\item Use the ratio test on $\sum 5^n/n!$.
+\item Use the ratio test on $\sum n^3/2^n$.
+\item Use the ratio test on $\sum 2^n/n^3$.
+\item Use the root test on $\sum [(3n+1)/(4n+5)]^n$.
+\item Use the root test on $\sum [(n+2)/(2n+1)]^n$.
+\item Use the root test on $\sum (1+1/n)^{n^2}/3^n$.
+\item Give an example where the ratio test gives $L=1$ but the series converges.
+\item Give an example where the ratio test gives $L=1$ but the series diverges.
+\item Give an example where the root test gives $L=1$ and is inconclusive.
+\end{enumerate}
+
+\subsection*{Modeling and application exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item A machine produces yearly savings of $\$5000$, discounted by $0.92$ each year. Model the present value as a geometric series and find the sum.
+\item A medication dose contributes effects that decay by a factor of $0.7$ each hour. If each dose contributes initial effect $D$, model the long-run accumulated effect after repeated hourly dosing.
+\item A probability model has $P(X=n)=c(0.8)^n$ for $n=0,1,2,\ldots$. Find $c$.
+\item A probability model has $P(X=n)=c/n^3$ for $n=1,2,3,\ldots$. Explain why $c$ exists.
+\item For the model in the previous exercise, determine whether $E[X]$ is finite.
+\item A model has update sizes $\eta_k=1/k$. Does $\sum \eta_k$ converge? Does $\sum \eta_k^2$ converge?
+\item A model has update sizes $\eta_k=1/\sqrt k$. Does $\sum \eta_k$ converge? Does $\sum \eta_k^2$ converge?
+\item Explain why a learning algorithm might require step sizes that go to zero.
+\item Explain why step sizes that go to zero too quickly might stop learning too soon.
+\item A signal is approximated by adding harmonics with amplitudes $1/n^2$. Explain why the total amplitude is controlled.
+\end{enumerate}
+
+\subsection*{Python exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Write Python code to compute the first $N$ partial sums of a given sequence $a_n$.
+\item Plot partial sums of $\sum 1/n^p$ for $p=0.8,1,1.2,2$.
+\item Estimate numerically how many terms of $\sum 1/n^2$ are needed so that the integral-test upper bound is less than $10^{-5}$.
+\item Compute and plot partial sums of the alternating harmonic series.
+\item Use Python to compare the convergence speed of $\sum (1/2)^n$ and $\sum 1/n^2$.
+\item Use Python to explore the ratio-test quantity for $a_n=n^4/3^n$.
+\item Use Python to explore the root-test quantity for $a_n=((2n+1)/(5n-1))^n$.
+\item Simulate a geometric distribution and compare empirical probabilities with the geometric series formula.
+\item Numerically investigate the partial sums of $\sum 1/[n\ln n]$ for large $N$.
+\item Create a table showing partial sums of $\sum 1/n^p$ for several $p$ and $N$ values.
+\end{enumerate}
+
+\subsection*{Challenge exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Prove the formula for finite geometric sums.
+\item Prove the nth-term test using partial sums.
+\item Prove the direct comparison test for nonnegative series.
+\item Prove the limit comparison test using inequalities.
+\item Prove the alternating series error bound.
+\item Show that $\sum_{n=1}^\infty 1/[n(n+1)(n+2)]$ converges and find its sum.
+\item Determine whether $\sum_{n=2}^\infty 1/[n(\ln n)(\ln(\ln n))^2]$ converges.
+\item Determine whether $\sum_{n=1}^\infty (-1)^n\ln n/n$ converges.
+\item Determine whether $\sum_{n=1}^\infty n^n/n!$ converges or diverges.
+\item Determine whether $\sum_{n=1}^\infty n!/n^n$ converges or diverges.
+\item Let $a_n>0$ and suppose $\lim n a_n=5$. Determine whether $\sum a_n$ converges or diverges.
+\item Let $a_n>0$ and suppose $\lim n^2 a_n=5$. Determine whether $\sum a_n$ converges or diverges.
+\item Find a conditionally convergent series and explain why rearrangement is dangerous.
+\item Research a computational algorithm that uses an infinite series and describe how it is truncated in practice.
+\item Write a short essay explaining why infinite series are a bridge from calculus to numerical analysis, probability, and machine learning.
+\end{enumerate}
+
+\section*{Python lab and interactive page}
+\begin{itemize}
+\item Lab file: \texttt{calculus-single-chapter-23-lab.ipynb}
+\item Interactive page: \texttt{calculus-single-chapter-23-interactive.html}
+\end{itemize}
+
+\backmatter
+\end{document}

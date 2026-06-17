@@ -1,0 +1,16 @@
+\contentsline {chapter}{\numberline {11}Differential Calculus for Data and Learning}{1}{chapter.11}%
+\contentsline {section}{\numberline {11.1}From data to models}{2}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Loss functions as mathematical objects}{4}{section.11.2}%
+\contentsline {section}{\numberline {11.3}Least squares for a one-parameter linear model}{5}{section.11.3}%
+\contentsline {section}{\numberline {11.4}The mean and median as minimizers}{7}{section.11.4}%
+\contentsline {section}{\numberline {11.5}The derivative as a direction for learning}{9}{section.11.5}%
+\contentsline {section}{\numberline {11.6}Learning rate and convergence}{10}{section.11.6}%
+\contentsline {section}{\numberline {11.7}Gradient descent for least squares}{11}{section.11.7}%
+\contentsline {section}{\numberline {11.8}Scaling and curvature}{13}{section.11.8}%
+\contentsline {section}{\numberline {11.9}Nonlinear one-parameter models}{13}{section.11.9}%
+\contentsline {section}{\numberline {11.10}Logistic loss and binary classification}{15}{section.11.10}%
+\contentsline {section}{\numberline {11.11}Regularization}{16}{section.11.11}%
+\contentsline {section}{\numberline {11.12}Training error, test error, and generalization}{17}{section.11.12}%
+\contentsline {section}{\numberline {11.13}The calculus story of learning}{18}{section.11.13}%
+\contentsline {section}{Chapter summary}{19}{section*.21}%
+\contentsline {section}{Exercises}{19}{section*.22}%

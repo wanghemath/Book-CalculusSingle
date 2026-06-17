@@ -1,0 +1,987 @@
+---
+title: "Chapter 1: Functions as Models: From Formulas to Data"
+---
+
+# Functions as Models: From Formulas to Data {#sec-functions-as-models}
+
+Calculus begins with a simple but powerful idea: one quantity can depend on another. The cost of a ride depends on distance. The distance traveled depends on time. The predicted probability of an event depends on a score. The loss of a machine learning model depends on a parameter. In each case, we organize dependence by using a **function**.
+
+This chapter develops functions as the language of one-variable modeling. The goal is not only to review formulas and graphs, but also to build the way of thinking used throughout this book: every calculus concept has a verbal meaning, a numerical meaning, a graphical meaning, an algebraic meaning, and a computational meaning.
+
+::: {.callout-note}
+## Chapter theme
+A function is not just a formula. A function is a rule, model, or mechanism that assigns outputs to inputs. In modern applied mathematics, statistics, data science, and AI, functions may come from formulas, tables, measurements, simulations, algorithms, or learned models.
+:::
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. explain what a function is and distinguish inputs, outputs, domain, codomain, and range;
+2. represent a function verbally, numerically, graphically, algebraically, and computationally;
+3. identify and interpret the main families of one-variable functions used in calculus and modeling;
+4. determine natural domains from formulas and meaningful domains from applications;
+5. use transformations, composition, and inverse functions to build new models from old ones;
+6. understand data as sampled information from an unknown or imperfectly known function;
+7. use Python to plot functions, create tables, simulate noisy observations, and fit simple models;
+8. recognize why functions are the foundation for limits, derivatives, integrals, differential equations, series, optimization, and machine learning.
+
+## 1.1 The modeling problem
+
+Suppose that a small sensor records the temperature of a device every minute after it is turned on. The data look like this:
+
+| Time $t$ in minutes | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| Temperature $T$ in degrees Celsius | 22.0 | 28.6 | 33.1 | 36.5 | 38.9 | 40.8 | 42.1 |
+
+There are several possible questions.
+
+- What is the temperature after $10$ minutes?
+- How fast is the temperature increasing at $t=3$?
+- Will the temperature approach a limiting value?
+- Can we fit a model to the data?
+- Can a computer predict future temperatures from past data?
+
+Before we can answer any of these, we must decide what kind of mathematical object relates time to temperature. The natural object is a function:
+
+$$
+T = f(t).
+$$
+
+The input is time $t$. The output is temperature $T$. The function $f$ encodes the relationship between them.
+
+A possible model is
+
+$$
+T(t) = 45 - 23e^{-0.35t}.
+$$
+
+This model says that the device begins near $22^\circ\mathrm{C}$, warms quickly at first, and approaches $45^\circ\mathrm{C}$ over time. It is not merely a curve on a graph; it is a compact description of a physical process.
+
+::: {.callout-important}
+## The central question of single variable calculus
+Given a function $y=f(x)$, how does the output change as the input changes?
+
+Differential calculus studies local change. Integral calculus studies accumulated change. Series study approximation. Numerical methods study computation. All of them begin with functions.
+:::
+
+## 1.2 Quantities, variables, and units
+
+A **quantity** is something that can be measured, counted, or assigned a value. Examples include time, length, mass, temperature, price, probability, error, and loss.
+
+A **variable** is a symbol used to represent a quantity whose value may change. In a function $y=f(x)$, the variable $x$ usually represents the input and $y$ represents the output.
+
+Units are part of meaning. If $t$ is measured in seconds and $s(t)$ is measured in meters, then the function
+
+$$
+s(t) = 5t^2
+$$
+
+means something different from the same formula with $t$ measured in hours and $s$ measured in kilometers.
+
+::: {.callout-tip}
+## Definition 1.1: Function
+A **function** from a set $D$ to a set $C$ is a rule $f$ that assigns to each input $x$ in $D$ exactly one output $f(x)$ in $C$.
+
+The set $D$ is called the **domain**. The set $C$ is called a **codomain**. The set of outputs that actually occur,
+
+$$
+\{f(x): x \in D\},
+$$
+
+is called the **range** or **image** of the function.
+:::
+
+The phrase "exactly one output" is essential. A rule that assigns two possible outputs to the same input is not a function unless an additional choice rule is supplied.
+
+### Example 1.1: A cost function
+
+A cloud computing service charges a fixed monthly fee of $12 dollars plus $0.08 dollars per compute-hour. If $h$ denotes the number of compute-hours used in a month, the monthly cost is
+
+$$
+C(h) = 12 + 0.08h.
+$$
+
+Here $h$ is measured in compute-hours and $C(h)$ is measured in dollars. A natural domain is
+
+$$
+h \geq 0.
+$$
+
+If the service records usage only to the nearest hundredth of an hour, then the real system has a discrete measurement process. For calculus, however, it is usually useful to model $h$ as a real variable.
+
+### Example 1.2: A probability function
+
+A simple model for converting a score $z$ into a probability is the logistic function
+
+$$
+p(z) = \frac{1}{1+e^{-z}}.
+$$
+
+The input $z$ can be any real number, but the output always lies between $0$ and $1$:
+
+$$
+0 < p(z) < 1.
+$$
+
+This type of function appears in statistics and machine learning, especially in logistic regression and neural networks.
+
+::: {.callout-warning}
+## Common mistake
+Do not confuse the input variable with the function value. In $p(z)=1/(1+e^{-z})$, the input is $z$, while the output is $p(z)$. The symbol $p$ names the function; $p(z)$ is the value of the function at input $z$.
+:::
+
+## 1.3 Five representations of a function
+
+A function can be represented in several ways. Strong mathematical thinking means moving among these representations.
+
+| Representation | What it shows | Example |
+|---|---|---|
+| Verbal | A description in words | "Cost equals fixed fee plus usage charge." |
+| Numerical | A table of input-output values | $h=0,10,20$ and $C=12,12.80,13.60$ |
+| Graphical | The shape of the relationship | A line, curve, or scatterplot |
+| Algebraic | A formula | $C(h)=12+0.08h$ |
+| Computational | Code or algorithm | `C = lambda h: 12 + 0.08*h` |
+
+A formula is often the most compact representation, but it is not always available. In data science, we often begin with a table. In scientific computing, we may begin with an algorithm. In machine learning, a fitted model may be a complicated function whose formula is not easy to read.
+
+### Example 1.3: The same function in five forms
+
+Consider the function
+
+$$
+f(x)=x^2-4x+5.
+$$
+
+Verbally, $f(x)$ is a quadratic function. Numerically, it can be represented by a table:
+
+| $x$ | 0 | 1 | 2 | 3 | 4 |
+|---:|---:|---:|---:|---:|---:|
+| $f(x)$ | 5 | 2 | 1 | 2 | 5 |
+
+Graphically, it is a parabola opening upward. Algebraically, completing the square gives
+
+$$
+f(x) = (x-2)^2+1.
+$$
+
+Computationally, it can be evaluated by a short Python function.
+
+```{python}
+#| label: py-ch01-quadratic-table
+#| echo: true
+import numpy as np
+import pandas as pd
+
+
+def f(x):
+    return x**2 - 4*x + 5
+
+x_values = np.array([0, 1, 2, 3, 4])
+table = pd.DataFrame({"x": x_values, "f(x)": f(x_values)})
+table
+```
+
+The form $(x-2)^2+1$ reveals the minimum value. The table gives sample values. The graph shows the shape. The code allows rapid computation. Each representation contributes something.
+
+```{python}
+#| label: fig-ch01-quadratic-graph
+#| fig-cap: 'A quadratic function represented graphically.'
+#| echo: true
+import matplotlib.pyplot as plt
+
+x = np.linspace(-1, 5, 400)
+y = f(x)
+
+plt.figure(figsize=(6, 4))
+plt.plot(x, y)
+plt.scatter(x_values, f(x_values))
+plt.axhline(0, linewidth=0.8)
+plt.axvline(0, linewidth=0.8)
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.title("The function f(x) = x^2 - 4x + 5")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 1.4 Domain, codomain, and range
+
+The **domain** answers the question: what inputs are allowed? There are two types of domain questions.
+
+1. The **formula domain** is determined by algebraic restrictions.
+2. The **modeling domain** is determined by the meaning of the problem.
+
+### Formula domain
+
+For
+
+$$
+g(x)=\sqrt{x-3},
+$$
+
+the expression under the square root must be nonnegative. Therefore
+
+$$
+x-3 \geq 0,
+$$
+
+so the formula domain is
+
+$$
+[3,\infty).
+$$
+
+For
+
+$$
+h(x)=\frac{1}{x^2-9},
+$$
+
+the denominator cannot be zero. Since $x^2-9=(x-3)(x+3)$, the formula domain is
+
+$$
+(-\infty,-3)\cup(-3,3)\cup(3,\infty).
+$$
+
+For
+
+$$
+r(x)=\ln(5-x),
+$$
+
+the logarithm requires
+
+$$
+5-x>0,
+$$
+
+so the formula domain is
+
+$$
+(-\infty,5).
+$$
+
+### Modeling domain
+
+Suppose
+
+$$
+A(r)=\pi r^2
+$$
+
+models the area of a circular biological colony with radius $r$ centimeters. The formula $\pi r^2$ is defined for every real number $r$, but a radius cannot be negative. A meaningful modeling domain is
+
+$$
+r \geq 0.
+$$
+
+If the experiment is run only for colonies with radius at most $10$ cm, then an even better modeling domain is
+
+$$
+0 \leq r \leq 10.
+$$
+
+::: {.callout-important}
+## Principle: Domain comes from both algebra and meaning
+A formula may allow more inputs than the real situation allows. In applications, always ask two questions:
+
+1. For which inputs is the formula mathematically defined?
+2. For which inputs does the model make sense?
+:::
+
+### Example 1.4: Revenue from price
+
+A simple demand model says that when the price of a product is $p$ dollars, the number of units sold is
+
+$$
+q(p)=500-20p.
+$$
+
+Revenue is price times quantity:
+
+$$
+R(p)=p q(p)=p(500-20p)=500p-20p^2.
+$$
+
+The formula is defined for all real $p$, but negative price is not meaningful. Also, the demand model gives negative quantity if $p>25$. A natural modeling domain is therefore
+
+$$
+0 \leq p \leq 25.
+$$
+
+On this domain, the revenue function has a meaningful economic interpretation.
+
+## 1.5 Essential families of functions
+
+Single variable calculus studies many functions, but several families appear repeatedly in applications.
+
+| Family | Typical form | Modeling meaning |
+|---|---|---|
+| Linear | $f(x)=mx+b$ | constant rate of change |
+| Power | $f(x)=ax^p$ | scaling laws, geometry, allometry |
+| Polynomial | $f(x)=a_0+a_1x+\cdots+a_nx^n$ | approximation, smooth trends |
+| Rational | $f(x)=p(x)/q(x)$ | ratios, rates, saturation, asymptotes |
+| Exponential | $f(x)=ab^x$ or $ae^{kx}$ | growth, decay, compounding |
+| Logarithmic | $f(x)=a+b\ln x$ | diminishing returns, log scales |
+| Trigonometric | $f(x)=A\sin(\omega x+\phi)$ | periodic behavior, waves |
+| Logistic | $f(x)=L/(1+Ae^{-kx})$ | bounded growth, probabilities |
+| Piecewise | different rules on different intervals | thresholds, policies, discontinuities |
+
+### Linear functions
+
+A linear function has the form
+
+$$
+f(x)=mx+b.
+$$
+
+The number $m$ is the slope and $b$ is the vertical intercept. Linear functions are the simplest models of constant change.
+
+If $x$ increases by $\Delta x$, then
+
+$$
+f(x+\Delta x)-f(x)=m\Delta x.
+$$
+
+Thus the output changes by the same amount per unit input everywhere.
+
+### Power functions
+
+A power function has the form
+
+$$
+f(x)=ax^p.
+$$
+
+Power functions describe scaling. For example, the area of a circle scales like $r^2$, while the volume of a sphere scales like $r^3$.
+
+If $x$ is multiplied by $c$, then
+
+$$
+f(cx)=a(cx)^p=c^p ax^p=c^p f(x).
+$$
+
+This property is why power functions are central in geometry, physics, biology, and data scaling.
+
+### Exponential functions
+
+An exponential function has the form
+
+$$
+f(t)=ae^{kt}.
+$$
+
+If $k>0$, the function grows exponentially. If $k<0$, it decays exponentially. Exponential models appear in population growth, radioactive decay, compound interest, and early-stage viral spread.
+
+The defining feature is multiplicative change over equal input intervals. For example,
+
+$$
+f(t+h)=ae^{k(t+h)}=e^{kh}f(t).
+$$
+
+### Logistic functions
+
+The logistic function
+
+$$
+L(t)=\frac{K}{1+Ae^{-kt}}
+$$
+
+models growth that begins approximately exponentially but eventually levels off near a carrying capacity $K$. In statistics and machine learning, the special case
+
+$$
+\sigma(z)=\frac{1}{1+e^{-z}}
+$$
+
+maps real-valued scores to probabilities.
+
+```{python}
+#| label: fig-ch01-function-families
+#| fig-cap: 'Four common function families: linear, quadratic, exponential, and logistic.'
+#| echo: true
+x = np.linspace(-4, 4, 500)
+
+linear = 0.7*x + 1
+quadratic = 0.25*x**2
+exponential = np.exp(0.45*x)
+logistic = 1/(1 + np.exp(-x))
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, linear, label="linear")
+plt.plot(x, quadratic, label="quadratic")
+plt.plot(x, exponential, label="exponential")
+plt.plot(x, logistic, label="logistic")
+plt.ylim(-2, 8)
+plt.xlabel("x")
+plt.ylabel("output")
+plt.title("Common function families")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+::: {.callout-note}
+## Why these families matter
+Many complicated functions are understood by comparing them to simpler families. Near a point, a differentiable function looks approximately linear. Over a small region, a smooth function can be approximated by a polynomial. Over time, many growth processes are compared with exponential or logistic models.
+:::
+
+## 1.6 Piecewise functions and thresholds
+
+Many real systems change rules at thresholds. Tax brackets, shipping rates, clinical risk categories, pricing systems, and digital activation functions are often piecewise.
+
+::: {.callout-tip}
+## Definition 1.2: Piecewise function
+A **piecewise function** is a function defined by different formulas on different parts of its domain.
+:::
+
+For example, suppose a shipping company charges $5$ dollars for packages up to $2$ kg and then $1.50$ dollars for each additional kg. The cost function is
+
+$$
+C(w)=
+\begin{cases}
+5, & 0<w\leq 2,\\
+5+1.5(w-2), & w>2.
+\end{cases}
+$$
+
+Piecewise functions are important because they may have corners, jumps, or other behavior that affects limits and derivatives.
+
+### Example 1.5: The ReLU function
+
+A simple piecewise function used in neural networks is the rectified linear unit, or ReLU:
+
+$$
+R(x)=\max\{0,x\}=
+\begin{cases}
+0, & x<0,\\
+x, & x\geq 0.
+\end{cases}
+$$
+
+This function is linear on each side of $0$, but its behavior changes at $0$. It is continuous, but it has a corner. Later, when we study derivatives, this corner will become important.
+
+```{python}
+#| label: fig-ch01-relu
+#| fig-cap: 'The ReLU function is piecewise linear and has a corner at the origin.'
+#| echo: true
+x = np.linspace(-3, 3, 400)
+y = np.maximum(0, x)
+
+plt.figure(figsize=(6, 4))
+plt.plot(x, y)
+plt.axhline(0, linewidth=0.8)
+plt.axvline(0, linewidth=0.8)
+plt.xlabel("x")
+plt.ylabel("R(x)")
+plt.title("The ReLU function")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 1.7 Transformations of functions
+
+Once we understand one function, we can create many new functions by shifting, stretching, reflecting, or rescaling.
+
+Suppose $y=f(x)$.
+
+| New function | Effect on graph |
+|---|---|
+| $f(x)+c$ | shift vertically by $c$ |
+| $f(x-c)$ | shift horizontally right by $c$ |
+| $af(x)$ | stretch vertically by factor $a$ if $a>1$ |
+| $f(ax)$ | compress horizontally by factor $a$ if $a>1$ |
+| $-f(x)$ | reflect across the $x$-axis |
+| $f(-x)$ | reflect across the $y$-axis |
+
+### Example 1.6: Scaling a Gaussian-shaped curve
+
+The function
+
+$$
+f(x)=e^{-x^2}
+$$
+
+has a peak at $x=0$. The transformed function
+
+$$
+g(x)=3e^{-\left(\frac{x-2}{0.5}\right)^2}+1
+$$
+
+is shifted right by $2$, compressed horizontally, stretched vertically, and shifted up by $1$.
+
+```{python}
+#| label: fig-ch01-transformations
+#| fig-cap: 'A base function and a transformed version.'
+#| echo: true
+x = np.linspace(-3, 5, 600)
+f_base = np.exp(-x**2)
+g_transformed = 3*np.exp(-((x-2)/0.5)**2) + 1
+
+plt.figure(figsize=(7, 4))
+plt.plot(x, f_base, label="f(x) = exp(-x^2)")
+plt.plot(x, g_transformed, label="transformed function")
+plt.xlabel("x")
+plt.ylabel("output")
+plt.title("Transformations of a function")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+### Scaling and normalized variables
+
+In data analysis, inputs are often transformed before modeling. A common transformation is standardization:
+
+$$
+z=\frac{x-\mu}{s},
+$$
+
+where $\mu$ is a center value and $s>0$ is a scale value. This creates a dimensionless variable $z$.
+
+Standardization helps compare quantities with different units. For example, a model may use height in centimeters, income in dollars, and age in years. Direct comparison of raw values can be misleading, but standardized variables place them on a common scale.
+
+::: {.callout-note}
+## AI-age connection: feature scaling
+Many optimization algorithms behave better when input features have comparable scales. Feature scaling is not a calculus theorem, but it is closely connected to rates of change, conditioning, and gradient-based learning.
+:::
+
+## 1.8 Composition of functions
+
+Many models are built in stages. A measurement is converted, transformed, normalized, fed into a scoring function, and finally converted into a decision or probability. Mathematically, this is **composition**.
+
+::: {.callout-tip}
+## Definition 1.3: Composition
+If $f$ and $g$ are functions, the composition $f\circ g$ is defined by
+
+$$
+(f\circ g)(x)=f(g(x)),
+$$
+
+for all $x$ such that $g(x)$ is in the domain of $f$.
+:::
+
+The order matters. In general,
+
+$$
+f(g(x)) \neq g(f(x)).
+$$
+
+### Example 1.7: Score to probability
+
+Suppose a model first standardizes an input $x$:
+
+$$
+z=\frac{x-\mu}{s},
+$$
+
+then converts the standardized value to a probability using
+
+$$
+\sigma(z)=\frac{1}{1+e^{-z}}.
+$$
+
+The resulting model is the composition
+
+$$
+p(x)=\sigma\left(\frac{x-\mu}{s}\right).
+$$
+
+For example, if $\mu=70$ and $s=10$, then
+
+$$
+p(x)=\frac{1}{1+e^{-(x-70)/10}}.
+$$
+
+This function maps the original input scale to a probability.
+
+### Example 1.8: A simple neural-network-shaped function
+
+A one-input neural network layer can be written as
+
+$$
+h(x)=\sigma(wx+b).
+$$
+
+Two layers give a composition such as
+
+$$
+y(x)=\sigma\left(w_2\sigma(w_1x+b_1)+b_2\right).
+$$
+
+The notation may look different from classical calculus notation, but the mathematical object is still a function of one variable. Later chapters will study how such functions change with respect to inputs and parameters.
+
+::: {.callout-warning}
+## Common mistake
+Composition is not multiplication. The expression $f(g(x))$ means "apply $g$ first, then apply $f$." It does not mean $f(x)g(x)$.
+:::
+
+## 1.9 Inverse functions
+
+An inverse function reverses the effect of a function. If $f$ sends $x$ to $y$, then $f^{-1}$ sends $y$ back to $x$.
+
+::: {.callout-tip}
+## Definition 1.4: One-to-one function and inverse function
+A function $f$ is **one-to-one** on a domain $D$ if different inputs always give different outputs:
+
+$$
+x_1\neq x_2 \quad \Longrightarrow \quad f(x_1)\neq f(x_2).
+$$
+
+If $f$ is one-to-one, then it has an **inverse function** $f^{-1}$ on its range, defined by
+
+$$
+f^{-1}(y)=x \quad \text{exactly when} \quad f(x)=y.
+$$
+:::
+
+The inverse relationships are
+
+$$
+f^{-1}(f(x))=x
+$$
+
+and
+
+$$
+f(f^{-1}(y))=y,
+$$
+
+whenever the expressions are defined.
+
+### Example 1.9: Temperature conversion
+
+The conversion from Celsius to Fahrenheit is
+
+$$
+F(C)=\frac{9}{5}C+32.
+$$
+
+To find the inverse, solve for $C$:
+
+$$
+F=\frac{9}{5}C+32,
+$$
+
+so
+
+$$
+F-32=\frac{9}{5}C,
+$$
+
+and therefore
+
+$$
+C=\frac{5}{9}(F-32).
+$$
+
+Thus
+
+$$
+F^{-1}(F)=\frac{5}{9}(F-32).
+$$
+
+The inverse changes not only the formula but also the interpretation of input and output.
+
+### Example 1.10: Restricted inverse
+
+The function
+
+$$
+f(x)=x^2
+$$
+
+is not one-to-one on the full real line because $f(2)=f(-2)=4$. However, if we restrict the domain to $x\geq 0$, then $f$ is one-to-one and its inverse is
+
+$$
+f^{-1}(x)=\sqrt{x}.
+$$
+
+If we restrict the domain to $x\leq 0$, then the inverse is
+
+$$
+f^{-1}(x)=-\sqrt{x}.
+$$
+
+This illustrates an important point: inverse functions often depend on domain restrictions.
+
+## 1.10 Data as samples from a function
+
+In a pure mathematics problem, a function may be given exactly by a formula. In data science, the function is often unknown. We observe samples:
+
+$$
+(x_1,y_1), (x_2,y_2), \ldots, (x_n,y_n).
+$$
+
+A useful statistical model is
+
+$$
+y_i=f(x_i)+\varepsilon_i,
+$$
+
+where $f$ is the underlying signal and $\varepsilon_i$ is noise or measurement error.
+
+The goal is often to estimate $f$ from the data. This is the beginning of regression, smoothing, interpolation, and machine learning.
+
+### Example 1.11: Noisy data from an unknown function
+
+Suppose the true relationship is
+
+$$
+y=2+0.5x+\sin x,
+$$
+
+but measurements include noise. A data set might look irregular even when the underlying function is smooth.
+
+```{python}
+#| label: fig-ch01-noisy-data
+#| fig-cap: 'Noisy observations sampled from a smooth underlying function.'
+#| echo: true
+rng = np.random.default_rng(42)
+x_data = np.linspace(0, 10, 30)
+y_true = 2 + 0.5*x_data + np.sin(x_data)
+y_obs = y_true + rng.normal(0, 0.45, size=len(x_data))
+
+x_smooth = np.linspace(0, 10, 400)
+y_smooth = 2 + 0.5*x_smooth + np.sin(x_smooth)
+
+plt.figure(figsize=(7, 4))
+plt.scatter(x_data, y_obs, label="observed data")
+plt.plot(x_smooth, y_smooth, label="underlying function")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Data as noisy samples from a function")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+In applications, we often do not know the smooth curve. We only see the points. Calculus helps us understand the behavior of candidate models: their rates of change, accumulated values, stability, approximation quality, and long-term behavior.
+
+## 1.11 Interpolation, extrapolation, and model risk
+
+When using data, two different prediction tasks must be distinguished.
+
+::: {.callout-tip}
+## Definition 1.5: Interpolation and extrapolation
+**Interpolation** means estimating values between observed inputs.
+
+**Extrapolation** means estimating values outside the observed input range.
+:::
+
+If data are observed for $0\leq x\leq 10$, then predicting at $x=6$ is interpolation, while predicting at $x=20$ is extrapolation.
+
+Extrapolation is often risky because different functions can agree closely on observed data but behave very differently outside the observed range.
+
+### Example 1.12: Two models that agree locally and disagree globally
+
+Consider the two functions
+
+$$
+f(x)=1+x
+$$
+
+and
+
+$$
+g(x)=1+x+0.01x^3.
+$$
+
+For small $x$, the functions are close. For larger $x$, the cubic term becomes important.
+
+```{python}
+#| label: fig-ch01-extrapolation-risk
+#| fig-cap: 'Two functions can look similar on a small interval but diverge outside it.'
+#| echo: true
+x = np.linspace(-8, 8, 500)
+f_line = 1 + x
+g_cubic = 1 + x + 0.01*x**3
+
+plt.figure(figsize=(7, 4))
+plt.plot(x, f_line, label="f(x) = 1 + x")
+plt.plot(x, g_cubic, label="g(x) = 1 + x + 0.01x^3")
+plt.axvspan(-2, 2, alpha=0.15, label="typical observed region")
+plt.xlabel("x")
+plt.ylabel("output")
+plt.title("Interpolation versus extrapolation")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+This is one reason mathematical modeling requires judgment. A model is not true merely because it fits a small data set.
+
+::: {.callout-warning}
+## Modeling warning
+A good fit on observed data does not guarantee reliable prediction outside the observed range. Calculus can describe a model's behavior, but it cannot by itself prove that the model is appropriate for a new situation.
+:::
+
+## 1.12 Building models from data
+
+One of the simplest ways to fit a model is least squares. Suppose we have data points
+
+$$
+(x_1,y_1),\ldots,(x_n,y_n)
+$$
+
+and we want to fit a line
+
+$$
+\hat y = mx+b.
+$$
+
+The residual at data point $i$ is
+
+$$
+r_i = y_i-(mx_i+b).
+$$
+
+The least-squares loss is
+
+$$
+L(m,b)=\sum_{i=1}^n \left(y_i-(mx_i+b)\right)^2.
+$$
+
+This is a function of the model parameters $m$ and $b$. Later, we will use derivatives to minimize such functions. For now, the key point is that a data-fitting problem becomes a function problem.
+
+### Example 1.13: Fitting a line in Python
+
+```{python}
+#| label: fig-ch01-linear-fit
+#| fig-cap: 'A simple linear model fitted to noisy data.'
+#| echo: true
+rng = np.random.default_rng(7)
+x = np.linspace(0, 8, 25)
+y = 3 + 1.4*x + rng.normal(0, 1.2, size=len(x))
+
+m, b = np.polyfit(x, y, deg=1)
+y_fit = m*x + b
+
+plt.figure(figsize=(7, 4))
+plt.scatter(x, y, label="data")
+plt.plot(x, y_fit, label=f"fit: y = {m:.2f}x + {b:.2f}")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Fitting a linear function to data")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+
+print(f"slope m = {m:.3f}")
+print(f"intercept b = {b:.3f}")
+```
+
+The function $\hat y=mx+b$ is a model. It may be useful even if it is not exact. A central theme of applied mathematics is knowing what information a model captures, what it ignores, and how sensitive its conclusions are.
+
+## 1.13 Functions and the rest of calculus
+
+This book develops several major questions about functions.
+
+| Calculus topic | Question about a function |
+|---|---|
+| Limits | What does $f(x)$ approach as $x$ approaches a point or infinity? |
+| Derivatives | How fast does $f(x)$ change near a point? |
+| Optimization | Where is $f(x)$ largest or smallest? |
+| Integrals | What does $f(x)$ accumulate over an interval? |
+| Differential equations | What function has a specified rate of change? |
+| Series | How can $f(x)$ be approximated by simpler functions? |
+| Numerical methods | How can values of $f$ be computed reliably? |
+| Machine learning | How can data be used to choose a useful function? |
+
+The same mathematical object appears throughout: a function.
+
+## 1.14 Chapter summary
+
+A function assigns exactly one output to each allowed input. Functions can be represented verbally, numerically, graphically, algebraically, and computationally. The domain of a function must be understood both algebraically and contextually. Standard function families provide reusable models for change, scaling, growth, periodicity, thresholds, and probability. Transformations, compositions, and inverse functions allow us to build complicated models from simpler ones. Data can be viewed as noisy samples from an underlying function, and fitting a model to data turns an empirical problem into a mathematical one.
+
+The rest of calculus studies how functions behave.
+
+## Python lab for this chapter
+
+The full lab notebook for this chapter is:
+
+[calculus-single-chapter-01-lab.ipynb](../labs/calculus-single-chapter-01-lab.ipynb)
+
+Recommended lab activities:
+
+1. Plot the main families of functions.
+2. Compare formula, table, and graph representations.
+3. Generate noisy observations from a known function.
+4. Fit linear and polynomial models using `numpy.polyfit`.
+5. Explore interpolation and extrapolation risk.
+6. Create a short written interpretation of a fitted model.
+
+## Interactive page
+
+The interactive HTML companion page is:
+
+[calculus-single-chapter-01-interactive.html](../htmls/calculus-single-chapter-01-interactive.html)
+
+## Exercises
+
+### Conceptual exercises
+
+1. In your own words, explain what it means for a rule to assign exactly one output to each input.
+2. Give an example of a relationship from everyday life that is a function and one that is not naturally a function.
+3. Explain the difference between the domain and the range of a function.
+4. Explain why the formula domain and modeling domain may differ.
+5. Describe five ways to represent a function.
+6. Why is a table of values usually not enough to determine a unique function?
+7. Explain why extrapolation is usually riskier than interpolation.
+8. What does it mean to say that a model is useful but not exact?
+9. Explain why the logistic function is suitable for modeling probabilities.
+10. Why are piecewise functions important in applications?
+
+### Skills and computation
+
+11. Find the formula domain of $f(x)=\sqrt{2x-7}$.
+12. Find the formula domain of $g(x)=1/(x^2-5x+6)$.
+13. Find the formula domain of $h(x)=\ln(x+4)$.
+14. Find the formula domain of $r(x)=\sqrt{9-x^2}$.
+15. Let $f(x)=3x-5$. Compute $f(-2)$, $f(0)$, and $f(4)$.
+16. Let $g(x)=x^2+2x+1$. Rewrite $g(x)$ in factored form and identify its minimum value.
+17. Let $p(t)=100e^{0.03t}$. Compute $p(0)$ and $p(10)$.
+18. Let $q(t)=50e^{-0.2t}$. Explain whether $q$ represents growth or decay.
+19. Let $f(x)=x^2$ and $g(x)=x+1$. Compute $f(g(x))$ and $g(f(x))$.
+20. Let $f(x)=2x+3$. Find $f^{-1}(x)$.
+21. Let $f(x)=\sqrt{x-1}$. Find the domain and range.
+22. Let $f(x)=1/(1+e^{-x})$. Show that $0<f(x)<1$ for every real $x$.
+23. Let $f(x)=|x|$. Write $f$ as a piecewise function.
+24. Let $R(x)=\max\{0,x\}$. Compute $R(-3)$, $R(0)$, and $R(5)$.
+25. Let $f(x)=x^2-4x+5$. Complete the square and use the result to identify the vertex of the graph.
+
+### Modeling exercises
+
+26. A subscription costs $15 dollars per month plus $0.02 dollars per API call. Write a function $C(n)$ for the monthly cost after $n$ API calls. Give a reasonable domain.
+27. A car travels at a constant speed of $65$ miles per hour. Write a distance function $d(t)$, where $t$ is measured in hours. Include units.
+28. A bacteria population begins at $1000$ and doubles every $3$ hours. Write an exponential model for the population after $t$ hours.
+29. A medicine concentration starts at $80$ mg/L and decays by $12\%$ each hour. Write a model for concentration after $t$ hours.
+30. A product has demand $q(p)=1200-30p$, where $p$ is price in dollars. Write the revenue function and determine a meaningful domain.
+31. The area of a square is $A(s)=s^2$. Explain why the formula domain and modeling domain differ.
+32. A sensor converts Celsius temperature to voltage by $V(C)=0.02C+0.5$. Find the inverse function and interpret it.
+33. A model maps a raw score $x$ to a standardized score $z=(x-70)/10$, then maps $z$ to a probability $p=1/(1+e^{-z})$. Write $p$ as a function of $x$.
+34. A parking garage charges $4 dollars for the first hour and $2 dollars for each additional hour or part of an hour. Is the exact cost naturally modeled by a continuous function or a step function? Explain.
+35. A machine learning model fits the data well for ages between $20$ and $60$. Explain why using it to predict outcomes for age $95$ may be risky.
+
+### Python exercises
+
+36. Use Python to create a table of values for $f(x)=x^3-3x$ for $x=-3,-2,-1,0,1,2,3$.
+37. Plot $f(x)=x^2$, $g(x)=x^3$, and $h(x)=e^x$ on the interval $[-2,2]$.
+38. Generate noisy data from $y=2+0.5x$ for $0\leq x\leq 10$ and fit a line using `numpy.polyfit`.
+39. Plot the logistic function $\sigma(x)=1/(1+e^{-x})$ on the interval $[-8,8]$.
+40. Create a plot showing $f(x)=\sin x$ and $g(x)=2\sin(3x)$ on the interval $[0,2\pi]$. Describe the effect of the transformations.
+41. Generate data from $y=x^2$ on $[-2,2]$. Fit both a line and a quadratic polynomial. Which model is more appropriate? Explain.
+
+### Challenge exercises
+
+42. Suppose $f$ and $g$ are increasing functions. Is $f\circ g$ necessarily increasing? Prove your answer.
+43. Give an example of two different functions that agree at $x=0,1,2$ but disagree elsewhere.
+44. Suppose $f(x)=ax+b$ with $a\neq 0$. Prove that $f$ is one-to-one and find its inverse.
+45. Suppose $f$ is one-to-one and $f(a)=b$. Explain why $f^{-1}(b)=a$.
+46. Let $f(x)=x^2$ on the domain $[0,\infty)$. Prove directly that $f$ is one-to-one on this restricted domain.
+47. Let $f(x)=e^x$. Explain why the range is $(0,\infty)$ and why the inverse function is $\ln x$.
+48. Suppose a data set has inputs only in the interval $[a,b]$. Explain, with an example, why infinitely many functions can fit the data exactly but behave differently outside $[a,b]$.
+
+## Looking ahead
+
+The next chapter studies **limits and continuity**. Functions allow us to ask what output corresponds to a given input. Limits ask a subtler question: what output does a function approach as the input approaches a value?

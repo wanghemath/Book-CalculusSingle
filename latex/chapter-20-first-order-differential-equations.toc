@@ -1,0 +1,21 @@
+\contentsline {chapter}{\numberline {20}First-Order Differential Equations}{1}{chapter.20}%
+\contentsline {section}{Learning goals}{1}{section*.2}%
+\contentsline {section}{\numberline {20.1}What is a differential equation?}{2}{section.20.1}%
+\contentsline {section}{\numberline {20.2}Solution curves and slope fields}{4}{section.20.2}%
+\contentsline {section}{\numberline {20.3}General solutions and particular solutions}{5}{section.20.3}%
+\contentsline {section}{\numberline {20.4}Separable equations}{6}{section.20.4}%
+\contentsline {section}{\numberline {20.5}Exponential growth and decay}{7}{section.20.5}%
+\contentsline {subsection}{\numberline {20.5.1}Doubling time and half-life}{8}{subsection.20.5.1}%
+\contentsline {section}{\numberline {20.6}Logistic growth}{9}{section.20.6}%
+\contentsline {subsection}{\numberline {20.6.1}Derivation}{10}{subsection.20.6.1}%
+\contentsline {section}{\numberline {20.7}Equilibrium solutions and stability}{11}{section.20.7}%
+\contentsline {section}{\numberline {20.8}First-order linear equations}{12}{section.20.8}%
+\contentsline {section}{\numberline {20.9}Euler's method}{14}{section.20.9}%
+\contentsline {section}{\numberline {20.10}Error and step-size behavior}{16}{section.20.10}%
+\contentsline {section}{\numberline {20.11}Numerical stability}{16}{section.20.11}%
+\contentsline {section}{\numberline {20.12}Differential equations and learning dynamics}{17}{section.20.12}%
+\contentsline {section}{\numberline {20.13}Modeling workflow for first-order equations}{18}{section.20.13}%
+\contentsline {section}{\numberline {20.14}Summary of methods}{20}{section.20.14}%
+\contentsline {section}{\numberline {20.15}Chapter summary}{20}{section.20.15}%
+\contentsline {section}{\numberline {20.16}Exercises}{21}{section.20.16}%
+\contentsline {section}{\numberline {20.17}Python lab and interactive page}{25}{section.20.17}%

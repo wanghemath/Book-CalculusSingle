@@ -1,0 +1,21 @@
+\contentsline {chapter}{\numberline {5}Exponential, Logarithmic, and Trigonometric Functions}{1}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Why transcendental functions are necessary}{2}{section.5.1}%
+\contentsline {section}{\numberline {5.2}The natural exponential function}{3}{section.5.2}%
+\contentsline {section}{\numberline {5.3}General exponential functions}{5}{section.5.3}%
+\contentsline {section}{\numberline {5.4}The natural logarithm}{6}{section.5.4}%
+\contentsline {section}{\numberline {5.5}The derivative of the logarithm}{7}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Logarithms with other bases}{9}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Exponential growth, decay, doubling time, and half-life}{10}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Radians and circular motion}{11}{section.5.8}%
+\contentsline {section}{\numberline {5.9}Sine and cosine from the unit circle}{12}{section.5.9}%
+\contentsline {section}{\numberline {5.10}Derivatives of sine and cosine}{13}{section.5.10}%
+\contentsline {section}{\numberline {5.11}Tangent, secant, cosecant, and cotangent}{14}{section.5.11}%
+\contentsline {section}{\numberline {5.12}Sinusoidal models: amplitude, period, and phase}{16}{section.5.12}%
+\contentsline {section}{\numberline {5.13}Inverse trigonometric functions}{17}{section.5.13}%
+\contentsline {section}{\numberline {5.14}Derivatives of inverse trigonometric functions}{18}{section.5.14}%
+\contentsline {section}{\numberline {5.15}Hyperbolic functions and activation functions}{19}{section.5.15}%
+\contentsline {section}{\numberline {5.16}Numerical stability and logarithmic scale}{20}{section.5.16}%
+\contentsline {section}{\numberline {5.17}Symbolic and numerical verification in Python}{21}{section.5.17}%
+\contentsline {section}{\numberline {5.18}AI-age connections}{22}{section.5.18}%
+\contentsline {section}{Chapter summary}{23}{section*.29}%
+\contentsline {section}{Exercises}{23}{section*.30}%

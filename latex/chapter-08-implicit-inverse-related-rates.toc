@@ -1,0 +1,16 @@
+\contentsline {chapter}{\numberline {8}Implicit Differentiation, Inverse Functions, and Related Rates}{1}{chapter.8}%
+\contentsline {section}{Learning goals}{2}{section*.2}%
+\contentsline {section}{\numberline {8.1}Explicit and implicit descriptions}{2}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Implicit differentiation}{4}{section.8.2}%
+\contentsline {section}{\numberline {8.3}General formula for implicit derivatives}{6}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Tangent lines, normal lines, and special tangent directions}{7}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Second derivatives from implicit equations}{9}{section.8.5}%
+\contentsline {section}{\numberline {8.6}Inverse functions}{10}{section.8.6}%
+\contentsline {section}{\numberline {8.7}Derivative of an inverse function}{11}{section.8.7}%
+\contentsline {section}{\numberline {8.8}Inverse trigonometric derivatives}{13}{section.8.8}%
+\contentsline {section}{\numberline {8.9}Logarithmic differentiation}{14}{section.8.9}%
+\contentsline {section}{\numberline {8.10}Related rates}{16}{section.8.10}%
+\contentsline {section}{\numberline {8.11}Python for implicit differentiation}{20}{section.8.11}%
+\contentsline {section}{\numberline {8.12}AI-age connection: constraints, inverses, and sensitivity}{21}{section.8.12}%
+\contentsline {section}{\numberline {8.13}Chapter summary}{22}{section.8.13}%
+\contentsline {section}{\numberline {8.14}Exercises}{23}{section.8.14}%

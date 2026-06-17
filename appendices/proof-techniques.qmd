@@ -1,0 +1,27 @@
+---
+title: "Proof Techniques for Calculus"
+---
+
+# Proof Techniques for Calculus
+
+Calculus uses several recurring proof patterns.
+
+## Direct proof
+
+Start from the definitions and derive the desired conclusion.
+
+## Proof by contradiction
+
+Assume the desired conclusion is false and show that this leads to an impossibility.
+
+## Epsilon language
+
+The precise definition of a limit formalizes the idea that $f(x)$ can be made close to $L$ whenever $x$ is sufficiently close to $a$.
+
+## Induction
+
+Induction is useful for formulas involving integers, such as derivative rules for powers, summation formulas, and Taylor polynomial patterns.
+
+## Comparison
+
+Comparison arguments are central for improper integrals and infinite series.

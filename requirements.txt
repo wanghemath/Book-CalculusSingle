@@ -1,0 +1,8 @@
+numpy
+matplotlib
+sympy
+scipy
+pandas
+jupyter
+notebook
+ipykernel

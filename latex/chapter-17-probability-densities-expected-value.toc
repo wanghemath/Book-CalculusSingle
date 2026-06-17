@@ -1,0 +1,16 @@
+\contentsline {chapter}{\numberline {17}Probability Densities and Expected Value}{1}{chapter.17}%
+\contentsline {section}{Learning goals}{1}{section*.2}%
+\contentsline {section}{\numberline {17.1}Random variables and continuous probability}{2}{section.17.1}%
+\contentsline {section}{\numberline {17.2}Cumulative distribution functions}{4}{section.17.2}%
+\contentsline {section}{\numberline {17.3}Quantiles, medians, and percentiles}{6}{section.17.3}%
+\contentsline {section}{\numberline {17.4}Expected value as a continuous average}{7}{section.17.4}%
+\contentsline {section}{\numberline {17.5}Expected value of a function}{9}{section.17.5}%
+\contentsline {section}{\numberline {17.6}Variance and standard deviation}{9}{section.17.6}%
+\contentsline {section}{\numberline {17.7}The normal density and standardization}{11}{section.17.7}%
+\contentsline {section}{\numberline {17.8}Histograms, densities, and data}{12}{section.17.8}%
+\contentsline {section}{\numberline {17.9}Density transformations}{13}{section.17.9}%
+\contentsline {section}{\numberline {17.10}Expected loss and risk}{14}{section.17.10}%
+\contentsline {section}{\numberline {17.11}Numerical integration and simulation}{16}{section.17.11}%
+\contentsline {section}{\numberline {17.12}Summary of core formulas}{17}{section.17.12}%
+\contentsline {section}{Python lab and interactive page}{18}{section*.16}%
+\contentsline {section}{Exercises}{18}{section*.17}%

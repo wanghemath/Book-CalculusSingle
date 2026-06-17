@@ -1,0 +1,1507 @@
+---
+title: "Chapter 4: Differentiation Rules and Computational Differentiation"
+---
+
+# Differentiation Rules and Computational Differentiation {#sec-differentiation-rules}
+
+In Chapter 3, the derivative was defined from first principles as a limit of difference quotients. That definition is conceptually central, but it is not always the most efficient way to compute derivatives. If every derivative had to be found by expanding
+
+$$
+\frac{f(x+h)-f(x)}{h}
+$$
+
+and then taking a limit as $h\to 0$, even simple modeling problems would become slow and repetitive.
+
+This chapter develops the **calculus of derivative rules**. The main idea is that complicated functions are usually built from simpler functions using algebraic operations and composition. Once we know the derivatives of the basic building blocks, the rules in this chapter tell us how to differentiate the functions built from them.
+
+The same idea is central in modern computation. Symbolic differentiation systems, numerical differentiation methods, and automatic differentiation libraries all rely on the same structural principle: a complicated function can be decomposed into simpler operations, and local sensitivities can be propagated through that decomposition. In machine learning, this is the heart of gradient-based optimization and backpropagation.
+
+::: {.callout-note}
+## Chapter theme
+Differentiation rules convert the definition of the derivative into a practical language for computing local change. Computational differentiation extends this language to numerical algorithms, symbolic systems, and learning models.
+:::
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. state and use the constant, identity, constant multiple, sum, difference, and power rules;
+2. compute derivatives of polynomial and simple algebraic functions efficiently;
+3. use the product rule and explain why the derivative of a product is not the product of derivatives;
+4. use the quotient rule and recognize when rewriting a quotient is simpler;
+5. use the chain rule to differentiate composite functions;
+6. distinguish algebraic simplification from differentiation;
+7. combine several differentiation rules in a single calculation;
+8. compute symbolic derivatives with Python and verify hand calculations;
+9. estimate derivatives numerically using forward, backward, and central differences;
+10. explain the competing roles of truncation error and roundoff error;
+11. describe the chain rule as the mathematical foundation of automatic differentiation and backpropagation;
+12. connect one-variable differentiation rules to sensitivity analysis, optimization, statistics, and AI.
+
+## 4.1 Why rules are necessary
+
+The derivative of $f$ at $x$ is defined by
+
+$$
+f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h},
+$$
+
+when this limit exists. This definition explains what a derivative means: it is the limiting slope of secant lines and the instantaneous rate of change of $f$ with respect to $x$.
+
+However, definitions and calculations play different roles. The definition is the source of the concept. The rules are the tools that make the concept usable.
+
+Suppose
+
+$$
+f(x)=7x^5-3x^2+4x-9.
+$$
+
+A direct calculation from the limit definition is possible, but it is not the best way to proceed. Once we know how derivatives interact with sums, constant multiples, and powers of $x$, the derivative can be found immediately:
+
+$$
+f'(x)=35x^4-6x+4.
+$$
+
+The purpose of this chapter is to make calculations like this automatic, while still preserving the meaning of the derivative as local change.
+
+::: {.callout-warning}
+## Rules do not replace meaning
+Derivative rules are efficient computational tools. They should not make the derivative feel like a purely mechanical symbol game. Every derivative still measures local rate of change, slope, sensitivity, or first-order behavior.
+:::
+
+## 4.2 The most basic derivative rules
+
+We begin with the simplest functions.
+
+::: {.callout-tip}
+## Theorem 4.1: Constant and identity rules
+Let $c$ be a constant. Then
+
+$$
+\frac{d}{dx}c=0.
+$$
+
+Also,
+
+$$
+\frac{d}{dx}x=1.
+$$
+:::
+
+The constant rule says that a quantity that does not change has zero rate of change. The identity rule says that if the output equals the input, then one unit of input change produces one unit of output change.
+
+### Example 4.1: Two elementary derivatives
+
+If $f(x)=8$, then $f'(x)=0$. The graph is horizontal, so its slope is zero everywhere.
+
+If $g(x)=x$, then $g'(x)=1$. The graph is a line of slope $1$.
+
+These rules are simple, but they are the foundation for differentiating more complicated expressions.
+
+## 4.3 Linearity of the derivative
+
+The derivative is a **linear operator**. This means that it respects sums and constant multiples.
+
+::: {.callout-tip}
+## Theorem 4.2: Linearity of differentiation
+Suppose $f$ and $g$ are differentiable at $x$, and let $a$ and $b$ be constants. Then $af+bg$ is differentiable at $x$, and
+
+$$
+\frac{d}{dx}\bigl(af(x)+bg(x)\bigr)=a f'(x)+b g'(x).
+$$
+
+Equivalently,
+
+$$
+(af+bg)'=af'+bg'.
+$$
+:::
+
+Linearity contains two common rules:
+
+$$
+\frac{d}{dx}\bigl(cf(x)\bigr)=c f'(x)
+$$
+
+and
+
+$$
+\frac{d}{dx}\bigl(f(x)+g(x)\bigr)=f'(x)+g'(x).
+$$
+
+The same rule applies to differences:
+
+$$
+\frac{d}{dx}\bigl(f(x)-g(x)\bigr)=f'(x)-g'(x).
+$$
+
+### Proof sketch
+
+Using the limit definition,
+
+$$
+\begin{aligned}
+\frac{(af+bg)(x+h)-(af+bg)(x)}{h}
+&=\frac{a f(x+h)+b g(x+h)-a f(x)-b g(x)}{h}\\
+&=a\frac{f(x+h)-f(x)}{h}+b\frac{g(x+h)-g(x)}{h}.
+\end{aligned}
+$$
+
+Taking the limit as $h\to 0$ gives
+
+$$
+(af+bg)'(x)=a f'(x)+b g'(x).
+$$
+
+The proof shows why linearity is true: difference quotients themselves distribute over sums and constant multiples.
+
+### Example 4.2: A linear combination
+
+Let
+
+$$
+f(x)=5x^2-7x+3.
+$$
+
+Using linearity,
+
+$$
+f'(x)=5\frac{d}{dx}(x^2)-7\frac{d}{dx}(x)+\frac{d}{dx}(3).
+$$
+
+Once the derivative of $x^2$ is known, this becomes
+
+$$
+f'(x)=10x-7.
+$$
+
+We now develop the rule that gives the derivative of powers of $x$.
+
+## 4.4 The power rule
+
+The power rule is one of the most frequently used rules in calculus.
+
+::: {.callout-tip}
+## Theorem 4.3: Power rule
+For any real number $p$ for which the expression is defined on an interval, the derivative of $x^p$ is
+
+$$
+\frac{d}{dx}x^p=p x^{p-1}.
+$$
+:::
+
+For positive integers, the rule can be proved directly from the binomial theorem. For general real powers, a full proof uses logarithms and exponential functions, which will be developed more carefully in the next chapter. For now, we use the rule as a computational principle and verify it in many examples.
+
+### Integer powers
+
+For $p=2$,
+
+$$
+\frac{d}{dx}x^2=2x.
+$$
+
+For $p=5$,
+
+$$
+\frac{d}{dx}x^5=5x^4.
+$$
+
+For $p=1$,
+
+$$
+\frac{d}{dx}x=1x^0=1.
+$$
+
+For $p=0$,
+
+$$
+\frac{d}{dx}x^0=\frac{d}{dx}1=0,
+$$
+
+which agrees with the constant rule.
+
+### Negative and fractional powers
+
+The power rule also gives
+
+$$
+\frac{d}{dx}x^{-1}=-x^{-2}=-\frac{1}{x^2},
+$$
+
+for $x\neq 0$, and
+
+$$
+\frac{d}{dx}\sqrt{x}=\frac{d}{dx}x^{1/2}=\frac{1}{2}x^{-1/2}=\frac{1}{2\sqrt{x}},
+$$
+
+for $x>0$.
+
+::: {.callout-warning}
+## Domain matters
+The formula $\frac{d}{dx}x^p=p x^{p-1}$ must be interpreted on intervals where $x^p$ is defined as a real-valued differentiable function. For example, $\sqrt{x}$ is naturally considered on $x\geq 0$, but its derivative formula only makes sense for $x>0$.
+:::
+
+### Example 4.3: Differentiating a polynomial
+
+Let
+
+$$
+f(x)=4x^6-9x^4+2x^2-11x+5.
+$$
+
+Then
+
+$$
+\begin{aligned}
+f'(x)
+&=24x^5-36x^3+4x-11.
+\end{aligned}
+$$
+
+The derivative of the constant term $5$ is zero.
+
+### Example 4.4: Fractional and negative powers
+
+Let
+
+$$
+g(x)=3\sqrt{x}-\frac{4}{x^2}+7x^{1/3}.
+$$
+
+Rewrite using powers:
+
+$$
+g(x)=3x^{1/2}-4x^{-2}+7x^{1/3}.
+$$
+
+Then
+
+$$
+\begin{aligned}
+g'(x)
+&=3\cdot \frac{1}{2}x^{-1/2}-4(-2)x^{-3}+7\cdot \frac{1}{3}x^{-2/3}\\
+&=\frac{3}{2\sqrt{x}}+\frac{8}{x^3}+\frac{7}{3x^{2/3}}.
+\end{aligned}
+$$
+
+This derivative is defined where the original function and the derivative formula make sense. In particular, the term $\sqrt{x}$ requires $x\geq 0$, and its derivative requires $x>0$.
+
+## 4.5 Differentiating polynomials and simple algebraic models
+
+A polynomial is a finite sum of powers of $x$ with nonnegative integer exponents:
+
+$$
+p(x)=a_0+a_1x+a_2x^2+\cdots+a_nx^n.
+$$
+
+By linearity and the power rule,
+
+$$
+p'(x)=a_1+2a_2x+3a_3x^2+\cdots+n a_n x^{n-1}.
+$$
+
+This formula is important in computation because polynomials are easy to evaluate, easy to differentiate, and often used to approximate more complicated functions.
+
+### Example 4.5: A cost model
+
+Suppose the total cost, in thousands of dollars, of producing $q$ thousand units of a product is modeled by
+
+$$
+C(q)=0.04q^3-0.9q^2+8q+30.
+$$
+
+Then
+
+$$
+C'(q)=0.12q^2-1.8q+8.
+$$
+
+The derivative $C'(q)$ is the **marginal cost**. It measures the approximate additional cost, in thousands of dollars per thousand units, when production is near $q$ thousand units.
+
+At $q=10$,
+
+$$
+C'(10)=0.12(100)-1.8(10)+8=12-18+8=2.
+$$
+
+Near $10$ thousand units, increasing production by $1$ thousand units is predicted to increase cost by approximately $2$ thousand dollars.
+
+::: {.callout-note}
+## Units of a derivative
+If $y=f(x)$, then the units of $f'(x)$ are
+
+$$
+\frac{\text{units of }y}{\text{units of }x}.
+$$
+
+For a cost function measured in dollars and a quantity measured in items, the derivative has units of dollars per item.
+:::
+
+## 4.6 The product rule
+
+Linearity tells us how to differentiate sums. It does not tell us how to differentiate products. A common mistake is to write
+
+$$
+(fg)'=f'g'.
+$$
+
+This is false.
+
+For example, let $f(x)=x$ and $g(x)=x$. Then $f(x)g(x)=x^2$, so
+
+$$
+(fg)'(x)=2x.
+$$
+
+But
+
+$$
+f'(x)g'(x)=1\cdot 1=1.
+$$
+
+The correct rule is the product rule.
+
+::: {.callout-tip}
+## Theorem 4.4: Product rule
+If $f$ and $g$ are differentiable at $x$, then $fg$ is differentiable at $x$, and
+
+$$
+\frac{d}{dx}\bigl(f(x)g(x)\bigr)=f'(x)g(x)+f(x)g'(x).
+$$
+
+Equivalently,
+
+$$
+(fg)'=f'g+fg'.
+$$
+:::
+
+The product rule says that a product changes for two reasons: the first factor changes while the second factor is held fixed, and the second factor changes while the first factor is held fixed.
+
+### Proof sketch
+
+Start with the difference quotient:
+
+$$
+\frac{f(x+h)g(x+h)-f(x)g(x)}{h}.
+$$
+
+Add and subtract $f(x+h)g(x)$ in the numerator:
+
+$$
+\frac{f(x+h)g(x+h)-f(x+h)g(x)+f(x+h)g(x)-f(x)g(x)}{h}.
+$$
+
+Group the terms:
+
+$$
+f(x+h)\frac{g(x+h)-g(x)}{h}+g(x)\frac{f(x+h)-f(x)}{h}.
+$$
+
+Taking $h\to 0$, and using the fact that differentiability implies continuity, gives
+
+$$
+f(x)g'(x)+g(x)f'(x).
+$$
+
+### Example 4.6: Product of a polynomial and a power
+
+Let
+
+$$
+y=(x^2+1)(x^3-4x).
+$$
+
+Let $f(x)=x^2+1$ and $g(x)=x^3-4x$. Then
+
+$$
+f'(x)=2x,\qquad g'(x)=3x^2-4.
+$$
+
+Therefore
+
+$$
+\begin{aligned}
+y'
+&=f'(x)g(x)+f(x)g'(x)\\
+&=2x(x^3-4x)+(x^2+1)(3x^2-4).
+\end{aligned}
+$$
+
+This is already a correct derivative. If desired, expand:
+
+$$
+\begin{aligned}
+y'
+&=2x^4-8x^2+3x^4-x^2-4\\
+&=5x^4-9x^2-4.
+\end{aligned}
+$$
+
+In this example, another method would have been to expand the original function first:
+
+$$
+y=x^5-3x^3-4x.
+$$
+
+Then $y'=5x^4-9x^2-4$. Both methods agree.
+
+::: {.callout-tip}
+## Strategy
+Before applying a rule, ask whether algebraic simplification makes the problem easier. Sometimes expanding is simpler than using the product rule. Sometimes the product rule avoids messy expansion.
+:::
+
+### Example 4.7: Marginal revenue from price and demand
+
+Suppose price depends on demand according to
+
+$$
+p(q)=100-0.2q,
+$$
+
+where $q$ is the number of units sold. Revenue is
+
+$$
+R(q)=q p(q)=q(100-0.2q).
+$$
+
+Using the product rule,
+
+$$
+R'(q)=1\cdot (100-0.2q)+q(-0.2)=100-0.4q.
+$$
+
+This is the marginal revenue. At $q=50$,
+
+$$
+R'(50)=100-20=80.
+$$
+
+The model predicts that near $q=50$, selling one additional unit increases revenue by about $80$ dollars.
+
+## 4.7 The quotient rule
+
+Quotients arise in average quantities, ratios, densities, normalized features, and many statistical models. The derivative of a quotient is not the quotient of derivatives.
+
+::: {.callout-tip}
+## Theorem 4.5: Quotient rule
+If $f$ and $g$ are differentiable at $x$ and $g(x)\neq 0$, then
+
+$$
+\frac{d}{dx}\left(\frac{f(x)}{g(x)}\right)=\frac{g(x)f'(x)-f(x)g'(x)}{g(x)^2}.
+$$
+
+Equivalently,
+
+$$
+\left(\frac{f}{g}\right)'=\frac{gf'-fg'}{g^2}.
+$$
+:::
+
+The order in the numerator matters. A useful phrase is:
+
+> denominator times derivative of numerator, minus numerator times derivative of denominator, all over denominator squared.
+
+### Why the quotient rule follows from the product rule
+
+Write
+
+$$
+\frac{f(x)}{g(x)}=f(x)\cdot \frac{1}{g(x)}=f(x)g(x)^{-1}.
+$$
+
+Using the product rule and chain rule gives the quotient rule. This is a good example of how later rules can explain earlier-looking formulas.
+
+### Example 4.8: Differentiating a rational function
+
+Let
+
+$$
+y=\frac{x^2+1}{x^3-2x}.
+$$
+
+Here $f(x)=x^2+1$ and $g(x)=x^3-2x$. Then
+
+$$
+f'(x)=2x,\qquad g'(x)=3x^2-2.
+$$
+
+Thus
+
+$$
+\begin{aligned}
+y'
+&=\frac{(x^3-2x)(2x)-(x^2+1)(3x^2-2)}{(x^3-2x)^2}\\
+&=\frac{2x^4-4x^2-(3x^4+x^2-2)}{(x^3-2x)^2}\\
+&=\frac{-x^4-5x^2+2}{(x^3-2x)^2}.
+\end{aligned}
+$$
+
+The derivative is defined wherever the original quotient is defined and the denominator of the derivative is nonzero. Here the original function is undefined when $x^3-2x=0$, that is, when $x=0$ or $x=\pm\sqrt{2}$.
+
+### Example 4.9: Rewriting may be better
+
+Let
+
+$$
+h(x)=\frac{3x^4-2x^2+x}{x}.
+$$
+
+A quotient rule calculation is possible, but unnecessary. For $x\neq 0$,
+
+$$
+h(x)=3x^3-2x+1.
+$$
+
+Therefore
+
+$$
+h'(x)=9x^2-2.
+$$
+
+The simplified formula is valid on the domain of the original function, namely $x\neq 0$.
+
+::: {.callout-warning}
+## Simplifying does not repair the original domain
+The expression $\frac{3x^4-2x^2+x}{x}$ is not defined at $x=0$, even though the simplified expression $3x^3-2x+1$ is. When simplifying before differentiating, keep track of the original domain.
+:::
+
+## 4.8 The chain rule
+
+The chain rule is the most important differentiation rule for modern applied mathematics. It describes how derivatives behave under composition.
+
+A composite function has the form
+
+$$
+y=f(g(x)).
+$$
+
+The input $x$ first passes through $g$, then the output $g(x)$ passes through $f$. The chain rule says that the rate of change of the composite is the product of the outer rate of change and the inner rate of change.
+
+::: {.callout-tip}
+## Theorem 4.6: Chain rule
+If $g$ is differentiable at $x$ and $f$ is differentiable at $g(x)$, then the composite function $f\circ g$ is differentiable at $x$, and
+
+$$
+\frac{d}{dx}f(g(x))=f'(g(x))g'(x).
+$$
+
+Equivalently,
+
+$$
+(f\circ g)'(x)=f'(g(x))g'(x).
+$$
+:::
+
+Using Leibniz notation, if $y=f(u)$ and $u=g(x)$, then
+
+$$
+\frac{dy}{dx}=\frac{dy}{du}\frac{du}{dx}.
+$$
+
+This notation captures the meaning of the chain rule: local changes are transmitted through intermediate variables.
+
+### Example 4.10: A power of an inside function
+
+Let
+
+$$
+y=(3x^2-5x+1)^7.
+$$
+
+Think of the function as
+
+$$
+y=u^7,\qquad u=3x^2-5x+1.
+$$
+
+Then
+
+$$
+\frac{dy}{du}=7u^6,
+$$
+
+and
+
+$$
+\frac{du}{dx}=6x-5.
+$$
+
+Therefore
+
+$$
+\frac{dy}{dx}=7(3x^2-5x+1)^6(6x-5).
+$$
+
+The derivative of the outside function is evaluated at the inside function, and then multiplied by the derivative of the inside function.
+
+### Example 4.11: A square root of a model
+
+Let
+
+$$
+f(t)=\sqrt{1+t^4}.
+$$
+
+Rewrite as
+
+$$
+f(t)=(1+t^4)^{1/2}.
+$$
+
+Then
+
+$$
+f'(t)=\frac{1}{2}(1+t^4)^{-1/2}(4t^3)=\frac{2t^3}{\sqrt{1+t^4}}.
+$$
+
+### Example 4.12: Composition with reciprocal powers
+
+Let
+
+$$
+g(x)=\frac{1}{(2x^3+1)^4}.
+$$
+
+Rewrite as
+
+$$
+g(x)=(2x^3+1)^{-4}.
+$$
+
+Then
+
+$$
+\begin{aligned}
+g'(x)
+&=-4(2x^3+1)^{-5}(6x^2)\\
+&=-24x^2(2x^3+1)^{-5}\\
+&=-\frac{24x^2}{(2x^3+1)^5}.
+\end{aligned}
+$$
+
+### Example 4.13: Repeated chain rule
+
+Let
+
+$$
+y=\left(1+(x^2+3)^5\right)^4.
+$$
+
+There are several layers:
+
+$$
+x \longmapsto x^2+3 \longmapsto (x^2+3)^5 \longmapsto 1+(x^2+3)^5 \longmapsto \left(1+(x^2+3)^5\right)^4.
+$$
+
+Working from outside to inside,
+
+$$
+y'=4\left(1+(x^2+3)^5\right)^3\cdot 5(x^2+3)^4\cdot 2x.
+$$
+
+Thus
+
+$$
+y'=40x(x^2+3)^4\left(1+(x^2+3)^5\right)^3.
+$$
+
+## 4.9 Combining rules
+
+Most real differentiation problems use several rules at once. The main skill is recognizing structure.
+
+::: {.callout-note}
+## A practical checklist
+When differentiating a formula, ask:
+
+1. Is the expression a sum or difference?
+2. Is there a constant multiple?
+3. Is there a product?
+4. Is there a quotient?
+5. Is there a composition?
+6. Can the expression be simplified before differentiating?
+:::
+
+### Example 4.14: Product and chain rules
+
+Let
+
+$$
+f(x)=x^3(2x^2+1)^5.
+$$
+
+This is a product. Let
+
+$$
+u=x^3,\qquad v=(2x^2+1)^5.
+$$
+
+Then
+
+$$
+u'=3x^2
+$$
+
+and, by the chain rule,
+
+$$
+v'=5(2x^2+1)^4(4x)=20x(2x^2+1)^4.
+$$
+
+The product rule gives
+
+$$
+\begin{aligned}
+f'(x)
+&=3x^2(2x^2+1)^5+x^3\cdot 20x(2x^2+1)^4\\
+&=3x^2(2x^2+1)^5+20x^4(2x^2+1)^4.
+\end{aligned}
+$$
+
+Factoring is optional but useful:
+
+$$
+\begin{aligned}
+f'(x)
+&=x^2(2x^2+1)^4\bigl(3(2x^2+1)+20x^2\bigr)\\
+&=x^2(2x^2+1)^4(26x^2+3).
+\end{aligned}
+$$
+
+### Example 4.15: Quotient and chain rules
+
+Let
+
+$$
+y=\frac{x^2+1}{(3x-4)^5}.
+$$
+
+One method is to use the quotient rule. Another method is to rewrite:
+
+$$
+y=(x^2+1)(3x-4)^{-5}.
+$$
+
+Using the product rule,
+
+$$
+\begin{aligned}
+y'
+&=2x(3x-4)^{-5}+(x^2+1)(-5)(3x-4)^{-6}(3)\\
+&=\frac{2x}{(3x-4)^5}-\frac{15(x^2+1)}{(3x-4)^6}.
+\end{aligned}
+$$
+
+A common denominator gives
+
+$$
+y'=\frac{2x(3x-4)-15(x^2+1)}{(3x-4)^6}.
+$$
+
+Simplifying the numerator,
+
+$$
+y'=\frac{-9x^2-8x-15}{(3x-4)^6}.
+$$
+
+### Example 4.16: Sensitivity of a normalized score
+
+Suppose a simple normalized score is defined by
+
+$$
+S(x)=\frac{x}{\sqrt{1+x^2}}.
+$$
+
+This type of expression appears when a raw feature is transformed into a bounded or scaled feature. Rewrite as
+
+$$
+S(x)=x(1+x^2)^{-1/2}.
+$$
+
+Then
+
+$$
+\begin{aligned}
+S'(x)
+&=(1)(1+x^2)^{-1/2}+x\left(-\frac{1}{2}\right)(1+x^2)^{-3/2}(2x)\\
+&=(1+x^2)^{-1/2}-x^2(1+x^2)^{-3/2}\\
+&=\frac{1+x^2}{(1+x^2)^{3/2}}-\frac{x^2}{(1+x^2)^{3/2}}\\
+&=\frac{1}{(1+x^2)^{3/2}}.
+\end{aligned}
+$$
+
+The derivative is positive but becomes small for large $|x|$. This tells us that the transformation is sensitive near $x=0$ but less sensitive for large inputs.
+
+## 4.10 Symbolic differentiation with Python
+
+Symbolic computation treats variables as mathematical symbols rather than floating-point numbers. In Python, the package `sympy` can compute exact symbolic derivatives.
+
+```{python}
+#| label: py-symbolic-derivative-basic
+#| echo: true
+import sympy as sp
+
+x = sp.symbols('x')
+f = x**3 * (2*x**2 + 1)**5
+fp = sp.diff(f, x)
+
+sp.factor(fp)
+```
+
+The command `sp.diff(f, x)` differentiates $f$ with respect to $x$. The command `sp.factor` asks SymPy to express the answer in factored form.
+
+Symbolic computation is useful for checking hand work, exploring patterns, and generating exact expressions. It is not a substitute for understanding structure. A symbolic system may give a correct derivative in a form that is difficult to interpret.
+
+### Example 4.17: Comparing symbolic forms
+
+The derivative of
+
+$$
+f(x)=x^3(2x^2+1)^5
+$$
+
+can be written as
+
+$$
+3x^2(2x^2+1)^5+20x^4(2x^2+1)^4
+$$
+
+or as
+
+$$
+x^2(2x^2+1)^4(26x^2+3).
+$$
+
+Both are correct. The second form makes the factors clearer. The first form reflects the product rule calculation more directly.
+
+```{python}
+#| label: py-symbolic-equivalent-forms
+#| echo: true
+form1 = 3*x**2*(2*x**2 + 1)**5 + 20*x**4*(2*x**2 + 1)**4
+form2 = x**2*(2*x**2 + 1)**4*(26*x**2 + 3)
+
+sp.simplify(form1 - form2)
+```
+
+The result is $0$, so the two expressions are algebraically equivalent.
+
+::: {.callout-warning}
+## Symbolic answers can look different
+Two correct derivatives may look different. To check equivalence, simplify their difference. If the difference simplifies to $0$ on the appropriate domain, the formulas agree there.
+:::
+
+## 4.11 Numerical differentiation
+
+Symbolic differentiation requires an explicit formula. In applications, we may only have data values or a black-box function. Then we estimate derivatives numerically.
+
+The derivative definition suggests the **forward difference** formula:
+
+$$
+f'(x)\approx \frac{f(x+h)-f(x)}{h},
+$$
+
+where $h$ is small and positive.
+
+Other common formulas are the **backward difference**
+
+$$
+f'(x)\approx \frac{f(x)-f(x-h)}{h}
+$$
+
+and the **central difference**
+
+$$
+f'(x)\approx \frac{f(x+h)-f(x-h)}{2h}.
+$$
+
+The central difference often gives better accuracy for smooth functions because the leading first-order error cancels.
+
+::: {.callout-tip}
+## Numerical derivative formulas
+For small $h>0$,
+
+$$
+D_+f(x)=\frac{f(x+h)-f(x)}{h}
+$$
+
+is the forward difference,
+
+$$
+D_-f(x)=\frac{f(x)-f(x-h)}{h}
+$$
+
+is the backward difference, and
+
+$$
+D_0f(x)=\frac{f(x+h)-f(x-h)}{2h}
+$$
+
+is the central difference.
+:::
+
+### Example 4.18: Numerical derivative of a polynomial
+
+Let
+
+$$
+f(x)=x^3-2x+1.
+$$
+
+Then
+
+$$
+f'(x)=3x^2-2.
+$$
+
+At $x=2$,
+
+$$
+f'(2)=10.
+$$
+
+We compare finite difference approximations.
+
+```{python}
+#| label: py-finite-difference-table
+#| echo: true
+import numpy as np
+import pandas as pd
+
+def f_num(x):
+    return x**3 - 2*x + 1
+
+x0 = 2.0
+true_value = 10.0
+hs = [10**(-k) for k in range(1, 8)]
+rows = []
+
+for h in hs:
+    forward = (f_num(x0 + h) - f_num(x0)) / h
+    central = (f_num(x0 + h) - f_num(x0 - h)) / (2*h)
+    rows.append({
+        "h": h,
+        "forward": forward,
+        "forward_error": abs(forward - true_value),
+        "central": central,
+        "central_error": abs(central - true_value),
+    })
+
+pd.DataFrame(rows)
+```
+
+For moderate small values of $h$, the central difference is usually more accurate than the forward difference.
+
+## 4.12 Truncation error and roundoff error
+
+It is tempting to think that numerical differentiation becomes more accurate as $h$ becomes smaller. This is only partly true.
+
+There are two competing sources of error.
+
+First, **truncation error** comes from replacing a limit with a finite value of $h$. For smooth functions, smaller $h$ usually reduces truncation error.
+
+Second, **roundoff error** comes from finite precision arithmetic. Computers store most real numbers approximately. When $h$ is extremely small, the values $f(x+h)$ and $f(x)$ may be very close. Subtracting nearly equal floating-point numbers can cause significant loss of precision.
+
+Thus, numerical differentiation has a balance point: $h$ should be small, but not too small.
+
+```{python}
+#| label: py-roundoff-error
+#| echo: true
+#| fig-cap: "Forward difference error can worsen when h is extremely small."
+import matplotlib.pyplot as plt
+
+x0 = 1.0
+true = np.cos(x0)   # derivative of sin(x) at x=1
+hs = np.logspace(-16, -1, 200)
+errors = []
+
+for h in hs:
+    approx = (np.sin(x0 + h) - np.sin(x0)) / h
+    errors.append(abs(approx - true))
+
+plt.figure(figsize=(7, 4.5))
+plt.loglog(hs, errors)
+plt.xlabel("h")
+plt.ylabel("absolute error")
+plt.title("Error in forward difference approximation")
+plt.grid(True, which="both")
+plt.show()
+```
+
+The graph typically decreases at first as $h$ becomes smaller, but eventually increases because roundoff error dominates.
+
+::: {.callout-warning}
+## Smaller is not always better
+In numerical differentiation, choosing $h$ too small can make the answer worse. This is one reason numerical derivatives are more delicate than numerical evaluations of functions.
+:::
+
+## 4.13 Visualizing derivative rules
+
+Derivative rules can be visualized by comparing a function and its derivative. The derivative is positive where the function increases, negative where it decreases, and zero where the graph has a horizontal tangent.
+
+```{python}
+#| label: py-visualize-function-derivative
+#| echo: true
+#| fig-cap: "A polynomial and its derivative. The derivative records local slope."
+import numpy as np
+import matplotlib.pyplot as plt
+
+xgrid = np.linspace(-3, 3, 600)
+y = xgrid**4 - 3*xgrid**2 + xgrid
+yp = 4*xgrid**3 - 6*xgrid + 1
+
+plt.figure(figsize=(7, 4.5))
+plt.axhline(0, linewidth=0.8)
+plt.plot(xgrid, y, label="f(x)")
+plt.plot(xgrid, yp, label="f'(x)")
+plt.xlabel("x")
+plt.ylabel("value")
+plt.title("Function and derivative")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+When reading such a plot, do not confuse the height of the derivative graph with the height of the original graph. The derivative graph shows slope, not output value.
+
+## 4.14 Computational graphs and the chain rule
+
+A complicated formula can be represented as a **computational graph**: a sequence of elementary operations. The chain rule tells us how to propagate derivatives through this graph.
+
+Consider
+
+$$
+L(w)=(w^2+3w-1)^2.
+$$
+
+This can be decomposed as
+
+$$
+u=w^2,
+$$
+
+$$
+v=3w,
+$$
+
+$$
+z=u+v-1,
+$$
+
+$$
+L=z^2.
+$$
+
+The derivative is
+
+$$
+\frac{dL}{dw}=\frac{dL}{dz}\frac{dz}{dw}.
+$$
+
+Since
+
+$$
+\frac{dL}{dz}=2z
+$$
+
+and
+
+$$
+\frac{dz}{dw}=2w+3,
+$$
+
+we get
+
+$$
+L'(w)=2(w^2+3w-1)(2w+3).
+$$
+
+This is a one-variable example of the idea behind automatic differentiation. In large machine learning models, the formulas involve many variables and many layers, but the local principle is still the chain rule.
+
+### Example 4.19: A one-parameter loss function
+
+Suppose we want to fit a model
+
+$$
+\hat y=w x
+$$
+
+to one data point $(x,y)=(2,5)$ using squared error loss
+
+$$
+L(w)=(2w-5)^2.
+$$
+
+The derivative is
+
+$$
+L'(w)=2(2w-5)(2)=4(2w-5)=8w-20.
+$$
+
+The loss decreases fastest in the negative derivative direction. A gradient descent update has the form
+
+$$
+w_{new}=w-\eta L'(w),
+$$
+
+where $\eta>0$ is the learning rate.
+
+If $w=0$, then $L'(0)=-20$. The update becomes
+
+$$
+w_{new}=0-\eta(-20)=20\eta.
+$$
+
+For $\eta=0.05$, this gives $w_{new}=1$.
+
+```{python}
+#| label: py-one-parameter-gradient-descent
+#| echo: true
+#| fig-cap: "Gradient descent on a one-parameter squared error loss."
+import numpy as np
+import matplotlib.pyplot as plt
+
+eta = 0.05
+w = 0.0
+history = [w]
+
+def loss(w):
+    return (2*w - 5)**2
+
+def grad_loss(w):
+    return 8*w - 20
+
+for _ in range(12):
+    w = w - eta * grad_loss(w)
+    history.append(w)
+
+wgrid = np.linspace(-1, 4, 400)
+plt.figure(figsize=(7, 4.5))
+plt.plot(wgrid, loss(wgrid), label="L(w) = (2w - 5)^2")
+plt.scatter(history, [loss(wi) for wi in history], zorder=3, label="iterations")
+plt.xlabel("w")
+plt.ylabel("loss")
+plt.title("One-dimensional gradient descent")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+This simple example contains the basic ingredients of gradient-based learning: a model, a loss function, a derivative, and an update rule.
+
+## 4.15 Derivatives from data
+
+In many real problems, a function is not given by a formula. Instead, we observe values at discrete points. For example, a sensor may record temperature every minute, or a financial data set may record price once per day.
+
+Suppose we have sampled values
+
+$$
+(x_0,y_0),(x_1,y_1),\ldots,(x_n,y_n),
+$$
+
+where $y_i\approx f(x_i)$. A simple derivative estimate at an interior point $x_i$ is
+
+$$
+f'(x_i)\approx \frac{y_{i+1}-y_{i-1}}{x_{i+1}-x_{i-1}}.
+$$
+
+This is a central difference estimate based on neighboring data points.
+
+```{python}
+#| label: py-derivative-from-data
+#| echo: true
+#| fig-cap: "Estimating a derivative from sampled noisy data."
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(7)
+xdata = np.linspace(0, 6, 40)
+ytrue = np.sin(xdata) + 0.2*xdata
+yobs = ytrue + rng.normal(0, 0.08, size=len(xdata))
+
+# Numerical derivative using numpy.gradient, which uses local finite differences.
+dy_est = np.gradient(yobs, xdata)
+dy_true = np.cos(xdata) + 0.2
+
+plt.figure(figsize=(7, 4.5))
+plt.scatter(xdata, yobs, label="observed data")
+plt.plot(xdata, ytrue, label="true signal")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Sampled data")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(xdata, dy_est, marker="o", label="estimated derivative")
+plt.plot(xdata, dy_true, label="true derivative")
+plt.xlabel("x")
+plt.ylabel("derivative")
+plt.title("Derivative estimated from noisy data")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+Noise makes numerical differentiation difficult because differentiation amplifies local fluctuations. In data science, it is often better to smooth the data or fit a model before differentiating.
+
+::: {.callout-note}
+## Differentiation amplifies noise
+Small random changes in data values can produce large changes in difference quotients, especially when the spacing between data points is small. Numerical differentiation of noisy data requires care.
+:::
+
+## 4.16 A derivative rule table
+
+The following table summarizes the rules developed in this chapter.
+
+| Function or operation | Derivative rule |
+|---|---|
+| $c$ | $0$ |
+| $x$ | $1$ |
+| $x^p$ | $p x^{p-1}$ |
+| $cf(x)$ | $c f'(x)$ |
+| $f(x)+g(x)$ | $f'(x)+g'(x)$ |
+| $f(x)-g(x)$ | $f'(x)-g'(x)$ |
+| $f(x)g(x)$ | $f'(x)g(x)+f(x)g'(x)$ |
+| $\frac{f(x)}{g(x)}$ | $\frac{g(x)f'(x)-f(x)g'(x)}{g(x)^2}$ |
+| $f(g(x))$ | $f'(g(x))g'(x)$ |
+
+In the next chapter, we expand the list of basic functions to include exponential, logarithmic, trigonometric, and inverse trigonometric functions. The rules in this chapter will then allow us to differentiate much richer models.
+
+## 4.17 Common mistakes
+
+### Mistake 1: Differentiating each factor separately
+
+Incorrect:
+
+$$
+\frac{d}{dx}\bigl(x^2(x+1)^3\bigr)=2x\cdot 3(x+1)^2.
+$$
+
+Correct:
+
+$$
+\frac{d}{dx}\bigl(x^2(x+1)^3\bigr)=2x(x+1)^3+x^2\cdot 3(x+1)^2.
+$$
+
+### Mistake 2: Forgetting the inner derivative
+
+Incorrect:
+
+$$
+\frac{d}{dx}(5x^2+1)^4=4(5x^2+1)^3.
+$$
+
+Correct:
+
+$$
+\frac{d}{dx}(5x^2+1)^4=4(5x^2+1)^3(10x).
+$$
+
+### Mistake 3: Reversing the quotient rule
+
+Incorrect:
+
+$$
+\left(\frac{f}{g}\right)'=\frac{fg'-gf'}{g^2}.
+$$
+
+Correct:
+
+$$
+\left(\frac{f}{g}\right)'=\frac{gf'-fg'}{g^2}.
+$$
+
+### Mistake 4: Losing domain information
+
+The functions
+
+$$
+\frac{x^2-1}{x-1}
+$$
+
+and
+
+$$
+x+1
+$$
+
+agree for $x\neq 1$, but the first expression is undefined at $x=1$. Simplification should not erase this information.
+
+## 4.18 Chapter summary
+
+This chapter developed the practical machinery of differentiation. The key points are:
+
+- The derivative is linear: constants factor out, and derivatives distribute over sums and differences.
+- The power rule gives $\frac{d}{dx}x^p=p x^{p-1}$.
+- The derivative of a product is not the product of derivatives; the correct formula is $(fg)'=f'g+fg'$.
+- The quotient rule is $\left(\frac{f}{g}\right)'=\frac{gf'-fg'}{g^2}$.
+- The chain rule is $\frac{d}{dx}f(g(x))=f'(g(x))g'(x)$.
+- Most real calculations combine several rules.
+- Symbolic differentiation can verify exact formulas.
+- Numerical differentiation estimates derivatives from values but is sensitive to step size and noise.
+- The chain rule is the mathematical foundation of automatic differentiation, backpropagation, and many learning algorithms.
+
+## Exercises
+
+### Conceptual exercises
+
+1. Explain in words why the derivative of a constant is zero.
+
+2. Explain why the derivative of $x$ is $1$.
+
+3. What does it mean to say that differentiation is linear?
+
+4. Give an example showing that $(fg)'$ is not usually equal to $f'g'$.
+
+5. Give an example showing that $\left(\frac{f}{g}\right)'$ is not usually equal to $\frac{f'}{g'}$.
+
+6. In the chain rule, what is meant by the outer function and the inner function?
+
+7. Explain why the derivative of $(3x^2+1)^5$ is not simply $5(3x^2+1)^4$.
+
+8. Why can numerical differentiation become inaccurate when $h$ is extremely small?
+
+9. Why does differentiating noisy data often produce a noisy derivative estimate?
+
+10. In the context of machine learning, what role does the derivative of a loss function play?
+
+### Basic derivative calculations
+
+Find the derivative of each function.
+
+11. $f(x)=7x^4-3x^2+9x-1$
+
+12. $g(x)=5x^6-4x^3+2x-8$
+
+13. $h(x)=\sqrt{x}+x^4$
+
+14. $p(t)=t^{-2}+3t^{-1}+4$
+
+15. $q(s)=\frac{1}{s^3}-2\sqrt{s}$
+
+16. $r(x)=4x^{3/2}-7x^{1/2}+5x^{-1/2}$
+
+17. $F(z)=z^5(3z^2-1)$
+
+18. $G(u)=(u^2+1)(u^4-u)$
+
+19. $H(x)=\frac{x^2+3}{x-1}$
+
+20. $K(y)=\frac{y^3-2y}{y^2+1}$
+
+### Product, quotient, and chain rule practice
+
+Find the derivative. Simplify when reasonable.
+
+21. $f(x)=x^2(x^3+1)^4$
+
+22. $g(x)=(2x-5)^7$
+
+23. $h(x)=\sqrt{4x^2+1}$
+
+24. $p(t)=(t^2+3t+1)^{-3}$
+
+25. $q(x)=\frac{x}{\sqrt{1+x^2}}$
+
+26. $r(x)=\frac{(x^2+1)^3}{x^4+2}$
+
+27. $F(x)=(x^3-2x)(5x^2+1)^2$
+
+28. $G(x)=\left(1+\frac{1}{x}\right)^5$
+
+29. $H(t)=\frac{1}{(t^2+4)^3}$
+
+30. $M(x)=\sqrt{\frac{x+1}{x-1}}$
+
+31. $A(x)=x^4(1-3x)^6$
+
+32. $B(x)=\frac{x^2}{(1+x^2)^2}$
+
+33. $C(x)=\left(x+\sqrt{x}\right)^4$
+
+34. $D(x)=\frac{\sqrt{x}}{1+x}$
+
+35. $E(x)=\left(\frac{x^2+1}{x^2-1}\right)^3$
+
+### Applied exercises
+
+36. A position function is given by $s(t)=t^3-6t^2+9t+4$. Find the velocity function $v(t)=s'(t)$. Then compute $v(1)$, $v(2)$, and $v(4)$.
+
+37. A cost function is $C(q)=0.01q^3-0.4q^2+20q+100$. Find the marginal cost $C'(q)$ and evaluate it at $q=10$.
+
+38. A revenue function is $R(q)=q(80-0.5q)$. Find the marginal revenue and determine where it is zero.
+
+39. A normalized feature is defined by $S(x)=\frac{x}{1+|x|}$ for $x>0$. On this domain, find $S'(x)$.
+
+40. A simple loss function is $L(w)=(3w-7)^2$. Find $L'(w)$ and the value of $w$ where the derivative is zero.
+
+41. Suppose a model prediction is $\hat y(w)=w^2+1$ and the loss for one target value $y=10$ is $L(w)=(\hat y(w)-10)^2$. Find $L'(w)$ using the chain rule.
+
+42. Let $P(t)=\sqrt{1+t^2}$ represent a simplified productivity score after $t$ hours of practice. Find $P'(t)$ and interpret its sign and size for large $t$.
+
+43. The average cost is $A(q)=\frac{C(q)}{q}$, where $C(q)=q^2+10q+100$ and $q>0$. Find $A'(q)$.
+
+44. A transformation is defined by $T(x)=(1+x^2)^{-1}$. Find $T'(x)$ and explain why $T$ becomes less sensitive when $|x|$ is large.
+
+### Symbolic computation exercises
+
+45. Use SymPy to differentiate $f(x)=x^3(2x^2+1)^5$. Compare your answer with Example 4.14.
+
+46. Use SymPy to differentiate $g(x)=\frac{x^2+1}{x^3-2x}$. Factor or simplify the result.
+
+47. Use SymPy to verify that
+
+$$
+\frac{d}{dx}\left(\frac{x}{\sqrt{1+x^2}}\right)=\frac{1}{(1+x^2)^{3/2}}.
+$$
+
+48. Use SymPy to compute the derivative of $h(x)=(1+(x^2+3)^5)^4$.
+
+49. Use SymPy to show that the expanded and factored forms of the derivative in Exercise 45 are equivalent.
+
+50. Use SymPy to find the derivative of $L(w)=(2w-5)^2$ and solve $L'(w)=0$.
+
+### Numerical differentiation exercises
+
+51. Let $f(x)=x^4-3x^2+x$. Estimate $f'(1)$ using forward differences with $h=10^{-1},10^{-2},10^{-3},10^{-4}$. Compare with the exact derivative.
+
+52. Repeat Exercise 51 using central differences. Which method is more accurate for the same values of $h$?
+
+53. Let $f(x)=\sqrt{1+x^2}$. Estimate $f'(2)$ numerically and compare with the exact derivative.
+
+54. Write a Python function `forward_difference(f, x, h)` that returns $\frac{f(x+h)-f(x)}{h}$.
+
+55. Write a Python function `central_difference(f, x, h)` that returns $\frac{f(x+h)-f(x-h)}{2h}$.
+
+56. For $f(x)=\sin x$, estimate $f'(1)$ for $h=10^{-1},10^{-2},\ldots,10^{-15}$. Plot the error against $h$ on a log-log scale.
+
+57. Generate noisy data from $f(x)=x^2$ on $[0,2]$. Estimate the derivative from the noisy data using finite differences. Compare with the true derivative $2x$.
+
+58. Explain why the derivative estimates in Exercise 57 become worse as the noise level increases.
+
+### Challenge exercises
+
+59. Prove the product rule from the limit definition by adding and subtracting $f(x+h)g(x)$.
+
+60. Derive the quotient rule by writing $\frac{f}{g}=f g^{-1}$ and using the product rule and chain rule.
+
+61. Let $f(x)=x^n$, where $n$ is a positive integer. Use the binomial theorem to prove that $f'(x)=nx^{n-1}$.
+
+62. Suppose $f$ is differentiable and $f(x)>0$. Find the derivative of $[f(x)]^3$ using the chain rule.
+
+63. Let $L(w)=(aw-b)^2$, where $a$ and $b$ are constants. Find $L'(w)$ and solve $L'(w)=0$ when $a\neq 0$.
+
+64. Let $f(x)=\frac{x}{(1+x^2)^p}$, where $p$ is a constant. Find $f'(x)$.
+
+65. Let $g(x)=x^a(1+x)^b$, where $a$ and $b$ are constants. Assuming the expression is defined and differentiable, find $g'(x)$.
+
+66. Let $F(x)=f(g(h(x)))$, where all functions are differentiable. Write $F'(x)$ in terms of $f'$, $g'$, $h'$, $f$, $g$, and $h$.
+
+67. Suppose $f(2)=5$, $f'(2)=3$, $g(2)=-1$, and $g'(2)=4$. Find $(fg)'(2)$ and $\left(\frac{f}{g}\right)'(2)$.
+
+68. Suppose $u=g(x)$ and $y=f(u)$. Explain the chain rule using units. If $dy/du$ has units of dollars per unit and $du/dx$ has units of units per hour, what are the units of $dy/dx$?
+
+69. Let $f(x)=\frac{x^2-1}{x-1}$ for $x\neq 1$. Simplify $f$, find $f'$, and explain why the original function still has a domain restriction.
+
+70. Consider $L(w)=(w^2+3w-1)^2$. Starting from $w=0$, perform five gradient descent updates with learning rate $\eta=0.05$. Report the values of $w$ and $L(w)$ at each step.

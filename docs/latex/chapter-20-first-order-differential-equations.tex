@@ -1,0 +1,1389 @@
+
+% Chapter 20 LaTeX source generated from chapter-20-first-order-differential-equations.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol,makecell}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,patterns.meta,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings,matrix}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 20: First-Order Differential Equations}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinarrow/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\dt}{\,dt}
+\newcommand{\dy}{\,dy}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\deriv}[2]{\frac{d#1}{d#2}}
+\newcommand{\pderiv}[2]{\frac{\partial #1}{\partial #2}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.05in}
+{\Huge\bfseries First-Order Differential Equations\par}
+\vspace{0.15in}
+{\Large Chapter 20\par}
+\vspace{0.25in}
+
+\begin{tikzpicture}[scale=1]
+  \node[process, minimum width=3.0cm, minimum height=0.9cm] (rule) at (0,0) {$y'=F(t,y)$\\local slope rule};
+  \node[process, minimum width=3.0cm, minimum height=0.9cm] (ivp) at (4.1,0) {$y(t_0)=y_0$\\starting point};
+  \node[goodnode, minimum width=3.0cm, minimum height=0.9cm] (curve) at (8.2,0) {solution curve\\global behavior};
+  \node[process, minimum width=3.0cm, minimum height=0.9cm] (analyze) at (2.05,-2) {separate, linearize,\\or integrate};
+  \node[ainode, minimum width=3.0cm, minimum height=0.9cm] (compute) at (6.15,-2) {simulate by\\Euler steps};
+  \draw[arrow] (rule) -- (ivp);
+  \draw[arrow] (ivp) -- (curve);
+  \draw[arrow] (rule) -- (analyze);
+  \draw[arrow] (ivp) -- (compute);
+  \draw[arrow] (analyze) -- (compute);
+  \draw[arrow] (compute) -- (curve);
+\end{tikzpicture}
+
+\vspace{0.25in}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth,height=0.35\textwidth,
+  xmin=0,xmax=6,ymin=-2.4,ymax=4.2,
+  axis lines=middle,
+  xlabel={$t$},ylabel={$y$},
+  xtick={0,1,2,3,4,5,6}, ytick={-2,0,2,4},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west},
+  samples=200
+]
+\addplot[very thick,chapterblue,domain=0:6] {0.5*exp(0.35*x)};
+\addlegendentry{$y_0 e^{kt}$ growth}
+\addplot[very thick,chapterred,domain=0:6] {3*exp(-0.55*x)};
+\addlegendentry{$y_0 e^{-kt}$ decay}
+\addplot[very thick,chaptergreen,domain=0:6] {3/(1+5*exp(-1.0*x))};
+\addlegendentry{logistic saturation}
+\end{axis}
+\end{tikzpicture}
+
+\vfill
+{\large A visual and computational chapter on slope fields, separable equations, exponential and logistic models, stability, integrating factors, and Euler's method.\par}
+\end{titlepage}
+
+\tableofcontents
+\mainmatter
+\setcounter{chapter}{19}
+\chapter{First-Order Differential Equations}
+
+A \emph{differential equation} is an equation whose unknown is a function and whose information is given through derivatives. Instead of being told the value of a quantity directly, we are told how fast it changes. This is one of the central ideas of applied mathematics: local change determines global behavior.
+
+In earlier chapters, we often started with a function $y=f(t)$ and computed its derivative. In this chapter, we reverse the direction. We begin with an equation involving $y'$ and try to recover, analyze, or approximate $y$. For example,
+\[
+\deriv{y}{t}=0.4y
+\]
+says that the rate of change is proportional to the current amount. This single sentence describes exponential growth, radioactive decay, compound interest, early-stage population growth, and many idealized learning and diffusion processes.
+
+First-order differential equations are also a bridge to computation. A computer simulation rarely knows the entire future of a system at once. Instead, it updates the current state using a local rule. That is exactly the viewpoint of a differential equation.
+
+\begin{chaptertheme}
+A first-order differential equation describes a function through its slope.
+
+The central question is:
+\[
+\boxed{\text{If we know the local rule } y'=F(t,y) \text{ and one starting value, what can we say about the whole curve?}}
+\]
+\end{chaptertheme}
+
+\section*{Learning goals}
+\addcontentsline{toc}{section}{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{enumerate}
+\item define a first-order differential equation and an initial value problem;
+\item distinguish general solutions, particular solutions, and solution curves;
+\item interpret $y'=F(t,y)$ using slope fields;
+\item solve separable differential equations;
+\item derive and interpret exponential growth and decay models;
+\item solve logistic growth equations and analyze carrying capacity;
+\item identify equilibrium solutions and determine stability from the sign of $F(y)$;
+\item solve simple first-order linear equations using integrating factors;
+\item use Euler's method to approximate solutions numerically;
+\item understand numerical stability and step-size effects;
+\item fit simple differential-equation models to data;
+\item connect first-order equations to learning dynamics, population models, probability, and scientific computing.
+\end{enumerate}
+
+\section{What is a differential equation?}
+
+An ordinary equation such as
+\[
+y^2+3y-4=0
+\]
+asks for numbers $y$ satisfying an algebraic condition. A differential equation asks for functions satisfying a relationship involving derivatives. For example,
+\[
+y'=2t
+\]
+asks for all functions whose derivative is $2t$. By antidifferentiation,
+\[
+y=t^2+C.
+\]
+The constant $C$ appears because many functions have the same derivative. A differential equation usually describes a family of solution curves. An additional starting condition selects one curve from the family.
+
+\begin{definitionbox}{First-order differential equation}
+A \textbf{first-order ordinary differential equation} is an equation involving an unknown function $y=y(t)$, the independent variable $t$, and the first derivative $dy/dt$.
+
+A common form is
+\[
+\deriv{y}{t}=F(t,y),
+\]
+where $F$ is a given function of $t$ and $y$.
+\end{definitionbox}
+
+\begin{definitionbox}{Initial value problem}
+An \textbf{initial value problem}, abbreviated IVP, consists of a differential equation together with a specified value of the solution:
+\[
+\deriv{y}{t}=F(t,y),\qquad y(t_0)=y_0.
+\]
+The point $(t_0,y_0)$ is the initial condition.
+\end{definitionbox}
+
+The phrase \emph{initial value} does not always mean physical time. The independent variable might be distance, temperature, training iteration, or a continuous version of an algorithmic index. The important point is that the solution curve must pass through a known point.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[arrow] (-0.5,0) -- (8.2,0) node[right] {$t$};
+  \draw[arrow] (0,-0.6) -- (0,4.2) node[above] {$y$};
+  \draw[very thick,chapterblue,domain=0.35:7.6,samples=160] plot (\x,{0.52 + 0.11*(\x-1.1)*(\x-1.1) + 0.18*\x});
+  \coordinate (P) at (3.1,{0.52 + 0.11*(3.1-1.1)*(3.1-1.1) + 0.18*3.1});
+  \fill[chapterorange] (P) circle (2.3pt) node[above left] {$(t_0,y_0)$};
+  \draw[chapterred,very thick] ($(P)+(-0.9,-0.05)$) -- ($(P)+(0.9,0.55)$);
+  \node[warnnode] at (6.2,3.25) {$y'=F(t,y)$ gives\\the tangent slope};
+  \draw[thinarrow,chapterred] (5.2,3.0) -- ($(P)+(0.55,0.32)$);
+  \node[goodnode] at (2.5,0.55) {the whole solution\\curve follows local slopes};
+\end{tikzpicture}
+\caption{An initial value problem asks for the solution curve that passes through the initial point and follows the slopes prescribed by the differential equation.}
+\end{figure}
+
+\begin{examplebox}{A simplest initial value problem}
+Solve
+\[
+y'=2t,\qquad y(1)=5.
+\]
+Since $y'=2t$, antidifferentiation gives
+\[
+y=t^2+C.
+\]
+The condition $y(1)=5$ gives $1+C=5$, so $C=4$. The particular solution is
+\[
+\boxed{y=t^2+4.}
+\]
+The differential equation produces a family $y=t^2+C$; the initial condition chooses the member with $C=4$.
+\end{examplebox}
+
+\begin{warningbox}{A derivative equation is not always an antiderivative problem}
+Some differential equations can be solved by direct antidifferentiation, but most cannot. For instance,
+\[
+y'=ty
+\]
+does not say that $y$ is an antiderivative of $ty$, because $y$ itself appears on the right side. We need new methods.
+\end{warningbox}
+
+\section{Solution curves and slope fields}
+
+The equation
+\[
+y'=F(t,y)
+\]
+assigns a slope to each point $(t,y)$ in the plane. A solution curve is a curve whose tangent slope at each point agrees with this assigned slope.
+
+This gives a geometric way to study differential equations before solving them symbolically. Draw many short line segments, one at each point, with slope $F(t,y)$. The resulting picture is called a slope field or direction field. Solution curves flow through the field by following the local directions.
+
+\begin{definitionbox}{Slope field}
+For the differential equation $y'=F(t,y)$, a \textbf{slope field} is a plot of short line segments at selected points $(t,y)$, where the segment at $(t,y)$ has slope $F(t,y)$.
+\end{definitionbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=0.65cm]
+  \fill[chaptergray] (-0.2,-3.25) rectangle (5.35,3.25);
+  \draw[arrow] (-0.1,0) -- (5.35,0) node[right] {$t$};
+  \draw[arrow] (0,-3.2) -- (0,3.25) node[above] {$y$};
+  \foreach \t in {0.25,0.75,...,5.0}{
+    \foreach \yy in {-3,-2.5,...,3}{
+      \pgfmathsetmacro{\m}{0.5*\yy}
+      \pgfmathsetmacro{\dx}{0.16/sqrt(1+\m*\m)}
+      \pgfmathsetmacro{\dy}{\m*\dx}
+      \draw[chapterdark!45,line width=0.35pt] (\t-\dx,\yy-\dy) -- (\t+\dx,\yy+\dy);
+    }
+  }
+  \draw[very thick,chapterblue,domain=0:5,samples=160] plot (\x,{0.5*exp(0.5*\x)});
+  \draw[very thick,chaptergreen,domain=0:5,samples=160] plot (\x,{1.0*exp(0.5*\x)});
+  \draw[very thick,chapterorange,domain=0:3.58,samples=140] plot (\x,{2.0*exp(0.5*\x)});
+  \draw[very thick,chapterred,domain=0:0.81,samples=50] plot (\x,{-2.0*exp(0.5*\x)});
+  \draw[very thick,chapterpurple] (0,0) -- (5.1,0);
+  \node[smalllabel,chapterpurple] at (4.5,0.35) {$y=0$};
+  \node[smalllabel,chapterblue] at (2.0,2.0) {$y'=0.5y$};
+\end{tikzpicture}
+\caption{A slope field for $y'=0.5y$ with several solution curves. The horizontal solution $y=0$ is an equilibrium solution.}
+\end{figure}
+
+The horizontal solution $y=0$ is visible in the field. If a solution begins above zero, it grows; if it begins below zero, it decreases further. The slope field reveals qualitative behavior immediately.
+
+\section{General solutions and particular solutions}
+
+A differential equation may have many solutions. The \textbf{general solution} is a formula containing arbitrary constants that describes a family of solutions. A \textbf{particular solution} is obtained after applying initial conditions.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,height=0.42\textwidth,
+  xmin=-3,xmax=3,ymin=-1,ymax=9,
+  axis lines=middle,
+  xlabel={$t$},ylabel={$y$},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west},
+  samples=200
+]
+\addplot[very thick,chapterblue,domain=-3:3] {x^2-1};\addlegendentry{$C=-1$}
+\addplot[very thick,chaptergreen,domain=-3:3] {x^2+1};\addlegendentry{$C=1$}
+\addplot[very thick,chapterorange,domain=-3:3] {x^2+4};\addlegendentry{$C=4$}
+\addplot[only marks,mark=*,mark size=2pt,chapterred] coordinates {(1,5)};\addlegendentry{$(1,5)$}
+\end{axis}
+\end{tikzpicture}
+\caption{The family $y=t^2+C$ solves $y'=2t$. The initial condition $y(1)=5$ chooses the curve $C=4$.}
+\end{figure}
+
+\begin{examplebox}{A family of solutions}
+Solve
+\[
+y'=3y.
+\]
+We know from the derivative rule for exponentials that
+\[
+\frac{d}{dt}\e^{3t}=3\e^{3t}.
+\]
+Therefore
+\[
+y=C\e^{3t}
+\]
+is a solution for every constant $C$. This is the general solution. If $y(0)=7$, then $7=C\e^0=C$, so the particular solution is
+\[
+\boxed{y=7\e^{3t}.}
+\]
+A first-order differential equation usually requires one initial condition. This matches the fact that the general solution usually contains one arbitrary constant.
+\end{examplebox}
+
+\begin{tipbox}{Existence and uniqueness, informally}
+For many equations of the form $y'=F(t,y)$, if $F$ is well behaved near an initial point $(t_0,y_0)$, then there is exactly one solution curve passing through that point.
+
+This is why solution curves in a slope field usually do not cross. If two solution curves crossed at the same point, there would be two future paths from the same initial condition.
+\end{tipbox}
+
+We will not prove the general existence and uniqueness theorem in this introductory chapter. The practical message is important: differential equations are local rules, and under reasonable conditions a local rule plus an initial value determines a unique path.
+
+\section{Separable equations}
+
+The most important symbolic technique in this chapter is separation of variables. The idea is to rewrite the equation so that all terms involving $y$ are on one side and all terms involving $t$ are on the other.
+
+\begin{definitionbox}{Separable equation}
+A first-order differential equation is \textbf{separable} if it can be written in the form
+\[
+\deriv{y}{t}=g(t)h(y).
+\]
+When $h(y)\neq 0$, we can formally separate variables:
+\[
+\frac{1}{h(y)}\dy=g(t)\dt.
+\]
+\end{definitionbox}
+
+After separation, we integrate both sides:
+\[
+\int \frac{1}{h(y)}\dy=\int g(t)\dt.
+\]
+This notation is efficient, but it should be understood as shorthand for a chain-rule argument. If $G'(y)=1/h(y)$ and $A'(t)=g(t)$, then
+\[
+G(y(t))=A(t)+C.
+\]
+Differentiating both sides gives
+\[
+G'(y)y'=A'(t),
+\]
+so
+\[
+\frac{1}{h(y)}y'=g(t),
+\]
+which is equivalent to $y'=g(t)h(y)$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.9cm and 1.2cm]
+  \node[process] (start) {$\displaystyle \frac{dy}{dt}=g(t)h(y)$};
+  \node[process,right=of start] (sep) {$\displaystyle \frac{1}{h(y)}\,dy=g(t)\,dt$};
+  \node[process,right=of sep] (int) {$\displaystyle \int\frac{1}{h(y)}\,dy=\int g(t)\,dt$};
+  \node[goodnode,below=of int] (solve) {solve for $y$\\when possible};
+  \node[warnnode,below=of sep] (check) {check lost\\equilibria};
+  \draw[arrow] (start)--(sep);
+  \draw[arrow] (sep)--(int);
+  \draw[arrow] (int)--(solve);
+  \draw[arrow] (sep)--(check);
+\end{tikzpicture}
+\caption{Separation is a symbolic workflow: separate, integrate, solve, and then check whether division removed constant solutions.}
+\end{figure}
+
+\begin{examplebox}{Solving a separable equation}
+Solve
+\[
+\deriv{y}{t}=ty,\qquad y(0)=2.
+\]
+Assuming $y\neq0$, separate variables:
+\[
+\frac{1}{y}\dy=t\dt.
+\]
+Integrate:
+\[
+\int \frac{1}{y}\dy=\int t\dt.
+\]
+Thus
+\[
+\ln\abs{y}=\frac{t^2}{2}+C.
+\]
+Exponentiating gives $\abs{y}=\e^C\e^{t^2/2}$. The sign can be absorbed into a nonzero constant, so
+\[
+y=C\e^{t^2/2}.
+\]
+The initial condition gives $2=C$, so
+\[
+\boxed{y=2\e^{t^2/2}.}
+\]
+The zero solution $y=0$ was excluded temporarily when we divided by $y$, but it is also a solution of $y'=ty$. The initial condition $y(0)=2$ selects the positive solution above.
+\end{examplebox}
+
+\begin{warningbox}{Division can hide solutions}
+When solving separable equations, dividing by a factor such as $h(y)$ may remove equilibrium solutions satisfying $h(y)=0$. Always check whether any constant solutions were lost.
+\end{warningbox}
+
+\section{Exponential growth and decay}
+
+The model
+\[
+\deriv{y}{t}=ky
+\]
+is the foundational first-order differential equation. It says that the rate of change is proportional to the current amount. If $k>0$, the solution grows exponentially. If $k<0$, it decays exponentially.
+
+Separating variables gives
+\[
+\frac{1}{y}\dy=k\dt.
+\]
+Integrating,
+\[
+\ln\abs{y}=kt+C.
+\]
+Therefore
+\[
+y=C\e^{kt}.
+\]
+If $y(0)=y_0$, then $C=y_0$, so
+\[
+y(t)=y_0\e^{kt}.
+\]
+
+\begin{theorembox}{Exponential growth and decay model}
+The initial value problem
+\[
+\deriv{y}{t}=ky,\qquad y(0)=y_0
+\]
+has solution
+\[
+\boxed{y(t)=y_0\e^{kt}.}
+\]
+The parameter $k$ is the relative growth rate because
+\[
+\frac{y'}{y}=k.
+\]
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,height=0.42\textwidth,
+  xmin=0,xmax=8,ymin=0,ymax=110,
+  axis lines=left,
+  xlabel={$t$},ylabel={$y(t)$},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west},
+  samples=200
+]
+\addplot[very thick,chapterred,domain=0:8] {2*exp(-0.5*x)};\addlegendentry{$k=-0.5$}
+\addplot[very thick,chapterorange,domain=0:8] {2*exp(-0.2*x)};\addlegendentry{$k=-0.2$}
+\addplot[very thick,chaptergreen,domain=0:8] {2*exp(0.2*x)};\addlegendentry{$k=0.2$}
+\addplot[very thick,chapterblue,domain=0:8] {2*exp(0.5*x)};\addlegendentry{$k=0.5$}
+\end{axis}
+\end{tikzpicture}
+\caption{Exponential growth and decay are governed by the sign and magnitude of the relative rate $k$.}
+\end{figure}
+
+\subsection{Doubling time and half-life}
+If $k>0$, the doubling time $T_d$ satisfies
+\[
+y(t+T_d)=2y(t).
+\]
+Using $y(t)=y_0\e^{kt}$, this becomes $\e^{kT_d}=2$, so
+\[
+\boxed{T_d=\frac{\ln 2}{k}.}
+\]
+If $k<0$, the half-life $T_h$ satisfies $\e^{kT_h}=1/2$, so
+\[
+\boxed{T_h=\frac{\ln 2}{\abs{k}}.}
+\]
+
+These formulas show why exponential models are often estimated from data using logarithms. Taking logs gives
+\[
+\ln y(t)=\ln y_0+kt,
+\]
+which is a straight line in $t$ when the model is exactly exponential.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.25cm},
+  width=0.46\textwidth,height=0.34\textwidth,
+  grid=both, grid style={chaptergray},
+  xlabel={$t$}
+]
+\nextgroupplot[ylabel={$y$}, title={Original scale}, xmin=0,xmax=6,ymin=2,ymax=18]
+\addplot[only marks,chapterblue,mark=*] coordinates {(0,3.2)(0.75,3.6)(1.5,4.5)(2.25,5.7)(3,7.0)(3.75,8.7)(4.5,10.5)(5.25,13.0)(6,16.1)};
+\addplot[very thick,chapterorange,domain=0:6,samples=120] {3.05*exp(0.275*x)};
+\nextgroupplot[ylabel={$\ln y$}, title={Log scale}, xmin=0,xmax=6,ymin=1,ymax=2.9]
+\addplot[only marks,chapterblue,mark=*] coordinates {(0,1.163)(0.75,1.281)(1.5,1.504)(2.25,1.740)(3,1.946)(3.75,2.163)(4.5,2.351)(5.25,2.565)(6,2.779)};
+\addplot[very thick,chapterorange,domain=0:6,samples=120] {1.115+0.275*x};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Estimating an exponential growth rate by fitting a line to log-transformed data.}
+\end{figure}
+
+\section{Logistic growth}
+
+Exponential growth is realistic only when resources are effectively unlimited. Populations, adoption curves, epidemics, and learning processes often grow rapidly at first and then slow as they approach a limiting capacity.
+
+The logistic equation is
+\[
+\deriv{y}{t}=ry\left(1-\frac{y}{K}\right),
+\]
+where $r>0$ is the early relative growth rate and $K>0$ is the carrying capacity.
+
+When $y$ is small compared with $K$, the factor $1-y/K$ is close to $1$, so the equation behaves like $y'=ry$. When $y$ is close to $K$, the factor $1-y/K$ is close to $0$, so growth slows. When $y>K$, the factor becomes negative, and the solution decreases toward $K$.
+
+\begin{theorembox}{Logistic equation}
+The logistic initial value problem
+\[
+\deriv{y}{t}=ry\left(1-\frac{y}{K}\right),\qquad y(0)=y_0
+\]
+has solution
+\[
+\boxed{y(t)=\frac{K}{1+A\e^{-rt}},\qquad A=\frac{K-y_0}{y_0},}
+\]
+provided $y_0\neq0$.
+\end{theorembox}
+
+\subsection{Derivation}
+Separate variables:
+\[
+\frac{dy}{y(1-y/K)}=r\dt.
+\]
+Since
+\[
+y\left(1-\frac{y}{K}\right)=\frac{y(K-y)}{K},
+\]
+we can write
+\[
+\frac{1}{y(1-y/K)}=\frac{K}{y(K-y)}.
+\]
+Partial fractions give
+\[
+\frac{K}{y(K-y)}=\frac{1}{y}+\frac{1}{K-y}.
+\]
+Thus
+\[
+\int \left(\frac{1}{y}+\frac{1}{K-y}\right)\dy=\int r\dt.
+\]
+The left side is
+\[
+\ln\abs{y}-\ln\abs{K-y}.
+\]
+Therefore
+\[
+\ln\abs{\frac{y}{K-y}}=rt+C.
+\]
+Exponentiating and solving for $y$ gives the logistic formula.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,height=0.42\textwidth,
+  xmin=0,xmax=10,ymin=0,ymax=16,
+  axis lines=left,
+  xlabel={$t$},ylabel={$y(t)$},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west},
+  samples=250
+]
+\addplot[very thick,chapterblue,domain=0:10] {10/(1+19*exp(-0.8*x))};\addlegendentry{$y(0)=0.5$}
+\addplot[very thick,chaptergreen,domain=0:10] {10/(1+4*exp(-0.8*x))};\addlegendentry{$y(0)=2$}
+\addplot[very thick,chapterorange,domain=0:10] {10/(1+1*exp(-0.8*x))};\addlegendentry{$y(0)=5$}
+\addplot[very thick,chapterred,domain=0:10] {10/(1-0.333333*exp(-0.8*x))};\addlegendentry{$y(0)=15$}
+\addplot[dashed,very thick,chapterpurple,domain=0:10] {10};\addlegendentry{$K=10$}
+\end{axis}
+\end{tikzpicture}
+\caption{Logistic solutions approach the carrying capacity $K$ from below or above.}
+\end{figure}
+
+The logistic model is common because it combines two essential behaviors: nearly exponential growth at small scale and saturation at large scale. The same mathematical shape appears in population biology, technology adoption, neural activation functions, classification probabilities, and constrained growth models.
+
+\section{Equilibrium solutions and stability}
+
+Some differential equations have constant solutions. These are especially important because they describe steady states.
+
+\begin{definitionbox}{Equilibrium solution}
+For an autonomous differential equation
+\[
+\deriv{y}{t}=F(y),
+\]
+an \textbf{equilibrium solution} is a constant solution $y(t)=y_*$ such that
+\[
+F(y_*)=0.
+\]
+\end{definitionbox}
+
+The equation is called autonomous because the right side depends on $y$ but not explicitly on $t$.
+
+For the logistic equation,
+\[
+F(y)=ry\left(1-\frac{y}{K}\right).
+\]
+The equilibria satisfy
+\[
+ry\left(1-\frac{y}{K}\right)=0,
+\]
+so
+\[
+y=0\qquad\text{or}\qquad y=K.
+\]
+To determine stability, examine the sign of $F(y)$ on intervals separated by equilibria. If $0<y<K$, then $F(y)>0$, so solutions increase. If $y>K$, then $F(y)<0$, so solutions decrease. Therefore $y=K$ is stable: nearby solutions move toward it. For $y$ slightly above zero, $F(y)>0$, so solutions move away from zero. Thus $y=0$ is unstable.
+
+\begin{methodbox}{Stability test in one dimension}
+For $y'=F(y)$, draw a phase line on the $y$-axis.
+\begin{itemize}
+\item If arrows point toward an equilibrium $y_*$ from both sides, it is stable.
+\item If arrows point away from $y_*$ from both sides, it is unstable.
+\item If arrows point toward it from one side and away from it from the other, it is semistable.
+\end{itemize}
+\end{methodbox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.55\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth,height=0.55\textwidth,
+  xmin=-2,xmax=14,ymin=-5,ymax=5,
+  axis lines=middle,
+  xlabel={$y$},ylabel={$F(y)$},
+  grid=both, grid style={chaptergray},
+  samples=200
+]
+\addplot[very thick,chapterblue,domain=-2:14] {0.8*x*(1-x/10)};
+\addplot[dashed,chapterred,domain=-5:5] ({0},{x});
+\addplot[dashed,chapterred,domain=-5:5] ({10},{x});
+\node[chapterred] at (axis cs:0.6,-4.2) {$0$};
+\node[chapterred] at (axis cs:10.7,-4.2) {$K$};
+\end{axis}
+\end{tikzpicture}
+\caption{$F(y)=0.8y(1-y/10)$}
+\end{subfigure}\hfill
+\begin{subfigure}{0.37\textwidth}
+\centering
+\begin{tikzpicture}[y=0.45cm,x=1cm]
+  \draw[very thick,chapterdark] (0,-2) -- (0,14);
+  \fill[chapterred] (0,0) circle (2pt) node[left] {$0$};
+  \fill[chapterred] (0,10) circle (2pt) node[left] {$K$};
+  \foreach \yy in {-1,1.5,3.5,5.5,7.5}{\draw[arrow,chaptergreen] (0,\yy) -- (0,\yy+1.2);}
+  \foreach \yy in {11,12.6}{\draw[arrow,chapterblue] (0,\yy) -- (0,\yy-1.2);}
+  \node[smalllabel,chapterred] at (1.1,0) {unstable};
+  \node[smalllabel,chaptergreen] at (1.1,10) {stable};
+  \node[smalllabel] at (0.8,5) {phase line};
+\end{tikzpicture}
+\caption{Phase-line arrows}
+\end{subfigure}
+\caption{The sign of $F(y)$ determines motion on the phase line for the logistic equation.}
+\end{figure}
+
+Equilibrium and stability analysis is often more important than an exact formula. In many scientific models, exact solutions are unavailable, but the long-term behavior can still be understood from signs, equilibria, and numerical simulation.
+
+\section{First-order linear equations}
+
+A first-order linear differential equation has the form
+\[
+\deriv{y}{t}+p(t)y=q(t).
+\]
+The term \emph{linear} means that $y$ and $y'$ appear only to the first power and are not multiplied together. The functions $p(t)$ and $q(t)$ may be complicated functions of $t$.
+
+The standard method uses an integrating factor. The goal is to multiply the equation by a function $\mu(t)$ so that the left side becomes the derivative of a product.
+
+We want
+\[
+\mu(t)y' + \mu(t)p(t)y
+\]
+to equal
+\[
+\frac{d}{dt}\bigl(\mu(t)y(t)\bigr)=\mu(t)y'(t)+\mu'(t)y(t).
+\]
+This works if
+\[
+\mu'(t)=\mu(t)p(t).
+\]
+Thus
+\[
+\frac{\mu'}{\mu}=p(t),
+\]
+so we choose
+\[
+\mu(t)=\e^{\int p(t)\dt}.
+\]
+
+\begin{methodbox}{Integrating factor method}
+For
+\[
+y'+p(t)y=q(t),
+\]
+an integrating factor is
+\[
+\boxed{\mu(t)=\e^{\int p(t)\dt}.}
+\]
+Multiplying the equation by $\mu(t)$ gives
+\[
+\frac{d}{dt}\bigl(\mu(t)y(t)\bigr)=\mu(t)q(t).
+\]
+Then integrate both sides.
+\end{methodbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.9cm and 1.0cm]
+  \node[process] (eq) {$y'+p(t)y=q(t)$};
+  \node[process,right=of eq] (mu) {$\mu(t)=\e^{\int p(t)dt}$};
+  \node[process,right=of mu] (prod) {$(\mu y)'=\mu q$};
+  \node[goodnode,below=of prod] (int) {$\mu y=\int \mu q\,dt+C$};
+  \node[goodnode,below=of mu] (sol) {$y=\dfrac{1}{\mu}\left(\int \mu q\,dt+C\right)$};
+  \draw[arrow] (eq)--(mu);
+  \draw[arrow] (mu)--(prod);
+  \draw[arrow] (prod)--(int);
+  \draw[arrow] (int)--(sol);
+\end{tikzpicture}
+\caption{The integrating factor is chosen precisely so that the left side becomes a product derivative.}
+\end{figure}
+
+\begin{examplebox}{A linear equation}
+Solve
+\[
+y'+2y=6,\qquad y(0)=1.
+\]
+Here $p(t)=2$ and $q(t)=6$, so an integrating factor is
+\[
+\mu(t)=\e^{\int 2\dt}=\e^{2t}.
+\]
+Multiply the equation by $\e^{2t}$:
+\[
+\e^{2t}y'+2\e^{2t}y=6\e^{2t}.
+\]
+The left side is
+\[
+\frac{d}{dt}\left(\e^{2t}y\right).
+\]
+Thus
+\[
+\frac{d}{dt}\left(\e^{2t}y\right)=6\e^{2t}.
+\]
+Integrating,
+\[
+\e^{2t}y=3\e^{2t}+C.
+\]
+Therefore
+\[
+y=3+C\e^{-2t}.
+\]
+The initial condition $y(0)=1$ gives $1=3+C$, so $C=-2$. Hence
+\[
+\boxed{y=3-2\e^{-2t}.}
+\]
+The solution approaches the equilibrium value $3$ as $t\to\infty$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,height=0.4\textwidth,
+  xmin=0,xmax=5,ymin=0,ymax=3.4,
+  axis lines=left,
+  xlabel={$t$},ylabel={$y(t)$},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west},
+  samples=200
+]
+\addplot[very thick,chapterblue,domain=0:5] {3-2*exp(-2*x)};\addlegendentry{$y=3-2e^{-2t}$}
+\addplot[dashed,very thick,chaptergreen,domain=0:5] {3};\addlegendentry{steady state $y=3$}
+\addplot[only marks,mark=*,chapterred] coordinates {(0,1)};\addlegendentry{$y(0)=1$}
+\end{axis}
+\end{tikzpicture}
+\caption{The solution of $y'+2y=6$ approaches the steady state $y=3$.}
+\end{figure}
+
+Many mixing, cooling, charging, and relaxation models have this form. The solution often has two parts: a transient term that decays and a steady-state term that remains.
+
+\section{Euler's method}
+
+Exact formulas are valuable, but most differential equations cannot be solved by elementary symbolic methods. Numerical methods approximate the solution step by step.
+
+Suppose
+\[
+y'=F(t,y),\qquad y(t_0)=y_0.
+\]
+For a small step size $h$, linear approximation gives
+\[
+y(t+h)\approx y(t)+h y'(t).
+\]
+Since $y'(t)=F(t,y(t))$, we obtain the update rule
+\[
+y_{n+1}=y_n+hF(t_n,y_n),\qquad t_{n+1}=t_n+h.
+\]
+This is Euler's method.
+
+\begin{methodbox}{Euler's method}
+Given $y'=F(t,y)$ and $y(t_0)=y_0$, choose a step size $h$ and define
+\[
+t_n=t_0+nh,
+\]
+\[
+\boxed{y_{n+1}=y_n+hF(t_n,y_n).}
+\]
+Then $y_n$ approximates $y(t_n)$.
+\end{methodbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,height=0.42\textwidth,
+  xmin=0,xmax=2.2,ymin=0.8,ymax=9.5,
+  axis lines=left,
+  xlabel={$t$},ylabel={$y$},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west},
+  samples=200
+]
+\addplot[very thick,chapterblue,domain=0:2.2] {exp(x)};\addlegendentry{exact $e^t$}
+\addplot[very thick,chapterorange,mark=*] coordinates {(0,1)(0.5,1.5)(1,2.25)(1.5,3.375)(2,5.0625)};\addlegendentry{Euler, $h=0.5$}
+\addplot[chapterred,thick,dashed] coordinates {(0,1)(0.5,1.5)};
+\addplot[chapterred,thick,dashed] coordinates {(0.5,1.5)(1,2.25)};
+\addplot[chapterred,thick,dashed] coordinates {(1,2.25)(1.5,3.375)};
+\addplot[chapterred,thick,dashed] coordinates {(1.5,3.375)(2,5.0625)};
+\end{axis}
+\end{tikzpicture}
+\caption{Euler's method approximates a solution by taking tangent-line steps. Shown here is $y'=y$, $y(0)=1$.}
+\end{figure}
+
+\begin{examplebox}{Euler's method for logistic growth}
+For
+\[
+y'=0.8y\left(1-\frac{y}{10}\right),\qquad y(0)=1,
+\]
+with step size $h=0.5$, Euler's update is
+\[
+y_{n+1}=y_n+0.5\left[0.8y_n\left(1-\frac{y_n}{10}\right)\right].
+\]
+The first step gives
+\[
+y_1=1+0.5(0.8)(1)(0.9)=1.36.
+\]
+Each following step uses the newly computed value. The method is easy to implement, but the accuracy depends strongly on the step size.
+\end{examplebox}
+
+\begin{lstlisting}[style=pythonstyle,caption={A reusable Euler method function in Python.}]
+def euler(F, t0, y0, h, n_steps):
+    t_values = [t0]
+    y_values = [y0]
+    t, y = t0, y0
+    for n in range(n_steps):
+        y = y + h * F(t, y)
+        t = t + h
+        t_values.append(t)
+        y_values.append(y)
+    return t_values, y_values
+\end{lstlisting}
+
+Euler's method is simple and important because it captures the idea of simulation: advance the state by using the current derivative. However, simplicity comes at a cost. The method can be inaccurate if $h$ is too large, and it can even be qualitatively wrong for some stable systems.
+
+\section{Error and step-size behavior}
+
+Euler's method is based on linear approximation. Over one step, the local error is related to the second derivative and is typically of order $h^2$. Over many steps, the global error is typically of order $h$ for sufficiently nice problems. This means that halving the step size usually cuts the overall error roughly in half.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,height=0.42\textwidth,
+  xmode=log, ymode=log,
+  xmin=0.004,xmax=0.25,ymin=0.005,ymax=0.35,
+  xlabel={step size $h$},ylabel={absolute error at $t=1$},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west}
+]
+\addplot[very thick,chapterblue,mark=*] coordinates {
+(0.2,0.22996) (0.1,0.12454) (0.05,0.06498) (0.025,0.03322) (0.0125,0.01679) (0.00625,0.00844)
+};\addlegendentry{Euler error for $y'=y$}
+\addplot[dashed,very thick,chapterorange] coordinates {(0.2,0.23)(0.00625,0.0071875)};\addlegendentry{reference slope $1$}
+\end{axis}
+\end{tikzpicture}
+\caption{Euler error decreases approximately linearly with the step size on a log-log scale for the test problem $y'=y$, $y(0)=1$.}
+\end{figure}
+
+Numerical methods should be used with mathematical judgment. A graph that looks smooth may still be inaccurate. A solution computed with one step size should often be checked against smaller step sizes.
+
+\section{Numerical stability}
+
+Accuracy is not the only issue. A method can be unstable even when the true solution is stable. Consider the simple decay equation
+\[
+y'=-\lambda y,\qquad \lambda>0.
+\]
+The exact solution is
+\[
+y(t)=y_0\e^{-\lambda t},
+\]
+which decays to $0$. Euler's method gives
+\[
+y_{n+1}=y_n+h(-\lambda y_n)=(1-h\lambda)y_n.
+\]
+Therefore
+\[
+y_n=(1-h\lambda)^n y_0.
+\]
+For the numerical solution to decay, we need
+\[
+\abs{1-h\lambda}<1.
+\]
+This is equivalent to
+\[
+\boxed{0<h\lambda<2.}
+\]
+If $h\lambda$ is too large, the numerical solution may oscillate and grow even though the exact solution decays.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,height=0.42\textwidth,
+  xmin=0,xmax=4,ymin=-2.5,ymax=2.5,
+  axis lines=left,
+  xlabel={$t$},ylabel={$y$},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.99,0.98)}, anchor=north east},
+  samples=200
+]
+\addplot[very thick,chapterdark,domain=0:4] {exp(-5*x)};\addlegendentry{exact}
+\addplot[very thick,chaptergreen,mark=*] coordinates {(0,1)(0.1,0.5)(0.2,0.25)(0.3,0.125)(0.4,0.0625)(0.5,0.03125)(0.6,0.015625)(0.7,0.0078125)(0.8,0.00390625)(0.9,0.001953125)(1.0,0.00097656)};\addlegendentry{$h=0.1$}
+\addplot[very thick,chapterorange,mark=square*] coordinates {(0,1)(0.3,-0.5)(0.6,0.25)(0.9,-0.125)(1.2,0.0625)(1.5,-0.03125)(1.8,0.015625)(2.1,-0.0078125)(2.4,0.00390625)};\addlegendentry{$h=0.3$}
+\addplot[very thick,chapterred,mark=triangle*] coordinates {(0,1)(0.45,-1.25)(0.9,1.5625)(1.35,-1.9531)(1.8,2.4414)(2.25,-3.0518)};\addlegendentry{$h=0.45$}
+\addplot[chapterdark,thick] coordinates {(0,0)(4,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Euler's method can become unstable for a stable decay equation if the step size is too large. Here $\lambda=5$.}
+\end{figure}
+
+This example is a first glimpse of a major topic in numerical analysis. In real simulations, stiffness and stability can determine whether a computational model is useful. Modern scientific computing and machine learning often rely on sophisticated versions of this same idea.
+
+\section{Differential equations and learning dynamics}
+
+Differential equations appear in machine learning in several ways. Gradient descent updates a parameter by moving opposite the derivative of a loss function:
+\[
+\theta_{n+1}=\theta_n-\eta L'(\theta_n).
+\]
+If the step size is viewed as small, this discrete update resembles the continuous-time differential equation
+\[
+\frac{d\theta}{dt}=-L'(\theta).
+\]
+This is called \textbf{gradient flow}. It describes the idealized motion of a parameter sliding downhill on a loss landscape.
+
+For the quadratic loss
+\[
+L(\theta)=\frac{1}{2}a(\theta-\theta_*)^2,
+\]
+we have
+\[
+L'(\theta)=a(\theta-\theta_*).
+\]
+The gradient-flow equation becomes
+\[
+\frac{d\theta}{dt}=-a(\theta-\theta_*).
+\]
+This is a first-order linear equation. Its solution is
+\[
+\boxed{\theta(t)=\theta_*+(\theta_0-\theta_*)\e^{-at}.}
+\]
+Thus the parameter approaches the minimizer exponentially.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,height=0.42\textwidth,
+  xmin=0,xmax=5,ymin=-3.5,ymax=5.5,
+  axis lines=left,
+  xlabel={continuous time $t$},ylabel={$\theta(t)$},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.99,0.98)}, anchor=north east},
+  samples=200
+]
+\addplot[very thick,chapterblue,domain=0:5] {2+(-3-2)*exp(-1.4*x)};\addlegendentry{$\theta(0)=-3$}
+\addplot[very thick,chaptergreen,domain=0:5] {2+(0-2)*exp(-1.4*x)};\addlegendentry{$\theta(0)=0$}
+\addplot[very thick,chapterorange,domain=0:5] {2+(5-2)*exp(-1.4*x)};\addlegendentry{$\theta(0)=5$}
+\addplot[dashed,very thick,chapterpurple,domain=0:5] {2};\addlegendentry{minimizer $\theta_*$}
+\end{axis}
+\end{tikzpicture}
+\caption{Gradient flow for a quadratic loss approaches the minimizer exponentially.}
+\end{figure}
+
+This connection is more than a metaphor. Many modern models, including neural differential equations, diffusion models, continuous normalizing flows, and optimization algorithms, use differential-equation thinking. The single-variable case gives the conceptual foundation: local derivative information determines a trajectory.
+
+\section{Modeling workflow for first-order equations}
+
+A differential-equation model usually involves several steps.
+\begin{enumerate}
+\item Choose the state variable $y(t)$.
+\item Identify a rate law for $dy/dt$.
+\item Estimate parameters from units, experiments, data, or theory.
+\item Solve analytically when possible.
+\item Simulate numerically when necessary.
+\item Check qualitative behavior: signs, equilibria, stability, and long-term limits.
+\item Compare predictions with data.
+\end{enumerate}
+
+\begin{examplebox}{Choosing a model from qualitative behavior}
+Suppose a quantity begins at $5$, increases quickly at first, then levels off near $100$. Pure exponential growth is unlikely because exponential growth does not level off. A logistic model is more reasonable:
+\[
+y'=ry\left(1-\frac{y}{100}\right).
+\]
+If early data suggest that the relative growth rate is about $0.3$, then we might start with
+\[
+y'=0.3y\left(1-\frac{y}{100}\right),\qquad y(0)=5.
+\]
+The exact formula gives
+\[
+\boxed{y(t)=\frac{100}{1+19\e^{-0.3t}}.}
+\]
+This is not the final answer to a real modeling problem. It is a hypothesis that can be tested, fitted, and refined.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,height=0.42\textwidth,
+  xmin=0,xmax=30,ymin=0,ymax=160,
+  axis lines=left,
+  xlabel={$t$},ylabel={$y(t)$},
+  grid=both, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west},
+  samples=250
+]
+\addplot[very thick,chapterred,domain=0:11.45] {5*exp(0.3*x)};\addlegendentry{exponential model}
+\addplot[very thick,chapterblue,domain=0:30] {100/(1+19*exp(-0.3*x))};\addlegendentry{logistic model}
+\addplot[dashed,very thick,chaptergreen,domain=0:30] {100};\addlegendentry{carrying capacity}
+\end{axis}
+\end{tikzpicture}
+\caption{Exponential and logistic models can agree early but differ dramatically in long-term behavior.}
+\end{figure}
+
+This example illustrates a general principle: differential equations are not merely formulas to solve. They encode assumptions. The assumptions should be visible, interpretable, and testable.
+
+\section{Summary of methods}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.20\textwidth} p{0.22\textwidth} X p{0.22\textwidth}}
+\toprule
+Equation type & Standard form & Main idea & Typical outcome \\
+\midrule
+Direct antiderivative & $y'=g(t)$ & Integrate with respect to $t$ & $y=\int g(t)\,dt+C$ \\
+Separable & $y'=g(t)h(y)$ & Put $y$ terms on one side and $t$ terms on the other & Implicit or explicit formula \\
+Exponential & $y'=ky$ & Relative rate is constant & $y=y_0e^{kt}$ \\
+Logistic & $y'=ry(1-y/K)$ & Growth slows near capacity & $y=K/(1+Ae^{-rt})$ \\
+Linear & $y'+p(t)y=q(t)$ & Multiply by integrating factor & Product derivative then integrate \\
+Numerical & $y'=F(t,y)$ & Update using local slope & Approximate values $y_n$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{principlebox}{What to remember}
+A first-order differential equation combines three viewpoints:
+\begin{itemize}
+\item \textbf{local:} $y'=F(t,y)$ gives the instantaneous slope;
+\item \textbf{global:} a solution curve is obtained by following slopes over an interval;
+\item \textbf{computational:} numerical methods approximate the curve by repeated local updates.
+\end{itemize}
+\end{principlebox}
+
+\section{Chapter summary}
+
+\begin{itemize}
+\item A first-order differential equation involves an unknown function and its first derivative.
+\item An initial value problem adds a condition $y(t_0)=y_0$.
+\item A slope field visualizes the local directions specified by $y'=F(t,y)$.
+\item A separable equation can be written as $y'=g(t)h(y)$ and solved by separating variables.
+\item The equation $y'=ky$ gives exponential growth or decay.
+\item Doubling time and half-life are both controlled by $\ln 2$ divided by the magnitude of the relative rate.
+\item The logistic equation models growth with saturation and carrying capacity.
+\item Equilibrium solutions solve $F(y)=0$ in autonomous equations.
+\item Stability can be determined from the signs of $F(y)$ around equilibria.
+\item First-order linear equations are solved by integrating factors.
+\item Euler's method approximates solutions using tangent-line updates.
+\item Numerical step size affects both accuracy and stability.
+\item Differential equations provide a language for scientific modeling, simulation, optimization, and learning dynamics.
+\end{itemize}
+
+\section{Exercises}
+
+\subsection*{Conceptual questions}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item What is the difference between an algebraic equation and a differential equation?
+\item Explain why $y'=F(t,y)$ assigns a slope to each point in the $ty$-plane.
+\item What information does an initial condition provide?
+\item Why does a first-order differential equation usually require one initial condition?
+\item Explain the difference between a general solution and a particular solution.
+\item Why do solution curves usually not cross in a slope field?
+\item What does it mean for a differential equation to be autonomous?
+\item What is an equilibrium solution?
+\item Explain stability in your own words.
+\item Why is $y'=ky$ called a constant relative growth-rate model?
+\item How can exponential growth and exponential decay be represented by the same formula?
+\item Why is exponential growth unrealistic over very long time periods for many populations?
+\item What role does the carrying capacity play in the logistic equation?
+\item Explain why the logistic equation behaves like exponential growth when $y$ is small compared with $K$.
+\item Explain why the logistic equation slows down when $y$ is close to $K$.
+\item What is the main idea behind separation of variables?
+\item Why can division by a factor involving $y$ hide equilibrium solutions?
+\item What is an integrating factor designed to accomplish?
+\item Why is Euler's method based on linear approximation?
+\item What is the difference between numerical accuracy and numerical stability?
+\end{enumerate}
+
+\subsection*{Hand-calculation problems}
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=21]
+\item Solve $y'=5t^4$ with $y(0)=2$.
+\item Solve $y'=\cos t$ with $y(0)=3$.
+\item Solve $y'=4y$ with $y(0)=7$.
+\item Solve $y'=-0.2y$ with $y(0)=50$.
+\item Find the doubling time for $y'=0.06y$.
+\item Find the half-life for $y'=-0.08y$.
+\item Solve $y'=ty$ with $y(0)=1$.
+\item Solve $y'=2ty^2$ with $y(0)=1$.
+\item Solve $y'=t/y$ with $y(0)=2$.
+\item Solve $y'=e^t y$ with $y(0)=3$.
+\item Solve $y'=y(1-y)$ with $y(0)=1/2$.
+\item Solve $y'=3y(1-y/12)$ with $y(0)=2$.
+\item Solve $y'=0.5y(1-y/100)$ with $y(0)=10$.
+\item For the solution in Exercise 33, find the limiting value as $t\to\infty$.
+\item Solve $y'+2y=0$ with $y(0)=4$.
+\item Solve $y'+3y=9$ with $y(0)=0$.
+\item Solve $y'-y=e^t$ with $y(0)=1$.
+\item Solve $y'+y=t$ with $y(0)=0$.
+\item Solve $y'+2ty=0$ with $y(0)=5$.
+\item Solve $y'+2ty=t$ with $y(0)=1$.
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Qualitative and graphical problems}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=41]
+\item For $y'=y(4-y)$, find all equilibria and classify their stability.
+\item For $y'=y^2-1$, find all equilibria and classify their stability.
+\item For $y'=y(1-y)(2-y)$, find all equilibria and classify their stability.
+\item For $y'=\sin y$, find equilibria in $[-2\pi,2\pi]$ and classify them.
+\item Sketch a phase line for $y'=y(3-y)$.
+\item Sketch a phase line for $y'=-(y-1)(y+2)$.
+\item Suppose $y'=F(y)$ and $F(y)>0$ for all $y$. What can you say about solutions?
+\item Suppose $F(y)<0$ for $y<1$ and $F(y)>0$ for $y>1$. Is $y=1$ stable or unstable?
+\item A slope field has horizontal line segments along $y=2$. What does this suggest?
+\item In a slope field, solution curves above $y=5$ move downward and solution curves below $y=5$ move upward. What does this suggest about $y=5$?
+\item Explain how a slope field can show long-term behavior without an exact solution.
+\item Explain why the logistic solution has an inflection point when $y=K/2$.
+\item For $y'=ry(1-y/K)$, where is the growth rate largest?
+\item For $y'=-y+y^3$, classify the equilibria $y=-1,0,1$.
+\item For $y'=y^2$, explain why positive solutions may grow very rapidly.
+\end{enumerate}
+
+\subsection*{Modeling problems}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=56]
+\item A population grows at a rate proportional to its size. Write a differential equation and solve it.
+\item A radioactive substance decays at a rate proportional to the amount present. Write and solve an initial value problem.
+\item A culture begins with $100$ cells and doubles every $3$ hours. Find an exponential model.
+\item A drug amount has half-life $6$ hours. If the initial amount is $80$ mg, find $A(t)$.
+\item A population grows logistically with carrying capacity $5000$, growth rate $0.4$, and initial population $200$. Find the model solution.
+\item A technology adoption curve has maximum market size $1{,}000{,}000$ users and initial adoption $10{,}000$ users. Write a logistic model with growth rate $0.7$.
+\item A cooling object satisfies $T'=-k(T-20)$. Interpret the equilibrium.
+\item A bank account with continuous interest and deposits satisfies $A'=rA+D$. Identify the equation type.
+\item A tank contains a well-mixed solution. Salt enters at constant rate and leaves at a rate proportional to the amount present. Write a linear differential equation.
+\item A learning curve improves quickly at first and then saturates near a maximum score. Explain why a logistic model might be reasonable.
+\item A rumor initially spreads almost exponentially but slows as the population becomes aware. Propose a differential equation.
+\item A model predicts unlimited exponential growth for a biological population. Give two reasons the model may fail.
+\item A loss function parameter follows $\theta'=-3(\theta-5)$. Solve and interpret the result.
+\item A system satisfies $y'=2-y$. What is the steady state, and is it stable?
+\item A measurement has rate of change $v(t)=6e^{-0.2t}$. Find the accumulated change from $t=0$ to $t=T$.
+\end{enumerate}
+
+\subsection*{Euler method and computation by hand}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=71]
+\item Use Euler's method with $h=0.5$ for $y'=y$, $y(0)=1$, to approximate $y(1)$.
+\item Use Euler's method with $h=0.25$ for $y'=y$, $y(0)=1$, to approximate $y(1)$.
+\item Compare Exercises 71 and 72 with the exact value $e$.
+\item Use Euler's method with $h=0.5$ for $y'=-y$, $y(0)=2$, to approximate $y(2)$.
+\item Use Euler's method with $h=1$ for $y'=t+y$, $y(0)=1$, to compute $y_1,y_2,y_3$.
+\item Use Euler's method with $h=0.2$ for $y'=y(1-y)$, $y(0)=0.1$, for three steps.
+\item For $y'=-5y$, determine whether Euler's method is stable when $h=0.1$.
+\item For $y'=-5y$, determine whether Euler's method is stable when $h=0.5$.
+\item For $y'=-\lambda y$, derive the condition $0<h\lambda<2$ for Euler stability.
+\item Explain why a smaller step size usually improves accuracy but requires more computations.
+\end{enumerate}
+
+\subsection*{Python problems}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=81]
+\item Write a Python function implementing Euler's method for $y'=F(t,y)$.
+\item Use Python to plot a slope field for $y'=t-y$.
+\item Use Python to plot solution curves for $y'=y(1-y)$ with several initial values.
+\item Use Python to compare Euler's method with the exact solution of $y'=y$.
+\item Use Python to create a log-log plot of Euler error versus step size.
+\item Use Python to simulate logistic growth for several carrying capacities.
+\item Use Python to estimate the growth rate $k$ from noisy exponential data.
+\item Use Python to compare exponential and logistic models for the same initial growth rate.
+\item Use Python to investigate Euler instability for $y'=-10y$.
+\item Use Python to approximate the solution of $y'=\sin(t)-0.5y$.
+\item Use Python to plot the phase line function $F(y)=y(1-y)(2-y)$.
+\item Use Python to numerically solve $y'=y^2$ and observe rapid growth.
+\item Use Python to model continuous-time gradient flow for $L(\theta)=(\theta-4)^2$.
+\item Use Python to compare different step sizes for gradient descent on a quadratic loss.
+\item Use Python to fit a logistic curve to simulated data by trying a grid of $r$ values.
+\end{enumerate}
+
+\subsection*{Challenge problems}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=96]
+\item Derive the logistic solution carefully from separation of variables.
+\item Show that the solution of $y'=ky$ has constant relative rate $y'/y$.
+\item For $y'=ay+b$, solve the equation and classify the equilibrium when $a<0$ and when $a>0$.
+\item Suppose $y'=F(y)$ and $F'(y_*)<0$. Use a linear approximation of $F$ near $y_*$ to explain why $y_*$ is stable.
+\item Suppose $y'=F(y)$ and $F'(y_*)>0$. Explain why $y_*$ is unstable.
+\item For $y'=y^2$, solve the initial value problem $y(0)=1$ and find the time at which the solution becomes unbounded.
+\item For $y'=1+y^2$, solve the initial value problem $y(0)=0$ and determine the largest interval on which the solution is finite.
+\item Derive Euler's method from the tangent-line approximation formula.
+\item For $y'=F(t,y)$, explain why Euler's method uses the slope at the beginning of each step.
+\item Research one application of first-order differential equations in epidemiology, finance, ecology, or machine learning, and summarize the model assumptions.
+\end{enumerate}
+
+\section{Python lab and interactive page}
+
+\begin{tipbox}{Companion files}
+\textbf{Python lab:} \texttt{calculus-single-chapter-20-lab.ipynb}
+
+Lab theme: plot slope fields, solve separable models, compare exact and numerical solutions, and study step-size stability.
+
+\textbf{Interactive page:} \texttt{calculus-single-chapter-20-interactive.html}
+
+The interactive page should let students adjust the growth rate, carrying capacity, initial value, and Euler step size while observing how solution curves and numerical approximations change.
+\end{tipbox}
+
+\backmatter
+\end{document}

@@ -1,0 +1,1137 @@
+---
+title: "Chapter 6: Linear Approximation and Error"
+---
+
+# Linear Approximation and Error {#sec-linear-approximation-error}
+
+In the previous chapters we learned how derivatives measure local change. We now use that idea in one of the most important ways: replacing a complicated function by a simple linear function near a point.
+
+This is not merely a trick for hand calculation. It is a central idea in applied mathematics, statistics, machine learning, numerical analysis, and scientific computing. When a nonlinear model is too complicated to understand globally, we often study it locally. When a sensor measurement has uncertainty, we ask how that uncertainty propagates through a formula. When an optimization algorithm updates a parameter, it uses a local linear model of the loss. When a statistical model is interpreted near a fitted value, first-order sensitivity often gives the first explanation.
+
+The guiding idea of this chapter is simple:
+
+::: {.callout-note}
+## Chapter theme
+A differentiable function is locally linear. Near a point $a$, the nonlinear function $f(x)$ is well approximated by its tangent line
+
+$$
+f(x) \approx f(a)+f'(a)(x-a).
+$$
+
+The derivative tells us the slope of the best local linear model, and error analysis tells us how much trust to place in the approximation.
+:::
+
+This chapter develops linear approximation, differentials, sensitivity, relative error, percent error, and first-order error propagation. These ideas prepare us for optimization, numerical methods, integration, differential equations, Taylor polynomials, and multivariable calculus.
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. explain why differentiability means local linearity;
+2. construct the tangent-line approximation to a function at a point;
+3. use linear approximation to estimate function values without a calculator;
+4. use differentials to estimate changes in dependent variables;
+5. distinguish exact change $\Delta y$ from approximate change $dy$;
+6. compute absolute error, relative error, and percent error;
+7. estimate how input error affects output error;
+8. use second-derivative information to bound linearization error;
+9. explain sensitivity and condition numbers in one-variable models;
+10. use Python to visualize approximation error and error propagation;
+11. connect local linearization to gradient-based learning and model interpretation.
+
+## 6.1 From tangent lines to local models
+
+Suppose $y=f(x)$ is differentiable at $x=a$. The derivative $f'(a)$ is the slope of the tangent line to the graph at the point $(a,f(a))$. The equation of that tangent line is
+
+$$
+L(x)=f(a)+f'(a)(x-a).
+$$
+
+This function $L$ is called the **linearization** of $f$ at $a$.
+
+::: {.callout-important}
+## Definition: linearization
+Let $f$ be differentiable at $a$. The **linearization** of $f$ at $a$ is the linear function
+
+$$
+L(x)=f(a)+f'(a)(x-a).
+$$
+
+For $x$ close to $a$, we use the approximation
+
+$$
+f(x) \approx L(x)=f(a)+f'(a)(x-a).
+$$
+:::
+
+The formula has a natural interpretation. Starting at the known value $f(a)$, move horizontally by $x-a$. If the slope near $a$ is approximately $f'(a)$, then the vertical change should be approximately $f'(a)(x-a)$. Thus
+
+$$
+\text{new value} \approx \text{old value} + \text{slope}\times\text{horizontal change}.
+$$
+
+This is the same logic behind a linear model in data science. A linear model assumes that output changes by a fixed slope times input change. Linear approximation says that even a nonlinear differentiable function behaves like such a linear model over a sufficiently small interval.
+
+### Example 6.1: approximating a square root
+
+Estimate $\sqrt{4.08}$ using linear approximation.
+
+Let
+
+$$
+f(x)=\sqrt{x}, \qquad a=4.
+$$
+
+Then
+
+$$
+f(4)=2, \qquad f'(x)=\frac{1}{2\sqrt{x}}, \qquad f'(4)=\frac14.
+$$
+
+The linearization at $a=4$ is
+
+$$
+L(x)=2+\frac14(x-4).
+$$
+
+Therefore
+
+$$
+\sqrt{4.08}=f(4.08) \approx L(4.08)=2+\frac14(0.08)=2.02.
+$$
+
+This estimate is very close to the actual value. The reason is that $4.08$ is close to $4$, and $\sqrt{x}$ is smooth near $4$.
+
+### Example 6.2: approximating a logarithm
+
+Estimate $\ln(1.03)$.
+
+Let
+
+$$
+f(x)=\ln x, \qquad a=1.
+$$
+
+Then
+
+$$
+f(1)=0, \qquad f'(x)=\frac1x, \qquad f'(1)=1.
+$$
+
+The linearization is
+
+$$
+L(x)=x-1.
+$$
+
+Thus
+
+$$
+\ln(1.03) \approx 0.03.
+$$
+
+This is one of the most important approximations in applied work:
+
+$$
+\ln(1+r) \approx r \qquad \text{when } |r| \text{ is small}.
+$$
+
+It explains why log returns in finance are close to ordinary percent returns when the percent change is small, and why logarithms are useful for analyzing relative changes.
+
+::: {.callout-tip}
+## Small-change approximations
+The following approximations are used constantly in modeling and computation:
+
+$$
+\sqrt{a+h} \approx \sqrt a + \frac{h}{2\sqrt a},
+$$
+
+$$
+\ln(1+h) \approx h,
+$$
+
+$$
+e^h \approx 1+h,
+$$
+
+$$
+\sin h \approx h,
+$$
+
+$$
+\cos h \approx 1.
+$$
+
+All are tangent-line approximations near a convenient point.
+:::
+
+## 6.2 Why differentiability means local linearity
+
+The derivative at $a$ is defined by
+
+$$
+f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}.
+$$
+
+This means that when $x$ is close to $a$, the difference quotient
+
+$$
+\frac{f(x)-f(a)}{x-a}
+$$
+
+is close to $f'(a)$. Multiplying by $x-a$ gives
+
+$$
+f(x)-f(a) \approx f'(a)(x-a),
+$$
+
+or
+
+$$
+f(x) \approx f(a)+f'(a)(x-a).
+$$
+
+Thus the linear approximation formula is not a separate fact added to calculus. It is a direct consequence of the meaning of the derivative.
+
+A more precise way to say this is the following.
+
+::: {.callout-important}
+## Theorem: differentiability implies local linearity
+If $f$ is differentiable at $a$, then
+
+$$
+f(a+h)=f(a)+f'(a)h+r(h),
+$$
+
+where the remainder $r(h)$ satisfies
+
+$$
+\lim_{h\to 0}\frac{r(h)}{h}=0.
+$$
+
+Equivalently, the error in the tangent-line approximation is small compared with $|h|$ as $h\to 0$.
+:::
+
+The condition $r(h)/h\to 0$ says that the error is of smaller order than the horizontal change. Informally, the linear part dominates the error for very small changes.
+
+This theorem is the one-variable version of a principle that becomes central in multivariable calculus: differentiability means that near a point, the function is well approximated by an affine linear map.
+
+## 6.3 Visualizing a linear approximation
+
+The tangent line is usually not identical to the curve. It is a local approximation. The graph below compares a nonlinear function with its linearization at a selected point.
+
+```{python}
+#| label: fig-ch06-linearization-sqrt
+#| fig-cap: "A nonlinear function and its tangent-line approximation."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: np.sqrt(x)
+a = 4.0
+fp_a = 1 / (2 * np.sqrt(a))
+L = lambda x: np.sqrt(a) + fp_a * (x - a)
+
+x = np.linspace(2.5, 6.0, 400)
+
+plt.figure()
+plt.plot(x, f(x), label="f(x) = sqrt(x)")
+plt.plot(x, L(x), linestyle="--", label="linearization at a = 4")
+plt.scatter([a], [f(a)], zorder=3)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Linear approximation near a point")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+Near $x=4$, the two graphs are almost indistinguishable. Farther away, the difference becomes visible. This illustrates a central warning: linear approximation is a **local** tool, not a global replacement for the function.
+
+::: {.callout-warning}
+## Common mistake
+The approximation
+
+$$
+f(x) \approx f(a)+f'(a)(x-a)
+$$
+
+is usually good only when $x$ is close to $a$. A tangent line may be a poor approximation far away from the point of tangency.
+:::
+
+## 6.4 Exact change and approximate change
+
+Let $y=f(x)$. Suppose the input changes from $x=a$ to $x=a+\Delta x$. The exact change in the output is
+
+$$
+\Delta y=f(a+\Delta x)-f(a).
+$$
+
+The linear approximation predicts that
+
+$$
+\Delta y \approx f'(a)\Delta x.
+$$
+
+This approximate change is called the **differential**.
+
+::: {.callout-important}
+## Definition: differential
+Let $y=f(x)$ and suppose $f$ is differentiable at $x$. The differential of $y$ is
+
+$$
+dy=f'(x)\,dx.
+$$
+
+Here $dx$ represents a small change in the input, and $dy$ represents the corresponding linear approximation to the change in the output.
+:::
+
+In applications, it is common to set
+
+$$
+dx=\Delta x.
+$$
+
+Then
+
+$$
+dy=f'(x)\Delta x
+$$
+
+approximates
+
+$$
+\Delta y=f(x+\Delta x)-f(x).
+$$
+
+The notation is powerful, but it requires care.
+
+| Quantity | Meaning | Formula |
+|---|---|---|
+| $\Delta x$ | exact input change | new input minus old input |
+| $\Delta y$ | exact output change | $f(x+\Delta x)-f(x)$ |
+| $dx$ | differential input | chosen small input change |
+| $dy$ | linearized output change | $f'(x)dx$ |
+
+Usually we take $dx=\Delta x$, but $dy$ is only an approximation to $\Delta y$.
+
+### Example 6.3: change in volume of a sphere
+
+The volume of a sphere of radius $r$ is
+
+$$
+V=\frac43\pi r^3.
+$$
+
+Estimate the change in volume when the radius increases from $10$ cm to $10.1$ cm.
+
+The exact input change is
+
+$$
+\Delta r=0.1.
+$$
+
+The differential is
+
+$$
+dV=V'(r)dr=4\pi r^2\,dr.
+$$
+
+At $r=10$ and $dr=0.1$,
+
+$$
+dV=4\pi(10)^2(0.1)=40\pi.
+$$
+
+Thus the volume increases by approximately
+
+$$
+40\pi \approx 125.66 \text{ cubic centimeters}.
+$$
+
+The exact change is
+
+$$
+\Delta V=\frac43\pi(10.1)^3-\frac43\pi(10)^3.
+$$
+
+The differential approximation is much easier to compute by hand and is accurate because the radius changed by only $1\%$.
+
+```{python}
+#| label: tbl-ch06-sphere-volume
+
+import numpy as np
+import pandas as pd
+
+r = 10.0
+dr = 0.1
+exact = (4/3) * np.pi * (r + dr)**3 - (4/3) * np.pi * r**3
+approx = 4 * np.pi * r**2 * dr
+error = exact - approx
+relative_error = abs(error) / abs(exact)
+
+pd.DataFrame({
+    "quantity": ["exact change", "differential approximation", "error", "relative error"],
+    "value": [exact, approx, error, relative_error]
+})
+```
+
+## 6.5 Absolute, relative, and percent error
+
+Approximations are useful only when we understand their error. Suppose $A$ is the actual value and $\widehat A$ is an approximation.
+
+::: {.callout-important}
+## Definitions: errors
+The **absolute error** is
+
+$$
+|A-\widehat A|.
+$$
+
+The **relative error** is
+
+$$
+\frac{|A-\widehat A|}{|A|},
+$$
+
+provided $A\ne 0$.
+
+The **percent error** is
+
+$$
+100\cdot \frac{|A-\widehat A|}{|A|}\%.
+$$
+:::
+
+Absolute error is measured in the units of the quantity. Relative error is unitless. Percent error is the relative error written as a percentage.
+
+### Example 6.4: two approximations with different meanings
+
+Suppose one approximation is off by $0.1$ grams and another is off by $0.1$ kilograms. The absolute errors are numerically the same only if the units are ignored. In scientific work, units cannot be ignored.
+
+Suppose instead that two measurements have the same absolute error of $0.1$ kg:
+
+- a $2$ kg object measured with error $0.1$ kg;
+- a $200$ kg object measured with error $0.1$ kg.
+
+The absolute error is the same, but the relative errors are
+
+$$
+\frac{0.1}{2}=0.05
+$$
+
+and
+
+$$
+\frac{0.1}{200}=0.0005.
+$$
+
+The first measurement has $5\%$ error, while the second has $0.05\%$ error. In many modeling problems, relative error is more meaningful than absolute error.
+
+::: {.callout-tip}
+## Interpretation principle
+Use absolute error when the unit-scale difference matters. Use relative or percent error when the size of the error should be judged relative to the size of the quantity being measured.
+:::
+
+## 6.6 First-order error propagation
+
+Suppose an input $x$ is measured with a possible error $\Delta x$. We compute an output
+
+$$
+y=f(x).
+$$
+
+How much error might this create in $y$?
+
+The exact output error is
+
+$$
+\Delta y=f(x+\Delta x)-f(x).
+$$
+
+For small $\Delta x$,
+
+$$
+\Delta y \approx f'(x)\Delta x.
+$$
+
+Taking absolute values gives the first-order estimate
+
+$$
+|\Delta y| \approx |f'(x)|\,|\Delta x|.
+$$
+
+This is called **first-order error propagation**.
+
+::: {.callout-important}
+## First-order error propagation
+If $y=f(x)$ and the input error is small, then
+
+$$
+\Delta y \approx f'(x)\Delta x,
+$$
+
+and therefore
+
+$$
+|\Delta y| \approx |f'(x)|\,|\Delta x|.
+$$
+:::
+
+The derivative acts as an error amplifier. If $|f'(x)|$ is large, small input error can produce large output error. If $|f'(x)|$ is small, the output is less sensitive to small input changes.
+
+### Example 6.5: area error from radius error
+
+The area of a circle is
+
+$$
+A=\pi r^2.
+$$
+
+Suppose $r=5$ cm is measured with possible error $|\Delta r|\le 0.02$ cm. Estimate the possible error in the area.
+
+Since
+
+$$
+A'(r)=2\pi r,
+$$
+
+we estimate
+
+$$
+|\Delta A| \approx |A'(5)|\,|\Delta r|=10\pi(0.02)=0.2\pi.
+$$
+
+Thus the area error is approximately at most
+
+$$
+0.2\pi \approx 0.628 \text{ square centimeters}.
+$$
+
+The relative error estimate is
+
+$$
+\frac{|\Delta A|}{A}\approx \frac{2\pi r|\Delta r|}{\pi r^2}=2\frac{|\Delta r|}{r}.
+$$
+
+So, for the area of a circle, the relative error in area is approximately twice the relative error in radius.
+
+This same pattern appears often. If
+
+$$
+y=x^p,
+$$
+
+then
+
+$$
+\frac{dy}{y}=p\frac{dx}{x}.
+$$
+
+Thus a $1\%$ relative error in $x$ produces approximately a $p\%$ relative error in $y=x^p$.
+
+## 6.7 Sensitivity and condition numbers
+
+A model is **sensitive** at an input if small changes in the input can cause large changes in the output. Derivatives measure absolute sensitivity:
+
+$$
+\text{absolute sensitivity at } x = |f'(x)|.
+$$
+
+But in many applications, relative sensitivity is more meaningful. Suppose $x$ changes by a small relative amount $dx/x$. The corresponding relative change in $y=f(x)$ is approximately
+
+$$
+\frac{dy}{y}=\frac{f'(x)dx}{f(x)}.
+$$
+
+Rewriting gives
+
+$$
+\frac{dy}{y}\approx \frac{x f'(x)}{f(x)}\frac{dx}{x}.
+$$
+
+The factor multiplying the relative input change is the one-variable condition number.
+
+::: {.callout-important}
+## Definition: relative condition number
+For $y=f(x)$ with $x\ne 0$ and $f(x)\ne 0$, the relative condition number is
+
+$$
+\kappa_f(x)=\left|\frac{x f'(x)}{f(x)}\right|.
+$$
+
+It estimates relative output error from relative input error:
+
+$$
+\left|\frac{dy}{y}\right|\approx \kappa_f(x)\left|\frac{dx}{x}\right|.
+$$
+:::
+
+A large condition number means the problem is sensitive or ill-conditioned at that input. A small condition number means the problem is relatively stable.
+
+### Example 6.6: powers
+
+Let
+
+$$
+f(x)=x^p
+$$
+
+for $x>0$. Then
+
+$$
+f'(x)=p x^{p-1}.
+$$
+
+Therefore
+
+$$
+\kappa_f(x)=\left|\frac{x p x^{p-1}}{x^p}\right|=|p|.
+$$
+
+The relative sensitivity of a power function does not depend on $x$. Squaring doubles relative error, cubing triples relative error, and taking a square root halves relative error.
+
+### Example 6.7: reciprocal behavior near zero
+
+Let
+
+$$
+f(x)=\frac1x.
+$$
+
+Then
+
+$$
+f'(x)=-\frac1{x^2}.
+$$
+
+The absolute sensitivity is
+
+$$
+|f'(x)|=\frac1{x^2},
+$$
+
+which becomes very large as $x\to 0$. This is why division by a small number can be numerically dangerous.
+
+The relative condition number is
+
+$$
+\kappa_f(x)=\left|\frac{x(-1/x^2)}{1/x}\right|=1.
+$$
+
+This shows an important distinction: the reciprocal function has severe absolute sensitivity near zero, but relative error in the output is approximately the same as relative error in the input. Both absolute and relative perspectives matter.
+
+```{python}
+#| label: fig-ch06-sensitivity
+#| fig-cap: "Absolute sensitivity of the reciprocal function increases near zero."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0.1, 3, 500)
+sensitivity = 1 / x**2
+
+plt.figure()
+plt.plot(x, sensitivity)
+plt.xlabel("x")
+plt.ylabel("absolute sensitivity |f'(x)|")
+plt.title("Sensitivity of f(x) = 1/x")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 6.8 Bounding the error in a linear approximation
+
+Linear approximations are estimates. To use them responsibly, we need to know when they are accurate.
+
+The error in the linear approximation at $a$ is
+
+$$
+E(x)=f(x)-L(x),
+$$
+
+where
+
+$$
+L(x)=f(a)+f'(a)(x-a).
+$$
+
+If $f$ has a second derivative near $a$, then the size of $f''$ controls the error. The second derivative measures how quickly the slope changes. If the slope changes slowly, the tangent line remains accurate over a wider interval. If the slope changes rapidly, the tangent line loses accuracy quickly.
+
+::: {.callout-important}
+## Linearization error bound
+Suppose $f''$ exists on an interval containing $a$ and $x$. If
+
+$$
+|f''(t)|\le M
+$$
+
+for all $t$ between $a$ and $x$, then the linearization error satisfies
+
+$$
+|f(x)-L(x)|\le \frac{M}{2}|x-a|^2.
+$$
+:::
+
+This theorem is a preview of Taylor's theorem. The important idea is that the linearization error is at most proportional to the square of the distance from the base point.
+
+Thus, if $|x-a|$ is cut in half, the error is often reduced by about a factor of four.
+
+### Example 6.8: error bound for $\sqrt{x}$
+
+Estimate an upper bound for the error when approximating $\sqrt{4.08}$ using the linearization of $f(x)=\sqrt{x}$ at $a=4$.
+
+We have
+
+$$
+f'(x)=\frac{1}{2\sqrt{x}},
+$$
+
+and
+
+$$
+f''(x)=-\frac{1}{4x^{3/2}}.
+$$
+
+On the interval from $4$ to $4.08$,
+
+$$
+|f''(x)|=\frac{1}{4x^{3/2}}
+$$
+
+is largest at $x=4$. Therefore we may take
+
+$$
+M=\frac{1}{4(4)^{3/2}}=\frac{1}{32}.
+$$
+
+Since $|x-a|=0.08$, the error satisfies
+
+$$
+|f(4.08)-L(4.08)|\le \frac{1}{2}\cdot \frac{1}{32}\cdot (0.08)^2.
+$$
+
+That is
+
+$$
+|f(4.08)-L(4.08)|\le 0.0001.
+$$
+
+So the approximation $\sqrt{4.08}\approx 2.02$ is guaranteed to be accurate within about $0.0001$.
+
+```{python}
+#| label: fig-ch06-error-quadratic
+#| fig-cap: "Linearization error grows roughly quadratically near the base point."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: np.sqrt(x)
+a = 4.0
+L = lambda x: np.sqrt(a) + (1 / (2 * np.sqrt(a))) * (x - a)
+
+x = np.linspace(3.5, 4.5, 400)
+err = np.abs(f(x) - L(x))
+
+plt.figure()
+plt.plot(x, err)
+plt.xlabel("x")
+plt.ylabel("absolute error")
+plt.title("Error of tangent-line approximation for sqrt(x) at a = 4")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 6.9 When linear approximation fails
+
+Linear approximation requires differentiability at the base point. If $f$ is not differentiable at $a$, there may be no tangent-line approximation.
+
+### Example 6.9: the absolute value function
+
+Let
+
+$$
+f(x)=|x|.
+$$
+
+At $a=0$, the graph has a corner. The left-hand slope is $-1$, and the right-hand slope is $1$. Since the two one-sided derivatives are not equal, $f'(0)$ does not exist.
+
+Therefore there is no single tangent-line approximation at $0$. The function is not locally linear at the corner in the differentiable sense.
+
+```{python}
+#| label: fig-ch06-absolute-value
+#| fig-cap: "The absolute value function has no single linearization at the corner."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-2, 2, 400)
+
+plt.figure()
+plt.plot(x, np.abs(x), label="|x|")
+plt.plot(x[x <= 0], -x[x <= 0], linestyle="--", label="left slope")
+plt.plot(x[x >= 0], x[x >= 0], linestyle="--", label="right slope")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("No linearization at a corner")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+There is a broader lesson here. A model can be continuous but not differentiable. Continuity alone does not guarantee local linear behavior. Differentiability is the condition that gives a reliable first-order linear model.
+
+::: {.callout-warning}
+## Continuity is not enough
+A continuous function can have corners, cusps, vertical tangents, or severe oscillations. Linear approximation requires differentiability, not merely continuity.
+:::
+
+## 6.10 Linear approximation and numerical computation
+
+In numerical computation, linear approximations are everywhere. For example, suppose we want to solve
+
+$$
+f(x)=0.
+$$
+
+Newton's method, studied in detail later, is based on replacing $f$ near the current guess by its tangent line and solving the linear equation instead. This gives the update
+
+$$
+x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.
+$$
+
+The same philosophy appears in optimization. If $J(\theta)$ is a loss function depending on a parameter $\theta$, then near a current parameter value $\theta_0$,
+
+$$
+J(\theta)\approx J(\theta_0)+J'(\theta_0)(\theta-\theta_0).
+$$
+
+Gradient descent chooses a small change in the direction that decreases this local linear model:
+
+$$
+\theta_{\text{new}}=\theta_{\text{old}}-\eta J'(\theta_{\text{old}}),
+$$
+
+where $\eta>0$ is the learning rate.
+
+This is one reason derivatives are central in machine learning. Training a model often means repeatedly building local approximations to a loss function and using them to update parameters.
+
+## 6.11 Local explanations in data science and AI
+
+Many models used in data science and AI are nonlinear. A neural network, a logistic regression model with nonlinear features, or a complex forecasting model may be difficult to interpret globally. But near a specific input, derivatives provide local explanations.
+
+Suppose a model predicts
+
+$$
+\widehat y=f(x).
+$$
+
+At a point $x=a$, the linearization is
+
+$$
+\widehat y \approx f(a)+f'(a)(x-a).
+$$
+
+The derivative $f'(a)$ explains how the prediction changes for small changes in the input. If $f'(a)>0$, increasing $x$ slightly increases the prediction. If $f'(a)<0$, increasing $x$ slightly decreases the prediction. If $|f'(a)|$ is large, the prediction is sensitive to the input.
+
+In one variable this is simple. In many variables, the derivative is replaced by the gradient vector, and local linear approximation becomes
+
+$$
+f(\mathbf{x})\approx f(\mathbf{a})+\nabla f(\mathbf{a})\cdot(\mathbf{x}-\mathbf{a}).
+$$
+
+That formula will be one of the central ideas of multivariable calculus. The present chapter is the one-variable foundation.
+
+```{python}
+#| label: fig-ch06-local-model
+#| fig-cap: "A nonlinear prediction model can be approximated locally by a line."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+sigmoid = lambda x: 1 / (1 + np.exp(-x))
+sigmoid_prime = lambda x: sigmoid(x) * (1 - sigmoid(x))
+
+a = 1.0
+x = np.linspace(-4, 4, 500)
+L = sigmoid(a) + sigmoid_prime(a) * (x - a)
+
+plt.figure()
+plt.plot(x, sigmoid(x), label="nonlinear model")
+plt.plot(x, L, linestyle="--", label="local linear explanation at x = 1")
+plt.scatter([a], [sigmoid(a)], zorder=3)
+plt.xlabel("x")
+plt.ylabel("prediction")
+plt.title("Local linear approximation of a sigmoid model")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 6.12 A systematic workflow for linear approximation
+
+When solving a linear approximation problem, use the following steps.
+
+::: {.callout-tip}
+## Linear approximation workflow
+1. Identify the function $f$.
+2. Choose a base point $a$ where $f(a)$ and $f'(a)$ are easy to compute.
+3. Compute $f(a)$ and $f'(a)$.
+4. Write the linearization
+
+$$
+L(x)=f(a)+f'(a)(x-a).
+$$
+
+5. Substitute the target value of $x$ into $L(x)$.
+6. State whether the approximation should be reasonable, based on how close $x$ is to $a$ and how curved the function is near $a$.
+:::
+
+### Example 6.10: estimating a cube root
+
+Estimate $\sqrt[3]{7.9}$.
+
+Let
+
+$$
+f(x)=x^{1/3}.
+$$
+
+Choose $a=8$ because $\sqrt[3]{8}=2$. Then
+
+$$
+f'(x)=\frac13 x^{-2/3}.
+$$
+
+So
+
+$$
+f'(8)=\frac13\cdot 8^{-2/3}=\frac13\cdot \frac14=\frac{1}{12}.
+$$
+
+The linearization is
+
+$$
+L(x)=2+\frac{1}{12}(x-8).
+$$
+
+Therefore
+
+$$
+\sqrt[3]{7.9}\approx 2+\frac{1}{12}(-0.1)=2-\frac{0.1}{12}=1.991666\ldots.
+$$
+
+Because $7.9$ is close to $8$, this is a good approximation.
+
+## 6.13 Linear approximation versus a linear function
+
+A linearization is a linear function, but it depends on a base point. The same nonlinear function has different linearizations at different points.
+
+For example, for $f(x)=x^2$:
+
+At $a=1$,
+
+$$
+L_1(x)=1+2(x-1)=2x-1.
+$$
+
+At $a=3$,
+
+$$
+L_3(x)=9+6(x-3)=6x-9.
+$$
+
+Both are correct, but they approximate $x^2$ near different points.
+
+```{python}
+#| label: fig-ch06-multiple-linearizations
+#| fig-cap: "The same nonlinear function has different linearizations at different base points."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-0.5, 4.5, 500)
+f = x**2
+L1 = 1 + 2 * (x - 1)
+L3 = 9 + 6 * (x - 3)
+
+plt.figure()
+plt.plot(x, f, label="f(x) = x^2")
+plt.plot(x, L1, linestyle="--", label="linearization at a = 1")
+plt.plot(x, L3, linestyle="--", label="linearization at a = 3")
+plt.scatter([1, 3], [1, 9], zorder=3)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Linearizations depend on the base point")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 6.14 Summary
+
+The central formula of this chapter is
+
+$$
+f(x)\approx f(a)+f'(a)(x-a).
+$$
+
+Equivalently, with $x=a+\Delta x$,
+
+$$
+f(a+\Delta x)\approx f(a)+f'(a)\Delta x.
+$$
+
+The corresponding differential formula is
+
+$$
+dy=f'(x)dx.
+$$
+
+The exact change is
+
+$$
+\Delta y=f(x+\Delta x)-f(x),
+$$
+
+while the approximate change is
+
+$$
+dy=f'(x)\Delta x.
+$$
+
+The error in a linear approximation is controlled by curvature. If $|f''(t)|\le M$ between $a$ and $x$, then
+
+$$
+|f(x)-L(x)|\le \frac{M}{2}|x-a|^2.
+$$
+
+In applications, linear approximation helps us estimate values, propagate measurement errors, interpret model sensitivity, and understand the first step of many numerical and learning algorithms.
+
+## Python lab
+
+**Lab file:** [calculus-single-chapter-06-lab.ipynb](../labs/calculus-single-chapter-06-lab.ipynb)
+
+Lab theme: Compare nonlinear functions with their local linear approximations and measure how the error changes as the input moves away from the base point.
+
+## Interactive HTML page
+
+**Interactive page:** [calculus-single-chapter-06-interactive.html](../htmls/calculus-single-chapter-06-interactive.html)
+
+## Exercises
+
+### Conceptual exercises
+
+1. Explain in words what it means to say that a differentiable function is locally linear.
+2. What information do you need in order to construct the linearization of $f$ at $a$?
+3. Why is the tangent line usually a better approximation near the point of tangency than far away from it?
+4. Explain the difference between $\Delta y$ and $dy$.
+5. Is it possible for $dy=\Delta y$ exactly? Give an example.
+6. Why does continuity alone not guarantee a linear approximation?
+7. What does the derivative $f'(a)$ measure in the formula $f(a+h)\approx f(a)+f'(a)h$?
+8. Why is relative error often more meaningful than absolute error?
+9. Explain why a large derivative can amplify measurement error.
+10. What does a condition number measure?
+11. Give an example of a function with large absolute sensitivity near some point.
+12. Give an example of a function where a tangent line is a poor approximation far away from the base point.
+
+### Linearization calculations
+
+13. Find the linearization of $f(x)=x^2$ at $a=3$.
+14. Find the linearization of $f(x)=\sqrt{x}$ at $a=9$.
+15. Find the linearization of $f(x)=1/x$ at $a=2$.
+16. Find the linearization of $f(x)=\ln x$ at $a=1$.
+17. Find the linearization of $f(x)=e^x$ at $a=0$.
+18. Find the linearization of $f(x)=\sin x$ at $a=0$.
+19. Find the linearization of $f(x)=\cos x$ at $a=0$.
+20. Find the linearization of $f(x)=\tan x$ at $a=0$.
+21. Find the linearization of $f(x)=x^{1/3}$ at $a=8$.
+22. Find the linearization of $f(x)=x^{-2}$ at $a=1$.
+23. Find the linearization of $f(x)=\ln(1+x)$ at $a=0$.
+24. Find the linearization of $f(x)=\sqrt{1+x}$ at $a=0$.
+
+### Approximation exercises
+
+25. Use linear approximation to estimate $\sqrt{9.2}$.
+26. Use linear approximation to estimate $\sqrt{15.8}$.
+27. Use linear approximation to estimate $\sqrt[3]{8.12}$.
+28. Use linear approximation to estimate $\ln(1.04)$.
+29. Use linear approximation to estimate $e^{0.03}$.
+30. Use linear approximation to estimate $\sin(0.05)$.
+31. Use linear approximation to estimate $\cos(0.04)$.
+32. Use linear approximation to estimate $1/1.02$.
+33. Use linear approximation to estimate $(1.01)^5$ by treating $f(x)=x^5$ near $x=1$.
+34. Use linear approximation to estimate $\sqrt{99}$.
+35. Use linear approximation to estimate $\ln(0.98)$.
+36. Use linear approximation to estimate $\sqrt[4]{16.3}$.
+
+### Differentials and error propagation
+
+37. The radius of a circle is measured as $10$ cm with possible error $0.05$ cm. Estimate the possible error in the area.
+38. The side length of a square is measured as $8$ m with possible error $0.02$ m. Estimate the possible error in the area.
+39. The radius of a sphere is measured as $6$ cm with possible error $0.03$ cm. Estimate the possible error in the volume.
+40. The volume of a cube is $V=s^3$. If $s=5$ and $ds=0.01$, estimate $dV$.
+41. The resistance of a wire is modeled by $R=k/L$, where $L$ is length and $k$ is constant. Estimate the relative error in $R$ in terms of the relative error in $L$.
+42. The period of a pendulum is modeled by $T=2\pi\sqrt{L/g}$. Estimate the relative error in $T$ in terms of the relative error in $L$.
+43. A quantity is computed by $y=x^7$. Estimate the percent error in $y$ if $x$ has percent error $0.2\%$.
+44. A quantity is computed by $y=\sqrt{x}$. Estimate the percent error in $y$ if $x$ has percent error $1\%$.
+45. A sensor records $x=100$ with possible error $0.5$. If $y=\ln x$, estimate the possible error in $y$.
+46. A sensor records $x=0.2$ with possible error $0.001$. If $y=1/x$, estimate the possible absolute error in $y$.
+
+### Error bounds
+
+47. For $f(x)=e^x$, use the bound $|f''(t)|\le e^{0.1}$ on $[0,0.1]$ to bound the error in approximating $e^{0.1}$ by $1.1$.
+48. For $f(x)=\ln x$, bound the error in approximating $\ln(1.05)$ by $0.05$.
+49. For $f(x)=\sqrt{x}$, bound the error in approximating $\sqrt{9.1}$ using the linearization at $9$.
+50. For $f(x)=\sin x$, bound the error in approximating $\sin(0.1)$ by $0.1$.
+51. For $f(x)=\cos x$, explain why the linear approximation at $0$ is not very informative for detecting the change in $\cos h$ when $h$ is small.
+52. Find a value of $M$ that can be used to bound the linearization error for $f(x)=1/x$ on $[1,1.1]$ using $a=1$.
+
+### Sensitivity and conditioning
+
+53. Compute the relative condition number of $f(x)=x^3$.
+54. Compute the relative condition number of $f(x)=\sqrt{x}$ for $x>0$.
+55. Compute the relative condition number of $f(x)=1/x^2$.
+56. Compute the relative condition number of $f(x)=e^x$.
+57. Compute the relative condition number of $f(x)=\ln x$ for $x>0$ and $x\ne 1$.
+58. For which positive values of $x$ is $\ln x$ highly sensitive in the relative sense?
+59. Explain why subtracting nearly equal numbers can create numerical instability. Use $f(x)=x-a$ near $x=a$ as a model.
+60. Suppose $f'(a)=0$. Does that mean $f$ is constant near $a$? Explain.
+
+### Python exercises
+
+61. Write Python code to plot $f(x)=\sqrt{x}$ and its linearization at $a=9$ on the interval $[6,12]$.
+62. Write Python code to compute the exact error when using the linearization of $e^x$ at $0$ to approximate $e^h$ for $h=0.1,0.01,0.001$.
+63. Write Python code to plot the linearization error for $f(x)=\ln x$ at $a=1$ on $[0.5,1.5]$.
+64. Write Python code to compare $\Delta y$ and $dy$ for $f(x)=x^3$, $x=2$, and several values of $dx$.
+65. Write Python code to estimate the condition number of $f(x)=\ln x$ numerically and compare it with the exact formula.
+66. Generate random input errors $\Delta x$ near $x=5$ and compare the exact output errors for $f(x)=x^2$ with the differential approximation.
+67. Use Python to show that the linearization error for $\sqrt{x}$ near $x=4$ behaves like a constant times $(x-4)^2$.
+68. Use SymPy to compute the linearization of $f(x)=\sin(x)e^x$ at $a=0$.
+69. Use Python to create an interactive-style plot with several tangent-line approximations to $f(x)=\cos x$ at different base points.
+70. Use Python to simulate measurement error in the radius of a sphere and compare the actual distribution of volume errors with the differential approximation.
+
+### Challenge problems
+
+71. Prove that if $f$ is differentiable at $a$, then $f(a+h)=f(a)+f'(a)h+r(h)$ with $r(h)/h\to 0$.
+72. Suppose $f''$ is continuous near $a$ and $f''(a)\ne 0$. Explain why the linearization error is typically proportional to $(x-a)^2$ for $x$ close to $a$.
+73. Let $f(x)=x^p$ for $x>0$. Derive the approximation $(1+h)^p\approx 1+ph$ for small $h$.
+74. Use linear approximation to derive the approximation $\ln(1+h)\approx h$.
+75. Use linear approximation to derive the approximation $e^h\approx 1+h$.
+76. Use linear approximation to explain why $\sin h\approx h$ and $\tan h\approx h$ for small $h$.
+77. Find a function for which the tangent line at $a$ lies above the graph near $a$, and explain this using concavity.
+78. Find a function for which the tangent line at $a$ lies below the graph near $a$, and explain this using concavity.
+79. Suppose $f$ is convex on an interval. What can you say about the tangent line compared with the graph of $f$?
+80. In gradient descent for a one-variable loss $J(\theta)$, explain why the update $\theta_{new}=\theta-\eta J'(\theta)$ is motivated by local linear approximation but still needs a finite step size rule.

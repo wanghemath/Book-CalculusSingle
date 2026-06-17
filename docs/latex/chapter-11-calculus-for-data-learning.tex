@@ -1,0 +1,1301 @@
+
+% Chapter 11 LaTeX source generated from chapter-11-calculus-for-data-learning.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 11: Differential Calculus for Data and Learning}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinny/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\sigmoid}{\operatorname{\sigma}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.08in}
+{\Huge\bfseries Differential Calculus for Data and Learning\par}
+\vspace{0.15in}
+{\Large Chapter 11\par}
+\vspace{0.22in}
+
+\begin{tikzpicture}[scale=1.0]
+  \node[process, minimum width=2.25cm] (data) at (-5.5,1.2) {Data\\$(x_i,y_i)$};
+  \node[process, minimum width=2.25cm] (model) at (-3.0,1.2) {Model\\$m_\theta(x)$};
+  \node[process, minimum width=2.25cm] (pred) at (-0.5,1.2) {Prediction\\$\widehat y_i$};
+  \node[process, minimum width=2.25cm] (loss) at (2.0,1.2) {Loss\\$L(\theta)$};
+  \node[goodnode, minimum width=2.25cm] (update) at (4.8,1.2) {Update\\$\theta-\alpha L'$};
+  \draw[arrow] (data) -- (model);
+  \draw[arrow] (model) -- (pred);
+  \draw[arrow] (pred) -- (loss);
+  \draw[arrow] (loss) -- (update);
+  \draw[arrow, chapterpurple] (update.south) |- node[pos=0.28, below, font=\scriptsize, fill=white, inner sep=1pt] {repeat} (model.south);
+  \node[ainode, minimum width=7.0cm] at (-0.35,-1.0) {Learning is calculus applied to a loss function: derivatives tell us how to improve parameters.};
+\end{tikzpicture}
+
+\vspace{0.12in}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.4cm,height=6.0cm,
+    axis lines=middle,
+    xmin=-0.6,xmax=6.1,ymin=-0.1,ymax=13.5,
+    xlabel={$\theta$}, ylabel={$L(\theta)$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    clip=false,
+    legend style={draw=none, fill=white, at={(0.02,0.96)}, anchor=north west}
+  ]
+    \addplot[very thick, chapterblue, domain=-0.3:5.8, samples=200] {(x-2)^2+0.5};
+    \addlegendentry{loss curve}
+    \addplot[only marks, mark=*, mark size=2.5pt, chapterorange] coordinates {(5.5,12.75) (3.75,3.5625) (2.875,1.265625) (2.4375,0.69140625) (2.21875,0.5478515625) (2.109375,0.5119628906)};
+    \node[smalllabel, chapterorange] at (axis cs:5.35,11.8) {$\theta_0$};
+    \node[smalllabel, chapterorange] at (axis cs:2.2,1.2) {$\theta_k\to \theta^*$};
+    \addplot[only marks, mark=*, mark size=2.2pt, chaptergreen] coordinates {(2,0.5)};
+    \node[smalllabel, chaptergreen] at (axis cs:2,0.95) {minimum};
+  \end{axis}
+\end{tikzpicture}
+
+\vfill
+{\large A textbook-style LaTeX chapter with TikZ and PGFPlots figures\par}
+\end{titlepage}
+
+\tableofcontents
+\mainmatter
+\setcounter{chapter}{10}
+\chapter{Differential Calculus for Data and Learning}\label{ch:calculus-data-learning}
+
+Calculus was created to understand motion, change, accumulation, and approximation. In modern applied mathematics, statistics, data science, machine learning, and artificial intelligence, the same ideas appear in a new language. A model makes predictions. The predictions make errors. A \textbf{loss function} measures the size of those errors. Learning means changing model parameters so that the loss decreases.
+
+This chapter is the point where the differential calculus developed in Chapters 1--10 becomes a tool for data and learning. We stay in one variable, but we adopt the language of modern computation. A parameter is represented by a number $\theta$. A loss function is represented by a function $L(\theta)$. The derivative $L'(\theta)$ tells us how the loss changes when the parameter changes. A critical point $L'(\theta)=0$ is a candidate for a best parameter. Gradient descent repeatedly moves the parameter in the direction that decreases the loss.
+
+\begin{chaptertheme}
+A learning problem becomes a calculus problem when the quality of a model is measured by a function of a parameter. The derivative of the loss function tells us how to improve the parameter.
+\end{chaptertheme}
+
+The important message is not that one-variable calculus is enough for machine learning. Real machine learning uses vectors, matrices, gradients, probability, optimization, and high-dimensional geometry. The message is that the conceptual core is already visible in one dimension. Once you understand a one-parameter loss function, gradient descent, curvature, and learning rate, the multivariable version becomes a natural extension.
+
+\section*{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{multicols}{2}
+\begin{enumerate}
+  \item describe data fitting as minimization of a loss function;
+  \item distinguish data, model, prediction, residual, loss, and empirical risk;
+  \item compute and interpret derivatives of one-parameter loss functions;
+  \item derive the least-squares estimator for a one-parameter linear model;
+  \item explain why the mean minimizes squared error and why the median minimizes absolute error;
+  \item use first and second derivatives to analyze convex loss functions;
+  \item derive and implement gradient descent in one dimension;
+  \item explain the role of learning rate in convergence and divergence;
+  \item use Taylor approximation to justify descent directions;
+  \item analyze how feature scaling affects curvature and gradient descent;
+  \item work with one-parameter nonlinear models using the chain rule;
+  \item connect logistic loss to binary classification;
+  \item explain the role of regularization in stabilizing model fitting;
+  \item use Python to visualize loss functions and optimization paths.
+\end{enumerate}
+\end{multicols}
+
+\section{From data to models}
+
+A data set consists of observations. In a simple supervised learning problem, each observation has an input $x_i$ and an output $y_i$:
+\[
+  (x_1,y_1),(x_2,y_2),\ldots,(x_n,y_n).
+\]
+The goal is to build a model that predicts $y$ from $x$. A one-parameter model has the form
+\[
+  \widehat y=m_\theta(x),
+\]
+where $\theta$ is the parameter and $\widehat y$ is the model prediction. Different choices of $\theta$ give different models.
+
+\begin{definitionbox}{Prediction and residual}
+For data point $(x_i,y_i)$ and model $\widehat y=m_\theta(x)$, the prediction at $x_i$ is
+\[
+  \widehat y_i=m_\theta(x_i).
+\]
+The residual is
+\[
+  r_i(\theta)=\widehat y_i-y_i=m_\theta(x_i)-y_i.
+\]
+A positive residual means the model predicts too high; a negative residual means it predicts too low.
+\end{definitionbox}
+
+A model is useful only after we choose a rule for measuring error. One common rule is squared error,
+\[
+  \ell_i(\theta)=\left(m_\theta(x_i)-y_i\right)^2,
+\]
+and another is absolute error,
+\[
+  \ell_i(\theta)=\left|m_\theta(x_i)-y_i\right|.
+\]
+The symbol $\ell$ is often used for the loss at one observation. The total loss over the data set is obtained by adding or averaging the individual losses.
+
+\begin{definitionbox}{Empirical loss}
+Given data $(x_i,y_i)$ and a one-parameter model $m_\theta$, the empirical loss is a function of $\theta$ of the form
+\[
+  L(\theta)=\frac1n\sum_{i=1}^n \ell\left(m_\theta(x_i),y_i\right).
+\]
+Fitting the model means finding a value of $\theta$ that makes $L(\theta)$ small.
+\end{definitionbox}
+
+The factor $1/n$ is not essential for finding the minimizing parameter. It makes the loss an average error rather than a total error, which allows losses from different sample sizes to be compared more naturally.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.0cm]
+  \node[process, minimum width=2.1cm] (data) {data\\$(x_i,y_i)$};
+  \node[process, right=of data, minimum width=2.1cm] (model) {model\\$m_\theta$};
+  \node[process, right=of model, minimum width=2.1cm] (pred) {prediction\\$\widehat y_i$};
+  \node[process, right=of pred, minimum width=2.1cm] (resid) {residual\\$r_i$};
+  \node[goodnode, right=of resid, minimum width=2.1cm] (loss) {loss\\$L(\theta)$};
+  \draw[arrow] (data) -- (model);
+  \draw[arrow] (model) -- (pred);
+  \draw[arrow] (pred) -- (resid);
+  \draw[arrow] (resid) -- (loss);
+  \node[smalllabel, below=0.55cm of data] {observed};
+  \node[smalllabel, below=0.55cm of model] {chosen family};
+  \node[smalllabel, below=0.55cm of pred] {computed};
+  \node[smalllabel, below=0.55cm of resid] {signed error};
+  \node[smalllabel, below=0.55cm of loss] {quality score};
+\end{tikzpicture}
+\caption{The vocabulary of model fitting: data, model, predictions, residuals, and loss.}
+\end{figure}
+
+\begin{examplebox}{A one-parameter model}
+Suppose the data are approximately linear through the origin. A natural one-parameter model is
+\[
+  \widehat y=\theta x.
+\]
+For a data point $(x_i,y_i)$, the residual is
+\[
+  r_i(\theta)=\theta x_i-y_i.
+\]
+The mean squared loss is
+\[
+  L(\theta)=\frac1n\sum_{i=1}^n(\theta x_i-y_i)^2.
+\]
+This is a function of the single variable $\theta$. The input values $x_i$ and observed outputs $y_i$ are constants after the data set has been collected. Ordinary single-variable calculus applies.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.2cm,height=7.0cm,
+  xmin=0,xmax=3.25,ymin=0,ymax=6.7,
+  axis lines=left,
+  xlabel={$x$}, ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+]
+  \addplot[only marks, mark=*, mark size=2.5pt, chapterdark] coordinates {(0.5,0.9) (1,1.8) (1.5,2.2) (2,3.9) (2.5,4.1) (3,5.8)};
+  \addlegendentry{data}
+  \addplot[very thick, chapterorange, domain=0:3.2, samples=2] {1.2*x};
+  \addlegendentry{$\theta=1.2$}
+  \addplot[very thick, chaptergreen, domain=0:3.2, samples=2] {1.6*x};
+  \addlegendentry{$\theta=1.6$}
+  \addplot[very thick, chapterblue, domain=0:3.2, samples=2] {1.8022*x};
+  \addlegendentry{$\theta\approx1.80$}
+  \addplot[very thick, chapterpurple, domain=0:3.2, samples=2] {2.2*x};
+  \addlegendentry{$\theta=2.2$}
+\end{axis}
+\end{tikzpicture}
+\caption{A family of one-parameter linear models fitted to the same data.}
+\end{figure}
+
+The picture shows the central question: which line is best? The answer depends on the chosen loss function.
+
+\section{Loss functions as mathematical objects}
+
+A loss function is not just a formula used by a computer. It is a mathematical object with shape. It may be smooth or nonsmooth, convex or nonconvex, steep or flat, stable or unstable. These properties determine how easy it is to optimize.
+
+For a one-parameter model, the loss is a real-valued function
+\[
+  L:\R\to\R.
+\]
+The parameter axis is the horizontal axis. The loss value is the vertical axis. Learning means moving horizontally to find a low point.
+
+A good loss function usually has the following properties:
+\begin{enumerate}
+  \item $L(\theta)\ge0$ for all $\theta$;
+  \item smaller values of $L$ correspond to better predictions;
+  \item $L$ is usually continuous;
+  \item $L$ is often differentiable, or differentiable except at a few points;
+  \item if $L$ is convex, local minima are global minima.
+\end{enumerate}
+
+\subsection*{Squared, absolute, and logistic losses}
+
+The squared loss for one residual $r$ is
+\[
+  \ell(r)=r^2,
+\]
+with derivative $\ell'(r)=2r$. It is smooth, convex, and differentiable everywhere. Large residuals are penalized strongly, which makes squared loss sensitive to outliers.
+
+The absolute loss for one residual $r$ is
+\[
+  \ell(r)=\abs r.
+\]
+It is continuous and convex, but it is not differentiable at $r=0$. Absolute loss penalizes errors linearly and is less sensitive to large outliers than squared loss.
+
+For binary classification, the output $y$ is often either $0$ or $1$. A model predicts a probability $p$ that $y=1$. The logistic loss is
+\[
+  \ell(p,y)=-y\ln p-(1-y)\ln(1-p), \qquad 0<p<1.
+\]
+This loss is small when the model assigns high probability to the correct class, and large when it is confidently wrong.
+
+\begin{warningbox}{The loss defines what best means}
+There is no model that is simply best without a criterion. Squared loss, absolute loss, and logistic loss answer different questions. Changing the loss function can change the fitted parameter.
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.0cm,height=6.6cm,
+  xmin=-3.2,xmax=3.2,ymin=-0.2,ymax=9.5,
+  axis lines=middle,
+  xlabel={$r$}, ylabel={loss},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.96)}, anchor=north west}
+]
+  \addplot[very thick, chapterblue, domain=-3:3, samples=200] {x^2};
+  \addlegendentry{$r^2$}
+  \addplot[very thick, chapterorange, domain=-3:3, samples=200] {abs(x)};
+  \addlegendentry{$|r|$}
+  \draw[chapterred, dashed] (axis cs:0,0) -- (axis cs:0,3.4);
+  \node[smalllabel, chapterred] at (axis cs:0.8,3.0) {corner:\\not differentiable};
+\end{axis}
+\end{tikzpicture}
+\caption{Squared loss is smooth; absolute loss is convex but nonsmooth at zero.}
+\end{figure}
+
+\section{Least squares for a one-parameter linear model}
+
+We now solve one of the most important optimization problems in applied mathematics: one-parameter least squares. Suppose the model is
+\[
+  \widehat y=\theta x
+\]
+and the loss is mean squared error:
+\[
+  L(\theta)=\frac1n\sum_{i=1}^n(\theta x_i-y_i)^2.
+\]
+This is a polynomial in $\theta$. To minimize it, differentiate with respect to $\theta$.
+For one term,
+\[
+  \frac{d}{d\theta}(\theta x_i-y_i)^2=2(\theta x_i-y_i)x_i.
+\]
+Therefore,
+\[
+  L'(\theta)=\frac2n\sum_{i=1}^n x_i(\theta x_i-y_i)
+  =\frac2n\left(\theta\sum_{i=1}^n x_i^2-\sum_{i=1}^n x_iy_i\right).
+\]
+A critical point satisfies $L'(\theta)=0$, so
+\[
+  \theta\sum_{i=1}^n x_i^2=\sum_{i=1}^n x_iy_i.
+\]
+If at least one $x_i$ is nonzero, then $\sum x_i^2>0$, and the minimizing parameter is
+\[
+  \theta^*=\frac{\sum_{i=1}^n x_iy_i}{\sum_{i=1}^n x_i^2}.
+\]
+
+\begin{theorembox}{One-parameter least squares through the origin}
+Suppose not all $x_i$ are zero. For the model $\widehat y=\theta x$, the mean squared error
+\[
+  L(\theta)=\frac1n\sum_{i=1}^n(\theta x_i-y_i)^2
+\]
+is minimized at
+\[
+  \theta^*=\frac{\sum_{i=1}^n x_iy_i}{\sum_{i=1}^n x_i^2}.
+\]
+\end{theorembox}
+
+The second derivative confirms that this critical point is a global minimum:
+\[
+  L''(\theta)=\frac2n\sum_{i=1}^n x_i^2>0.
+\]
+Thus $L$ is a strictly convex quadratic function of $\theta$.
+
+\begin{examplebox}{Fitting a slope through the origin}
+For the data
+\[
+(0.5,0.9),(1,1.8),(1.5,2.2),(2,3.9),(2.5,4.1),(3,5.8),
+\]
+we compute
+\[
+  \sum x_i y_i=41.00,\qquad \sum x_i^2=22.75,
+\]
+so
+\[
+  \theta^*=\frac{41.00}{22.75}\approx1.8022.
+\]
+The best least-squares line through the origin is therefore $\widehat y\approx1.8022x$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=7.0cm,height=5.2cm,
+  xmin=0,xmax=3.2,ymin=0,ymax=6.5,
+  axis lines=left,
+  xlabel={$x$}, ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1
+]
+  \addplot[only marks, mark=*, mark size=2.3pt, chapterdark] coordinates {(0.5,0.9) (1,1.8) (1.5,2.2) (2,3.9) (2.5,4.1) (3,5.8)};
+  \addplot[very thick, chapterblue, domain=0:3.2, samples=2] {1.8022*x};
+  \draw[chapterred, dashed] (axis cs:0.5,0.9) -- (axis cs:0.5,0.9011);
+  \draw[chapterred, dashed] (axis cs:1,1.8) -- (axis cs:1,1.8022);
+  \draw[chapterred, dashed] (axis cs:1.5,2.2) -- (axis cs:1.5,2.7033);
+  \draw[chapterred, dashed] (axis cs:2,3.9) -- (axis cs:2,3.6044);
+  \draw[chapterred, dashed] (axis cs:2.5,4.1) -- (axis cs:2.5,4.5055);
+  \draw[chapterred, dashed] (axis cs:3,5.8) -- (axis cs:3,5.4066);
+\end{axis}
+\end{tikzpicture}
+\caption{Residuals to the fitted line.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=7.0cm,height=5.2cm,
+  xmin=0.5,xmax=3.0,ymin=0,ymax=5.8,
+  axis lines=left,
+  xlabel={$\theta$}, ylabel={$L(\theta)$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=0.5:3.0, samples=200] {((0.5*x-0.9)^2+(x-1.8)^2+(1.5*x-2.2)^2+(2*x-3.9)^2+(2.5*x-4.1)^2+(3*x-5.8)^2)/6};
+  \draw[chapterorange, dashed, thick] (axis cs:1.8022,0) -- (axis cs:1.8022,5.2);
+  \node[smalllabel, chapterorange] at (axis cs:2.25,1.0) {$\theta^*\approx1.8022$};
+\end{axis}
+\end{tikzpicture}
+\caption{The loss as a function of slope.}
+\end{subfigure}
+\caption{Least squares chooses the slope that minimizes the mean squared residual.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle,caption={Computing the one-parameter least-squares slope.}]
+import numpy as np
+
+x = np.array([0.5, 1.0, 1.5, 2.0, 2.5, 3.0])
+y = np.array([0.9, 1.8, 2.2, 3.9, 4.1, 5.8])
+
+theta_star = np.sum(x * y) / np.sum(x**2)
+print(theta_star)
+\end{lstlisting}
+
+\section{The mean and median as minimizers}
+
+Some familiar statistics are solutions to optimization problems. This point is important for statistics and machine learning: estimators are often defined as minimizers of loss functions.
+
+\subsection*{The mean minimizes squared error}
+
+Suppose the model predicts a constant $c$ for every observation:
+\[
+  \widehat y=c.
+\]
+For data $y_1,\ldots,y_n$, the mean squared loss is
+\[
+  L(c)=\frac1n\sum_{i=1}^n(c-y_i)^2.
+\]
+Differentiate:
+\[
+  L'(c)=\frac2n\sum_{i=1}^n(c-y_i).
+\]
+Set the derivative equal to zero:
+\[
+  \sum_{i=1}^n(c-y_i)=0.
+\]
+This gives
+\[
+  nc=\sum_{i=1}^ny_i,
+  \qquad
+  c=\frac1n\sum_{i=1}^n y_i=\bar y.
+\]
+
+\begin{theorembox}{The mean as a least-squares solution}
+The number that minimizes
+\[
+  \sum_{i=1}^n(c-y_i)^2
+\]
+is the sample mean
+\[
+  \bar y=\frac1n\sum_{i=1}^n y_i.
+\]
+\end{theorembox}
+
+The second derivative is $L''(c)=2$, so the critical point is a global minimum.
+
+\subsection*{The median minimizes absolute error}
+
+Now use mean absolute loss:
+\[
+  A(c)=\sum_{i=1}^n\abs{c-y_i}.
+\]
+This function is not differentiable when $c$ equals one of the data values. However, its graph is piecewise linear and convex. Its slope changes by $2$ each time $c$ passes a data point. The minimum occurs at a median.
+
+\begin{principlebox}{Median principle}
+A median minimizes the sum of absolute deviations
+\[
+  \sum_{i=1}^n\abs{c-y_i}.
+\]
+This is why median-based methods are often more robust to outliers than mean-based methods.
+\end{principlebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.2cm,height=6.7cm,
+  xmin=-1,xmax=14,ymin=0,ymax=25,
+  axis lines=left,
+  xlabel={$c$}, ylabel={loss},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+]
+  \addplot[very thick, chapterblue, domain=-1:14, samples=250] {((x-1)^2+(x-2)^2+(x-2.5)^2+(x-3)^2+(x-12)^2)/5};
+  \addlegendentry{mean squared loss}
+  \addplot[very thick, chapterorange, domain=-1:14, samples=250] {(abs(x-1)+abs(x-2)+abs(x-2.5)+abs(x-3)+abs(x-12))/5};
+  \addlegendentry{mean absolute loss}
+  \draw[chapterblue, dashed, thick] (axis cs:4.1,0) -- (axis cs:4.1,25);
+  \draw[chapterorange, dotted, very thick] (axis cs:2.5,0) -- (axis cs:2.5,25);
+  \node[smalllabel, chapterblue] at (axis cs:5.5,21.5) {mean $=4.1$};
+  \node[smalllabel, chapterorange] at (axis cs:2.0,18.5) {median $=2.5$};
+\end{axis}
+\end{tikzpicture}
+\caption{The data $1,2,2.5,3,12$ contain an outlier. The mean minimizes squared loss; the median minimizes absolute loss.}
+\end{figure}
+
+The outlier at $12$ pulls the mean more strongly than the median. This simple example explains why squared loss is efficient for well-behaved noise but sensitive to extreme observations.
+
+\section{The derivative as a direction for learning}
+
+Suppose $L(\theta)$ is differentiable. If $L'(\theta)>0$, then increasing $\theta$ slightly tends to increase the loss, so we should move left. If $L'(\theta)<0$, then increasing $\theta$ slightly tends to decrease the loss, so we should move right.
+
+This suggests the update rule
+\[
+  \theta_{k+1}=\theta_k-\alpha L'(\theta_k),
+\]
+where $\alpha>0$ is the learning rate.
+
+\begin{definitionbox}{Gradient descent in one variable}
+Given a differentiable loss function $L$ and an initial value $\theta_0$, gradient descent generates a sequence
+\[
+  \theta_{k+1}=\theta_k-\alpha L'(\theta_k),
+\]
+where $\alpha>0$ is the learning rate.
+\end{definitionbox}
+
+In one variable, the word \textbf{gradient} simply means derivative. In many variables, the gradient is the vector of partial derivatives. The update has the same conceptual meaning: move opposite the direction of steepest increase.
+
+\subsection*{Why the negative derivative?}
+
+Use linear approximation:
+\[
+  L(\theta+h)\approx L(\theta)+L'(\theta)h.
+\]
+Choose
+\[
+  h=-\alpha L'(\theta).
+\]
+Then
+\[
+  L(\theta+h)\approx L(\theta)-\alpha\left(L'(\theta)\right)^2.
+\]
+If $L'(\theta)\ne0$ and $\alpha$ is small enough, the approximation predicts a decrease in loss. This is the calculus reason behind gradient descent.
+
+\begin{warningbox}{Descent is local}
+The formula $\theta_{k+1}=\theta_k-\alpha L'(\theta_k)$ uses local information. If the learning rate is too large, the next point may jump past the region where the tangent-line approximation is reliable.
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.0cm,height=6.6cm,
+  xmin=-0.5,xmax=6.0,ymin=-0.1,ymax=13.5,
+  axis lines=left,
+  xlabel={$\theta$}, ylabel={$L(\theta)$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  clip=false,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+]
+  \addplot[very thick, chapterblue, domain=-0.4:5.8, samples=250] {(x-2)^2+0.5};
+  \addlegendentry{$L(\theta)=(\theta-2)^2+0.5$}
+  \addplot[only marks, mark=*, mark size=2.5pt, chapterorange] coordinates {(5.5,12.75) (3.75,3.5625) (2.875,1.265625) (2.4375,0.69140625) (2.21875,0.5478515625) (2.109375,0.5119628906)};
+  \draw[-Latex, thick, chapterorange] (axis cs:5.5,12.75) -- (axis cs:3.75,3.5625);
+  \draw[-Latex, thick, chapterorange] (axis cs:3.75,3.5625) -- (axis cs:2.875,1.265625);
+  \draw[-Latex, thick, chapterorange] (axis cs:2.875,1.265625) -- (axis cs:2.4375,0.69140625);
+  \draw[-Latex, thick, chapterorange] (axis cs:2.4375,0.69140625) -- (axis cs:2.21875,0.5478515625);
+  \node[smalllabel, chapterorange] at (axis cs:4.8,9.0) {move opposite\\the derivative};
+\end{axis}
+\end{tikzpicture}
+\caption{Gradient descent moves downhill on the loss curve.}
+\end{figure}
+
+The iterates move toward the minimum at $\theta=2$. The movement gets smaller as the derivative approaches zero.
+
+\section{Learning rate and convergence}
+
+The learning rate $\alpha$ controls step size. A small learning rate may converge slowly. A large learning rate may oscillate or diverge.
+
+The effect can be seen exactly for a quadratic loss. Suppose
+\[
+  L(\theta)=a(\theta-\theta^*)^2+C,
+\]
+where $a>0$. Then
+\[
+  L'(\theta)=2a(\theta-\theta^*).
+\]
+Gradient descent gives
+\[
+  \theta_{k+1}=\theta_k-2\alpha a(\theta_k-\theta^*).
+\]
+Subtract $\theta^*$ from both sides:
+\[
+  \theta_{k+1}-\theta^*=(1-2\alpha a)(\theta_k-\theta^*).
+\]
+Thus the error is multiplied by $1-2\alpha a$ at each step. Convergence occurs exactly when
+\[
+  \abs{1-2\alpha a}<1,
+\]
+equivalently,
+\[
+  0<\alpha<\frac1a.
+\]
+
+\begin{theorembox}{Learning-rate condition for a quadratic}
+For $L(\theta)=a(\theta-\theta^*)^2+C$ with $a>0$, gradient descent converges to $\theta^*$ precisely when
+\[
+  0<\alpha<\frac1a.
+\]
+If $\alpha$ is too small, convergence is slow. If $\alpha$ is too large, the iteration diverges.
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.2cm,height=6.6cm,
+  xmin=0,xmax=12,ymin=-8.5,ymax=13.5,
+  axis lines=left,
+  xlabel={iteration $k$}, ylabel={$\theta_k$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend columns=2,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+]
+  \addplot[very thick, mark=*, chaptergreen] coordinates {(0,5.5000) (1,5.1500) (2,4.8350) (3,4.5515) (4,4.2964) (5,4.0667) (6,3.8600) (7,3.6740) (8,3.5066) (9,3.3560) (10,3.2204) (11,3.0983) (12,2.9885)};
+  \addlegendentry{$\alpha=0.05$}
+  \addplot[very thick, mark=square*, chapterblue] coordinates {(0,5.5000) (1,3.7500) (2,2.8750) (3,2.4375) (4,2.2188) (5,2.1094) (6,2.0547) (7,2.0273) (8,2.0137) (9,2.0068) (10,2.0034) (11,2.0017) (12,2.0009)};
+  \addlegendentry{$\alpha=0.25$}
+  \addplot[very thick, mark=triangle*, chapterorange] coordinates {(0,5.5000) (1,0.2500) (2,2.8750) (3,1.5625) (4,2.2188) (5,1.8906) (6,2.0547) (7,1.9727) (8,2.0137) (9,1.9932) (10,2.0034) (11,1.9983) (12,2.0009)};
+  \addlegendentry{$\alpha=0.75$}
+  \addplot[very thick, mark=diamond*, chapterred] coordinates {(0,5.5000) (1,-1.8500) (2,6.2350) (3,-2.6585) (4,7.1244) (5,-3.6368) (6,8.2005) (7,-4.8205) (8,9.5026) (9,-6.2528) (10,11.0781) (11,-7.9859) (12,12.9845)};
+  \addlegendentry{$\alpha=1.05$}
+  \draw[chapterdark, dashed, thick] (axis cs:0,2) -- (axis cs:12,2);
+  \node[smalllabel] at (axis cs:10.6,2.9) {minimizer};
+\end{axis}
+\end{tikzpicture}
+\caption{Different learning rates can converge slowly, converge quickly, oscillate, or diverge.}
+\end{figure}
+
+For $L(\theta)=(\theta-2)^2+0.5$, we have $a=1$, so convergence requires $0<\alpha<1$. The value $\alpha=1.05$ diverges. The value $\alpha=0.75$ converges but oscillates around the minimizer because the factor $1-2\alpha$ is negative.
+
+\section{Gradient descent for least squares}
+
+Return to the one-parameter least-squares loss
+\[
+  L(\theta)=\frac1n\sum_{i=1}^n(\theta x_i-y_i)^2.
+\]
+The derivative is
+\[
+  L'(\theta)=\frac2n\sum_{i=1}^n x_i(\theta x_i-y_i).
+\]
+Therefore gradient descent becomes
+\[
+  \theta_{k+1}=\theta_k-\alpha\frac2n\sum_{i=1}^n x_i(\theta_kx_i-y_i).
+\]
+This is the simplest version of training a model by gradient descent. Each step computes predictions, residuals, a derivative of the loss, and then updates the parameter.
+
+\begin{methodbox}{One-parameter least-squares training loop}
+For the model $\widehat y=\theta x$ and mean squared error:
+\begin{enumerate}
+  \item Start with an initial guess $\theta_0$.
+  \item Compute predictions $\widehat y_i=\theta_kx_i$.
+  \item Compute residuals $r_i=\theta_kx_i-y_i$.
+  \item Compute the derivative $L'(\theta_k)=\frac2n\sum x_ir_i$.
+  \item Update $\theta_{k+1}=\theta_k-\alpha L'(\theta_k)$.
+\end{enumerate}
+\end{methodbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.1cm,height=6.7cm,
+  xmin=0,xmax=2.8,ymin=0,ymax=13,
+  axis lines=left,
+  xlabel={$\theta$}, ylabel={$L(\theta)$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.97,0.97)}, anchor=north east}
+]
+  \addplot[very thick, chapterblue, domain=0:2.8, samples=240] {((0.5*x-0.9)^2+(x-1.8)^2+(1.5*x-2.2)^2+(2*x-3.9)^2+(2.5*x-4.1)^2+(3*x-5.8)^2)/6};
+  \addlegendentry{loss curve}
+  \addplot[only marks, mark=*, mark size=2.4pt, chapterorange] coordinates {(0.0000,12.4250) (1.1076,1.9395) (1.5345,0.3818) (1.6990,0.1504) (1.7624,0.1160) (1.7869,0.1109) (1.7963,0.1101) (1.7999,0.1100) (1.8013,0.1100) (1.8019,0.1100) (1.8021,0.1100) (1.8021,0.1100) (1.8022,0.1100)};
+  \addlegendentry{gradient descent}
+  \draw[chaptergreen, dashed, thick] (axis cs:1.8022,0) -- (axis cs:1.8022,13);
+  \node[smalllabel, chaptergreen] at (axis cs:2.15,1.4) {closed-form\\solution};
+\end{axis}
+\end{tikzpicture}
+\caption{Gradient descent applied to one-parameter least squares approaches the closed-form solution.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle,caption={Gradient descent for one-parameter least squares.}]
+def mse(theta):
+    return np.mean((theta * x - y)**2)
+
+def mse_grad(theta):
+    return 2 * np.mean(x * (theta * x - y))
+
+alpha = 0.05
+theta = 0.0
+for k in range(25):
+    theta = theta - alpha * mse_grad(theta)
+print(theta)
+\end{lstlisting}
+
+In higher-dimensional problems, closed-form formulas may be expensive or unavailable, but the same update idea remains useful.
+
+\section{Scaling and curvature}
+
+The curvature of a loss function affects the safe learning rate. In least squares,
+\[
+  L''(\theta)=\frac2n\sum_{i=1}^n x_i^2.
+\]
+If the input values $x_i$ are large, then $L''(\theta)$ is large. The loss curve becomes steep and narrow. A learning rate that worked for small inputs may fail for large inputs.
+
+Suppose we replace each input by $\widetilde x_i=cx_i$. Then
+\[
+  \widetilde L''(\theta)=\frac2n\sum_{i=1}^n \widetilde x_i^2
+  =\frac2n\sum_{i=1}^n c^2x_i^2
+  =c^2L''(\theta).
+\]
+Scaling inputs by $c$ scales curvature by $c^2$. This is one reason feature scaling is important in machine learning.
+
+\begin{principlebox}{Scaling principle}
+Gradient descent is sensitive to the scale of the variables. Large feature values can create large derivatives and large curvature, forcing smaller learning rates.
+\end{principlebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.2cm,height=6.7cm,
+  xmin=0,xmax=3,ymin=0,ymax=60,
+  axis lines=left,
+  xlabel={$\theta$}, ylabel={mean squared loss},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.97,0.97)}, anchor=north east}
+]
+  \addplot[very thick, chapterblue, domain=0:3, samples=240] {((0.5*x-0.9)^2+(x-1.8)^2+(1.5*x-2.2)^2+(2*x-3.9)^2+(2.5*x-4.1)^2+(3*x-5.8)^2)/6};
+  \addlegendentry{original $x$}
+  \addplot[very thick, chapterred, domain=0:3, samples=240] {((5*x-0.9)^2+(10*x-1.8)^2+(15*x-2.2)^2+(20*x-3.9)^2+(25*x-4.1)^2+(30*x-5.8)^2)/6};
+  \addlegendentry{scaled $x=10x$}
+\end{axis}
+\end{tikzpicture}
+\caption{Scaling the input changes the curvature of the least-squares loss. The scaled curve rises much more sharply.}
+\end{figure}
+
+\section{Nonlinear one-parameter models}
+
+Many models are nonlinear in the parameter. For example,
+\[
+  \widehat y=\e^{\theta x}
+\]
+or
+\[
+  \widehat y=\frac1{1+\e^{-\theta x}}.
+\]
+The least-squares loss may still be written as
+\[
+  L(\theta)=\frac1n\sum_{i=1}^n\left(m_\theta(x_i)-y_i\right)^2,
+\]
+but the derivative requires the chain rule:
+\[
+  L'(\theta)=\frac2n\sum_{i=1}^n\left(m_\theta(x_i)-y_i\right)\frac{\partial}{\partial\theta}m_\theta(x_i).
+\]
+In a one-variable calculus course, the notation $\partial/\partial\theta$ may look multivariable. Here it simply means: differentiate the model with respect to the parameter $\theta$ while treating the data value $x_i$ as constant.
+
+\begin{examplebox}{Exponential model}
+Let
+\[
+  m_\theta(x)=\e^{\theta x}.
+\]
+Then
+\[
+  \frac{\partial}{\partial\theta}m_\theta(x)=x\e^{\theta x}.
+\]
+For squared loss,
+\[
+  L'(\theta)=\frac2n\sum_{i=1}^n\left(\e^{\theta x_i}-y_i\right)x_i\e^{\theta x_i}.
+\]
+There is usually no simple algebraic formula for the minimizer. Gradient descent or Newton-type methods become natural.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.0cm,height=6.7cm,
+  xmin=0,xmax=2.1,ymin=0.5,ymax=6.2,
+  axis lines=left,
+  xlabel={$x$}, ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+]
+  \addplot[only marks, mark=*, mark size=2.5pt, chapterdark] coordinates {(0,1.0) (0.4,1.3) (0.8,1.8) (1.2,2.4) (1.6,3.7) (2.0,5.0)};
+  \addlegendentry{data}
+  \addplot[very thick, chapterpurple, domain=0:2.1, samples=250] {exp(0.80145*x)};
+  \addlegendentry{$\e^{0.801x}$}
+\end{axis}
+\end{tikzpicture}
+\caption{A nonlinear one-parameter exponential model can be fitted by gradient descent.}
+\end{figure}
+
+The model is nonlinear in $x$ and nonlinear in $\theta$. The derivative still gives the learning direction.
+
+\section{Logistic loss and binary classification}
+
+In binary classification, each label is $0$ or $1$. A common one-parameter model is
+\[
+  p_\theta(x)=\sigma(\theta x),
+\]
+where
+\[
+  \sigma(z)=\frac1{1+\e^{-z}}
+\]
+is the sigmoid function. The output $p_\theta(x)$ is interpreted as the predicted probability that $y=1$.
+
+The logistic loss for one observation is
+\[
+  \ell_i(\theta)=-y_i\ln p_i-(1-y_i)\ln(1-p_i),
+\]
+where $p_i=p_\theta(x_i)$. Since
+\[
+  \sigma'(z)=\sigma(z)(1-\sigma(z)),
+\]
+one can show that
+\[
+  L'(\theta)=\frac1n\sum_{i=1}^n(p_i-y_i)x_i.
+\]
+Also,
+\[
+  L''(\theta)=\frac1n\sum_{i=1}^n p_i(1-p_i)x_i^2\ge0.
+\]
+Thus the one-parameter logistic loss is convex.
+
+\begin{theorembox}{Logistic regression derivative in one parameter}
+For $p_i=\sigma(\theta x_i)$ and binary labels $y_i\in\{0,1\}$, the average logistic loss satisfies
+\[
+  L'(\theta)=\frac1n\sum_{i=1}^n(p_i-y_i)x_i.
+\]
+This has the form \textit{average prediction error times feature value}.
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=7.0cm,height=5.3cm,
+  xmin=-6,xmax=6,ymin=-0.1,ymax=1.1,
+  axis lines=middle,
+  xlabel={$z$}, ylabel={$\sigma(z)$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1
+]
+  \addplot[very thick, chapterpurple, domain=-6:6, samples=250] {1/(1+exp(-x))};
+  \draw[chapterdark, dashed] (axis cs:-6,0.5) -- (axis cs:6,0.5);
+\end{axis}
+\end{tikzpicture}
+\caption{The sigmoid maps scores to probabilities.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=7.0cm,height=5.3cm,
+  xmin=-2,xmax=5,ymin=0,ymax=1.5,
+  axis lines=left,
+  xlabel={$\theta$}, ylabel={$L(\theta)$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=-2:5, samples=250] {(ln(1+exp(-3*x))+ln(1+exp(-2*x))+ln(1+exp(-x))+ln(1+exp(-0.5*x))+ln(1+exp(-1.5*x))+ln(1+exp(-2.5*x))+ln(1+exp(-3.5*x)))/7};
+  \addplot[only marks, mark=*, mark size=2.1pt, chapterorange] coordinates {(0.0000,0.6931) (0.8870,0.2067) (1.1915,0.1486) (1.3953,0.1220) (1.5531,0.1059) (1.6840,0.0947) (1.7967,0.0864) (1.8965,0.0799) (1.9863,0.0746) (2.0683,0.0702) (2.1439,0.0664)};
+\end{axis}
+\end{tikzpicture}
+\caption{A convex logistic loss curve.}
+\end{subfigure}
+\caption{One-parameter logistic regression uses a probability model and a convex loss. In separable data, the loss may keep decreasing as $\theta$ grows.}
+\end{figure}
+
+Although this is only one parameter, it contains the core structure of logistic regression: probabilities, cross-entropy loss, derivatives, convexity, and iterative training.
+
+\section{Regularization}
+
+A model that fits data too aggressively may become unstable. In larger models, this is called overfitting. One way to discourage overly large parameters is to add a penalty term to the loss.
+
+For least squares, a regularized one-parameter loss is
+\[
+  L_\lambda(\theta)=\frac1n\sum_{i=1}^n(\theta x_i-y_i)^2+\lambda\theta^2,
+\]
+where $\lambda\ge0$ is the regularization strength. Differentiate:
+\[
+  L_\lambda'(\theta)=\frac2n\sum_{i=1}^n x_i(\theta x_i-y_i)+2\lambda\theta.
+\]
+Set this equal to zero:
+\[
+  \theta\left(\sum_{i=1}^n x_i^2+n\lambda\right)=\sum_{i=1}^n x_iy_i.
+\]
+Therefore,
+\[
+  \theta_\lambda^*=\frac{\sum_{i=1}^n x_iy_i}{\sum_{i=1}^n x_i^2+n\lambda}.
+\]
+The denominator is larger than the unregularized denominator. Therefore the regularized estimate is pulled toward zero.
+
+\begin{principlebox}{Regularization principle}
+Regularization trades a larger training loss for a simpler or more stable model. In one-parameter least squares, the penalty $\lambda\theta^2$ shrinks the fitted slope toward zero.
+\end{principlebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.0cm,height=6.5cm,
+  xmin=0,xmax=5,ymin=0.7,ymax=1.9,
+  axis lines=left,
+  xlabel={regularization strength $\lambda$}, ylabel={regularized slope $\theta_\lambda^*$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1
+]
+  \addplot[very thick, chaptergreen, domain=0:5, samples=250] {41/(22.75+6*x)};
+  \draw[chapterorange, dashed, thick] (axis cs:0,1.8022) -- (axis cs:5,1.8022);
+  \node[smalllabel, chapterorange] at (axis cs:3.9,1.72) {unregularized\\slope};
+\end{axis}
+\end{tikzpicture}
+\caption{Increasing regularization shrinks the fitted parameter toward zero.}
+\end{figure}
+
+Regularization is one of the most important ideas in modern statistics and machine learning. In high-dimensional models it helps control variance, improve generalization, and reduce sensitivity to noise.
+
+\section{Training error, test error, and generalization}
+
+A model is usually trained on one data set but used on future data. This creates a distinction between training error and test error.
+
+The training loss measures performance on the data used to fit the model:
+\[
+  L_{\text{train}}(\theta)=\frac1{n_{\text{train}}}\sum_{i\in\text{train}}\ell_i(\theta).
+\]
+The test loss measures performance on held-out data:
+\[
+  L_{\text{test}}(\theta)=\frac1{n_{\text{test}}}\sum_{i\in\text{test}}\ell_i(\theta).
+\]
+In one-parameter models, overfitting is limited, but the principle is still visible. A parameter that minimizes training loss may not minimize test loss, especially when the data are noisy or the training set is small.
+
+\begin{warningbox}{Optimization is not the same as generalization}
+A smaller training loss does not automatically imply better future performance. Calculus helps optimize a chosen loss on available data; statistics helps assess uncertainty and generalization.
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[process, minimum width=2.6cm] (all) at (-5.3,0) {all data};
+  \node[opnode] (split) at (-2.8,0) {split};
+  \node[process, minimum width=2.7cm] (train) at (-0.3,1.0) {training data\\fit $\theta$};
+  \node[process, minimum width=2.7cm] (test) at (-0.3,-1.0) {test data\\hold out};
+  \node[goodnode, minimum width=3.2cm] (learn) at (3.4,1.0) {minimize\\$L_{\text{train}}(\theta)$};
+  \node[ainode, minimum width=3.2cm] (eval) at (3.4,-1.0) {evaluate\\$L_{\text{test}}(\theta)$};
+  \draw[arrow] (all) -- (split);
+  \draw[arrow] (split) |- (train);
+  \draw[arrow] (split) |- (test);
+  \draw[arrow] (train) -- (learn);
+  \draw[arrow] (learn) -- (eval);
+  \draw[arrow] (test) -- (eval);
+  \node[smalllabel] at (3.4,-2.05) {Generalization asks whether training improvements transfer to new data.};
+\end{tikzpicture}
+\caption{Training and testing separate optimization from generalization.}
+\end{figure}
+
+This warning is central in the age of AI. Large models can drive training loss extremely low, but the scientific question is whether the model has learned structure that transfers beyond the training examples.
+
+\section{The calculus story of learning}
+
+The one-variable story can now be summarized:
+\begin{enumerate}
+  \item Choose a model $m_\theta(x)$.
+  \item Choose a loss function $L(\theta)$.
+  \item Use derivatives to understand how $L$ changes.
+  \item Solve $L'(\theta)=0$ when possible.
+  \item Use $L''$ to analyze curvature and convexity.
+  \item Use gradient descent when exact solutions are unavailable or inconvenient.
+  \item Choose learning rates carefully.
+  \item Use regularization and validation to improve stability and generalization.
+\end{enumerate}
+This is the beginning of mathematical machine learning. The multivariable version replaces $\theta$ by a vector of parameters and $L'(\theta)$ by a gradient vector. The same ideas become the foundation of linear regression, logistic regression, neural networks, support vector machines, matrix factorization, and many other models.
+
+\begin{aibox}{AI-age connection}
+Training a modern AI model is, at its mathematical core, an optimization problem. The model may have billions of parameters, but each update still depends on the same calculus idea: derivatives tell us how a loss function changes when parameters change.
+\end{aibox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[process, minimum width=2.4cm] (calc) at (-5.2,0) {Single-variable\\calculus};
+  \node[process, minimum width=2.4cm] (mv) at (-2.2,0) {Multivariable\\calculus};
+  \node[process, minimum width=2.4cm] (la) at (0.8,0) {Linear\\algebra};
+  \node[process, minimum width=2.4cm] (prob) at (3.8,0) {Probability\\statistics};
+  \node[ainode, minimum width=3.0cm] (ml) at (0.8,-1.7) {Machine learning\\and AI};
+  \draw[arrow] (calc) -- (mv);
+  \draw[arrow] (mv) -- (la);
+  \draw[arrow] (la) -- (prob);
+  \draw[arrow, chapterpurple] (mv) -- (ml);
+  \draw[arrow, chapterpurple] (la) -- (ml);
+  \draw[arrow, chapterpurple] (prob) -- (ml);
+  \node[smalllabel] at (-5.2,-1.15) {$L'(\theta)$};
+  \node[smalllabel] at (-2.2,-1.15) {$\nabla L$};
+  \node[smalllabel] at (0.8,1.05) {vectors and matrices};
+  \node[smalllabel] at (3.8,1.05) {uncertainty};
+\end{tikzpicture}
+\caption{This chapter is a bridge from single-variable calculus to the mathematics of learning.}
+\end{figure}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+A data-fitting problem becomes a calculus problem once the model quality is encoded as a loss function. For a one-parameter model, the loss is a function $L(\theta)$, and all the familiar tools of differential calculus apply.
+
+The derivative $L'(\theta)$ identifies increasing and decreasing directions. Critical points solve $L'(\theta)=0$. The second derivative $L''(\theta)$ measures curvature and helps determine whether a critical point is a minimum. Convexity is especially powerful because every local minimum of a convex function is global.
+
+Least squares provides the central example. For the model $\widehat y=\theta x$, the mean squared loss is minimized by
+\[
+  \theta^*=\frac{\sum x_iy_i}{\sum x_i^2}.
+\]
+Gradient descent updates parameters by
+\[
+  \theta_{k+1}=\theta_k-\alpha L'(\theta_k).
+\]
+The learning rate $\alpha$ controls convergence. If it is too small, learning is slow. If it is too large, learning may oscillate or diverge. Feature scaling affects curvature and therefore affects the choice of learning rate.
+
+Finally, the chapter connected calculus to logistic loss, regularization, and generalization. These ideas prepare the transition from single-variable calculus to multivariable calculus, linear algebra, probability, statistics, and machine learning.
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+\item Explain the difference between a model parameter and an input variable.
+\item What is a residual? Why can a residual be negative while squared loss cannot be negative?
+\item Explain why choosing a loss function is part of choosing the meaning of best.
+\item Give one reason squared loss is mathematically convenient.
+\item Give one reason absolute loss may be preferable to squared loss for data with outliers.
+\item Explain why a loss function for a one-parameter model is a single-variable function.
+\item What does $L'(\theta)>0$ tell you about how to change $\theta$ if the goal is to decrease $L$?
+\item What does $L'(\theta)<0$ tell you about how to change $\theta$?
+\item Why does gradient descent subtract the derivative instead of adding it?
+\item Explain the role of the learning rate $\alpha$.
+\item Describe what can happen if the learning rate is too small.
+\item Describe what can happen if the learning rate is too large.
+\item Why is convexity useful in optimization?
+\item Explain the difference between training loss and test loss.
+\item Why is minimizing training loss not always the same as learning a good model?
+\item Explain in words what regularization does.
+\item Why does the penalty $\lambda\theta^2$ discourage large values of $\theta$?
+\item In what sense is this chapter a bridge to multivariable calculus?
+\end{enumerate}
+
+\subsection*{Computational and algebraic exercises}
+\begin{enumerate}[label=\arabic*., start=19, leftmargin=*]
+\item For data $(1,2),(2,5),(3,7)$ and model $\widehat y=\theta x$, write the mean squared loss $L(\theta)$ explicitly.
+\item For the data in Exercise 19, compute $L'(\theta)$.
+\item For the data in Exercise 19, find the least-squares slope $\theta^*$.
+\item For data $(1,1),(2,2),(3,2)$ and model $\widehat y=\theta x$, compute $\theta^*$.
+\item For data $(2,1),(4,3),(6,5)$ and model $\widehat y=\theta x$, compute $\theta^*$.
+\item Suppose $L(\theta)=3\theta^2-12\theta+7$. Find the minimizer.
+\item Suppose $L(\theta)=\theta^4-4\theta^2+5$. Find all critical points and classify them.
+\item Suppose $L(\theta)=\e^\theta-3\theta$. Find the critical point and determine whether it is a minimum.
+\item Suppose $L(\theta)=\ln(1+\e^\theta)-2\theta$. Does $L$ have a minimum? Explain.
+\item For $L(\theta)=(\theta-4)^2+3$, perform five steps of gradient descent with $\theta_0=10$ and $\alpha=0.2$.
+\item Repeat Exercise 28 with $\alpha=0.6$. Compare the behavior.
+\item Repeat Exercise 28 with $\alpha=1.1$. What happens?
+\item For $L(\theta)=5(\theta-1)^2+2$, determine all learning rates $\alpha$ for which gradient descent converges.
+\item For $L(\theta)=\frac12\lambda(\theta-\theta^*)^2$, show that gradient descent converges when $0<\alpha<2/\lambda$.
+\item Let $L(c)=\sum_{i=1}^n(c-y_i)^2$. Prove that $L$ is minimized at $c=\bar y$.
+\item Let $A(c)=|c-1|+|c-4|+|c-10|$. Find all minimizers.
+\item Let $A(c)=|c-1|+|c-4|+|c-10|+|c-12|$. Find all minimizers.
+\item For data $y_1,\ldots,y_n$, explain geometrically why the absolute-loss minimizer is a median.
+\item For the model $m_\theta(x)=\e^{\theta x}$, compute $\partial m_\theta(x)/\partial\theta$.
+\item For the model $m_\theta(x)=\sin(\theta x)$, compute $\partial m_\theta(x)/\partial\theta$.
+\item For the model $m_\theta(x)=1/(1+\e^{-\theta x})$, compute $\partial m_\theta(x)/\partial\theta$.
+\item Let $L(\theta)=\frac1n\sum_{i=1}^n(\e^{\theta x_i}-y_i)^2$. Derive $L'(\theta)$.
+\item Let $L(\theta)=\frac1n\sum_{i=1}^n(\sin(\theta x_i)-y_i)^2$. Derive $L'(\theta)$.
+\item Let $L_\lambda(\theta)=\frac1n\sum(\theta x_i-y_i)^2+\lambda\theta^2$. Derive the formula for $\theta_\lambda^*$.
+\item Show that $|\theta_\lambda^*|\le |\theta^*|$ when $\lambda\ge0$.
+\item For the same data set, compare the unregularized slope with the regularized slope when $\lambda=1$.
+\item Suppose every $x_i$ is multiplied by $10$. What happens to $L''(\theta)$ for least squares?
+\item Suppose every $y_i$ is multiplied by $10$ but the $x_i$ are unchanged. What happens to $\theta^*$?
+\item Suppose every $x_i$ and every $y_i$ is multiplied by $10$. What happens to $\theta^*$?
+\item For logistic regression with $p_i=\sigma(\theta x_i)$, verify that $0<p_i<1$.
+\item Show that $\sigma'(z)=\sigma(z)(1-\sigma(z))$.
+\item Use Exercise 49 to derive the one-parameter logistic-loss derivative.
+\end{enumerate}
+
+\subsection*{Modeling exercises}
+\begin{enumerate}[label=\arabic*., start=51, leftmargin=*]
+\item A sensor reading $y$ is believed to be proportional to a true signal $x$. Use the model $\widehat y=\theta x$. Describe how to estimate the calibration constant $\theta$ from data.
+\item A company predicts sales from advertising spending using $\widehat y=\theta x$. What would residuals represent in this context?
+\item A biologist models growth over a short period using $\widehat y=\e^{\theta x}$. What does the parameter $\theta$ represent?
+\item In a medical classification problem, a model predicts the probability of disease. Why is logistic loss more appropriate than squared loss for many such problems?
+\item Explain why an outlier can strongly influence a squared-loss fit.
+\item Give a real situation where median-based prediction may be better than mean-based prediction.
+\item Explain why training and testing on the same data can give an overly optimistic impression of performance.
+\item Give an example of a parameter that should be regularized toward zero.
+\item Suppose a model has very low training loss but high test loss. What might be happening?
+\item Suppose gradient descent oscillates between two sides of a minimum. What change would you try first?
+\end{enumerate}
+
+\subsection*{Python exercises}
+\begin{enumerate}[label=\arabic*., start=61, leftmargin=*]
+\item Use Python to compute the least-squares slope for data $(1,1),(2,3),(3,3),(4,5)$.
+\item Plot the loss curve for Exercise 61 over $0\le\theta\le2$.
+\item Implement gradient descent for the data in Exercise 61 and compare the final value with the closed-form slope.
+\item Repeat Exercise 63 with three different learning rates. Plot the parameter paths.
+\item Generate synthetic data from $y=2x+\epsilon$, where $\epsilon$ is random noise. Fit $\widehat y=\theta x$.
+\item Add one large outlier to the data in Exercise 65. Compare the squared-loss fit before and after the outlier.
+\item For the same data, compare the constant prediction given by the mean and the median.
+\item Write a Python function that returns $L(\theta)$ and $L'(\theta)$ for one-parameter least squares.
+\item Use finite differences to check your formula for $L'(\theta)$ in Exercise 68.
+\item Fit the exponential model $\widehat y=\e^{\theta x}$ to synthetic data.
+\item Plot the exponential-model loss as a function of $\theta$.
+\item Implement gradient descent for the exponential model.
+\item Use Python to plot the sigmoid function and its derivative.
+\item Implement logistic loss for a one-parameter classification data set.
+\item Use gradient descent to fit the logistic model in Exercise 74.
+\item Plot the logistic loss curve and the gradient descent iterates.
+\item Study the effect of regularization by plotting $\theta_\lambda^*$ as a function of $\lambda$.
+\item Show numerically that scaling the input values changes the stable learning-rate range.
+\item Simulate a train/test split for one-parameter least squares and compare training and test loss.
+\item Create a short report explaining one gradient descent experiment, including plots and interpretation.
+\end{enumerate}
+
+\subsection*{Challenge exercises}
+\begin{enumerate}[label=\arabic*., start=81, leftmargin=*]
+\item Prove that the least-squares loss for $\widehat y=\theta x$ is convex.
+\item Prove that if at least one $x_i\ne0$, the least-squares loss for $\widehat y=\theta x$ is strictly convex.
+\item Suppose $L$ is differentiable and convex. Prove that if $L'(\theta^*)=0$, then $\theta^*$ is a global minimizer.
+\item Use Taylor's theorem to show that if $L''(\theta)\le M$ on an interval, then
+\[
+  L(\theta-\alpha L'(\theta))\le L(\theta)-\alpha(1-\alpha M/2)(L'(\theta))^2
+\]
+whenever the update stays in the interval.
+\item Use Exercise 84 to explain why $0<\alpha<2/M$ is a natural learning-rate condition.
+\item For $L(\theta)=\theta^4$, analyze the convergence of gradient descent starting from $\theta_0\ne0$.
+\item For $L(\theta)=\theta^2+\sin(5\theta)$, use a graph to explain why local minima may not be global minima.
+\item Construct a differentiable loss function where gradient descent starting from one initial point converges to a local minimum that is not global.
+\item Show that the regularized least-squares loss is strictly convex when $\lambda>0$, even if all $x_i=0$.
+\item Explain how the ideas in this chapter extend from one parameter $\theta$ to a vector of parameters $\boldsymbol\theta$.
+\end{enumerate}
+
+\end{document}

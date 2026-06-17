@@ -1,0 +1,1327 @@
+---
+title: "Chapter 19: Improper Integrals and Tail Behavior"
+---
+
+# Improper Integrals and Tail Behavior {#sec-improper-integrals-tail-behavior}
+
+A definite integral such as
+
+$$
+\int_a^b f(x)\,dx
+$$
+
+was defined for a function on a finite interval, at least under hypotheses that make the Riemann-sum limit well behaved.  Many important models do not fit this finite-and-bounded picture.  A probability density may be defined on the whole real line.  A loss function may be averaged over an infinite range of possible errors.  A force law may become unbounded near a singularity.  A density may have a long tail, meaning that rare but large values still contribute substantially to total probability or expected value.
+
+This chapter studies **improper integrals**.  The word improper does not mean wrong.  It means that the integral is defined by a limiting process because either the interval is infinite or the integrand becomes unbounded.  The central question is not merely how to compute such an integral, but whether the limiting process produces a finite number.
+
+Improper integrals are a natural bridge between integral calculus and later courses in real analysis, probability, statistics, stochastic processes, optimization, and machine learning.  They explain why some densities can be normalized, why some expected values do not exist, why heavy-tailed data behave differently from light-tailed data, and why numerical integration over large domains requires more than simply asking a computer for an answer.  Traditional calculus texts treat improper integrals after techniques of integration and approximate integration; this chapter follows that classical placement while emphasizing tail behavior and modern statistical interpretation [@stewart2012single; @massey2014integral].
+
+::: {.callout-note}
+## Chapter theme
+An improper integral is an ordinary definite integral plus a limit.
+
+The main question is:
+
+> Does the limiting accumulated quantity approach a finite number?
+:::
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. define improper integrals over infinite intervals;
+2. define improper integrals with unbounded integrands;
+3. distinguish convergence from divergence;
+4. evaluate standard improper integrals using limits;
+5. use $p$-integrals as benchmark examples;
+6. apply direct comparison and limit comparison tests;
+7. analyze tail behavior of exponential, polynomial, and logarithmic functions;
+8. determine whether a probability density is normalizable;
+9. determine whether moments such as expectation and variance exist;
+10. explain the difference between light-tailed and heavy-tailed models;
+11. use Python to approximate improper integrals carefully;
+12. recognize numerical instability caused by infinite domains, singularities, oscillation, or heavy tails.
+
+## 19.1 Why improper integrals arise
+
+The finite integral
+
+$$
+\int_a^b f(x)\,dx
+$$
+
+accumulates a quantity over a finite interval.  But in applications, the interval may be infinite.  For example, the exponential density
+
+$$
+f(x)=e^{-x}, \qquad x\geq 0,
+$$
+
+has total mass
+
+$$
+\int_0^\infty e^{-x}\,dx.
+$$
+
+The notation $\infty$ is not a number.  It is not an endpoint that can be substituted into an antiderivative.  The correct meaning is a limit:
+
+$$
+\int_0^\infty e^{-x}\,dx
+=
+\lim_{b\to\infty}\int_0^b e^{-x}\,dx.
+$$
+
+Since
+
+$$
+\int_0^b e^{-x}\,dx = 1-e^{-b},
+$$
+
+we have
+
+$$
+\int_0^\infty e^{-x}\,dx
+=
+\lim_{b\to\infty}(1-e^{-b})=1.
+$$
+
+Thus the total area under $e^{-x}$ on $[0,\infty)$ is finite.
+
+This is a remarkable fact: an infinite interval can have finite area under a sufficiently fast-decaying function.
+
+::: {.callout-warning}
+## Infinity is not a number
+Do not write
+
+$$
+\int_0^\infty e^{-x}\,dx = [-e^{-x}]_0^\infty
+$$
+
+as though $\infty$ were an ordinary endpoint.  The correct interpretation is
+
+$$
+\lim_{b\to\infty}[-e^{-x}]_0^b.
+$$
+
+In informal work, people often write $[-e^{-x}]_0^\infty$, but the limiting meaning must be understood.
+:::
+
+```{python}
+#| label: fig-ch19-exponential-tail-accumulation
+#| fig-cap: "The accumulated area under e^{-x} approaches a finite limit as the upper endpoint grows."
+#| fig-width: 7
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+b = np.linspace(0, 8, 400)
+A = 1 - np.exp(-b)
+
+plt.figure()
+plt.plot(b, A, label='A(b) = integral from 0 to b of exp(-x) dx')
+plt.axhline(1, linestyle='--', label='limit = 1')
+plt.xlabel('upper endpoint b')
+plt.ylabel('accumulated area A(b)')
+plt.title('Convergent accumulation on an infinite interval')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 19.2 Infinite intervals
+
+We now give the formal definitions for improper integrals over infinite intervals.
+
+::: {.callout-tip}
+## Definition: improper integrals over infinite intervals
+Suppose $f$ is integrable on every finite interval $[a,b]$ with $b>a$.
+
+The improper integral of $f$ over $[a,\infty)$ is defined by
+
+$$
+\int_a^\infty f(x)\,dx
+=
+\lim_{b\to\infty}\int_a^b f(x)\,dx,
+$$
+
+provided this limit exists as a finite real number.  If the limit exists and is finite, the improper integral **converges**.  Otherwise, it **diverges**.
+
+Similarly,
+
+$$
+\int_{-\infty}^b f(x)\,dx
+=
+\lim_{a\to -\infty}\int_a^b f(x)\,dx.
+$$
+
+For an integral over the whole real line, choose any real number $c$ and define
+
+$$
+\int_{-\infty}^{\infty} f(x)\,dx
+=
+\int_{-\infty}^{c} f(x)\,dx+
+\int_c^{\infty} f(x)\,dx,
+$$
+
+provided both improper integrals on the right converge.
+:::
+
+The last condition is important.  For two-sided infinite intervals, convergence must occur separately on both sides.  A cancellation between two infinite pieces is not enough.
+
+### Example 19.1: A convergent integral on an infinite interval
+
+Evaluate
+
+$$
+\int_2^\infty \frac{1}{x^2}\,dx.
+$$
+
+By definition,
+
+$$
+\int_2^\infty \frac{1}{x^2}\,dx
+=
+\lim_{b\to\infty}\int_2^b x^{-2}\,dx.
+$$
+
+Since
+
+$$
+\int x^{-2}\,dx=-x^{-1}+C,
+$$
+
+we get
+
+$$
+\int_2^b x^{-2}\,dx
+=
+\left[-\frac{1}{x}\right]_2^b
+=
+-\frac{1}{b}+\frac{1}{2}.
+$$
+
+Taking the limit gives
+
+$$
+\int_2^\infty \frac{1}{x^2}\,dx=\frac{1}{2}.
+$$
+
+### Example 19.2: A divergent integral on an infinite interval
+
+Evaluate
+
+$$
+\int_1^\infty \frac{1}{x}\,dx.
+$$
+
+By definition,
+
+$$
+\int_1^\infty \frac{1}{x}\,dx
+=
+\lim_{b\to\infty}\int_1^b \frac{1}{x}\,dx
+=
+\lim_{b\to\infty}\ln b.
+$$
+
+The limit is infinite, so the improper integral diverges:
+
+$$
+\int_1^\infty \frac{1}{x}\,dx=\infty
+$$
+
+in the sense that the accumulated area grows without bound.
+
+::: {.callout-important}
+## Slow decay can still diverge
+The function $1/x$ approaches $0$ as $x\to\infty$, but the area under $1/x$ on $[1,\infty)$ is infinite.
+
+For convergence, it is not enough that $f(x)\to 0$.  The function must approach $0$ fast enough.
+:::
+
+## 19.3 The $p$-integral at infinity
+
+The most important benchmark family is
+
+$$
+\int_1^\infty \frac{1}{x^p}\,dx.
+$$
+
+This family separates polynomial tails into convergent and divergent cases.
+
+::: {.callout-tip}
+## Theorem: $p$-integral at infinity
+For real $p$,
+
+$$
+\int_1^\infty \frac{1}{x^p}\,dx
+$$
+
+converges if and only if $p>1$.
+
+More precisely,
+
+$$
+\int_1^\infty \frac{1}{x^p}\,dx
+=
+\frac{1}{p-1}, \qquad p>1.
+$$
+
+For $p\leq 1$, the integral diverges.
+:::
+
+### Proof
+
+If $p\neq 1$, then
+
+$$
+\int_1^b x^{-p}\,dx
+=
+\left[\frac{x^{1-p}}{1-p}\right]_1^b
+=
+\frac{b^{1-p}-1}{1-p}.
+$$
+
+If $p>1$, then $1-p<0$, so $b^{1-p}\to 0$ as $b\to\infty$.  Therefore
+
+$$
+\lim_{b\to\infty}\frac{b^{1-p}-1}{1-p}
+=
+\frac{1}{p-1}.
+$$
+
+If $p<1$, then $1-p>0$, so $b^{1-p}\to\infty$ and the integral diverges.
+
+If $p=1$, then
+
+$$
+\int_1^b \frac{1}{x}\,dx = \ln b,
+$$
+
+which diverges as $b\to\infty$.
+
+```{python}
+#| label: fig-ch19-p-integrals-tail
+#| fig-cap: "The accumulated area for x^{-p} converges for p > 1 and diverges for p <= 1."
+#| fig-width: 7
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+b = np.linspace(1, 80, 600)
+ps = [0.75, 1.0, 1.25, 2.0]
+
+plt.figure()
+for p in ps:
+    if abs(p - 1.0) < 1e-12:
+        A = np.log(b)
+    else:
+        A = (b**(1-p) - 1)/(1-p)
+    plt.plot(b, A, label=f'p = {p}')
+
+plt.xlabel('upper endpoint b')
+plt.ylabel('integral from 1 to b of x^{-p} dx')
+plt.title('Partial integrals for p-integrals at infinity')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+The $p$-integral test is a model of tail behavior.  A tail like $1/x^2$ is integrable at infinity.  A tail like $1/x$ is not.  The borderline between convergence and divergence occurs at $p=1$.
+
+## 19.4 Unbounded integrands
+
+Improper integrals also arise when the interval is finite but the function becomes unbounded near an endpoint or at an interior point.
+
+For example,
+
+$$
+\int_0^1 \frac{1}{\sqrt{x}}\,dx
+$$
+
+is not a proper Riemann integral because $1/\sqrt{x}$ becomes unbounded as $x\to 0^+$.  Nevertheless, the area may still be finite if the singularity is mild.
+
+::: {.callout-tip}
+## Definition: improper integrals with unbounded integrands
+Suppose $f$ is integrable on every interval $[c,b]$ with $a<c<b$.  If $f$ is unbounded as $x\to a^+$, define
+
+$$
+\int_a^b f(x)\,dx
+=
+\lim_{c\to a^+}\int_c^b f(x)\,dx,
+$$
+
+provided this limit exists as a finite real number.
+
+Similarly, if $f$ is unbounded as $x\to b^-$, define
+
+$$
+\int_a^b f(x)\,dx
+=
+\lim_{c\to b^-}\int_a^c f(x)\,dx.
+$$
+
+If $f$ is unbounded at an interior point $d\in(a,b)$, split the integral:
+
+$$
+\int_a^b f(x)\,dx
+=
+\int_a^d f(x)\,dx + \int_d^b f(x)\,dx,
+$$
+
+provided both improper integrals converge.
+:::
+
+### Example 19.3: A finite area under an infinite spike
+
+Evaluate
+
+$$
+\int_0^1 \frac{1}{\sqrt{x}}\,dx.
+$$
+
+By definition,
+
+$$
+\int_0^1 x^{-1/2}\,dx
+=
+\lim_{c\to 0^+}\int_c^1 x^{-1/2}\,dx.
+$$
+
+Since
+
+$$
+\int x^{-1/2}\,dx=2\sqrt{x}+C,
+$$
+
+we obtain
+
+$$
+\int_c^1 x^{-1/2}\,dx
+=2-2\sqrt{c}.
+$$
+
+Therefore
+
+$$
+\int_0^1 \frac{1}{\sqrt{x}}\,dx=2.
+$$
+
+The function grows without bound near $0$, but the area is finite.
+
+### Example 19.4: A divergent singular integral
+
+Evaluate
+
+$$
+\int_0^1 \frac{1}{x}\,dx.
+$$
+
+By definition,
+
+$$
+\int_0^1 \frac{1}{x}\,dx
+=
+\lim_{c\to 0^+}\int_c^1 \frac{1}{x}\,dx
+=
+\lim_{c\to 0^+}(-\ln c).
+$$
+
+As $c\to 0^+$, $\ln c\to -\infty$, so $-\ln c\to\infty$.  Thus the integral diverges.
+
+```{python}
+#| label: fig-ch19-singular-integrals
+#| fig-cap: "Some infinite spikes have finite area; others have infinite area."
+#| fig-width: 7
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+c = np.logspace(-6, 0, 500)
+A_half = 2 - 2*np.sqrt(c)
+A_one = -np.log(c)
+
+plt.figure()
+plt.semilogx(c, A_half, label='integral from c to 1 of x^{-1/2}')
+plt.semilogx(c, A_one, label='integral from c to 1 of x^{-1}')
+plt.gca().invert_xaxis()
+plt.xlabel('lower cutoff c approaching 0')
+plt.ylabel('accumulated area')
+plt.title('Behavior near a singular endpoint')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 19.5 The $p$-integral near zero
+
+The family
+
+$$
+\int_0^1 \frac{1}{x^p}\,dx
+$$
+
+is the standard benchmark for singularities at an endpoint.
+
+::: {.callout-tip}
+## Theorem: $p$-integral near zero
+For real $p$,
+
+$$
+\int_0^1 \frac{1}{x^p}\,dx
+$$
+
+converges if and only if $p<1$.
+
+More precisely,
+
+$$
+\int_0^1 \frac{1}{x^p}\,dx
+=
+\frac{1}{1-p}, \qquad p<1.
+$$
+
+For $p\geq 1$, the integral diverges.
+:::
+
+This theorem is similar to the $p$-integral at infinity, but the inequality is reversed.  Near infinity, the integrand must decay faster than $1/x$.  Near zero, the integrand must blow up more slowly than $1/x$.
+
+::: {.callout-important}
+## Two different $p$-tests
+At infinity:
+
+$$
+\int_1^\infty \frac{1}{x^p}\,dx \text{ converges if and only if } p>1.
+$$
+
+Near zero:
+
+$$
+\int_0^1 \frac{1}{x^p}\,dx \text{ converges if and only if } p<1.
+$$
+
+The same formula $x^{-p}$ has opposite convergence conditions because the limiting regions are different.
+:::
+
+### Example 19.5: A density with a singularity
+
+Let
+
+$$
+f(x)=\frac{1}{2\sqrt{x}},\qquad 0<x<1.
+$$
+
+Although $f(x)\to\infty$ as $x\to 0^+$, it is a valid probability density because
+
+$$
+\int_0^1 \frac{1}{2\sqrt{x}}\,dx
+=
+\frac{1}{2}\cdot 2=1.
+$$
+
+The singularity is integrable.
+
+## 19.6 Comparison tests for improper integrals
+
+Most improper integrals cannot be evaluated exactly.  In many applications, convergence is more important than an explicit formula.  Comparison tests help us decide whether an improper integral converges by comparing it to a simpler benchmark.
+
+::: {.callout-tip}
+## Direct comparison test
+Suppose $0\leq f(x)\leq g(x)$ for all sufficiently large $x$.
+
+1. If $\int_a^\infty g(x)\,dx$ converges, then $\int_a^\infty f(x)\,dx$ converges.
+2. If $\int_a^\infty f(x)\,dx$ diverges, then $\int_a^\infty g(x)\,dx$ diverges.
+
+The same idea applies near singular endpoints.
+:::
+
+The intuition is simple.  A smaller nonnegative area cannot exceed a finite larger area.  A larger nonnegative area cannot be finite if it contains a smaller area that is already infinite.
+
+### Example 19.6: Convergence by comparison
+
+Show that
+
+$$
+\int_1^\infty \frac{1}{x^2+1}\,dx
+$$
+
+converges.
+
+For $x\geq 1$,
+
+$$
+0\leq \frac{1}{x^2+1}\leq \frac{1}{x^2}.
+$$
+
+Since
+
+$$
+\int_1^\infty \frac{1}{x^2}\,dx
+$$
+
+converges, the comparison test implies that
+
+$$
+\int_1^\infty \frac{1}{x^2+1}\,dx
+$$
+
+converges.
+
+### Example 19.7: Divergence by comparison
+
+Show that
+
+$$
+\int_1^\infty \frac{1}{\sqrt{x}+1}\,dx
+$$
+
+diverges.
+
+For $x\geq 1$, we have $\sqrt{x}+1\leq 2\sqrt{x}$, so
+
+$$
+\frac{1}{\sqrt{x}+1}\geq \frac{1}{2\sqrt{x}}.
+$$
+
+But
+
+$$
+\int_1^\infty \frac{1}{2\sqrt{x}}\,dx
+$$
+
+diverges because it is a constant multiple of $\int_1^\infty x^{-1/2}\,dx$.  Therefore the original integral diverges.
+
+::: {.callout-tip}
+## Limit comparison test
+Suppose $f(x)>0$ and $g(x)>0$ for all sufficiently large $x$, and suppose
+
+$$
+\lim_{x\to\infty}\frac{f(x)}{g(x)}=L,
+$$
+
+where $0<L<\infty$.  Then
+
+$$
+\int_a^\infty f(x)\,dx
+$$
+
+and
+
+$$
+\int_a^\infty g(x)\,dx
+$$
+
+both converge or both diverge.
+:::
+
+Limit comparison captures the idea that only the dominant tail behavior matters.
+
+### Example 19.8: Tail behavior of a rational function
+
+Determine whether
+
+$$
+\int_2^\infty \frac{3x^2+7x+1}{x^5-4x+9}\,dx
+$$
+
+converges.
+
+For large $x$, the numerator behaves like $3x^2$ and the denominator behaves like $x^5$.  Thus the integrand behaves like
+
+$$
+\frac{3x^2}{x^5}=\frac{3}{x^3}.
+$$
+
+Use $g(x)=1/x^3$.  Then
+
+$$
+\lim_{x\to\infty}
+\frac{(3x^2+7x+1)/(x^5-4x+9)}{1/x^3}
+=
+\lim_{x\to\infty}\frac{x^3(3x^2+7x+1)}{x^5-4x+9}=3.
+$$
+
+Since $\int_2^\infty x^{-3}\,dx$ converges, the given integral converges.
+
+```{python}
+#| label: fig-ch19-limit-comparison-rational
+#| fig-cap: "A rational function with tail behavior comparable to 3/x^3."
+#| fig-width: 7
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(2, 50, 500)
+f = (3*x**2 + 7*x + 1)/(x**5 - 4*x + 9)
+g = 3/x**3
+
+plt.figure()
+plt.plot(x, f, label='rational integrand')
+plt.plot(x, g, linestyle='--', label='3/x^3 comparison')
+plt.xlabel('x')
+plt.ylabel('value')
+plt.title('Tail comparison for a rational function')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 19.7 Absolute convergence and oscillation
+
+For nonnegative functions, convergence means that the accumulated area is finite.  For functions that change sign, positive and negative regions may cancel.  This creates a distinction between ordinary convergence and absolute convergence.
+
+::: {.callout-tip}
+## Definition: absolute convergence
+The improper integral
+
+$$
+\int_a^\infty f(x)\,dx
+$$
+
+converges absolutely if
+
+$$
+\int_a^\infty |f(x)|\,dx
+$$
+
+converges.
+
+Absolute convergence implies convergence.
+:::
+
+### Example 19.9: Absolute convergence
+
+Consider
+
+$$
+\int_0^\infty e^{-x}\cos x\,dx.
+$$
+
+Since $|\cos x|\leq 1$,
+
+$$
+|e^{-x}\cos x|\leq e^{-x}.
+$$
+
+Because
+
+$$
+\int_0^\infty e^{-x}\,dx
+$$
+
+converges, the comparison test implies that
+
+$$
+\int_0^\infty |e^{-x}\cos x|\,dx
+$$
+
+converges.  Hence $\int_0^\infty e^{-x}\cos x\,dx$ converges absolutely.
+
+### Example 19.10: Conditional convergence
+
+The integral
+
+$$
+\int_1^\infty \frac{\sin x}{x}\,dx
+$$
+
+converges, but not absolutely.  The oscillation of $\sin x$ creates cancellation, while the envelope $1/x$ decays slowly.  A full proof uses a tool called Dirichlet's test, often studied in a more advanced course.  The important lesson for this course is conceptual: convergence may come from decay, cancellation, or both.
+
+```{python}
+#| label: fig-ch19-oscillatory-tail
+#| fig-cap: "Oscillation can create cancellation even when the absolute area is large."
+#| fig-width: 7
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(1, 80, 3000)
+f = np.sin(x)/x
+envelope = 1/x
+
+plt.figure()
+plt.plot(x, f, label='sin(x)/x')
+plt.plot(x, envelope, linestyle='--', label='1/x envelope')
+plt.plot(x, -envelope, linestyle='--', label='-1/x envelope')
+plt.xlabel('x')
+plt.ylabel('value')
+plt.title('Oscillatory decay')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 19.8 Probability densities and normalization
+
+Improper integrals are essential in probability because many random variables have infinite support.  A probability density $f$ on $[a,\infty)$ must satisfy
+
+$$
+f(x)\geq 0
+$$
+
+and
+
+$$
+\int_a^\infty f(x)\,dx=1.
+$$
+
+If the integral is finite but not equal to $1$, we can often normalize the density.  If the integral is infinite, no finite normalizing constant can fix the problem.
+
+### Example 19.11: Normalizing a Pareto-type density
+
+For $x\geq 1$, consider
+
+$$
+f_p(x)=\frac{C}{x^p}.
+$$
+
+We want $f_p$ to be a probability density on $[1,\infty)$.  This requires
+
+$$
+1=\int_1^\infty \frac{C}{x^p}\,dx.
+$$
+
+The integral converges only when $p>1$.  In that case,
+
+$$
+\int_1^\infty \frac{C}{x^p}\,dx
+=
+C\cdot \frac{1}{p-1}.
+$$
+
+Therefore
+
+$$
+C=p-1.
+$$
+
+Thus
+
+$$
+f_p(x)=\frac{p-1}{x^p},\qquad x\geq 1,
+$$
+
+is a probability density exactly when $p>1$.
+
+### Expected value and moments
+
+For a continuous random variable with density $f$, the expected value is
+
+$$
+E[X]=\int_{-\infty}^{\infty} x f(x)\,dx,
+$$
+
+provided the integral converges appropriately.  The variance is
+
+$$
+\operatorname{Var}(X)=E[(X-E[X])^2],
+$$
+
+when the required integrals exist.
+
+A density can be perfectly valid even if its expected value or variance does not exist.
+
+### Example 19.12: A valid density with infinite mean
+
+Let
+
+$$
+f(x)=\frac{1}{x^2},\qquad x\geq 1.
+$$
+
+This is a probability density because
+
+$$
+\int_1^\infty \frac{1}{x^2}\,dx=1.
+$$
+
+But the expected value is
+
+$$
+E[X]=\int_1^\infty x\cdot \frac{1}{x^2}\,dx
+=
+\int_1^\infty \frac{1}{x}\,dx,
+$$
+
+which diverges.  Thus the distribution has total probability $1$ but infinite mean.
+
+This phenomenon is central in heavy-tailed modeling.  If the tail is too heavy, averages may be unstable and sample means may not behave as intuition from finite-variance models suggests.
+
+```{python}
+#| label: fig-ch19-pareto-moments
+#| fig-cap: "For a Pareto-type density, normalization, mean, and variance require increasingly strong tail decay."
+#| fig-width: 7
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+p = np.linspace(1.05, 5, 500)
+normalizing_constant = p - 1
+mean_exists = p > 2
+variance_exists = p > 3
+
+plt.figure()
+plt.plot(p, normalizing_constant, label='normalizing constant C = p - 1')
+plt.axvline(2, linestyle='--', label='mean exists for p > 2')
+plt.axvline(3, linestyle=':', label='variance exists for p > 3')
+plt.xlabel('tail exponent p')
+plt.ylabel('C')
+plt.title('Tail exponent controls existence of moments')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 19.9 Light tails, heavy tails, and data
+
+A distribution is often called **light-tailed** if its tail decays at least exponentially fast and **heavy-tailed** if its tail decays more slowly, often polynomially.  The terminology is informal, but the distinction is very important.
+
+The exponential density
+
+$$
+f(x)=e^{-x},\qquad x\geq 0,
+$$
+
+has tail probability
+
+$$
+P(X>t)=\int_t^\infty e^{-x}\,dx=e^{-t}.
+$$
+
+This decays very rapidly.
+
+A Pareto-type density
+
+$$
+f_p(x)=\frac{p-1}{x^p},\qquad x\geq 1,
+$$
+
+has tail probability
+
+$$
+P(X>t)=\int_t^\infty \frac{p-1}{x^p}\,dx=t^{1-p},\qquad t\geq 1.
+$$
+
+This decays polynomially.  Polynomial decay can make extreme observations much more common than they would be under an exponential or normal model.
+
+### Why this matters in statistics and machine learning
+
+Heavy tails affect:
+
+1. estimation of means and variances;
+2. robustness of algorithms;
+3. confidence intervals and asymptotic approximations;
+4. financial risk and rare-event modeling;
+5. gradient noise in stochastic optimization;
+6. outlier sensitivity in regression;
+7. reliability of Monte Carlo estimates.
+
+For example, squared loss heavily penalizes large errors.  If the error distribution has a heavy tail, the expected squared loss may be enormous or even infinite.  In that setting, robust losses such as absolute loss or Huber loss may be more stable.
+
+```{python}
+#| label: fig-ch19-heavy-tail-sample-means
+#| fig-cap: "Sample means are much less stable for heavy-tailed data than for light-tailed data."
+#| fig-width: 7
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(123)
+n = 2000
+normal_samples = rng.normal(size=n)
+cauchy_samples = rng.standard_cauchy(size=n)
+cauchy_samples = np.clip(cauchy_samples, -100, 100)  # plotting safeguard, not a mathematical fix
+
+k = np.arange(1, n + 1)
+normal_mean = np.cumsum(normal_samples) / k
+cauchy_mean = np.cumsum(cauchy_samples) / k
+
+plt.figure()
+plt.plot(k, normal_mean, label='running mean: normal samples')
+plt.plot(k, cauchy_mean, label='running mean: clipped Cauchy samples')
+plt.axhline(0, linestyle='--')
+plt.xlabel('sample size')
+plt.ylabel('running mean')
+plt.title('Light-tailed versus heavy-tailed sample averages')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+The Cauchy distribution is an important warning example.  Its density is
+
+$$
+f(x)=\frac{1}{\pi(1+x^2)},\qquad -\infty<x<\infty.
+$$
+
+It is a valid probability density because
+
+$$
+\int_{-\infty}^{\infty}\frac{1}{\pi(1+x^2)}\,dx=1.
+$$
+
+However, its expected value does not exist as an improper integral in the required sense.  This is one reason Cauchy samples can produce unstable averages.
+
+## 19.10 Numerical integration on improper domains
+
+Improper integrals are defined by limits, but computers work with finite arithmetic.  Numerically approximating an improper integral requires additional choices.
+
+There are several common strategies.
+
+### Strategy 1: Truncate the domain
+
+Approximate
+
+$$
+\int_a^\infty f(x)\,dx
+$$
+
+by
+
+$$
+\int_a^B f(x)\,dx
+$$
+
+for a large finite $B$.  The error is the tail
+
+$$
+\int_B^\infty f(x)\,dx.
+$$
+
+This works well if we can estimate the tail.
+
+For $e^{-x}$,
+
+$$
+\int_B^\infty e^{-x}\,dx=e^{-B}.
+$$
+
+For $x^{-p}$ with $p>1$,
+
+$$
+\int_B^\infty x^{-p}\,dx=\frac{B^{1-p}}{p-1}.
+$$
+
+The second tail may decay much more slowly than the first.
+
+### Strategy 2: Change variables
+
+An infinite interval can sometimes be mapped to a finite interval.  For example, the substitution
+
+$$
+x=\frac{t}{1-t},\qquad 0<t<1,
+$$
+
+maps $[0,\infty)$ to $[0,1)$.  Since
+
+$$
+\frac{dx}{dt}=\frac{1}{(1-t)^2},
+$$
+
+we get
+
+$$
+\int_0^\infty f(x)\,dx
+=
+\int_0^1 f\left(\frac{t}{1-t}\right)\frac{1}{(1-t)^2}\,dt,
+$$
+
+provided the transformed integral behaves well.
+
+### Strategy 3: Use adaptive quadrature with caution
+
+Scientific libraries often include algorithms that adaptively subdivide intervals and estimate error.  These methods are powerful, but they are not magic.  They may struggle with sharp singularities, oscillation, cancellation, or extremely heavy tails.
+
+```{python}
+#| label: fig-ch19-tail-truncation-error
+#| fig-cap: "Exponential tails decay much faster than polynomial tails."
+#| fig-width: 7
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+B = np.linspace(1, 40, 500)
+exp_tail = np.exp(-B)
+poly_tail_p2 = 1/B
+poly_tail_p3 = 1/(2*B**2)
+
+plt.figure()
+plt.semilogy(B, exp_tail, label='tail of exp(-x)')
+plt.semilogy(B, poly_tail_p2, label='tail of x^{-2}')
+plt.semilogy(B, poly_tail_p3, label='tail of x^{-3}')
+plt.xlabel('truncation point B')
+plt.ylabel('tail integral from B to infinity')
+plt.title('Tail truncation error')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+### Example 19.13: Numerical comparison
+
+We compare two integrals:
+
+$$
+\int_0^\infty e^{-x}\,dx=1
+$$
+
+and
+
+$$
+\int_1^\infty \frac{1}{x^2}\,dx=1.
+$$
+
+Both converge to $1$, but their truncation errors behave very differently.  To make the exponential tail smaller than $10^{-6}$, it is enough to take $B\approx 14$.  To make the $x^{-2}$ tail smaller than $10^{-6}$, we need $B\approx 10^6$.
+
+This is why heavy-tailed integrals can be numerically difficult even when they converge.
+
+```{python}
+#| label: tbl-ch19-truncation-table
+#| tbl-cap: "Truncation error for two integrals with the same exact value."
+
+import pandas as pd
+import numpy as np
+
+B_values = np.array([10, 100, 1000, 10000], dtype=float)
+table = pd.DataFrame({
+    'B': B_values.astype(int),
+    'tail exp(-x)': np.exp(-B_values),
+    'tail x^{-2}': 1/B_values
+})
+table
+```
+
+## 19.11 Improper integrals and expected loss
+
+In statistics and machine learning, we often minimize an expected loss
+
+$$
+R(\theta)=E[L(Y,m_\theta(X))].
+$$
+
+In one variable, a simplified version is
+
+$$
+R(a)=\int_{-\infty}^{\infty} L(y,a) f(y)\,dy.
+$$
+
+This integral may be improper because the data distribution has infinite support.  Before differentiating, optimizing, or approximating $R(a)$, we should ask whether the integral is finite.
+
+### Example 19.14: Squared loss may fail for heavy tails
+
+Suppose $Y$ has density
+
+$$
+f_p(y)=\frac{p-1}{2(1+|y|)^p},\qquad -\infty<y<\infty,
+$$
+
+where $p>1$.  This is a symmetric heavy-tailed density.  Consider squared loss at $a=0$:
+
+$$
+R(0)=E[Y^2]=\int_{-\infty}^{\infty} y^2 f_p(y)\,dy.
+$$
+
+For large $|y|$, the integrand behaves like
+
+$$
+y^2\cdot \frac{C}{|y|^p}=C|y|^{2-p}.
+$$
+
+The integral over the tail converges only when
+
+$$
+2-p<-1,
+$$
+
+or
+
+$$
+p>3.
+$$
+
+Thus a distribution can have a valid density for $p>1$, a finite mean for $p>2$, and a finite squared-loss risk only for $p>3$.
+
+This is one reason robust statistics matters.  The mathematical question "Does this improper integral converge?" becomes the modeling question "Is this loss function appropriate for this data-generating process?"
+
+## 19.12 Summary of convergence patterns
+
+The following table summarizes common patterns.
+
+| Integral type | Convergence condition | Meaning |
+|---|---:|---|
+| $\int_1^\infty x^{-p}\,dx$ | $p>1$ | polynomial tail decays fast enough |
+| $\int_0^1 x^{-p}\,dx$ | $p<1$ | singularity is mild enough |
+| $\int_0^\infty e^{-ax}\,dx$, $a>0$ | always converges | exponential decay is fast |
+| $\int_1^\infty \frac{1}{x}\,dx$ | diverges | harmonic tail is too slow |
+| $\int_0^1 \frac{1}{x}\,dx$ | diverges | logarithmic blow-up at zero |
+| $\int_0^\infty e^{-x}\cos x\,dx$ | converges absolutely | exponential decay controls oscillation |
+| $\int_1^\infty \frac{\sin x}{x}\,dx$ | converges conditionally | oscillation creates cancellation |
+
+::: {.callout-important}
+## What to remember
+Improper integrals are not evaluated by wishful substitution of infinite endpoints.  They are evaluated, estimated, or classified through limits.
+
+The most important benchmark facts are:
+
+$$
+\int_1^\infty \frac{1}{x^p}\,dx \text{ converges if and only if } p>1,
+$$
+
+and
+
+$$
+\int_0^1 \frac{1}{x^p}\,dx \text{ converges if and only if } p<1.
+$$
+:::
+
+## Python lab
+
+**Lab file:** [calculus-single-chapter-19-lab.ipynb](../labs/calculus-single-chapter-19-lab.ipynb)
+
+Lab theme: Study heavy-tailed densities, tail probabilities, truncation error, and numerical instability in improper integration.
+
+## Interactive HTML page
+
+**Interactive page:** [calculus-single-chapter-19-interactive.html](../htmls/calculus-single-chapter-19-interactive.html)
+
+## Chapter 19 exercises
+
+### Conceptual questions
+
+1. Explain why $\int_0^\infty f(x)\,dx$ is not an ordinary definite integral.
+2. What does it mean for an improper integral to converge?
+3. What does it mean for an improper integral to diverge?
+4. Explain why $\infty$ should not be treated as a number when evaluating an integral.
+5. Give an example of a function that approaches $0$ as $x\to\infty$ but whose integral over $[1,\infty)$ diverges.
+6. Give an example of a function that becomes unbounded at $0$ but whose integral over $(0,1]$ converges.
+7. Explain the difference between an infinite interval and an unbounded integrand.
+8. Why must $\int_{-\infty}^{\infty} f(x)\,dx$ be split into two separate improper integrals?
+9. Explain why cancellation alone is not enough to define convergence over $(-\infty,\infty)$.
+10. In your own words, explain the meaning of tail behavior.
+
+### Basic improper integrals
+
+Determine whether each integral converges.  If it converges, evaluate it.
+
+11. $\displaystyle \int_1^\infty \frac{1}{x^2}\,dx$
+12. $\displaystyle \int_1^\infty \frac{1}{x^3}\,dx$
+13. $\displaystyle \int_1^\infty \frac{1}{\sqrt{x}}\,dx$
+14. $\displaystyle \int_2^\infty \frac{1}{x}\,dx$
+15. $\displaystyle \int_0^\infty e^{-2x}\,dx$
+16. $\displaystyle \int_0^\infty 5e^{-5x}\,dx$
+17. $\displaystyle \int_{-\infty}^0 e^{3x}\,dx$
+18. $\displaystyle \int_{-\infty}^\infty e^{-|x|}\,dx$
+19. $\displaystyle \int_0^1 x^{-1/2}\,dx$
+20. $\displaystyle \int_0^1 x^{-2/3}\,dx$
+21. $\displaystyle \int_0^1 x^{-1}\,dx$
+22. $\displaystyle \int_0^1 x^{-3/2}\,dx$
+23. $\displaystyle \int_0^4 \frac{1}{\sqrt{x}}\,dx$
+24. $\displaystyle \int_1^4 \frac{1}{\sqrt{x-1}}\,dx$
+25. $\displaystyle \int_0^1 \ln x\,dx$
+26. $\displaystyle \int_1^\infty \frac{\ln x}{x^2}\,dx$
+
+### $p$-integrals and benchmarks
+
+27. For which values of $p$ does $\displaystyle \int_1^\infty x^{-p}\,dx$ converge?
+28. For which values of $p$ does $\displaystyle \int_0^1 x^{-p}\,dx$ converge?
+29. Determine whether $\displaystyle \int_1^\infty \frac{1}{x^{1.01}}\,dx$ converges, and evaluate it if it does.
+30. Determine whether $\displaystyle \int_1^\infty \frac{1}{x^{0.99}}\,dx$ converges.
+31. Determine whether $\displaystyle \int_0^1 \frac{1}{x^{0.99}}\,dx$ converges, and evaluate it if it does.
+32. Determine whether $\displaystyle \int_0^1 \frac{1}{x^{1.01}}\,dx$ converges.
+33. Compare the convergence behavior of $\int_1^\infty x^{-p}\,dx$ and $\int_0^1 x^{-p}\,dx$.
+34. Explain why $p=1$ is the borderline case in both the infinity and near-zero $p$-tests.
+35. Find $p$ such that $\displaystyle \int_1^\infty x^{-p}\,dx=4$.
+36. Find $p$ such that $\displaystyle \int_0^1 x^{-p}\,dx=5$.
+
+### Comparison tests
+
+Use comparison or limit comparison to determine convergence.
+
+37. $\displaystyle \int_1^\infty \frac{1}{x^2+5}\,dx$
+38. $\displaystyle \int_1^\infty \frac{x+1}{x^3+7}\,dx$
+39. $\displaystyle \int_1^\infty \frac{4x^2+1}{x^4+x+1}\,dx$
+40. $\displaystyle \int_1^\infty \frac{x^3+1}{x^4+2}\,dx$
+41. $\displaystyle \int_2^\infty \frac{1}{\sqrt{x^2-1}}\,dx$
+42. $\displaystyle \int_1^\infty \frac{1}{x+\sqrt{x}}\,dx$
+43. $\displaystyle \int_1^\infty \frac{\sin^2 x}{x^2}\,dx$
+44. $\displaystyle \int_1^\infty \frac{2+\cos x}{x^2}\,dx$
+45. $\displaystyle \int_1^\infty \frac{2+\cos x}{x}\,dx$
+46. $\displaystyle \int_0^1 \frac{1}{\sqrt{x}+x}\,dx$
+47. $\displaystyle \int_0^1 \frac{1}{x^{1/3}+x^{2/3}}\,dx$
+48. $\displaystyle \int_0^1 \frac{1}{x+x^2}\,dx$
+49. $\displaystyle \int_0^1 \frac{\sin x}{x^{1/2}}\,dx$
+50. $\displaystyle \int_0^1 \frac{\sin x}{x^{3/2}}\,dx$
+
+### Probability and density problems
+
+51. Find $C$ so that $f(x)=Ce^{-3x}$ is a probability density on $[0,\infty)$.
+52. Find $C$ so that $f(x)=C/(1+x)^3$ is a probability density on $[0,\infty)$.
+53. For which values of $p$ is $f(x)=C/x^p$ normalizable on $[1,\infty)$?
+54. For $p>1$, find $C$ so that $f(x)=C/x^p$ is a density on $[1,\infty)$.
+55. For the density in Exercise 54, determine for which $p$ the mean exists.
+56. For the density in Exercise 54, determine for which $p$ the variance exists.
+57. Show that $f(x)=1/(\pi(1+x^2))$ is a probability density on $(-\infty,\infty)$.
+58. Explain why the mean of the Cauchy density in Exercise 57 does not exist as an improper integral.
+59. Let $f(x)=2/x^3$ for $x\geq 1$.  Verify that $f$ is a density and compute $E[X]$.
+60. For the density in Exercise 59, determine whether $E[X^2]$ exists.
+61. Let $X$ have exponential density $f(x)=\lambda e^{-\lambda x}$ for $x\geq 0$.  Show that $f$ integrates to $1$.
+62. For the density in Exercise 61, compute $P(X>t)$.
+63. For $f_p(x)=(p-1)x^{-p}$ on $[1,\infty)$, compute $P(X>t)$ for $t\geq 1$.
+64. Compare the tail probabilities in Exercises 62 and 63.
+
+### Numerical and computational exercises
+
+65. Use Python to plot $A(b)=\int_0^b e^{-x}\,dx$ for $0\leq b\leq 10$.
+66. Use Python to plot $A(b)=\int_1^b x^{-p}\,dx$ for $p=0.8,1,1.2,2$.
+67. Numerically approximate $\int_0^\infty e^{-x^2}\,dx$ using a large cutoff $B$.
+68. Compare your answer in Exercise 67 with $\sqrt{\pi}/2$.
+69. Use Python to estimate how large $B$ must be so that $\int_B^\infty e^{-x}\,dx<10^{-8}$.
+70. Use Python to estimate how large $B$ must be so that $\int_B^\infty x^{-2}\,dx<10^{-8}$.
+71. Use Python to compare the truncation errors in Exercises 69 and 70.
+72. Use numerical integration to approximate $\int_0^1 x^{-1/2}\,dx$ by integrating from $c$ to $1$ for decreasing values of $c$.
+73. Repeat Exercise 72 for $x^{-1}$ and explain the difference.
+74. Simulate samples from a standard normal distribution and plot the running sample mean.
+75. Simulate samples from a Cauchy distribution and plot the running sample mean.
+76. Explain why the running mean in Exercise 75 is less stable.
+77. Use numerical integration to approximate the normalization constant for $f(x)=1/(1+x^4)$ on $(-\infty,\infty)$.
+78. Use a change of variables to approximate $\int_0^\infty 1/(1+x^2)\,dx$ using an integral over $(0,1)$.
+79. Write a Python function that estimates $\int_a^\infty f(x)\,dx$ by truncation at $B$.
+80. Test your function from Exercise 79 on $e^{-x}$ and $x^{-2}$.
+
+### Modeling and AI-age exercises
+
+81. Suppose prediction errors have density proportional to $1/(1+|e|)^p$.  For which $p$ is mean absolute error finite?
+82. For the density in Exercise 81, for which $p$ is mean squared error finite?
+83. Explain why squared loss is sensitive to heavy-tailed errors.
+84. Explain why absolute loss may be more robust than squared loss for heavy-tailed errors.
+85. A financial loss variable has tail probability approximately $P(X>t)=t^{-2}$ for $t\geq 1$.  Estimate $P(X>100)$.
+86. A second loss variable has tail probability approximately $P(X>t)=e^{-t}$.  Estimate $P(X>100)$.
+87. Compare the answers to Exercises 85 and 86.
+88. In Monte Carlo simulation, why are rare events difficult to estimate accurately?
+89. Suppose a gradient estimate occasionally has very large values.  Explain how this resembles heavy-tailed data.
+90. Explain why clipping extreme gradients may stabilize training but also changes the mathematical objective.
+
+### Proof and challenge problems
+
+91. Prove the $p$-integral test at infinity.
+92. Prove the $p$-integral test near zero.
+93. Prove the direct comparison test for nonnegative functions on $[a,\infty)$.
+94. Prove the limit comparison test using the definition of a limit.
+95. Show that if $\int_a^\infty |f(x)|\,dx$ converges, then $\int_a^\infty f(x)\,dx$ converges.
+96. Show that $\int_0^\infty e^{-ax}\,dx=1/a$ for $a>0$.
+97. Show that $\int_{-\infty}^{\infty} e^{-a|x|}\,dx=2/a$ for $a>0$.
+98. Determine for which $p$ the integral $\int_1^\infty \frac{\ln x}{x^p}\,dx$ converges.
+99. Determine for which $p$ the integral $\int_0^1 x^p \ln x\,dx$ converges.
+100. Show that $\int_1^\infty \frac{1}{x(\ln x)^p}\,dx$, interpreted from a point greater than $1$, converges if and only if $p>1$.
+101. Let $f(x)=\sin x/x$ for $x\geq 1$.  Use numerical integration to investigate convergence of $\int_1^B f(x)\,dx$ as $B$ grows.
+102. Use numerical integration to investigate divergence of $\int_1^B |\sin x|/x\,dx$ as $B$ grows.
+103. Suppose $f$ and $g$ are nonnegative and $f(x)\sim g(x)$ as $x\to\infty$.  Explain why $\int_a^\infty f$ and $\int_a^\infty g$ should have the same convergence behavior.
+104. Find a function $f$ such that $\int_1^\infty f(x)\,dx$ converges but $f(x)$ does not approach $0$ as $x\to\infty$.  Hint: use narrow spikes.
+105. Write a short essay explaining how improper integrals connect calculus to probability, statistics, and machine learning.

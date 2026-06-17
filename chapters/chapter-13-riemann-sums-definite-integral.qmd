@@ -1,0 +1,1321 @@
+---
+title: "Chapter 13: Riemann Sums and the Definite Integral"
+---
+
+# Riemann Sums and the Definite Integral {#sec-riemann-sums-definite-integral}
+
+Differential calculus studies local change. Integral calculus studies accumulated change. If velocity tells us how fast position changes, then integration asks how much position changes over time. If marginal cost tells us how cost changes per unit produced, integration asks for total cost. If a probability density tells us how probability is distributed over a continuum of values, integration asks for probabilities and expected values. If a loss density measures error across a continuum of inputs, integration asks for total or average error.
+
+The central problem of this chapter is deceptively simple:
+
+> How can we add infinitely many infinitesimal contributions in a mathematically precise way?
+
+The answer begins with finite sums. We divide an interval into many small pieces, approximate the contribution from each piece, and add. Then we ask what happens as the pieces become thinner and thinner. The limiting object is the **definite integral**.
+
+The definite integral is not merely an area formula. Area is one geometric interpretation. More generally, a definite integral is a signed accumulated quantity. It is one of the most important bridges between calculus, probability, statistics, numerical computation, physics, economics, and machine learning.
+
+::: {.callout-note}
+## Chapter theme
+A definite integral is the limit of accumulated small contributions. Riemann sums provide the finite approximation; the definite integral is the ideal continuous limit.
+:::
+
+This chapter develops the definite integral from the ground up. We begin with sigma notation and finite sums, introduce partitions and sample points, define Riemann sums, and then define the definite integral. Chapter 14 will connect this new object to antiderivatives through the Fundamental Theorem of Calculus.
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. use sigma notation to represent finite sums;
+2. construct regular and nonregular partitions of an interval;
+3. compute left, right, midpoint, and general Riemann sums;
+4. interpret Riemann sums geometrically as signed rectangle approximations;
+5. define the definite integral as a limit of Riemann sums;
+6. compute simple integrals directly from the definition;
+7. distinguish area, signed area, and accumulated change;
+8. state and use basic properties of definite integrals;
+9. explain how monotonicity affects left and right sums;
+10. use integrals to approximate accumulated quantities from sampled data;
+11. connect integrals with probability, expected value, continuous losses, and numerical computation;
+12. use Python to visualize and approximate definite integrals.
+
+## 13.1 From finite sums to continuous accumulation
+
+A finite sum has the form
+
+$$
+a_1+a_2+\cdots+a_n.
+$$
+
+When the number of terms is large, sigma notation provides a compact way to write the sum.
+
+::: {.callout-important}
+## Definition: sigma notation
+If $a_k$ is a quantity depending on an integer index $k$, then
+
+$$
+\sum_{k=m}^{n} a_k
+$$
+
+means
+
+$$
+a_m+a_{m+1}+\cdots+a_n.
+$$
+
+The variable $k$ is called the **index of summation**.
+:::
+
+For example,
+
+$$
+\sum_{k=1}^{5} k^2=1^2+2^2+3^2+4^2+5^2=55.
+$$
+
+The index is a dummy variable. The sums
+
+$$
+\sum_{k=1}^{5} k^2,
+\qquad
+\sum_{j=1}^{5} j^2,
+\qquad
+\sum_{i=1}^{5} i^2
+$$
+
+all mean the same thing.
+
+### Linearity of finite sums
+
+Sums behave like ordinary addition.
+
+::: {.callout-important}
+## Theorem: linearity of summation
+If $c$ and $d$ are constants, then
+
+$$
+\sum_{k=m}^{n} \bigl(ca_k+db_k\bigr)
+= c\sum_{k=m}^{n} a_k+d\sum_{k=m}^{n} b_k.
+$$
+:::
+
+This property is one reason integrals later behave linearly. The integral will be defined as a limit of sums, and many algebraic properties of sums survive the limiting process.
+
+### Three important summation formulas
+
+The following formulas are useful when computing simple integrals from the definition.
+
+::: {.callout-important}
+## Basic summation formulas
+For a positive integer $n$,
+
+$$
+\sum_{k=1}^{n} 1=n,
+$$
+
+$$
+\sum_{k=1}^{n} k=\frac{n(n+1)}{2},
+$$
+
+and
+
+$$
+\sum_{k=1}^{n} k^2=\frac{n(n+1)(2n+1)}{6}.
+$$
+:::
+
+The first formula says that adding $1$ exactly $n$ times gives $n$. The second and third formulas are more subtle. They allow us to evaluate Riemann sums for functions such as $f(x)=x$ and $f(x)=x^2$ exactly.
+
+### A first accumulation problem
+
+Suppose a car travels in a straight line with velocity sampled every second:
+
+| Time interval | Approximate velocity |
+|---|---:|
+| $0\le t\le 1$ | $12$ m/s |
+| $1\le t\le 2$ | $15$ m/s |
+| $2\le t\le 3$ | $18$ m/s |
+| $3\le t\le 4$ | $20$ m/s |
+
+If velocity is approximately constant on each one-second interval, then the distance traveled is approximately
+
+$$
+12\cdot 1+15\cdot 1+18\cdot 1+20\cdot 1=65
+$$
+
+meters. Each term has the form
+
+$$
+\text{rate}\times \text{time width}.
+$$
+
+This pattern is the basic pattern of integration. Divide the input interval into small pieces. Estimate the output value on each piece. Multiply by the width of the piece. Add.
+
+::: {.callout-tip}
+## Accumulation principle
+A Riemann sum has the form
+
+$$
+\sum \text{height}\cdot \text{width}.
+$$
+
+The height measures a local rate, density, or value. The width measures a small interval of input. The product is a small contribution. The sum is an accumulated quantity.
+:::
+
+## 13.2 Partitions of an interval
+
+To build a Riemann sum, we first divide an interval into smaller intervals.
+
+::: {.callout-important}
+## Definition: partition
+A **partition** $P$ of the interval $[a,b]$ is a finite ordered list of points
+
+$$
+a=x_0<x_1<x_2<\cdots<x_n=b.
+$$
+
+The subintervals are
+
+$$
+[x_{0},x_{1}],\ [x_{1},x_{2}],\ \ldots,\ [x_{n-1},x_n].
+$$
+
+The width of the $k$th subinterval is
+
+$$
+\Delta x_k=x_k-x_{k-1}.
+$$
+:::
+
+A partition does not have to divide the interval into equal pieces. However, equal-width partitions are the most common starting point.
+
+If $[a,b]$ is divided into $n$ equal subintervals, then each width is
+
+$$
+\Delta x=\frac{b-a}{n}.
+$$
+
+The partition points are
+
+$$
+x_k=a+k\Delta x
+$$
+
+for $k=0,1,2,\ldots,n$.
+
+### Example: partitioning an interval
+
+Divide $[2,5]$ into $6$ equal subintervals. Then
+
+$$
+\Delta x=\frac{5-2}{6}=\frac{1}{2}.
+$$
+
+The partition points are
+
+$$
+x_k=2+\frac{k}{2},
+$$
+
+so the points are
+
+$$
+2,\ 2.5,\ 3,\ 3.5,\ 4,\ 4.5,\ 5.
+$$
+
+The subintervals are
+
+$$
+[2,2.5],\ [2.5,3],\ [3,3.5],\ [3.5,4],\ [4,4.5],\ [4.5,5].
+$$
+
+### Mesh size
+
+The largest subinterval width is called the mesh size.
+
+::: {.callout-important}
+## Definition: mesh size
+For a partition $P$, the **mesh size** or **norm** of the partition is
+
+$$
+\|P\|=\max_{1\le k\le n}\Delta x_k.
+$$
+:::
+
+The condition $\|P\|\to 0$ means every subinterval becomes small. This is important for nonuniform partitions. It is not enough to have many subintervals if one of them remains large.
+
+## 13.3 Riemann sums
+
+After choosing a partition, we choose one sample point from each subinterval.
+
+::: {.callout-important}
+## Definition: sample points
+Given a partition
+
+$$
+a=x_0<x_1<\cdots<x_n=b,
+$$
+
+a **sample point** $x_k^*$ for the $k$th subinterval is any point satisfying
+
+$$
+x_{k-1}\le x_k^*\le x_k.
+$$
+:::
+
+The sample point is where we evaluate the function on that subinterval. The corresponding rectangle has height $f(x_k^*)$ and width $\Delta x_k$.
+
+::: {.callout-important}
+## Definition: Riemann sum
+Let $f$ be defined on $[a,b]$, let $P$ be a partition of $[a,b]$, and choose sample points $x_k^*$ in each subinterval. The corresponding **Riemann sum** is
+
+$$
+\sum_{k=1}^{n} f(x_k^*)\Delta x_k.
+$$
+:::
+
+If all widths are equal, this becomes
+
+$$
+\sum_{k=1}^{n} f(x_k^*)\Delta x,
+\qquad
+\Delta x=\frac{b-a}{n}.
+$$
+
+### Left, right, and midpoint sums
+
+For an equal-width partition, three common choices of sample points are:
+
+| Method | Sample point | Sum |
+|---|---|---|
+| Left sum | $x_k^*=x_{k-1}$ | $L_n=\sum_{k=1}^{n} f(x_{k-1})\Delta x$ |
+| Right sum | $x_k^*=x_k$ | $R_n=\sum_{k=1}^{n} f(x_k)\Delta x$ |
+| Midpoint sum | $x_k^*=\dfrac{x_{k-1}+x_k}{2}$ | $M_n=\sum_{k=1}^{n} f\left(\dfrac{x_{k-1}+x_k}{2}\right)\Delta x$ |
+
+The notation $L_n$, $R_n$, and $M_n$ is not universal, but it is convenient.
+
+### Example: estimating area under a parabola
+
+Let
+
+$$
+f(x)=x^2
+$$
+
+on $[0,2]$. Divide the interval into $4$ equal pieces. Then
+
+$$
+\Delta x=\frac{2-0}{4}=\frac12.
+$$
+
+The partition points are
+
+$$
+0,\ \frac12,\ 1,\ \frac32,\ 2.
+$$
+
+The left sum is
+
+$$
+L_4=\left[f(0)+f\left(\frac12\right)+f(1)+f\left(\frac32\right)\right]\frac12.
+$$
+
+Thus
+
+$$
+L_4=\left[0+\frac14+1+\frac94\right]\frac12
+=\frac{7}{4}.
+$$
+
+The right sum is
+
+$$
+R_4=\left[f\left(\frac12\right)+f(1)+f\left(\frac32\right)+f(2)\right]\frac12
+=\left[\frac14+1+\frac94+4\right]\frac12
+=\frac{15}{4}.
+$$
+
+The midpoint sum is
+
+$$
+M_4=\left[f\left(\frac14\right)+f\left(\frac34\right)+f\left(\frac54\right)+f\left(\frac74\right)\right]\frac12.
+$$
+
+Therefore
+
+$$
+M_4=\left[\frac{1}{16}+\frac{9}{16}+\frac{25}{16}+\frac{49}{16}\right]\frac12
+=\frac{84}{16}\cdot\frac12
+=\frac{21}{8}.
+$$
+
+Since $f(x)=x^2$ is increasing on $[0,2]$, the left sum underestimates the area and the right sum overestimates the area. The midpoint sum is usually more accurate than either left or right for smooth functions, but this is not part of the definition. It is a numerical fact developed further in Chapter 15.
+
+### Visualizing Riemann sums with Python
+
+```{python}
+#| label: fig-ch13-riemann-parabola
+#| fig-cap: "Left, midpoint, and right Riemann sums for a parabola"
+#| fig-width: 8
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: x**2
+a, b, n = 0, 2, 6
+x = np.linspace(a, b, 400)
+dx = (b - a) / n
+edges = np.linspace(a, b, n + 1)
+
+methods = {
+    "left": edges[:-1],
+    "midpoint": (edges[:-1] + edges[1:]) / 2,
+    "right": edges[1:]
+}
+
+for name, samples in methods.items():
+    plt.figure(figsize=(8, 4))
+    plt.plot(x, f(x), linewidth=2)
+    plt.bar(edges[:-1], f(samples), width=dx, align="edge", alpha=0.35, edgecolor="black")
+    plt.scatter(samples, f(samples), zorder=3)
+    plt.title(f"{name.capitalize()} Riemann sum for f(x)=x^2")
+    plt.xlabel("x")
+    plt.ylabel("f(x)")
+    plt.grid(True, alpha=0.3)
+    plt.show()
+```
+
+This code does not prove convergence, but it makes the geometry visible. The bars approximate the region under the curve. As $n$ increases, the rectangles become thinner, and the approximation improves.
+
+## 13.4 The definite integral
+
+A Riemann sum is a finite approximation. The definite integral is the limiting value of these sums as the partition becomes infinitely fine.
+
+::: {.callout-important}
+## Definition: Riemann integrability and the definite integral
+Let $f$ be bounded on $[a,b]$. We say $f$ is **Riemann integrable** on $[a,b]$ if there exists a number $I$ such that every sequence of Riemann sums approaches $I$ as the mesh size approaches $0$.
+
+When this happens, we write
+
+$$
+\int_a^b f(x)\,dx=I.
+$$
+
+The number $I$ is called the **definite integral** of $f$ from $a$ to $b$.
+:::
+
+The notation contains several pieces:
+
+- $a$ is the lower limit of integration;
+- $b$ is the upper limit of integration;
+- $f(x)$ is the integrand;
+- $dx$ indicates that the small widths are measured in the $x$ direction;
+- $\int_a^b f(x)\,dx$ is a number, not a family of functions.
+
+This is different from the indefinite integral in Chapter 12. The expression
+
+$$
+\int f(x)\,dx
+$$
+
+represents a family of antiderivatives. The expression
+
+$$
+\int_a^b f(x)\,dx
+$$
+
+represents a signed accumulated value over the interval $[a,b]$.
+
+::: {.callout-warning}
+## Definite versus indefinite integrals
+The indefinite integral answers: **What functions have derivative $f$?**
+
+The definite integral answers: **What is the accumulated signed contribution of $f$ from $a$ to $b$?**
+
+They are related by the Fundamental Theorem of Calculus, but they are not the same object.
+:::
+
+### A more practical definition for equal subintervals
+
+For continuous functions, it is enough to use equal subintervals and standard sample points.
+
+If $f$ is continuous on $[a,b]$, then
+
+$$
+\int_a^b f(x)\,dx
+=\lim_{n\to\infty}\sum_{k=1}^{n} f(x_k^*)\Delta x,
+$$
+
+where
+
+$$
+\Delta x=\frac{b-a}{n}
+$$
+
+and $x_k^*$ is any point in the $k$th subinterval. In particular, we may use right endpoints:
+
+$$
+\int_a^b f(x)\,dx
+=\lim_{n\to\infty}\sum_{k=1}^{n} f(a+k\Delta x)\Delta x.
+$$
+
+This formula is often the most convenient starting point for hand calculations from the definition.
+
+### Example: computing an integral from the definition
+
+Compute
+
+$$
+\int_0^1 x^2\,dx
+$$
+
+from right endpoint Riemann sums.
+
+Divide $[0,1]$ into $n$ equal pieces. Then
+
+$$
+\Delta x=\frac1n,
+\qquad
+x_k=\frac{k}{n}.
+$$
+
+The right sum is
+
+$$
+R_n=\sum_{k=1}^{n} f(x_k)\Delta x
+=\sum_{k=1}^{n}\left(\frac{k}{n}\right)^2\frac1n.
+$$
+
+Therefore
+
+$$
+R_n=\frac{1}{n^3}\sum_{k=1}^{n}k^2.
+$$
+
+Using the formula for $\sum k^2$,
+
+$$
+R_n=\frac{1}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}.
+$$
+
+Thus
+
+$$
+R_n=\frac{(n+1)(2n+1)}{6n^2}.
+$$
+
+Taking the limit,
+
+$$
+\int_0^1 x^2\,dx
+=\lim_{n\to\infty}\frac{(n+1)(2n+1)}{6n^2}
+=\frac13.
+$$
+
+The exact area under $y=x^2$ from $0$ to $1$ is $1/3$.
+
+### Example: computing a linear integral from the definition
+
+Compute
+
+$$
+\int_a^b x\,dx.
+$$
+
+Use right endpoints. Let
+
+$$
+\Delta x=\frac{b-a}{n},
+\qquad
+x_k=a+k\Delta x.
+$$
+
+Then
+
+$$
+R_n=\sum_{k=1}^{n} (a+k\Delta x)\Delta x.
+$$
+
+By linearity,
+
+$$
+R_n=a\sum_{k=1}^{n}\Delta x+\Delta x^2\sum_{k=1}^{n}k.
+$$
+
+Since $\sum_{k=1}^{n}\Delta x=n\Delta x=b-a$ and $\sum_{k=1}^{n}k=n(n+1)/2$,
+
+$$
+R_n=a(b-a)+\left(\frac{b-a}{n}\right)^2\frac{n(n+1)}{2}.
+$$
+
+Taking the limit gives
+
+$$
+\int_a^b x\,dx
+=a(b-a)+\frac{(b-a)^2}{2}.
+$$
+
+This expression simplifies to
+
+$$
+\int_a^b x\,dx=\frac{b^2-a^2}{2}.
+$$
+
+In Chapter 14, the Fundamental Theorem of Calculus will make this computation much faster.
+
+## 13.5 Signed area versus geometric area
+
+When $f(x)\ge 0$, the definite integral
+
+$$
+\int_a^b f(x)\,dx
+$$
+
+is the area under the graph of $f$ above the $x$-axis. But when $f$ takes negative values, the definite integral counts area below the $x$-axis as negative.
+
+::: {.callout-important}
+## Signed area interpretation
+The definite integral $\int_a^b f(x)\,dx$ is the signed area between the graph of $f$ and the $x$-axis:
+
+- regions above the $x$-axis contribute positively;
+- regions below the $x$-axis contribute negatively.
+:::
+
+For example, consider
+
+$$
+f(x)=x
+$$
+
+on $[-1,1]$. The region above the axis on $[0,1]$ has area $1/2$, and the region below the axis on $[-1,0]$ has area $1/2$. But the lower region contributes negatively, so
+
+$$
+\int_{-1}^{1}x\,dx=0.
+$$
+
+The geometric area between the graph and the axis is
+
+$$
+\int_{-1}^{1}|x|\,dx=1.
+$$
+
+::: {.callout-warning}
+## Common mistake
+The definite integral is not always geometric area. It is signed area. To compute total geometric area between a curve and the $x$-axis, integrate $|f(x)|$ or split at zeros and make all areas positive.
+:::
+
+### Net change versus total change
+
+The distinction between signed area and geometric area has an important interpretation in motion.
+
+If $v(t)$ is velocity, then
+
+$$
+\int_a^b v(t)\,dt
+$$
+
+is displacement, or net change in position. Positive and negative velocities can cancel.
+
+The total distance traveled is
+
+$$
+\int_a^b |v(t)|\,dt.
+$$
+
+These are equal only when the velocity does not change sign.
+
+### Example: signed accumulation
+
+Let $v(t)=t-2$ on $[0,4]$. The object moves in the negative direction for $0<t<2$ and in the positive direction for $2<t<4$. The displacement is
+
+$$
+\int_0^4 (t-2)\,dt=0,
+$$
+
+because the negative and positive triangular regions cancel. But the total distance is
+
+$$
+\int_0^4 |t-2|\,dt=4.
+$$
+
+The object moved, but ended where it started.
+
+```{python}
+#| label: fig-ch13-signed-area
+#| fig-cap: "Signed area cancellation for a velocity function"
+#| fig-width: 7
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+v = lambda t: t - 2
+t = np.linspace(0, 4, 400)
+
+plt.figure(figsize=(7, 4))
+plt.plot(t, v(t), linewidth=2)
+plt.axhline(0, linewidth=1)
+plt.fill_between(t, v(t), 0, where=(v(t) >= 0), alpha=0.3)
+plt.fill_between(t, v(t), 0, where=(v(t) <= 0), alpha=0.3)
+plt.xlabel("t")
+plt.ylabel("v(t)")
+plt.title("Positive and negative signed contributions")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 13.6 Properties of the definite integral
+
+The definite integral inherits many properties from finite sums. These properties are essential for computation and reasoning.
+
+::: {.callout-important}
+## Theorem: basic properties of definite integrals
+Assume $f$ and $g$ are integrable on the relevant intervals.
+
+1. **Zero width:**
+
+$$
+\int_a^a f(x)\,dx=0.
+$$
+
+2. **Reversing limits:**
+
+$$
+\int_b^a f(x)\,dx=-\int_a^b f(x)\,dx.
+$$
+
+3. **Linearity:**
+
+$$
+\int_a^b \bigl(cf(x)+dg(x)\bigr)\,dx
+=c\int_a^b f(x)\,dx+d\int_a^b g(x)\,dx.
+$$
+
+4. **Additivity over intervals:**
+
+$$
+\int_a^b f(x)\,dx+\int_b^c f(x)\,dx=\int_a^c f(x)\,dx.
+$$
+
+5. **Monotonicity:** If $f(x)\le g(x)$ on $[a,b]$, then
+
+$$
+\int_a^b f(x)\,dx\le \int_a^b g(x)\,dx.
+$$
+:::
+
+### Constant functions
+
+If $f(x)=c$ on $[a,b]$, then every rectangle has height $c$ and total width $b-a$. Hence
+
+$$
+\int_a^b c\,dx=c(b-a).
+$$
+
+This is one of the simplest but most important integrals. It also gives a useful units check. If $c$ has units of output per unit input, then $c(b-a)$ has output units.
+
+### Bounds using minimum and maximum values
+
+If $m\le f(x)\le M$ on $[a,b]$, then monotonicity gives
+
+$$
+m(b-a)\le \int_a^b f(x)\,dx\le M(b-a).
+$$
+
+This is a powerful estimate. It says the integral is trapped between the area of a rectangle with height $m$ and the area of a rectangle with height $M$.
+
+::: {.callout-tip}
+## Estimation principle
+Before computing an integral, estimate its possible size. If $f$ lies between $m$ and $M$ on an interval of length $b-a$, then the integral lies between $m(b-a)$ and $M(b-a)$.
+:::
+
+### Symmetry
+
+Symmetry can simplify integrals.
+
+::: {.callout-important}
+## Theorem: symmetry on symmetric intervals
+If $f$ is odd, so that $f(-x)=-f(x)$, then
+
+$$
+\int_{-a}^{a} f(x)\,dx=0.
+$$
+
+If $f$ is even, so that $f(-x)=f(x)$, then
+
+$$
+\int_{-a}^{a} f(x)\,dx=2\int_0^a f(x)\,dx.
+$$
+:::
+
+For example, $f(x)=x^3$ is odd, so
+
+$$
+\int_{-2}^{2}x^3\,dx=0.
+$$
+
+The function $g(x)=x^2$ is even, so
+
+$$
+\int_{-2}^{2}x^2\,dx=2\int_0^2x^2\,dx.
+$$
+
+This is not just algebra. It is geometry: odd functions produce equal positive and negative signed regions, while even functions produce mirror-image positive regions.
+
+## 13.7 Upper sums, lower sums, and integrability
+
+The Riemann integral can be defined using arbitrary sample points. Another equivalent approach uses upper and lower estimates.
+
+Suppose $f$ is bounded on $[a,b]$ and $P$ is a partition. On the $k$th subinterval, define
+
+$$
+M_k=\sup\{f(x):x_{k-1}\le x\le x_k\},
+$$
+
+and
+
+$$
+m_k=\inf\{f(x):x_{k-1}\le x\le x_k\}.
+$$
+
+The upper sum is
+
+$$
+U(f,P)=\sum_{k=1}^{n} M_k\Delta x_k,
+$$
+
+and the lower sum is
+
+$$
+L(f,P)=\sum_{k=1}^{n} m_k\Delta x_k.
+$$
+
+The lower sum is an underestimate and the upper sum is an overestimate. If the gap between upper and lower sums can be made arbitrarily small by refining the partition, then the function is integrable.
+
+::: {.callout-important}
+## Integrability criterion
+A bounded function $f$ on $[a,b]$ is Riemann integrable if the upper sums and lower sums can be made arbitrarily close:
+
+$$
+U(f,P)-L(f,P)<\epsilon
+$$
+
+for every $\epsilon>0$, using a sufficiently fine partition $P$.
+:::
+
+Every continuous function on a closed interval is Riemann integrable. Many discontinuous functions are also integrable, provided their discontinuities are not too large or too numerous.
+
+::: {.callout-important}
+## Theorem: continuous functions are integrable
+If $f$ is continuous on $[a,b]$, then $f$ is Riemann integrable on $[a,b]$.
+:::
+
+This theorem is reassuring. Most functions encountered in first-year calculus are continuous except at a few points, and therefore integrable on intervals avoiding infinite discontinuities. Improper integrals, where infinite intervals or vertical asymptotes appear, will be studied in Chapter 19.
+
+### Monotone functions
+
+If $f$ is increasing on $[a,b]$, then the left endpoint gives the minimum on each subinterval and the right endpoint gives the maximum. Thus, for increasing $f$,
+
+$$
+L_n\le \int_a^b f(x)\,dx\le R_n.
+$$
+
+If $f$ is decreasing, the inequalities reverse:
+
+$$
+R_n\le \int_a^b f(x)\,dx\le L_n.
+$$
+
+This gives a practical way to trap the integral between two computable sums.
+
+```{python}
+#| label: tbl-ch13-riemann-convergence
+#| echo: true
+
+import numpy as np
+import pandas as pd
+
+f = lambda x: x**2
+a, b = 0, 1
+exact = 1/3
+rows = []
+
+for n in [4, 8, 16, 32, 64, 128]:
+    dx = (b - a) / n
+    edges = np.linspace(a, b, n + 1)
+    left = np.sum(f(edges[:-1]) * dx)
+    right = np.sum(f(edges[1:]) * dx)
+    mid = np.sum(f((edges[:-1] + edges[1:]) / 2) * dx)
+    rows.append({
+        "n": n,
+        "left": left,
+        "midpoint": mid,
+        "right": right,
+        "left_error": left - exact,
+        "mid_error": mid - exact,
+        "right_error": right - exact
+    })
+
+pd.DataFrame(rows)
+```
+
+The table shows that all three methods converge to the same number, $1/3$, but at different speeds. Understanding the speed of convergence belongs to numerical integration and will be developed more fully in Chapter 15.
+
+## 13.8 Average value of a function
+
+The ordinary average of numbers $y_1,y_2,\ldots,y_n$ is
+
+$$
+\frac{1}{n}\sum_{k=1}^{n}y_k.
+$$
+
+For a continuous function on an interval, the average value should be the height of a constant function with the same accumulated total.
+
+::: {.callout-important}
+## Definition: average value of a function
+If $f$ is integrable on $[a,b]$ and $a<b$, the **average value** of $f$ on $[a,b]$ is
+
+$$
+f_{\text{avg}}=\frac{1}{b-a}\int_a^b f(x)\,dx.
+$$
+:::
+
+This definition is natural because
+
+$$
+\int_a^b f_{\text{avg}}\,dx=f_{\text{avg}}(b-a)=\int_a^b f(x)\,dx.
+$$
+
+Thus the average value is the constant height that gives the same integral over the interval.
+
+### Example: average speed
+
+If $v(t)\ge 0$ is speed over $[a,b]$, then
+
+$$
+\frac{1}{b-a}\int_a^b v(t)\,dt
+$$
+
+is average speed. The numerator is total distance. Dividing by total time gives distance per unit time.
+
+### Example: average value of a parabola
+
+The average value of $f(x)=x^2$ on $[0,1]$ is
+
+$$
+f_{\text{avg}}=\frac{1}{1-0}\int_0^1 x^2\,dx=\frac13.
+$$
+
+This means the constant function $y=1/3$ has the same area over $[0,1]$ as $y=x^2$.
+
+```{python}
+#| label: fig-ch13-average-value
+#| fig-cap: "Average value as equal-area constant height"
+#| fig-width: 7
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 1, 400)
+y = x**2
+avg = 1/3
+
+plt.figure(figsize=(7, 4))
+plt.plot(x, y, linewidth=2, label="f(x)=x^2")
+plt.axhline(avg, linestyle="--", linewidth=2, label="average value")
+plt.fill_between(x, y, 0, alpha=0.25)
+plt.fill_between(x, avg, 0, alpha=0.15)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("The average value balances total accumulation")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 13.9 Integrals from data
+
+In applications, we often do not know a formula for $f$. Instead, we may have sampled data. For example, a sensor may record velocity at discrete times, or a server may record request rates every minute. A Riemann sum can approximate the total accumulation.
+
+Suppose a power meter records the following power consumption values in kilowatts:
+
+| Time in hours | Power in kW |
+|---:|---:|
+| 0 | 2.1 |
+| 1 | 2.4 |
+| 2 | 3.0 |
+| 3 | 2.7 |
+| 4 | 2.2 |
+
+Power is energy per unit time. Therefore, energy consumed over a time interval is approximately
+
+$$
+\sum \text{power}\cdot \text{time width}.
+$$
+
+Using left endpoints with one-hour intervals gives
+
+$$
+2.1+2.4+3.0+2.7=10.2
+$$
+
+kilowatt-hours.
+
+Using right endpoints gives
+
+$$
+2.4+3.0+2.7+2.2=10.3
+$$
+
+kilowatt-hours.
+
+The difference is small because the readings do not change very abruptly. With more frequent sampling, the estimate usually improves.
+
+```{python}
+#| label: fig-ch13-data-accumulation
+#| fig-cap: "Accumulation from sampled data"
+#| fig-width: 7
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+hours = np.array([0, 1, 2, 3, 4])
+power = np.array([2.1, 2.4, 3.0, 2.7, 2.2])
+
+dt = np.diff(hours)
+left_energy = np.sum(power[:-1] * dt)
+right_energy = np.sum(power[1:] * dt)
+
+plt.figure(figsize=(7, 4))
+plt.plot(hours, power, marker="o", linewidth=2)
+plt.bar(hours[:-1], power[:-1], width=dt, align="edge", alpha=0.25, edgecolor="black")
+plt.xlabel("time (hours)")
+plt.ylabel("power (kW)")
+plt.title(f"Left estimate: {left_energy:.2f} kWh; right estimate: {right_energy:.2f} kWh")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+This is a key computational lesson: integrals are not only symbolic objects. They are also methods for turning sampled rates into total quantities.
+
+## 13.10 Units and dimensional analysis
+
+If $f(x)$ has units, then the definite integral has units
+
+$$
+\text{units of } f \times \text{units of } x.
+$$
+
+This is because every Riemann sum term has the form
+
+$$
+f(x_k^*)\Delta x_k.
+$$
+
+For example:
+
+| Integrand | Input variable | Integral units |
+|---|---|---|
+| velocity in m/s | time in s | meters |
+| power in kW | time in hours | kilowatt-hours |
+| density in kg/m | length in m | kilograms |
+| probability density in $1/$unit | value in units | probability |
+| marginal cost in dollars/item | items | dollars |
+
+Unit checking is one of the best ways to detect modeling errors. If an integral is supposed to represent distance but has units of meters per second squared, something is wrong.
+
+::: {.callout-tip}
+## Units principle
+A definite integral accumulates by multiplying height by width. Always multiply the units of the integrand by the units of the input variable.
+:::
+
+## 13.11 The definite integral in statistics, data science, and AI
+
+The definite integral is one of the quiet foundations of modern data analysis. Many formulas that appear in statistics and machine learning are continuous versions of finite averages or finite sums.
+
+### Probability densities
+
+If $p(x)$ is a probability density function, then
+
+$$
+\int_a^b p(x)\,dx
+$$
+
+is the probability that a continuous random variable lies between $a$ and $b$. The total probability condition is
+
+$$
+\int_{-\infty}^{\infty}p(x)\,dx=1.
+$$
+
+Improper integrals are needed for infinite intervals, so the full theory is postponed until Chapter 19. But the basic idea is already a Riemann-sum idea: probability is accumulated density.
+
+### Expected value
+
+The expected value of a continuous random variable is an integral-weighted average:
+
+$$
+E[X]=\int_{-\infty}^{\infty} x p(x)\,dx.
+$$
+
+This is the continuous analogue of the weighted finite sum
+
+$$
+\sum x_k p_k.
+$$
+
+Chapter 17 develops this viewpoint in detail.
+
+### Continuous loss functions
+
+In machine learning, a model may make predictions $\hat y(x)$ over a continuum of input values. A continuous squared error can be measured by
+
+$$
+\int_a^b \bigl(y(x)-\hat y(x)\bigr)^2\,dx.
+$$
+
+This is the continuous analogue of the empirical squared loss
+
+$$
+\sum_{i=1}^{n}\bigl(y_i-\hat y_i\bigr)^2.
+$$
+
+The finite sum is what we compute from data. The integral is the idealized population version.
+
+### Numerical approximation
+
+Computers cannot literally add infinitely many infinitesimal quantities. They approximate integrals by finite sums. Numerical integration, simulation, and Monte Carlo methods are all descendants of the Riemann-sum idea.
+
+::: {.callout-note}
+## AI-age connection
+A dataset average is a finite sum. A population average is often an integral. Learning theory moves constantly between these two worlds: finite empirical quantities and ideal continuous quantities.
+:::
+
+## 13.12 A computational function for Riemann sums
+
+It is useful to write a general-purpose function that approximates an integral using a specified sampling rule.
+
+```{python}
+#| label: ch13-riemann-function
+#| echo: true
+
+import numpy as np
+
+def riemann_sum(f, a, b, n, method="midpoint"):
+    """Approximate integral_a^b f(x) dx using a Riemann sum."""
+    if n <= 0:
+        raise ValueError("n must be positive")
+    edges = np.linspace(a, b, n + 1)
+    dx = (b - a) / n
+    if method == "left":
+        samples = edges[:-1]
+    elif method == "right":
+        samples = edges[1:]
+    elif method == "midpoint":
+        samples = (edges[:-1] + edges[1:]) / 2
+    else:
+        raise ValueError("method must be 'left', 'right', or 'midpoint'")
+    return np.sum(f(samples) * dx)
+
+for method in ["left", "midpoint", "right"]:
+    estimate = riemann_sum(lambda x: np.sin(x), 0, np.pi, 1000, method=method)
+    print(method, estimate)
+```
+
+For $\sin x$ on $[0,\pi]$, the exact integral is $2$, though we will learn the fastest symbolic method in Chapter 14. The numerical estimates above are close to $2$.
+
+### Convergence experiment
+
+```{python}
+#| label: fig-ch13-convergence-plot
+#| fig-cap: "Riemann sum errors decrease as the number of subintervals increases"
+#| fig-width: 7
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+ns = np.array([4, 8, 16, 32, 64, 128, 256, 512])
+exact = 2.0
+
+errors_left = []
+errors_mid = []
+errors_right = []
+
+for n in ns:
+    errors_left.append(abs(riemann_sum(np.sin, 0, np.pi, n, "left") - exact))
+    errors_mid.append(abs(riemann_sum(np.sin, 0, np.pi, n, "midpoint") - exact))
+    errors_right.append(abs(riemann_sum(np.sin, 0, np.pi, n, "right") - exact))
+
+plt.figure(figsize=(7, 4))
+plt.loglog(ns, errors_left, marker="o", label="left")
+plt.loglog(ns, errors_mid, marker="o", label="midpoint")
+plt.loglog(ns, errors_right, marker="o", label="right")
+plt.xlabel("number of subintervals")
+plt.ylabel("absolute error")
+plt.title("Convergence of Riemann sum approximations")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+A log-log plot is useful when errors decrease by a power law. The midpoint method usually decreases faster for smooth functions. This observation leads naturally to more sophisticated quadrature rules in Chapter 15.
+
+## 13.13 Summary
+
+The definite integral is built from a simple idea: approximate an accumulated quantity by rectangles and pass to a limit. The key objects are partitions, sample points, Riemann sums, and the limit of those sums.
+
+A Riemann sum has the form
+
+$$
+\sum_{k=1}^{n} f(x_k^*)\Delta x_k.
+$$
+
+If these sums approach a common value as the mesh size approaches zero, then that value is the definite integral:
+
+$$
+\int_a^b f(x)\,dx.
+$$
+
+The integral can represent area, signed area, displacement, mass, energy, probability, expected loss, or any accumulated total. Its units are the units of the integrand multiplied by the units of the input variable.
+
+The next chapter proves one of the central results of calculus: for continuous functions, definite integrals can be computed using antiderivatives. This connection is the Fundamental Theorem of Calculus.
+
+## Python lab
+
+**Lab file:** [calculus-single-chapter-13-lab.ipynb](../labs/calculus-single-chapter-13-lab.ipynb)
+
+Lab theme: visualize Riemann sums, compare left/right/midpoint approximations, estimate accumulation from sampled data, and connect finite sums with continuous integrals.
+
+## Interactive HTML page
+
+**Interactive page:** [calculus-single-chapter-13-interactive.html](../htmls/calculus-single-chapter-13-interactive.html)
+
+## Exercises
+
+### Conceptual questions
+
+1. In your own words, explain why a Riemann sum has the form $\sum \text{height}\cdot\text{width}$.
+2. What is the difference between an indefinite integral and a definite integral?
+3. Explain why $\int_a^b f(x)\,dx$ is a number, while $\int f(x)\,dx$ is a family of functions.
+4. What does the mesh size $\|P\|$ measure?
+5. Why is the condition $\|P\|\to 0$ stronger than merely saying the number of subintervals goes to infinity?
+6. Explain the difference between signed area and geometric area.
+7. Give a physical interpretation of $\int_a^b v(t)\,dt$ when $v(t)$ is velocity.
+8. Give a physical interpretation of $\int_a^b |v(t)|\,dt$ when $v(t)$ is velocity.
+9. Explain why the units of $\int_a^b f(x)\,dx$ are the units of $f$ times the units of $x$.
+10. Why does a left Riemann sum underestimate the integral of an increasing positive function?
+11. Why does a right Riemann sum overestimate the integral of an increasing positive function?
+12. Can a definite integral be negative? Explain.
+13. Can geometric area be negative? Explain.
+14. What does the average value of a function represent geometrically?
+15. Explain how an empirical average in statistics is related to an integral.
+
+### Partitions and sums
+
+16. Divide $[0,4]$ into $8$ equal subintervals. Find $\Delta x$ and the partition points.
+17. Divide $[-2,3]$ into $10$ equal subintervals. Find $\Delta x$ and a formula for $x_k$.
+18. Divide $[1,7]$ into $n$ equal subintervals. Find $\Delta x$ and $x_k$.
+19. Divide $[a,b]$ into $n$ equal subintervals. Derive the formula $x_k=a+k(b-a)/n$.
+20. For the partition $P=\{0,0.2,0.5,1.1,2\}$, find all subinterval widths and the mesh size.
+21. For the partition $P=\{-1,-0.5,0,2,3\}$, find all subinterval widths and the mesh size.
+22. Let $f(x)=x^2+1$ on $[0,2]$. Compute the left Riemann sum with $n=4$.
+23. Let $f(x)=x^2+1$ on $[0,2]$. Compute the right Riemann sum with $n=4$.
+24. Let $f(x)=x^2+1$ on $[0,2]$. Compute the midpoint Riemann sum with $n=4$.
+25. Let $f(x)=\sqrt{x}$ on $[0,4]$. Compute the left Riemann sum with $n=4$.
+26. Let $f(x)=\sqrt{x}$ on $[0,4]$. Compute the right Riemann sum with $n=4$.
+27. Let $f(x)=3x-1$ on $[1,5]$. Compute $L_4$, $R_4$, and $M_4$.
+28. Let $f(x)=e^x$ on $[0,1]$. Write, but do not evaluate, the right Riemann sum with $n$ subintervals.
+29. Let $f(x)=\sin x$ on $[0,\pi]$. Write, but do not evaluate, the midpoint Riemann sum with $n$ subintervals.
+30. Let $f(x)=1/(1+x^2)$ on $[0,2]$. Write the right endpoint Riemann sum with $n$ subintervals.
+
+### Definite integrals from limits
+
+31. Use right endpoint sums to compute $\int_0^1 x\,dx$.
+32. Use right endpoint sums to compute $\int_0^2 x\,dx$.
+33. Use right endpoint sums to compute $\int_1^3 x\,dx$.
+34. Use right endpoint sums to compute $\int_0^1 x^2\,dx$.
+35. Use right endpoint sums to compute $\int_0^2 x^2\,dx$.
+36. Use right endpoint sums to compute $\int_0^1 (2x+3)\,dx$.
+37. Use right endpoint sums to compute $\int_1^4 (x+2)\,dx$.
+38. Use right endpoint sums to compute $\int_0^1 (x^2+x)\,dx$.
+39. Use right endpoint sums and known summation formulas to compute $\int_0^1 (3x^2-2x+1)\,dx$.
+40. Show directly from the definition that $\int_a^b c\,dx=c(b-a)$.
+
+### Signed area and geometry
+
+41. Use geometry to compute $\int_0^3 2x\,dx$.
+42. Use geometry to compute $\int_0^4 (4-x)\,dx$.
+43. Use geometry to compute $\int_0^6 (3-x)\,dx$.
+44. Use signed area to compute $\int_{-2}^{2} x\,dx$.
+45. Use signed area to compute $\int_{-3}^{3} |x|\,dx$.
+46. Use symmetry to compute $\int_{-5}^{5} x^3\,dx$.
+47. Use symmetry to simplify $\int_{-2}^{2} (x^4+1)\,dx$.
+48. Sketch a continuous function $f$ such that $\int_0^4 f(x)\,dx=0$ but $f$ is not the zero function.
+49. Sketch a function $f$ such that $\int_0^4 f(x)\,dx<0$.
+50. Sketch a function $f$ such that $\int_0^4 f(x)\,dx>0$ but $f(x)<0$ for some $x$.
+
+### Properties of definite integrals
+
+51. Suppose $\int_0^2 f(x)\,dx=5$ and $\int_2^6 f(x)\,dx=7$. Find $\int_0^6 f(x)\,dx$.
+52. Suppose $\int_1^4 f(x)\,dx=9$. Find $\int_4^1 f(x)\,dx$.
+53. Suppose $\int_0^3 f(x)\,dx=2$ and $\int_0^3 g(x)\,dx=-5$. Find $\int_0^3 (4f(x)-2g(x))\,dx$.
+54. Suppose $f(x)\le g(x)$ on $[1,5]$. What can be said about $\int_1^5 f(x)\,dx$ and $\int_1^5 g(x)\,dx$?
+55. If $2\le f(x)\le 7$ on $[0,3]$, give upper and lower bounds for $\int_0^3 f(x)\,dx$.
+56. If $-1\le f(x)\le 4$ on $[2,8]$, give upper and lower bounds for $\int_2^8 f(x)\,dx$.
+57. If $f$ is increasing on $[a,b]$, explain why $L_n\le R_n$.
+58. If $f$ is decreasing on $[a,b]$, explain why $R_n\le L_n$.
+59. If $f$ is odd and integrable on $[-a,a]$, prove that $\int_{-a}^{a}f(x)\,dx=0$ using symmetry.
+60. If $f$ is even and integrable on $[-a,a]$, prove that $\int_{-a}^{a}f(x)\,dx=2\int_0^a f(x)\,dx$ using symmetry.
+
+### Average value and modeling
+
+61. Find the average value of $f(x)=3$ on $[2,10]$.
+62. Find the average value of $f(x)=x$ on $[0,4]$.
+63. Find the average value of $f(x)=x^2$ on $[0,1]$.
+64. A velocity function is positive on $[0,10]$ and satisfies $\int_0^{10}v(t)\,dt=240$. What is the average speed?
+65. A power function $P(t)$ in kilowatts satisfies $\int_0^5P(t)\,dt=18$. What does the number $18$ represent?
+66. A marginal cost function $C'(q)$ is measured in dollars per item. What are the units of $\int_{100}^{200}C'(q)\,dq$?
+67. A density function $\rho(x)$ is measured in kg/m. What are the units of $\int_0^5\rho(x)\,dx$?
+68. A probability density $p(x)$ has units $1/$cm. What are the units of $\int_2^5 p(x)\,dx$?
+69. Explain why the average value formula resembles the formula for the mean of a finite dataset.
+70. If the average value of $f$ on $[a,b]$ is $10$ and $b-a=3$, find $\int_a^b f(x)\,dx$.
+
+### Data and numerical approximation
+
+71. A velocity sensor records velocities $4,5,7,8$ m/s at the left endpoints of four one-second intervals. Estimate displacement.
+72. A power meter records powers $1.2,1.5,1.6,1.4,1.3$ kW at hourly times $0,1,2,3,4$. Estimate energy consumption using left endpoints.
+73. Use the data in Exercise 72 to estimate energy consumption using right endpoints.
+74. A drug concentration changes over time. Concentrations at hours $0,1,2,3$ are $0,5,7,4$ mg/L. Estimate the area under the concentration curve using left endpoints.
+75. Explain why area under a concentration curve may matter in pharmacology.
+76. Given the data points $(0,1)$, $(1,3)$, $(2,2)$, $(3,5)$, estimate $\int_0^3 f(x)\,dx$ using left endpoints.
+77. Use right endpoints for the data in Exercise 76.
+78. Use a trapezoidal estimate for the data in Exercise 76 by averaging the left and right estimates.
+79. Explain why noisy data can make numerical integration easier than numerical differentiation.
+80. Suppose a model predicts an error density $e(x)^2$ over an input interval. Explain the meaning of $\int_a^b e(x)^2\,dx$.
+
+### Python exercises
+
+81. Write a Python function that computes a left Riemann sum for any Python function $f$, interval $[a,b]$, and number of subintervals $n$.
+82. Modify your function from Exercise 81 to compute right and midpoint sums.
+83. Use Python to estimate $\int_0^1 e^{-x^2}\,dx$ with midpoint sums for $n=10,100,1000$.
+84. Use Python to estimate $\int_0^{\pi}\sin x\,dx$ using left, right, and midpoint sums. Compare the estimates to $2$.
+85. Use Python to plot the absolute error of left endpoint sums for $\int_0^1 x^2\,dx$ as a function of $n$.
+86. Repeat Exercise 85 for midpoint sums. Which converges faster?
+87. Use Python to visualize left and right sums for $f(x)=\sqrt{x}$ on $[0,4]$.
+88. Use Python to generate random sample points inside each subinterval and approximate $\int_0^1 x^2\,dx$. Repeat several times.
+89. Use Python to estimate the average value of $f(x)=\cos^2 x$ on $[0,2\pi]$.
+90. Use Python to approximate the total geometric area between $f(x)=\sin x$ and the $x$-axis on $[0,2\pi]$.
+
+### Challenge problems
+
+91. Prove that if $f$ is integrable on $[a,b]$, then $cf$ is integrable and $\int_a^b cf(x)\,dx=c\int_a^b f(x)\,dx$.
+92. Prove that if $f$ and $g$ are integrable on $[a,b]$, then $f+g$ is integrable and $\int_a^b(f+g)=\int_a^b f+\int_a^b g$.
+93. Suppose $f$ is continuous and $f(x)\ge 0$ on $[a,b]$. Prove that $\int_a^b f(x)\,dx\ge 0$.
+94. Suppose $f$ is continuous and $\int_a^b f(x)\,dx=0$ while $f(x)\ge 0$ on $[a,b]$. Explain why $f(x)=0$ for all $x$ in $[a,b]$.
+95. Let $f$ be increasing on $[a,b]$. Show that $R_n-L_n=(f(b)-f(a))\Delta x$ for equal subintervals.
+96. Use Exercise 95 to prove that every increasing function on $[a,b]$ is integrable.
+97. Let $f(x)=1$ if $x$ is rational and $f(x)=0$ if $x$ is irrational. Explain why this function is not Riemann integrable on $[0,1]$.
+98. Let $f(x)=0$ for all $x\ne c$ and $f(c)=1$. Explain why $f$ is Riemann integrable on $[a,b]$ and find its integral.
+99. Derive the midpoint Riemann sum for $\int_0^1 x^2\,dx$ and show that its error is $-1/(12n^2)$.
+100. Explain why the definite integral can be viewed as a continuous analogue of a dot product between a function and the constant function $1$.

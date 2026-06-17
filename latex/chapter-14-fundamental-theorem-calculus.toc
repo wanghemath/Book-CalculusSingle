@@ -1,0 +1,16 @@
+\contentsline {chapter}{\numberline {14}The Fundamental Theorem of Calculus}{1}{chapter.14}%
+\contentsline {section}{Learning goals}{1}{section*.2}%
+\contentsline {section}{\numberline {14.1}Accumulation functions}{2}{section.14.1}%
+\contentsline {section}{\numberline {14.2}The Fundamental Theorem of Calculus, Part I}{3}{section.14.2}%
+\contentsline {section}{\numberline {14.3}Variable limits and the chain rule}{5}{section.14.3}%
+\contentsline {section}{\numberline {14.4}The Fundamental Theorem of Calculus, Part II}{6}{section.14.4}%
+\contentsline {section}{\numberline {14.5}Net change theorem}{8}{section.14.5}%
+\contentsline {section}{\numberline {14.6}Accumulation from data}{9}{section.14.6}%
+\contentsline {section}{\numberline {14.7}Average value revisited}{10}{section.14.7}%
+\contentsline {section}{\numberline {14.8}Substitution and definite integrals}{11}{section.14.8}%
+\contentsline {section}{\numberline {14.9}Probability, CDFs, and densities}{12}{section.14.9}%
+\contentsline {section}{\numberline {14.10}Cumulative loss and gradients}{13}{section.14.10}%
+\contentsline {section}{\numberline {14.11}What the theorem does and does not say}{15}{section.14.11}%
+\contentsline {section}{\numberline {14.12}Summary of the chapter}{16}{section.14.12}%
+\contentsline {section}{Python lab and interactive page}{16}{section*.19}%
+\contentsline {section}{Exercises}{16}{section*.20}%

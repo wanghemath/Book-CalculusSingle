@@ -1,0 +1,1265 @@
+% Chapter 3 LaTeX source generated from chapter-03-derivative-as-local-change.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{booktabs,array,tabularx,multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,shapes.geometric,fit,backgrounds,intersections}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+
+\pgfplotsset{compat=1.18}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 3: The Derivative as Local Change}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\sgn}{sgn}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.85in}
+{\Huge\bfseries The Derivative as Local Change\par}
+\vspace{0.18in}
+{\Large Chapter 3\par}
+\vspace{0.35in}
+\begin{tikzpicture}[scale=1.0]
+  \begin{axis}[
+    width=12.3cm,height=6.7cm,
+    axis lines=middle,
+    xmin=-0.25,xmax=2.55,ymin=-0.25,ymax=5.85,
+    xlabel={$x$}, ylabel={$y$},
+    xtick={1,1.2,1.5,2}, xticklabels={$1$,$1.2$,$1.5$,$2$},
+    ytick={1,2,3,4,5},
+    every axis x label/.style={at={(ticklabel* cs:1.02)},anchor=west},
+    every axis y label/.style={at={(ticklabel* cs:1.02)},anchor=south},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    clip=false
+  ]
+    \addplot[very thick,chapterblue,domain=-0.1:2.35,samples=120] {x^2};
+    \addplot[chapterorange,very thick,dashed,domain=-0.05:2.35,samples=2] {3*x-2};
+    \addplot[chaptergreen,very thick,dashed,domain=-0.05:2.35,samples=2] {2.5*x-1.5};
+    \addplot[chapterpurple,very thick,dashed,domain=-0.05:2.35,samples=2] {2.2*x-1.2};
+    \addplot[chapterred,very thick,domain=-0.05:2.35,samples=2] {2*x-1};
+    \addplot[only marks,mark=*,mark size=2.6pt,chapterdark] coordinates {(1,1)};
+    \addplot[only marks,mark=*,mark size=2.1pt,chapterorange] coordinates {(2,4)};
+    \addplot[only marks,mark=*,mark size=2.1pt,chaptergreen] coordinates {(1.5,2.25)};
+    \addplot[only marks,mark=*,mark size=2.1pt,chapterpurple] coordinates {(1.2,1.44)};
+    \node[anchor=west,chapterblue] at (axis cs:1.33,5.25) {$f(x)=x^2$};
+    \node[anchor=west,chapterred] at (axis cs:1.55,1.75) {limiting tangent slope};
+    \node[anchor=south east,chapterdark] at (axis cs:1,1) {$(a,f(a))$};
+  \end{axis}
+\end{tikzpicture}
+\vspace{0.35in}
+
+\begin{tikzpicture}[node distance=1.4cm]
+  \node[process, minimum width=2.75cm] (average) {average change\\secant slope};
+  \node[process, right=of average, minimum width=2.9cm] (limit) {shrink interval\\$h\to 0$};
+  \node[process, right=of limit, minimum width=2.75cm] (instant) {instantaneous change\\derivative};
+  \draw[arrow] (average) -- (limit);
+  \draw[arrow] (limit) -- (instant);
+  \node[smalllabel, below=0.35cm of limit] {$\displaystyle f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}$};
+\end{tikzpicture}
+\vfill
+{\large A textbook-style LaTeX chapter with TikZ and PGFPlots figures\par}
+\end{titlepage}
+
+\tableofcontents
+\mainmatter
+\setcounter{chapter}{2}
+
+\chapter{The Derivative as Local Change}
+
+In Chapter 1, functions were introduced as models. In Chapter 2, limits gave us a language for describing what a function is forced toward near a point. We now combine these ideas to create the central object of differential calculus: the \textbf{derivative}.
+
+A derivative measures how a function changes at a single input. It is the mathematical version of instantaneous velocity, marginal cost, sensitivity, local slope, and the first-order behavior of a model. In modern applied mathematics, statistics, data science, and machine learning, derivatives are the language of optimization and learning. A model is adjusted by asking how a loss function changes when a parameter is changed slightly. That question is a derivative question.
+
+\begin{chaptertheme}
+The derivative is the limit of average rates of change over shorter and shorter intervals. It converts nearby behavior into a precise local measurement of change.
+\end{chaptertheme}
+
+\section*{Learning goals}
+\addcontentsline{toc}{section}{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{enumerate}
+  \item compute and interpret average rates of change and secant slopes;
+  \item explain how instantaneous rate of change arises as a limit of average rates of change;
+  \item define the derivative of a function at a point using a difference quotient;
+  \item interpret the derivative as slope, velocity, marginal change, sensitivity, and local linear rate;
+  \item find tangent line equations from derivative values;
+  \item distinguish differentiability from continuity and identify common ways differentiability can fail;
+  \item understand the derivative as a new function $f'$;
+  \item estimate derivatives numerically using finite differences;
+  \item connect one-variable derivatives to gradient-based learning in statistics, data science, and AI.
+\end{enumerate}
+
+\section{Average rate of change}
+
+Before studying instantaneous change, we begin with average change. Suppose $y=f(x)$ and the input changes from $x=a$ to $x=b$, where $a\neq b$. The corresponding output changes from $f(a)$ to $f(b)$. The \textbf{average rate of change} of $f$ from $a$ to $b$ is
+\[
+\frac{f(b)-f(a)}{b-a}.
+\]
+This is the change in output divided by the change in input. It is also the slope of the secant line through the two points $(a,f(a))$ and $(b,f(b))$.
+
+\begin{definitionbox}{Average rate of change}
+Let $f$ be a function and suppose $a$ and $b$ are distinct inputs in the domain of $f$. The \textbf{average rate of change} of $f$ on the interval from $a$ to $b$ is
+\[
+\frac{\Delta y}{\Delta x}=\frac{f(b)-f(a)}{b-a}.
+\]
+The units are the units of $f(x)$ divided by the units of $x$.
+\end{definitionbox}
+
+The notation $\Delta x$ means change in $x$, and $\Delta y$ means change in $y$. If $b=a+h$, then $\Delta x=h$ and the average rate of change becomes
+\[
+\frac{f(a+h)-f(a)}{h}.
+\]
+This expression is called a \textbf{difference quotient}. It is one of the most important expressions in calculus.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=11.5cm,height=6.2cm,
+    axis lines=middle,
+    xmin=-0.2,xmax=4.8,ymin=-0.6,ymax=6.3,
+    xlabel={$x$},ylabel={$y$},
+    xtick={1,4}, xticklabels={$a$,$b$}, ytick=\empty,
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    clip=false
+  ]
+    \addplot[very thick,chapterblue,domain=0.35:4.55,samples=120] {0.25*(x-2)^2+1.2};
+    \addplot[very thick,chapterorange,domain=0.45:4.55,samples=2] {0.25*x+1.45};
+    \addplot[only marks,mark=*,mark size=2.4pt,chapterdark] coordinates {(1,1.7) (4,2.45)};
+    \addplot[dashed,chapterteal,thick] coordinates {(1,1.7) (4,1.7) (4,2.45)};
+    \node[anchor=north,chapterdark] at (axis cs:1,1.58) {$(a,f(a))$};
+    \node[anchor=south west,chapterdark] at (axis cs:4,2.45) {$(b,f(b))$};
+    \node[chapterorange,anchor=south] at (axis cs:2.7,2.35) {secant line};
+    \node[chapterteal,anchor=north] at (axis cs:2.5,1.63) {$\Delta x=b-a$};
+    \node[chapterteal,anchor=west] at (axis cs:4.05,2.05) {$\Delta y=f(b)-f(a)$};
+    \node[draw=chapterblue,fill=softblue,rounded corners=2pt,align=center,anchor=west] at (axis cs:0.65,5.35) {slope $=$ average rate\\$\displaystyle \frac{\Delta y}{\Delta x}$};
+  \end{axis}
+\end{tikzpicture}
+\caption{Average rate of change is the slope of a secant line.}
+\end{figure}
+
+\begin{examplebox}{Average velocity}
+Suppose a car moves along a straight road and its position after $t$ seconds is
+\[
+s(t)=t^2+2t
+\]
+meters from a starting point. The average velocity from $t=1$ to $t=4$ is
+\[
+\frac{s(4)-s(1)}{4-1}
+=\frac{(16+8)-(1+2)}{3}
+=\frac{21}{3}=7.
+\]
+The average velocity is $7$ meters per second. This does not say the car was moving at exactly $7$ meters per second at every instant; it says that over the whole interval, the net displacement divided by elapsed time was $7$ meters per second.
+\end{examplebox}
+
+\begin{examplebox}{Average growth rate of a model}
+The function
+\[
+P(t)=100e^{0.08t}
+\]
+could model a population, amount of money, or number of active users after $t$ years. The average rate of change from $t=0$ to $t=5$ is
+\[
+\frac{P(5)-P(0)}{5-0}
+=\frac{100e^{0.4}-100}{5}.
+\]
+Using $e^{0.4}\approx 1.4918$, this is approximately
+\[
+9.836
+\]
+units per year. The rate is an average over five years, not the exact rate at the beginning or at the end.
+\end{examplebox}
+
+\begin{warningbox}{Common mistake}
+The average rate of change from $a$ to $b$ is not the average of $f(a)$ and $f(b)$. It is the average change in output per unit change in input:
+\[
+\frac{f(b)-f(a)}{b-a}.
+\]
+\end{warningbox}
+
+\section{Secant lines and the geometry of change}
+
+The average rate of change has a geometric interpretation. It is the slope of a line connecting two points on the graph. This line is called a \textbf{secant line}.
+
+\begin{definitionbox}{Secant line}
+Let $y=f(x)$ and let $a\neq b$. The \textbf{secant line} through $x=a$ and $x=b$ is the line passing through
+\[
+(a,f(a)) \quad \text{and} \quad (b,f(b)).
+\]
+Its slope is
+\[
+\frac{f(b)-f(a)}{b-a}.
+\]
+\end{definitionbox}
+
+If $b$ moves closer to $a$, the secant line often approaches a limiting line. That limiting line is the \textbf{tangent line}. Its slope is the derivative.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=6.2cm,
+    axis lines=middle,
+    xmin=-0.25,xmax=2.55,ymin=-0.25,ymax=5.4,
+    xlabel={$x$},ylabel={$y$},
+    xtick={1,1.2,1.5,2}, xticklabels={$1$,$1.2$,$1.5$,$2$},
+    ytick={1,2,3,4},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    clip=false
+  ]
+    \addplot[very thick,chapterblue,domain=-0.1:2.35,samples=160] {x^2};
+    \addplot[chapterorange,very thick,dashed,domain=-0.1:2.35,samples=2] {3*x-2};
+    \addplot[chaptergreen,very thick,dashed,domain=-0.1:2.35,samples=2] {2.5*x-1.5};
+    \addplot[chapterpurple,very thick,dashed,domain=-0.1:2.35,samples=2] {2.2*x-1.2};
+    \addplot[chapterred,very thick,domain=-0.1:2.35,samples=2] {2*x-1};
+    \addplot[only marks,mark=*,mark size=2.3pt,chapterdark] coordinates {(1,1)};
+    \addplot[only marks,mark=*,mark size=2pt,chapterorange] coordinates {(2,4)};
+    \addplot[only marks,mark=*,mark size=2pt,chaptergreen] coordinates {(1.5,2.25)};
+    \addplot[only marks,mark=*,mark size=2pt,chapterpurple] coordinates {(1.2,1.44)};
+    \node[anchor=south west,chapterorange] at (axis cs:2,4) {$h=1$};
+    \node[anchor=west,chaptergreen] at (axis cs:1.5,2.25) {$h=0.5$};
+    \node[anchor=south,chapterpurple] at (axis cs:1.2,1.44) {$h=0.2$};
+    \node[anchor=west,chapterred] at (axis cs:1.7,2.35) {tangent};
+  \end{axis}
+\end{tikzpicture}
+\caption{Secant lines for $f(x)=x^2$ through $x=1$ approach the tangent line as $h\to 0$.}
+\end{figure}
+
+The preceding picture is one of the key images of calculus. The derivative is not invented from nowhere; it is the limiting slope suggested by a sequence of secant lines.
+
+\section{Instantaneous rate of change}
+
+Average rate of change depends on an interval. Instantaneous rate of change should depend on a single input. To pass from interval information to point information, we let the interval shrink.
+
+Fix an input $a$. Compare $f(a)$ with $f(a+h)$ for a small nonzero number $h$. The average rate of change over this short interval is
+\[
+\frac{f(a+h)-f(a)}{h}.
+\]
+If this quantity approaches a limiting value as $h\to 0$, that limiting value is the derivative of $f$ at $a$.
+
+\begin{definitionbox}{Derivative at a point}
+Let $f$ be a function and let $a$ be an input in its domain. The \textbf{derivative of $f$ at $a$} is
+\[
+f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h},
+\]
+provided the limit exists.
+
+When the limit exists, we say that $f$ is \textbf{differentiable at $a$}.
+\end{definitionbox}
+
+The expression
+\[
+\frac{f(a+h)-f(a)}{h}
+\]
+is the average rate of change over the interval from $a$ to $a+h$. The derivative is the limiting value of this average rate as the interval length $h$ approaches zero.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.68,transform shape]
+  \draw[arrow] (-0.2,0) -- (10,0) node[right] {$h$};
+  \draw[arrow] (0,-0.5) -- (0,3.0) node[above] {slope};
+  \draw[very thick,chapterorange] plot[smooth] coordinates {(0.75,2.35) (1.5,2.12) (2.4,1.86) (3.4,1.58) (4.7,1.32) (6.2,1.12) (8.4,0.98)};
+  \draw[very thick,chapterorange] plot[smooth] coordinates {(-0.75,-0.35) (-1.5,-0.05) (-2.4,0.25) (-3.4,0.48) (-4.7,0.68) (-6.2,0.85) (-8.4,0.95)};
+  \draw[dashed,chapterred,thick] (-8.7,1) -- (8.7,1);
+  \node[chapterred,anchor=west] at (8.8,1) {$f'(a)$};
+  \node[chapterblue] at (3.8,2.35) {right secant slopes};
+  \node[chapterblue] at (-3.8,-0.25) {left secant slopes};
+  \draw[decorate,decoration={brace,amplitude=5pt},chaptergreen,thick] (0.15,-0.25) -- (1.25,-0.25) node[midway,below=6pt] {$h\to 0^+$};
+  \draw[decorate,decoration={brace,amplitude=5pt},chaptergreen,thick] (-1.25,-0.25) -- (-0.15,-0.25) node[midway,below=6pt] {$h\to 0^-$};
+\end{tikzpicture}
+\caption{A derivative exists when the difference quotients approach one limiting slope from both sides.}
+\end{figure}
+
+\begin{examplebox}{Derivative of $f(x)=x^2$ at $x=3$}
+Let $f(x)=x^2$ and $a=3$. Then
+\[
+f'(3)=\lim_{h\to 0}\frac{f(3+h)-f(3)}{h}.
+\]
+Compute the difference quotient:
+\[
+\frac{f(3+h)-f(3)}{h}
+=\frac{(3+h)^2-9}{h}
+=\frac{9+6h+h^2-9}{h}
+=\frac{6h+h^2}{h}=6+h,
+\]
+for $h\neq 0$. Therefore,
+\[
+f'(3)=\lim_{h\to 0}(6+h)=6.
+\]
+So the instantaneous rate of change of $x^2$ at $x=3$ is $6$.
+\end{examplebox}
+
+\begin{examplebox}{Derivative of $f(x)=x^2$ at a general point}
+Let $f(x)=x^2$ and let $a$ be any real number. Then
+\[
+\frac{f(a+h)-f(a)}{h}
+=\frac{(a+h)^2-a^2}{h}
+=\frac{2ah+h^2}{h}=2a+h.
+\]
+Taking the limit as $h\to 0$ gives
+\[
+f'(a)=2a.
+\]
+Since $a$ was arbitrary, we usually write
+\[
+f'(x)=2x.
+\]
+This tells us the derivative at every input $x$.
+\end{examplebox}
+
+\begin{tipbox}{Interpretation}
+The function $f(x)=x^2$ changes faster when $|x|$ is larger. At $x=0$, the derivative is $0$. At $x=3$, the derivative is $6$. At $x=-3$, the derivative is $-6$. The sign gives the direction of change; the magnitude gives the local steepness.
+\end{tipbox}
+
+\section{The derivative as slope of the tangent line}
+
+The derivative gives a slope. If $f'(a)$ exists, the \textbf{tangent line} to $y=f(x)$ at $x=a$ is the line through $(a,f(a))$ with slope $f'(a)$.
+
+\begin{definitionbox}{Tangent line}
+If $f$ is differentiable at $a$, the tangent line to $y=f(x)$ at $x=a$ is
+\[
+y=f(a)+f'(a)(x-a).
+\]
+\end{definitionbox}
+
+This equation is also called the \textbf{local linear approximation} to $f$ at $a$. Near $x=a$, the function often behaves approximately like its tangent line.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=11.5cm,height=6.2cm,
+    axis lines=middle,
+    xmin=0.6,xmax=4.35,ymin=1.4,ymax=18.5,
+    xlabel={$x$},ylabel={$y$},
+    xtick={1,2,3,4}, ytick={4,9,16},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    clip=false
+  ]
+    \addplot[very thick,chapterblue,domain=0.8:4.2,samples=150] {x^2};
+    \addplot[very thick,chapterred,domain=1.3:4.2,samples=2] {6*x-9};
+    \addplot[only marks,mark=*,mark size=2.6pt,chapterdark] coordinates {(3,9)};
+    \addplot[dashed,chapterteal,thick] coordinates {(3,0) (3,9) (0,9)};
+    \node[anchor=south west,chapterdark] at (axis cs:3,9) {$(3,9)$};
+    \node[anchor=west,chapterred] at (axis cs:3.35,11.3) {$y=9+6(x-3)$};
+    \node[anchor=west,chapterblue] at (axis cs:1.05,2.6) {$y=x^2$};
+  \end{axis}
+\end{tikzpicture}
+\caption{The tangent line to $y=x^2$ at $x=3$ has slope $6$.}
+\end{figure}
+
+\begin{examplebox}{Tangent line to a parabola}
+Find the tangent line to
+\[
+f(x)=x^2
+\]
+at $x=3$.
+
+We know $f(3)=9$ and $f'(3)=6$. Therefore the tangent line is
+\[
+y=9+6(x-3).
+\]
+Equivalently,
+\[
+y=6x-9.
+\]
+The tangent line is the best linear description of the curve near $x=3$.
+\end{examplebox}
+
+\begin{examplebox}{A tangent line as a local prediction}
+Suppose $R(q)$ denotes revenue in dollars from selling $q$ units of a product, and suppose
+\[
+R(100)=2500, \qquad R'(100)=18.
+\]
+The tangent line approximation at $q=100$ is
+\[
+R(q)\approx 2500+18(q-100).
+\]
+This means that near $100$ units, each additional unit is expected to increase revenue by about $18$ dollars. For example,
+\[
+R(103)\approx 2500+18(3)=2554.
+\]
+The derivative $R'(100)=18$ is a \textbf{marginal revenue}. It is local, not global. It describes behavior near $q=100$.
+\end{examplebox}
+
+\begin{warningbox}{Local does not mean global}
+The tangent line is usually accurate near the point of tangency, but it may be poor far away. A derivative is a local measurement, not a complete description of the entire function.
+\end{warningbox}
+
+\section{Units and interpretations}
+
+The derivative inherits units from the difference quotient. Since
+\[
+f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h},
+\]
+the units of $f'(a)$ are
+\[
+\frac{\text{units of output}}{\text{units of input}}.
+\]
+This simple rule is essential in applications.
+
+\begin{table}[H]
+\centering
+\caption{Units and interpretations of derivatives.}
+\begin{tabularx}{\textwidth}{@{}l l l l X@{}}
+\toprule
+Function & Input unit & Output unit & Derivative unit & Interpretation \\
+\midrule
+$s(t)$ & seconds & meters & meters/second & velocity \\
+$v(t)$ & seconds & meters/second & meters/second$^2$ & acceleration \\
+$C(q)$ & items & dollars & dollars/item & marginal cost \\
+$T(t)$ & minutes & degrees C & degrees C/minute & warming or cooling rate \\
+$L(\theta)$ & parameter units & loss units & loss/parameter & sensitivity of loss \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.2cm]
+  \node[process, minimum width=3.5cm] (model) {quantity\\$y=f(x)$};
+  \node[process, right=of model, minimum width=3.5cm] (quotient) {difference quotient\\$\Delta y/\Delta x$};
+  \node[process, right=of quotient, minimum width=3.5cm] (deriv) {derivative\\$dy/dx$};
+  \draw[arrow] (model) -- (quotient);
+  \draw[arrow] (quotient) -- (deriv);
+  \node[goodnode, below=0.65cm of quotient] {units follow the quotient:\\output units divided by input units};
+  \draw[arrow] (quotient) -- (quotient|-0,-2.1);
+\end{tikzpicture}
+\caption{Derivative units come directly from the units of the difference quotient.}
+\end{figure}
+
+\begin{examplebox}{Temperature sensitivity}
+A device has temperature model
+\[
+T(t)=20+15(1-e^{-0.4t}),
+\]
+where $t$ is measured in minutes and $T(t)$ in degrees Celsius. If $T'(3)=1.807$, then the temperature is increasing at about
+\[
+1.807^\circ \mathrm{C}/\text{minute}
+\]
+at $t=3$. This does not mean the temperature will increase by exactly $1.807$ degrees every minute forever. It means the instantaneous rate at that time is approximately $1.807$ degrees per minute.
+\end{examplebox}
+
+\section{Alternative notation for derivatives}
+
+Several notations are commonly used for derivatives. If $y=f(x)$, then the derivative may be written as
+\[
+f'(x), \qquad y', \qquad \frac{dy}{dx}, \qquad \frac{d}{dx}f(x).
+\]
+Each notation emphasizes something different.
+
+\begin{table}[H]
+\centering
+\caption{Common derivative notations.}
+\begin{tabularx}{0.9\textwidth}{@{}l X@{}}
+\toprule
+Notation & Emphasis \\
+\midrule
+$f'(x)$ & derivative as a function built from $f$ \\
+$y'$ & compact notation when $y$ depends on $x$ \\
+$dy/dx$ & rate of change of $y$ with respect to $x$ \\
+$df/dx$ & operator applied to a function \\
+$d/dx$ & differentiation as an operation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The notation $dy/dx$ should be read as one symbol at this stage: the derivative of $y$ with respect to $x$. Later, differentials will make the notation even more meaningful.
+
+\begin{tipbox}{Respect the variable}
+The derivative depends on the input variable. If $s$ is a function of $t$, then its velocity is $ds/dt$. If $C$ is a function of $q$, then its marginal cost is $dC/dq$. The variable after $d$ in the denominator tells us what is being changed.
+\end{tipbox}
+
+\section{The derivative as a function}
+
+So far, $f'(a)$ is a number: the derivative at one point. If we compute the derivative at every point where it exists, we obtain a new function.
+
+\begin{definitionbox}{Derivative function}
+The \textbf{derivative function} of $f$ is the function $f'$ defined by
+\[
+f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h},
+\]
+for all inputs $x$ where this limit exists.
+\end{definitionbox}
+
+The derivative function tells us how the slope of the original function changes from point to point.
+
+\begin{examplebox}{Derivative of a quadratic}
+Let
+\[
+f(x)=x^2-4x+5.
+\]
+Using the definition,
+\[
+\frac{f(x+h)-f(x)}{h}
+=\frac{(x+h)^2-4(x+h)+5-(x^2-4x+5)}{h}.
+\]
+Simplifying,
+\[
+\frac{f(x+h)-f(x)}{h}=\frac{2xh+h^2-4h}{h}=2x+h-4.
+\]
+Therefore,
+\[
+f'(x)=\lim_{h\to 0}(2x+h-4)=2x-4.
+\]
+The derivative is zero when $2x-4=0$, so $x=2$. This matches the vertex of the parabola. The function decreases before $x=2$ and increases after $x=2$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=6.3cm,
+    axis lines=middle,
+    xmin=-1.2,xmax=5.2,ymin=-4.3,ymax=10.2,
+    xlabel={$x$},ylabel={value},
+    xtick={-1,0,1,2,3,4,5}, ytick={-4,-2,0,2,4,6,8,10},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none,fill=white,at={(0.98,0.98)},anchor=north east}
+  ]
+    \addplot[very thick,chapterblue,domain=-1:5,samples=160] {x^2-4*x+5};
+    \addlegendentry{$f(x)=x^2-4x+5$}
+    \addplot[very thick,chapterorange,dashed,domain=-1:5,samples=2] {2*x-4};
+    \addlegendentry{$f'(x)=2x-4$}
+    \addplot[only marks,mark=*,mark size=2.4pt,chapterdark] coordinates {(2,1)};
+    \addplot[dashed,chapterteal,thick] coordinates {(2,-4.2) (2,1)};
+    \node[anchor=south,chapterteal] at (axis cs:2,1.1) {horizontal tangent};
+  \end{axis}
+\end{tikzpicture}
+\caption{A derivative graph is a graph of slopes, not another copy of the original function.}
+\end{figure}
+
+Where $f'$ is negative, $f$ is decreasing. Where $f'$ is positive, $f$ is increasing. Where $f'=0$, the graph of $f$ has a horizontal tangent.
+
+\section{Differentiability and continuity}
+
+A derivative is a limit. Therefore, it may fail to exist. A function can fail to be differentiable at a point because of a corner, cusp, vertical tangent, discontinuity, or violent oscillation.
+
+A fundamental theorem connects differentiability and continuity.
+
+\begin{theorembox}{Differentiability implies continuity}
+If $f$ is differentiable at $a$, then $f$ is continuous at $a$.
+\end{theorembox}
+
+\begin{tipbox}{Proof idea}
+If $f$ is differentiable at $a$, then
+\[
+\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}=f'(a).
+\]
+For $h\neq 0$, write
+\[
+f(a+h)-f(a)=\left(\frac{f(a+h)-f(a)}{h}\right)h.
+\]
+Taking $h\to 0$, the factor in parentheses approaches $f'(a)$ and the factor $h$ approaches $0$. Therefore
+\[
+\lim_{h\to 0}(f(a+h)-f(a))=0.
+\]
+So
+\[
+\lim_{h\to 0}f(a+h)=f(a),
+\]
+which is continuity at $a$.
+\end{tipbox}
+
+\begin{warningbox}{Converse is false}
+Differentiability implies continuity, but continuity does not imply differentiability. A graph can be unbroken and still have a sharp corner.
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=5.0cm,height=4.2cm,axis lines=middle,xmin=-2.1,xmax=2.1,ymin=-0.4,ymax=2.4,xtick={0},ytick=\empty,grid=both,major grid style={draw=chaptergray}]
+    \addplot[very thick,chapterblue,domain=-2:0,samples=2] {-x};
+    \addplot[very thick,chapterblue,domain=0:2,samples=2] {x};
+    \addplot[only marks,mark=*,chapterdark] coordinates {(0,0)};
+  \end{axis}
+\end{tikzpicture}
+\caption{Corner: $|x|$}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=5.0cm,height=4.2cm,axis lines=middle,xmin=-2.1,xmax=2.1,ymin=-0.4,ymax=1.6,xtick={0},ytick={0,1},grid=both,major grid style={draw=chaptergray}]
+    \addplot[very thick,chapterred,domain=-2:0,samples=2] {0};
+    \addplot[very thick,chapterred,domain=0:2,samples=2] {1};
+    \addplot[only marks,mark=o,mark size=2pt,chapterred] coordinates {(0,0)};
+    \addplot[only marks,mark=*,mark size=2pt,chapterred] coordinates {(0,1)};
+  \end{axis}
+\end{tikzpicture}
+\caption{Jump discontinuity}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=5.0cm,height=4.2cm,axis lines=middle,xmin=-2.1,xmax=2.1,ymin=-1.7,ymax=1.7,xtick={0},ytick=\empty,grid=both,major grid style={draw=chaptergray}]
+    \addplot[very thick,chapterpurple,domain=-2:-0.001,samples=80] {-((-x)^(1/3))};
+    \addplot[very thick,chapterpurple,domain=0.001:2,samples=80] {x^(1/3)};
+    \addplot[only marks,mark=*,chapterdark] coordinates {(0,0)};
+  \end{axis}
+\end{tikzpicture}
+\caption{Vertical tangent: $\sqrt[3]{x}$}
+\end{subfigure}
+\caption{Common ways differentiability can fail.}
+\end{figure}
+
+\begin{examplebox}{A continuous function that is not differentiable}
+Let
+\[
+f(x)=|x|.
+\]
+The function is continuous at $0$. But the derivative at $0$ does not exist. For $h>0$,
+\[
+\frac{f(0+h)-f(0)}{h}=\frac{|h|}{h}=1.
+\]
+For $h<0$,
+\[
+\frac{f(0+h)-f(0)}{h}=\frac{|h|}{h}=-1.
+\]
+The right-hand limit is $1$ and the left-hand limit is $-1$. Since they do not agree, $f'(0)$ does not exist. Geometrically, the graph has a corner at $0$.
+\end{examplebox}
+
+\begin{examplebox}{A discontinuity prevents differentiability}
+Let
+\[
+g(x)=\begin{cases}
+0, & x<0,\\
+1, & x\geq 0.
+\end{cases}
+\]
+This function has a jump discontinuity at $0$. Since differentiability implies continuity, $g$ cannot be differentiable at $0$.
+\end{examplebox}
+
+\section{One-sided derivatives}
+
+At endpoints or corners, one-sided derivatives are useful.
+
+\begin{definitionbox}{One-sided derivatives}
+The \textbf{right-hand derivative} of $f$ at $a$ is
+\[
+f'_+(a)=\lim_{h\to 0^+}\frac{f(a+h)-f(a)}{h},
+\]
+provided the limit exists.
+
+The \textbf{left-hand derivative} of $f$ at $a$ is
+\[
+f'_-(a)=\lim_{h\to 0^-}\frac{f(a+h)-f(a)}{h},
+\]
+provided the limit exists.
+\end{definitionbox}
+
+A function is differentiable at $a$ exactly when both one-sided derivatives exist and are equal:
+\[
+f'_-(a)=f'_+(a).
+\]
+For $f(x)=|x|$, we have
+\[
+f'_-(0)=-1, \qquad f'_+(0)=1.
+\]
+So $f'(0)$ does not exist.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=10.5cm,height=5.4cm,axis lines=middle,
+    xmin=-2.3,xmax=2.3,ymin=-0.45,ymax=2.6,
+    xlabel={$x$},ylabel={$y$},xtick={0},ytick=\empty,
+    grid=both,major grid style={draw=chaptergray},clip=false
+  ]
+    \addplot[very thick,chapterblue,domain=-2:0,samples=2] {-x};
+    \addplot[very thick,chapterblue,domain=0:2,samples=2] {x};
+    \addplot[chapterorange,very thick,dashed,domain=-1.8:0.15,samples=2] {-x};
+    \addplot[chaptergreen,very thick,dashed,domain=-0.15:1.8,samples=2] {x};
+    \addplot[only marks,mark=*,chapterdark] coordinates {(0,0)};
+    \node[anchor=south east,chapterorange] at (axis cs:-0.75,0.85) {left slope $-1$};
+    \node[anchor=south west,chaptergreen] at (axis cs:0.6,0.75) {right slope $1$};
+  \end{axis}
+\end{tikzpicture}
+\caption{The one-sided slopes of $|x|$ at $0$ disagree, so the derivative does not exist.}
+\end{figure}
+
+\section{Numerical derivatives and finite differences}
+
+In applications, we often do not know an exact formula for a function. We may have measured data or an expensive simulation. In such cases, we estimate derivatives numerically.
+
+Three common finite difference approximations are:
+\[
+\text{forward difference:} \qquad \frac{f(a+h)-f(a)}{h},
+\]
+\[
+\text{backward difference:} \qquad \frac{f(a)-f(a-h)}{h},
+\]
+and
+\[
+\text{central difference:} \qquad \frac{f(a+h)-f(a-h)}{2h}.
+\]
+The central difference usually gives a better approximation for smooth functions because it uses information from both sides of the point.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm]
+  \draw[arrow] (-4.2,0) -- (4.2,0) node[right] {$x$};
+  \foreach \x/\lab in {-3/{$a-h$},0/{$a$},3/{$a+h$}}{
+    \draw[thick] (\x,0.1) -- (\x,-0.1);
+    \node[below=5pt] at (\x,0) {\lab};
+  }
+  \node[goodnode] at (-1.5,1.05) {backward\\$\displaystyle\frac{f(a)-f(a-h)}{h}$};
+  \node[callnode] at (1.5,1.05) {forward\\$\displaystyle\frac{f(a+h)-f(a)}{h}$};
+  \node[draw=chapterpurple,fill=softpurple,rounded corners=2pt,thick,align=center,inner sep=5pt] at (0,2.35) {central\\$\displaystyle\frac{f(a+h)-f(a-h)}{2h}$};
+  \draw[chapterteal,very thick,|-Latex] (-3,0.35) -- (0,0.35);
+  \draw[chaptergreen,very thick,|-Latex] (0,0.65) -- (3,0.65);
+  \draw[chapterpurple,very thick,|-Latex] (-3,1.75) -- (3,1.75);
+\end{tikzpicture}
+\caption{Forward, backward, and central finite differences.}
+\end{figure}
+
+\begin{examplebox}{Estimating the derivative of $\sin x$}
+We know from later derivative rules that the derivative of $\sin x$ is $\cos x$. At $x=1$, the exact value is $\cos(1)\approx 0.540302$. Finite difference estimates behave as follows.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$h$ & forward & backward & central & central error \\
+\midrule
+$10^{-1}$ & 0.497364 & 0.581441 & 0.539402 & 0.000900 \\
+$10^{-2}$ & 0.536086 & 0.544501 & 0.540293 & 0.000009 \\
+$10^{-3}$ & 0.539881 & 0.540723 & 0.540302 & 0.00000009 \\
+$10^{-4}$ & 0.540260 & 0.540344 & 0.540302 & $<10^{-8}$ \\
+$10^{-5}$ & 0.540298 & 0.540306 & 0.540302 & $<10^{-10}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Finite differences are powerful, but they require care. If $h$ is too large, the approximation is crude. If $h$ is too small, floating-point roundoff can dominate. Numerical differentiation is often less stable than numerical integration.
+\end{examplebox}
+
+\begin{warningbox}{Computational warning}
+A smaller step size $h$ is not always better on a computer. When $h$ is extremely small, subtracting nearly equal numbers can cause loss of significant digits.
+\end{warningbox}
+
+\begin{lstlisting}[style=pythonstyle,caption={Central difference function in Python.}]
+def central_difference(f, a, h):
+    return (f(a + h) - f(a - h)) / (2*h)
+
+# Example: approximate the derivative of x^2 at x=3.
+f = lambda x: x**2
+print(central_difference(f, 3.0, 1e-4))
+\end{lstlisting}
+
+\section{Data, noise, and derivative estimation}
+
+Derivatives are sensitive to noise. If a function is measured with error, then nearby differences can amplify that error.
+
+Suppose we observe noisy measurements
+\[
+y_i=f(x_i)+\epsilon_i,
+\]
+where $\epsilon_i$ represents measurement error. The difference
+\[
+\frac{y_{i+1}-y_i}{x_{i+1}-x_i}
+\]
+contains the noise difference $\epsilon_{i+1}-\epsilon_i$ divided by the spacing. When the spacing is small, this error can become large.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=6.1cm,
+    axis lines=middle,
+    xmin=0,xmax=6.35,ymin=-1.6,ymax=1.65,
+    xlabel={$x$},ylabel={derivative},
+    xtick={0,1.57,3.14,4.71,6.28}, xticklabels={$0$,$\pi/2$,$\pi$,$3\pi/2$,$2\pi$},
+    ytick={-1,0,1},
+    grid=both,major grid style={draw=chaptergray},minor tick num=1,
+    legend style={draw=none,fill=white,at={(0.98,0.98)},anchor=north east}
+  ]
+    \addplot[very thick,chapterblue,domain=0:6.28,samples=160] {cos(deg(x))};
+    \addlegendentry{true derivative $\cos x$}
+    \addplot[chapterorange,thick,dashed] coordinates {
+      (0.20,1.18) (0.45,0.64) (0.70,1.04) (0.95,0.26) (1.20,0.67) (1.45,-0.10) (1.70,-0.32)
+      (1.95,-0.04) (2.20,-0.85) (2.45,-0.63) (2.70,-1.23) (2.95,-0.72) (3.20,-1.36)
+      (3.45,-0.87) (3.70,-1.12) (3.95,-0.50) (4.20,-0.91) (4.45,-0.10) (4.70,-0.32)
+      (4.95,0.38) (5.20,0.12) (5.45,0.74) (5.70,0.48) (5.95,1.18) (6.20,0.89)
+    };
+    \addlegendentry{estimate from noisy data}
+  \end{axis}
+\end{tikzpicture}
+\caption{Differentiation can amplify noise in data. Smoothing or modeling is often needed before estimating derivatives.}
+\end{figure}
+
+This is one reason smoothing, regularization, and model fitting are important in data science. A derivative asks for local change, and local measurements can be noisy.
+
+\section{Local linearity}
+
+Differentiability means more than the existence of a slope. It means the function is well approximated by a linear function near the point.
+
+If $f$ is differentiable at $a$, then for $x$ near $a$,
+\[
+f(x)\approx f(a)+f'(a)(x-a).
+\]
+Equivalently, if $h$ is small,
+\[
+f(a+h)\approx f(a)+f'(a)h.
+\]
+This is called \textbf{linear approximation} or \textbf{first-order approximation}.
+
+\begin{definitionbox}{Local linear model}
+At a differentiable point $a$, the simplest local model for $f$ is
+\[
+L(x)=f(a)+f'(a)(x-a).
+\]
+The derivative is the coefficient of the first-order change.
+\end{definitionbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=9.8cm,height=5.4cm,
+    axis lines=middle,
+    xmin=2.6,xmax=5.4,ymin=1.55,ymax=2.35,
+    xlabel={$x$},ylabel={$y$},
+    xtick={4,4.1,5}, ytick={2,2.025},
+    grid=both,major grid style={draw=chaptergray},minor tick num=1,
+    clip=false,
+    legend style={draw=none,fill=white,at={(0.98,0.98)},anchor=north east}
+  ]
+    \addplot[very thick,chapterblue,domain=2.7:5.3,samples=160] {sqrt(x)};
+    \addlegendentry{$\sqrt{x}$}
+    \addplot[very thick,chapterred,dashed,domain=2.7:5.3,samples=2] {2 + 0.25*(x-4)};
+    \addlegendentry{$L(x)=2+\frac14(x-4)$}
+    \addplot[only marks,mark=*,mark size=2.5pt,chapterdark] coordinates {(4,2)};
+    \addplot[only marks,mark=*,mark size=2.3pt,chapterorange] coordinates {(4.1,2.025)};
+    \addplot[dashed,chapterteal,thick] coordinates {(4.1,0) (4.1,2.025) (0,2.025)};
+    \node[anchor=south west,chapterorange] at (axis cs:4.1,2.025) {$L(4.1)=2.025$};
+  \end{axis}
+\end{tikzpicture}
+\caption{Local linearity gives a very accurate estimate of $\sqrt{4.1}$.}
+\end{figure}
+
+\begin{examplebox}{Approximating a square root}
+Estimate $\sqrt{4.1}$ using local linearity.
+
+Let
+\[
+f(x)=\sqrt{x}, \qquad a=4.
+\]
+We know $f(4)=2$. The derivative of $\sqrt{x}$ will later be shown to be
+\[
+f'(x)=\frac{1}{2\sqrt{x}}.
+\]
+Thus
+\[
+f'(4)=\frac{1}{4}.
+\]
+Using $x=4.1$,
+\[
+\sqrt{4.1}\approx 2+\frac{1}{4}(0.1)=2.025.
+\]
+The actual value is approximately $2.02485$, so the local linear estimate is quite good.
+\end{examplebox}
+
+\section{Derivatives in optimization and learning}
+
+One of the most important modern uses of derivatives is optimization. Suppose $L(\theta)$ is a loss function depending on one parameter $\theta$. A machine learning algorithm tries to choose $\theta$ so that $L(\theta)$ is small.
+
+If $L'(\theta)>0$, then increasing $\theta$ slightly increases the loss, so to reduce the loss we should move left. If $L'(\theta)<0$, then increasing $\theta$ slightly decreases the loss, so to reduce the loss we should move right.
+
+This leads to the one-dimensional gradient descent update
+\[
+\theta_{k+1}=\theta_k-\eta L'(\theta_k),
+\]
+where $\eta>0$ is the learning rate.
+
+\begin{aibox}{AI connection: gradient descent}
+In higher dimensions, the derivative becomes the gradient. The same idea drives much of modern machine learning: compute how the loss changes with respect to parameters, then update the parameters to reduce the loss.
+\end{aibox}
+
+\begin{examplebox}{Gradient descent in one dimension}
+Let
+\[
+L(\theta)=(\theta-3)^2+1.
+\]
+Then
+\[
+L'(\theta)=2(\theta-3).
+\]
+The minimum occurs at $\theta=3$, where $L'(\theta)=0$. Starting from $\theta_0=-2$ and using a small learning rate, gradient descent moves toward $3$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=6.2cm,
+    axis lines=middle,
+    xmin=-3.2,xmax=6.2,ymin=0,ymax=28.5,
+    xlabel={$\theta$},ylabel={loss},
+    xtick={-2,0,3,6}, ytick={1,5,10,20},
+    grid=both,major grid style={draw=chaptergray},minor tick num=1,
+    clip=false,
+    legend style={draw=none,fill=white,at={(0.98,0.98)},anchor=north east}
+  ]
+    \addplot[very thick,chapterblue,domain=-3:6,samples=160] {(x-3)^2+1};
+    \addlegendentry{$L(\theta)=(\theta-3)^2+1$}
+    \addplot[only marks,mark=*,mark size=2.0pt,chapterred] coordinates {(-2,26) (-0.5,13.25) (0.55,7.0025) (1.285,3.941225) (1.7995,2.44060025) (2.15965,1.7058941225) (2.411755,1.34588812) (2.5882285,1.16948518) (2.71175995,1.08304774) (2.798231965,1.04070839) (2.858762376,1.01994711)};
+    \addlegendentry{iterations}
+    \draw[chapterred,very thick,-Latex] (axis cs:-2,26) -- (axis cs:-0.5,13.25);
+    \draw[chapterred,very thick,-Latex] (axis cs:-0.5,13.25) -- (axis cs:0.55,7.0025);
+    \draw[chapterred,very thick,-Latex] (axis cs:0.55,7.0025) -- (axis cs:1.285,3.941225);
+    \node[anchor=south,chaptergreen] at (axis cs:3,1) {minimum};
+  \end{axis}
+\end{tikzpicture}
+\caption{Gradient descent uses derivative information to move downhill on a loss function.}
+\end{figure}
+
+\section{Summary of core ideas}
+
+The derivative is the central object of differential calculus. It has several equivalent interpretations.
+
+\begin{table}[H]
+\centering
+\caption{Several views of $f'(a)$.}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+Viewpoint & Meaning of $f'(a)$ \\
+\midrule
+Numerical & limit of difference quotients near $a$ \\
+Graphical & slope of tangent line at $(a,f(a))$ \\
+Physical & instantaneous rate of change \\
+Economic & marginal change \\
+Statistical & sensitivity of model output \\
+Computational & local response to a small perturbation \\
+Machine learning & direction and size of loss change \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The definition is
+\[
+f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}.
+\]
+From this definition, we obtain tangent lines, velocity, marginal analysis, local linear approximation, and the foundation of optimization.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.0cm and 1.4cm]
+  \node[process, minimum width=3.1cm] (dq) {difference quotient\\$\frac{f(a+h)-f(a)}{h}$};
+  \node[process, right=of dq, minimum width=2.7cm] (lim) {limit\\$h\to0$};
+  \node[process, right=of lim, minimum width=2.7cm] (der) {derivative\\$f'(a)$};
+  \node[goodnode, below left=0.9cm and -0.4cm of der] (tan) {tangent line};
+  \node[callnode, below=0.9cm of der] (lin) {local linear model};
+  \node[ainode, below right=0.9cm and -0.4cm of der] (gd) {gradient descent};
+  \draw[arrow] (dq) -- (lim);
+  \draw[arrow] (lim) -- (der);
+  \draw[arrow] (der) -- (tan);
+  \draw[arrow] (der) -- (lin);
+  \draw[arrow] (der) -- (gd);
+\end{tikzpicture}
+\caption{The derivative connects limits to geometry, approximation, and optimization.}
+\end{figure}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item In your own words, explain the difference between average rate of change and instantaneous rate of change.
+  \item What is the geometric meaning of the average rate of change of $f$ from $a$ to $b$?
+  \item What is the geometric meaning of $f'(a)$?
+  \item Why is the derivative defined using a limit?
+  \item Explain why the difference quotient
+  \[
+  \frac{f(a+h)-f(a)}{h}
+  \]
+  requires $h\neq 0$ before taking the limit.
+  \item Suppose $s(t)$ is measured in meters and $t$ is measured in seconds. What are the units of $s'(t)$?
+  \item Suppose $C(q)$ is measured in dollars and $q$ is measured in items. What are the units of $C'(q)$?
+  \item Explain why differentiability implies continuity.
+  \item Give an example of a function that is continuous at a point but not differentiable there.
+  \item Give an example of a function that is not continuous at a point and therefore not differentiable there.
+  \item What does it mean for $f'(a)$ to be positive? Negative? Zero?
+  \item Why can numerical derivative estimates be unreliable when data are noisy?
+\end{enumerate}
+
+\subsection*{Average rates of change}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+  \item Find the average rate of change of $f(x)=x^2+3x$ from $x=1$ to $x=5$.
+  \item Find the average rate of change of $g(t)=t^3-2t$ from $t=-1$ to $t=2$.
+  \item Find the average rate of change of $p(x)=1/x$ from $x=1$ to $x=4$.
+  \item Find the average rate of change of $T(t)=20+5t-0.2t^2$ from $t=0$ to $t=10$.
+  \item A position function is $s(t)=4t^2+1$. Find the average velocity from $t=2$ to $t=2.5$.
+  \item A revenue function is $R(q)=50q-0.1q^2$. Find the average revenue change from $q=100$ to $q=120$.
+  \item Let $f(x)=\sqrt{x}$. Find the average rate of change from $x=4$ to $x=9$.
+  \item Let $f(x)=e^x$. Find the average rate of change from $x=0$ to $x=1$.
+\end{enumerate}
+
+\subsection*{Derivatives from the definition}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+  \item Use the definition of the derivative to find $f'(a)$ for $f(x)=3x+7$.
+  \item Use the definition of the derivative to find $f'(a)$ for $f(x)=x^2+1$.
+  \item Use the definition of the derivative to find $f'(a)$ for $f(x)=x^2-5x$.
+  \item Use the definition of the derivative to find $f'(a)$ for $f(x)=2x^2+3x-1$.
+  \item Use the definition of the derivative to find $f'(a)$ for $f(x)=x^3$.
+  \item Use the definition of the derivative to find $f'(a)$ for $f(x)=1/x$, where $a\neq 0$.
+  \item Use the definition of the derivative to find $f'(a)$ for $f(x)=\sqrt{x}$, where $a>0$. Hint: rationalize the numerator.
+  \item Use the definition of the derivative to find $f'(a)$ for $f(x)=1/(x+1)$, where $a\neq -1$.
+\end{enumerate}
+
+\subsection*{Tangent lines}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+  \item Find the tangent line to $f(x)=x^2$ at $x=2$.
+  \item Find the tangent line to $f(x)=x^2-4x+5$ at $x=1$.
+  \item Find the tangent line to $f(x)=x^3$ at $x=-1$.
+  \item Find the tangent line to $f(x)=1/x$ at $x=2$.
+  \item Suppose $f(4)=10$ and $f'(4)=3$. Write the tangent line approximation to $f$ at $x=4$.
+  \item Suppose $P(20)=500$ and $P'(20)=12$. Interpret $P'(20)=12$ in context if $P(t)$ is a population measured in thousands and $t$ is measured in years.
+  \item Suppose $C(100)=840$ and $C'(100)=6.5$. Estimate $C(103)$ using a tangent line approximation.
+  \item Suppose $L(2)=7$ and $L'(2)=-4$. Estimate $L(1.9)$ using local linearity.
+\end{enumerate}
+
+\subsection*{Differentiability}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+  \item Show directly from the definition that $f(x)=|x|$ is not differentiable at $x=0$.
+  \item Determine whether $f(x)=|x-2|$ is differentiable at $x=2$.
+  \item Determine whether the function
+  \[
+  f(x)=\begin{cases}
+  x, & x<1,\\
+  2x-1, & x\geq 1
+  \end{cases}
+  \]
+  is continuous at $x=1$. Is it differentiable at $x=1$?
+  \item Determine whether the function
+  \[
+  g(x)=\begin{cases}
+  x^2, & x<0,\\
+  x, & x\geq 0
+  \end{cases}
+  \]
+  is differentiable at $x=0$.
+  \item Give a formula for a function with a vertical tangent at $x=0$. Explain why the derivative does not exist as a finite number there.
+  \item Give a formula for a function with a jump discontinuity at $x=0$. Explain why it is not differentiable there.
+\end{enumerate}
+
+\subsection*{Numerical and computational exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+  \item Use Python to plot $f(x)=x^3-x$ and estimate the slope of the tangent line at $x=1$ using central differences with $h=0.1$, $0.01$, and $0.001$.
+  \item Use Python to compare forward, backward, and central difference estimates for the derivative of $f(x)=\cos x$ at $x=0.7$.
+  \item Generate noisy data from $f(x)=\sin x$ on $0\leq x\leq 2\pi$. Estimate the derivative using finite differences and compare with $\cos x$.
+  \item Write a Python function \verb|central_difference(f, a, h)| that returns
+  \[
+  \frac{f(a+h)-f(a-h)}{2h}.
+  \]
+  Test it on $f(x)=x^2$ at $a=3$.
+  \item For $f(x)=e^{-x^2}$, use Python to estimate $f'(1)$ numerically. Then plot $f$ and the tangent line at $x=1$.
+  \item Use Python to create a table of difference quotients for $f(x)=\sqrt{x}$ at $a=4$ for $h=1$, $0.5$, $0.1$, $0.01$, and $0.001$.
+\end{enumerate}
+
+\subsection*{Applications}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+  \item A particle has position $s(t)=t^3-6t^2+9t$ meters. Use the derivative definition or known polynomial derivative patterns to find its velocity function. What is the velocity at $t=2$?
+  \item A cost function is $C(q)=100+8q+0.02q^2$. Find the marginal cost at $q=50$ and interpret it.
+  \item A model for the probability of success is
+  \[
+  p(z)=\frac{1}{1+e^{-z}}.
+  \]
+  Numerically estimate $p'(0)$. Interpret the result as sensitivity near $z=0$.
+  \item A loss function is $L(\theta)=(\theta-5)^2+3$. Compute $L'(\theta)$ and describe how gradient descent would move if $\theta=1$ and if $\theta=8$.
+  \item The temperature of a cooling object is modeled by
+  \[
+  T(t)=22+60e^{-0.1t}.
+  \]
+  Estimate $T'(5)$ numerically and interpret the sign and units.
+  \item The value of an investment is $A(t)=1000e^{0.06t}$. Estimate the instantaneous growth rate at $t=10$.
+\end{enumerate}
+
+\subsection*{Challenge problems}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+  \item Suppose $f$ is differentiable at $a$ and $f'(a)>0$. Does this guarantee that $f$ is increasing on some interval around $a$? Discuss carefully.
+  \item Suppose $f'(a)=0$. Does this guarantee that $f$ has a local maximum or minimum at $a$? Give examples.
+  \item Let $f(x)=x^2\sin(1/x)$ for $x\neq 0$ and $f(0)=0$. Show that $f$ is differentiable at $0$ and find $f'(0)$.
+  \item Let $g(x)=x\sin(1/x)$ for $x\neq 0$ and $g(0)=0$. Show that $g$ is continuous at $0$ but not differentiable at $0$.
+  \item Suppose $f$ and $g$ are differentiable at $a$ and $f(a)=g(a)$. Is it necessarily true that $f'(a)=g'(a)$? Give a proof or counterexample.
+  \item Suppose $f'(a)$ exists. Prove that
+  \[
+  \lim_{x\to a}\frac{f(x)-f(a)}{x-a}=f'(a).
+  \]
+  Explain why this is the same derivative definition written with $x$ instead of $h$.
+  \item Let $f(x)=x^2$. The secant slope from $a$ to $b$ is
+  \[
+  \frac{b^2-a^2}{b-a}.
+  \]
+  Simplify this expression and explain what happens as $b\to a$.
+  \item In one-variable gradient descent, consider $L(\theta)=\theta^2$. The update is
+  \[
+  \theta_{k+1}=\theta_k-2\eta\theta_k.
+  \]
+  For which values of $\eta$ does the sequence $\theta_k$ converge to $0$? Hint: rewrite the update as $\theta_{k+1}=(1-2\eta)\theta_k$.
+\end{enumerate}
+
+\end{document}

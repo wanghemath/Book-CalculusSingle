@@ -1,0 +1,1483 @@
+
+% Chapter 10 LaTeX source generated from chapter-10-newtons-method-root-finding.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 10: Newton's Method and Root-Finding}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinny/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\diff}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.15in}
+{\Huge\bfseries Newton's Method and Root-Finding\par}
+\vspace{0.15in}
+{\Large Chapter 10\par}
+\vspace{0.25in}
+
+\begin{tikzpicture}[scale=1.0]
+  \node[process, minimum width=2.7cm] (equation) at (-5.4,1.0) {Equation\\ $g(x)=h(x)$};
+  \node[process, minimum width=2.7cm] (root) at (-1.8,1.0) {Root form\\ $f(x)=0$};
+  \node[process, minimum width=2.7cm] (local) at (1.8,1.0) {Local model\\ tangent line};
+  \node[goodnode, minimum width=2.7cm] (iterate) at (5.4,1.0) {Iteration\\ $x_{n+1}$};
+  \node[ainode, minimum width=3.0cm] (verify) at (0,-1.3) {Verify residual\\ and stopping rule};
+  \draw[arrow] (equation) -- (root);
+  \draw[arrow] (root) -- (local);
+  \draw[arrow] (local) -- (iterate);
+  \draw[arrow, chapterpurple] (iterate.south) |- (verify.east);
+  \draw[arrow, chapterpurple] (verify.west) -| node[pos=0.25, above, font=\scriptsize, fill=white, inner sep=1pt] {repeat} (local.south);
+\end{tikzpicture}
+
+\vspace{0.15in}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.0cm,height=6.0cm,
+    axis lines=middle,
+    xmin=1.5,xmax=2.65,ymin=-1.1,ymax=2.2,
+    xlabel={$x$}, ylabel={$y$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    clip=false,
+    legend style={draw=none, fill=white, at={(0.02,0.96)}, anchor=north west}
+  ]
+    \addplot[very thick, chapterblue, domain=1.5:2.65, samples=200] {x^2-5};
+    \addlegendentry{$f(x)=x^2-5$}
+    \addplot[thick, dashed, chapterorange, domain=1.5:2.65, samples=2] {-1+4*(x-2)};
+    \addplot[thick, dashed, chaptergreen, domain=1.5:2.65, samples=2] {0.0625+4.5*(x-2.25)};
+    \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(2,-1) (2.25,0) (2.236111,0)};
+    \node[smalllabel, chapterred] at (axis cs:2,-0.72) {$x_0$};
+    \node[smalllabel, chapterred] at (axis cs:2.25,-0.25) {$x_1$};
+    \node[smalllabel, chapterred] at (axis cs:2.236111,0.32) {$x_2$};
+  \end{axis}
+\end{tikzpicture}
+
+\vfill
+{\large A textbook-style LaTeX chapter with TikZ and PGFPlots figures\par}
+\end{titlepage}
+
+\tableofcontents
+\mainmatter
+\setcounter{chapter}{9}
+\chapter{Newton's Method and Root-Finding}\label{ch:newtons-method-root-finding}
+
+Many problems in calculus and applied mathematics reduce to solving an equation. Sometimes the equation is explicit and familiar, such as
+\[
+  x^2-5=0.
+\]
+Sometimes it comes from a model,
+\[
+  100\e^{-0.08t}=40,
+\]
+or from optimization,
+\[
+  L'(x)=0.
+\]
+Sometimes it comes from statistics or machine learning, where the best parameter is defined by a score equation, a calibration equation, or a zero-gradient condition. In each case, we are looking for an input where a function becomes zero.
+
+\begin{chaptertheme}
+Root-finding is the computational version of solving equations. Newton's method uses the tangent line as a local linear model for a nonlinear function, then repeatedly solves the linear model instead of the original equation.
+\end{chaptertheme}
+
+A \textbf{root} of a function $f$ is a number $r$ such that
+\[
+  f(r)=0.
+\]
+The same number is also called a \textbf{zero} of $f$ and a \textbf{solution} of the equation $f(x)=0$. Algebra classes emphasize exact roots. Calculus and computation emphasize something broader: when exact roots are unavailable, unstable, or unnecessary, we approximate them with controlled error.
+
+This chapter develops root-finding from four points of view:
+\begin{enumerate}
+  \item the geometric view: roots are $x$-intercepts of graphs;
+  \item the analytic view: the Intermediate Value Theorem guarantees roots under sign changes;
+  \item the local linear view: the derivative gives a tangent-line approximation, which leads to Newton's method;
+  \item the computational view: algorithms require stopping rules, error checks, and awareness of failure modes.
+\end{enumerate}
+Root-finding is also a bridge between calculus and modern computation. It prepares us for numerical optimization, differential equations, statistical estimation, nonlinear modeling, and algorithms used throughout data science and artificial intelligence.
+
+\section*{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{multicols}{2}
+\begin{enumerate}
+  \item define roots, zeros, and solution sets;
+  \item interpret root-finding geometrically, algebraically, and computationally;
+  \item use the Intermediate Value Theorem to guarantee roots;
+  \item implement the bisection method;
+  \item derive Newton's method from tangent-line approximation;
+  \item use Newton's iteration formula by hand and with Python;
+  \item choose stopping criteria;
+  \item recognize convergence, divergence, cycling, and slow convergence;
+  \item explain why Newton's method is fast near a simple root;
+  \item identify failure modes caused by small derivatives or poor starting points;
+  \item compare Newton, bisection, and the secant method;
+  \item apply root-finding to inverse problems, optimization, and parameter estimation.
+\end{enumerate}
+\end{multicols}
+
+\section{Equations as root-finding problems}
+
+An equation can usually be rewritten as a root-finding problem. For example, to solve
+\[
+  \e^x=4-x,
+\]
+move all terms to one side and define
+\[
+  f(x)=\e^x+x-4.
+\]
+Solving the original equation is equivalent to finding roots of $f$.
+
+\begin{definitionbox}{Root of a function}
+Let $f$ be a real-valued function. A number $r$ in the domain of $f$ is a \textbf{root} or \textbf{zero} of $f$ if
+\[
+  f(r)=0.
+\]
+The set of all roots of $f$ is the solution set of $f(x)=0$.
+\end{definitionbox}
+
+Root-finding often appears in disguised form.
+\begin{center}
+\begin{tabularx}{0.96\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Original problem & Root-finding form \\
+\midrule
+Solve $g(x)=h(x)$ & Find roots of $f(x)=g(x)-h(x)$ \\
+Find where $g(x)$ equals a target $y_0$ & Find roots of $f(x)=g(x)-y_0$ \\
+Find a critical point of $L(x)$ & Find roots of $f(x)=L'(x)$ \\
+Find a fixed point $x=g(x)$ & Find roots of $f(x)=g(x)-x$ \\
+Fit a parameter by a score equation & Find roots of $f(\theta)=0$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The transformation from an equation to $f(x)=0$ is not just notational. It changes the problem into a form that can be attacked using graphs, signs, derivatives, and algorithms.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[process, minimum width=2.7cm] (a) at (-5.4,0) {$g(x)=h(x)$};
+  \node[opnode] (minus) at (-2.8,0) {subtract};
+  \node[process, minimum width=2.7cm] (b) at (-0.3,0) {$g(x)-h(x)=0$};
+  \node[opnode] (define) at (2.6,0) {define};
+  \node[goodnode, minimum width=2.8cm] (c) at (5.4,0) {$f(x)=0$};
+  \draw[arrow] (a) -- (minus);
+  \draw[arrow] (minus) -- (b);
+  \draw[arrow] (b) -- (define);
+  \draw[arrow] (define) -- (c);
+  \node[smalllabel] at (-0.3,-1.05) {same solutions,\\ better algorithmic form};
+\end{tikzpicture}
+\caption{Most equation-solving problems can be reframed as root-finding.}
+\end{figure}
+
+\begin{examplebox}{A root from a decay model}
+Suppose a quantity decays according to
+\[
+  Q(t)=80\e^{-0.15t}.
+\]
+When will it reach $20$? We solve
+\[
+  80\e^{-0.15t}=20.
+\]
+Equivalently, define
+\[
+  f(t)=80\e^{-0.15t}-20.
+\]
+The desired time is the root of $f(t)$. In this example, exact algebra works:
+\[
+  80\e^{-0.15t}=20
+  \quad\Longrightarrow\quad
+  \e^{-0.15t}=\frac14.
+\]
+Thus
+\[
+  -0.15t=\ln\frac14=-\ln 4,
+  \qquad
+  t=\frac{\ln 4}{0.15}.
+\]
+However, the slightly perturbed model
+\[
+  80\e^{-0.15t}+4\sin t=20
+\]
+cannot usually be solved by elementary algebra. Numerical root-finding becomes the natural tool.
+\end{examplebox}
+
+\section{Existence before approximation}
+
+Before approximating a root, it is useful to know that a root exists. One of the most important tools is the Intermediate Value Theorem.
+
+\begin{theorembox}{Intermediate Value Theorem for roots}
+Suppose $f$ is continuous on $[a,b]$. If $f(a)$ and $f(b)$ have opposite signs, then there exists at least one number $r$ in $(a,b)$ such that
+\[
+  f(r)=0.
+\]
+Equivalently, if $f(a)f(b)<0$, then $f$ has a root in $(a,b)$.
+\end{theorembox}
+
+The reason is geometric. A continuous graph that starts above the $x$-axis and ends below the $x$-axis must cross the $x$-axis somewhere in between. A continuous graph cannot jump over zero.
+
+The sign-change condition is sufficient but not necessary. The function
+\[
+  f(x)=(x-2)^2
+\]
+has a root at $x=2$, but $f$ does not change sign there. Algorithms based only on sign changes may miss such roots.
+
+\begin{examplebox}{Guaranteeing a root}
+Let
+\[
+  f(x)=x^3+x-1.
+\]
+Then
+\[
+  f(0)=-1, \qquad f(1)=1.
+\]
+Since $f$ is continuous on $[0,1]$ and changes sign, the Intermediate Value Theorem guarantees at least one root in $(0,1)$. The theorem does not give the root. It gives permission to search.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=6.2cm,
+    axis lines=middle,
+    xmin=-0.2,xmax=1.2,ymin=-1.35,ymax=1.45,
+    xlabel={$x$}, ylabel={$f(x)$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    clip=false,
+    legend style={draw=none, fill=white, at={(0.02,0.95)}, anchor=north west}
+  ]
+    \addplot[very thick, chapterblue, domain=-0.2:1.2, samples=250] {x^3+x-1};
+    \addlegendentry{$f(x)=x^3+x-1$}
+    \addplot[only marks, mark=*, mark size=2.7pt, chapterred] coordinates {(0,-1) (1,1)};
+    \draw[dashed, chapterred] (axis cs:0,-1) -- (axis cs:0,0);
+    \draw[dashed, chapterred] (axis cs:1,1) -- (axis cs:1,0);
+    \node[smalllabel, anchor=north west] at (axis cs:0.02,-1.05) {$f(0)<0$};
+    \node[smalllabel, anchor=south east] at (axis cs:0.98,1.05) {$f(1)>0$};
+    \draw[-Latex, thick, chaptergreen] (axis cs:0.35,0.55) -- (axis cs:0.68,0.03);
+    \node[callnode, anchor=west] at (axis cs:0.05,0.78) {continuity + sign change\\ forces a crossing};
+  \end{axis}
+\end{tikzpicture}
+\caption{A sign change guarantees a root for a continuous function.}
+\end{figure}
+
+\section{The bisection method}
+
+The bisection method is the most reliable root-finding method based on a sign change. It is not the fastest, but it is stable and easy to understand.
+
+Suppose $f$ is continuous on $[a,b]$ and $f(a)$ and $f(b)$ have opposite signs. The midpoint is
+\[
+  m=\frac{a+b}{2}.
+\]
+There are three possibilities:
+\begin{enumerate}
+  \item if $f(m)=0$, then $m$ is a root;
+  \item if $f(a)$ and $f(m)$ have opposite signs, then a root lies in $[a,m]$;
+  \item if $f(m)$ and $f(b)$ have opposite signs, then a root lies in $[m,b]$.
+\end{enumerate}
+The method keeps the half-interval that still contains a sign change. Each step cuts the interval length in half.
+
+\begin{methodbox}{Bisection method}
+Given a continuous function $f$ and an interval $[a,b]$ with $f(a)f(b)<0$:
+\begin{enumerate}
+  \item compute $m=(a+b)/2$;
+  \item evaluate $f(m)$;
+  \item replace $[a,b]$ by the half-interval where the sign change remains;
+  \item repeat until the interval is sufficiently small.
+\end{enumerate}
+\end{methodbox}
+
+After $n$ bisection steps, the interval length is
+\[
+  \frac{b-a}{2^n}.
+\]
+Thus, if $r$ is the true root and $m_n$ is the midpoint after $n$ steps, then
+\[
+  \abs{m_n-r}\le \frac{b-a}{2^{n+1}}.
+\]
+This is an explicit error bound. That is one reason bisection is so trustworthy.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=12cm,y=1cm]
+  \draw[very thick] (0,0) -- (1,0);
+  \foreach \x/\lab in {0/$a_0$,1/$b_0$,0.5/$m_0$}{
+    \draw[thick] (\x,0.15) -- (\x,-0.15);
+    \node[smalllabel, below] at (\x,-0.15) {\lab};
+  }
+  \draw[very thick, chaptergreen] (0.5,-1.0) -- (1,-1.0);
+  \foreach \x/\lab in {0.5/$a_1$,1/$b_1$,0.75/$m_1$}{
+    \draw[thick] (\x,-0.85) -- (\x,-1.15);
+    \node[smalllabel, below] at (\x,-1.15) {\lab};
+  }
+  \draw[very thick, chapterorange] (0.5,-2.0) -- (0.75,-2.0);
+  \foreach \x/\lab in {0.5/$a_2$,0.75/$b_2$,0.625/$m_2$}{
+    \draw[thick] (\x,-1.85) -- (\x,-2.15);
+    \node[smalllabel, below] at (\x,-2.15) {\lab};
+  }
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt},chapterblue] (0,-0.45) -- node[below=5pt,smalllabel] {length $b-a$} (1,-0.45);
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt},chaptergreen] (0.5,-1.45) -- node[below=5pt,smalllabel] {length $(b-a)/2$} (1,-1.45);
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt},chapterorange] (0.5,-2.45) -- node[below=5pt,smalllabel] {length $(b-a)/4$} (0.75,-2.45);
+  \node[smalllabel, align=left] at (0.15,0.45) {start with a\\sign-changing interval};
+  \node[smalllabel, align=left] at (0.85,-0.55) {keep the half\\with a sign change};
+  \node[smalllabel, align=left] at (0.72,-1.55) {repeat};
+\end{tikzpicture}
+\caption{Bisection repeatedly halves the interval while preserving a sign change.}
+\end{figure}
+
+\begin{examplebox}{Bisection for $x^3+x-1=0$}
+We know a root lies in $[0,1]$. The midpoint is $0.5$, and
+\[
+  f(0.5)=0.5^3+0.5-1=-0.375.
+\]
+Since $f(0.5)<0$ and $f(1)>0$, a root lies in $[0.5,1]$. The next midpoint is $0.75$, and
+\[
+  f(0.75)=0.75^3+0.75-1=0.171875.
+\]
+So a root lies in $[0.5,0.75]$. Continuing produces a sequence of shrinking intervals.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Step & $a$ & $b$ & $m$ & $f(m)$ \\
+\midrule
+0 & 0.000000 & 1.000000 & 0.500000 & -0.375000 \\
+1 & 0.500000 & 1.000000 & 0.750000 &  0.171875 \\
+2 & 0.500000 & 0.750000 & 0.625000 & -0.130859 \\
+3 & 0.625000 & 0.750000 & 0.687500 &  0.012451 \\
+4 & 0.625000 & 0.687500 & 0.656250 & -0.061127 \\
+5 & 0.656250 & 0.687500 & 0.671875 & -0.024830 \\
+6 & 0.671875 & 0.687500 & 0.679688 & -0.006314 \\
+7 & 0.679688 & 0.687500 & 0.683594 &  0.003037 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{examplebox}
+
+\begin{lstlisting}[style=pythonstyle,caption={A simple bisection loop.}]
+def bisection(f, a, b, steps=30):
+    if f(a) * f(b) >= 0:
+        raise ValueError("Need a sign-changing interval.")
+    history = []
+    for k in range(steps):
+        m = (a + b) / 2
+        history.append((k, a, b, m, f(m)))
+        if f(a) * f(m) <= 0:
+            b = m
+        else:
+            a = m
+    return (a + b) / 2, history
+\end{lstlisting}
+
+Bisection gives guaranteed progress, but it does not use the derivative. Newton's method uses derivative information to move much faster when the starting point is good.
+
+\section{Deriving Newton's method from tangent lines}
+
+Suppose we want to solve
+\[
+  f(x)=0.
+\]
+Assume that $x_n$ is our current approximation to a root. Near $x_n$, approximate $f$ by its tangent line:
+\[
+  f(x)\approx f(x_n)+f'(x_n)(x-x_n).
+\]
+Instead of solving the nonlinear equation $f(x)=0$, solve the linear approximation
+\[
+  f(x_n)+f'(x_n)(x-x_n)=0.
+\]
+Solving for $x$ gives
+\[
+  x=x_n-\frac{f(x_n)}{f'(x_n)}.
+\]
+This becomes the next approximation.
+
+\begin{methodbox}{Newton's method}
+Given a differentiable function $f$ and a starting value $x_0$, Newton's method is the iteration
+\[
+  x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)},
+\]
+provided $f'(x_n)\ne 0$.
+\end{methodbox}
+
+The formula says: draw the tangent line at $x_n$, find where that tangent line crosses the $x$-axis, and call that intercept $x_{n+1}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.0cm,height=6.8cm,
+    axis lines=middle,
+    xmin=1.5,xmax=2.7,ymin=-2,ymax=3,
+    xlabel={$x$}, ylabel={$y$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    clip=false,
+    legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+  ]
+    \addplot[very thick, chapterblue, domain=1.5:2.7, samples=220] {x^2-5};
+    \addlegendentry{$f(x)=x^2-5$}
+    \addplot[thick, dashed, chapterorange, domain=1.5:2.7] {-1+4*(x-2)};
+    \addlegendentry{tangent at $x_0$}
+    \addplot[thick, dashed, chaptergreen, domain=1.5:2.7] {0.0625+4.5*(x-2.25)};
+    \addplot[thick, dashed, chapterpurple, domain=1.5:2.7] {0.000193+4.47222*(x-2.236111)};
+    \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(2,-1) (2.25,0) (2.25,0.0625) (2.236111,0)};
+    \draw[dotted, thick, chapterred] (axis cs:2,0) -- (axis cs:2,-1);
+    \draw[dotted, thick, chapterred] (axis cs:2.25,0) -- (axis cs:2.25,0.0625);
+    \node[smalllabel, chapterred] at (axis cs:2,-0.28) {$x_0$};
+    \node[smalllabel, chapterred] at (axis cs:2.25,-0.28) {$x_1$};
+    \node[smalllabel, chapterred] at (axis cs:2.236111,0.32) {$x_2$};
+    \node[callnode, anchor=west] at (axis cs:1.58,2.25) {solve the tangent line\\instead of the curve};
+  \end{axis}
+\end{tikzpicture}
+\caption{Newton's method as tangent-line root-finding.}
+\end{figure}
+
+\begin{examplebox}{Approximating $\sqrt{5}$}
+To compute $\sqrt{5}$, solve
+\[
+  x^2-5=0.
+\]
+Let $f(x)=x^2-5$. Then $f'(x)=2x$, and Newton's method gives
+\[
+  x_{n+1}=x_n-\frac{x_n^2-5}{2x_n}.
+\]
+Simplifying,
+\[
+  x_{n+1}=\frac12\left(x_n+\frac5{x_n}\right).
+\]
+Starting at $x_0=2$, we obtain
+\[
+  x_1=\frac12\left(2+\frac52\right)=2.25,
+\]
+and
+\[
+  x_2=\frac12\left(2.25+\frac5{2.25}\right)=2.236111\ldots.
+\]
+The true value is $\sqrt5=2.2360679\ldots$. After two steps, the approximation is already accurate to several decimal places.
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+$n$ & $x_n$ & $|x_n-\sqrt5|$ \\
+\midrule
+0 & 2.0000000000 & $2.36068\times 10^{-1}$ \\
+1 & 2.2500000000 & $1.39320\times 10^{-2}$ \\
+2 & 2.2361111111 & $4.31934\times 10^{-5}$ \\
+3 & 2.2360679779 & $4.17010\times 10^{-10}$ \\
+4 & 2.2360679775 & $0$ to displayed precision \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{examplebox}
+
+\section{Newton's method as local linearization}
+
+Newton's method is not magic. It is the repeated use of the local linear approximation
+\[
+  f(x_n+h)\approx f(x_n)+f'(x_n)h.
+\]
+To make $f(x_n+h)$ approximately zero, choose $h$ so that
+\[
+  f(x_n)+f'(x_n)h=0.
+\]
+Then
+\[
+  h=-\frac{f(x_n)}{f'(x_n)}.
+\]
+Therefore,
+\[
+  x_{n+1}=x_n+h=x_n-\frac{f(x_n)}{f'(x_n)}.
+\]
+This interpretation is important. Newton's method works well when the local linear model is accurate enough over the step from $x_n$ to $x_{n+1}$. It can fail when the tangent line is a poor guide to the graph, especially far from the root.
+
+\begin{tipbox}{Computational interpretation}
+Newton's method uses a first-order model of the function. It asks: if the function behaved linearly near $x_n$, where would it become zero?
+\end{tipbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[process, minimum width=2.5cm] (current) at (-5,0.7) {current guess\\ $x_n$};
+  \node[process, minimum width=2.9cm] (linear) at (-1.65,0.7) {linearize\\ $f(x_n)+f'(x_n)h$};
+  \node[process, minimum width=2.7cm] (solve) at (1.8,0.7) {solve\\ $f(x_n)+f'(x_n)h=0$};
+  \node[goodnode, minimum width=2.7cm] (next) at (5,0.7) {update\\ $x_{n+1}=x_n+h$};
+  \draw[arrow] (current) -- (linear);
+  \draw[arrow] (linear) -- (solve);
+  \draw[arrow] (solve) -- (next);
+  \node[opnode, minimum width=2.4cm] at (0,-1.2) {$h=-\dfrac{f(x_n)}{f'(x_n)}$};
+  \draw[thinny, chapterorange] (solve.south) -- (0,-0.75);
+\end{tikzpicture}
+\caption{Newton's update is a correction $h$ computed from the local linear model.}
+\end{figure}
+
+\section{Stopping criteria and numerical responsibility}
+
+In exact mathematics, an iteration could continue forever. In computation, we need a rule for stopping.
+
+Common stopping criteria include
+\[
+  \abs{f(x_n)}<\varepsilon,
+\]
+which means the function value is close to zero, and
+\[
+  \abs{x_{n+1}-x_n}<\varepsilon,
+\]
+which means the iterates have stabilized. A relative stopping rule is often better when the scale of $x$ is large:
+\[
+  \frac{\abs{x_{n+1}-x_n}}{1+\abs{x_{n+1}}}<\varepsilon.
+\]
+No single stopping rule is perfect. A small step does not always mean a small residual. A small residual does not always mean the root is accurate if the graph is extremely flat. Good numerical work often checks both the change in $x$ and the size of $f(x)$.
+
+\begin{warningbox}{Warning: small residual versus accurate root}
+The condition $\abs{f(x_n)}$ small means the output is close to zero. It does not automatically guarantee that $x_n$ is close to a true root. If $f$ is very flat near the root, many different $x$ values can produce small function values.
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[process, minimum width=3.3cm] (res) at (-4,1) {Residual test\\ $\abs{f(x_n)}<\varepsilon$};
+  \node[process, minimum width=3.3cm] (step) at (0,1) {Step test\\ $\abs{x_{n+1}-x_n}<\varepsilon$};
+  \node[process, minimum width=3.6cm] (rel) at (4,1) {Relative step\\ $\dfrac{\abs{x_{n+1}-x_n}}{1+\abs{x_{n+1}}}<\varepsilon$};
+  \node[goodnode, minimum width=4.8cm] (verify) at (0,-1.05) {Accept only after checking the original equation};
+  \draw[arrow] (res.south) -- (verify.north west);
+  \draw[arrow] (step.south) -- (verify.north);
+  \draw[arrow] (rel.south) -- (verify.north east);
+\end{tikzpicture}
+\caption{Reliable numerical work usually checks both residual size and iterate stability.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle,caption={A practical Newton implementation with two stopping rules.}]
+def newton(f, fp, x0, tol=1e-10, max_iter=50):
+    """Newton's method for one-variable root-finding."""
+    x = float(x0)
+    history = []
+    for n in range(max_iter):
+        fx = f(x)
+        fpx = fp(x)
+        history.append((n, x, fx, fpx))
+        if abs(fx) < tol:
+            return x, history, "residual tolerance met"
+        if fpx == 0:
+            return x, history, "zero derivative encountered"
+        x_next = x - fx / fpx
+        if abs(x_next - x) / (1 + abs(x_next)) < tol:
+            return x_next, history, "step tolerance met"
+        x = x_next
+    return x, history, "maximum iterations reached"
+\end{lstlisting}
+
+For the equation
+\[
+  \cos x=x,
+\]
+we solve $f(x)=\cos x-x=0$. Then $f'(x)=-\sin x-1$. Starting at $x_0=1$, Newton's method finds the famous fixed-point root near
+\[
+  0.7390851332.
+\]
+
+\section{Why Newton's method can be fast}
+
+Newton's method often converges very quickly near a simple root.
+
+\begin{definitionbox}{Simple root}
+A root $r$ of $f$ is a \textbf{simple root} if
+\[
+  f(r)=0
+  \qquad\text{and}\qquad
+  f'(r)\ne 0.
+\]
+\end{definitionbox}
+
+Near a simple root, Newton's method usually has \textbf{quadratic convergence}. Roughly, this means that the number of correct digits approximately doubles at each step once the iterates are close enough to the root.
+
+A full proof belongs to numerical analysis, but the idea comes from Taylor's theorem. Suppose $r$ is a root and $x_n$ is close to $r$. Let
+\[
+  e_n=x_n-r
+\]
+be the error. Taylor expansion around $r$ gives
+\[
+  f(x_n)=f'(r)e_n+\frac12 f''(r)e_n^2+\text{higher-order terms}.
+\]
+Also,
+\[
+  f'(x_n)=f'(r)+f''(r)e_n+\text{higher-order terms}.
+\]
+Substituting these into Newton's formula shows that the next error satisfies approximately
+\[
+  e_{n+1}\approx C e_n^2
+\]
+for some constant $C$ depending on the function near the root. Squaring a small number makes it much smaller. For example, if $e_n\approx 10^{-3}$, then $e_n^2\approx 10^{-6}$.
+
+\begin{principlebox}{Informal convergence principle}
+Near a simple root, Newton's method is usually much faster than bisection because its error is approximately squared at each step.
+\end{principlebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.0cm,height=6.0cm,
+    ymode=log,
+    xmin=-0.2,xmax=5.2,
+    ymin=1e-16,ymax=1,
+    xlabel={iteration $n$}, ylabel={absolute error},
+    grid=both, major grid style={draw=chaptergray}, minor grid style={draw=chaptergray!60},
+    legend style={draw=none, fill=white, at={(0.98,0.95)}, anchor=north east}
+  ]
+    \addplot[very thick, mark=*, chapterblue] coordinates {
+      (0,2.360679775e-1) (1,1.393202250e-2) (2,4.313912120e-5) (3,4.157e-10) (4,1e-16)
+    };
+    \addlegendentry{Newton for $x^2-5=0$}
+    \addplot[thick, dashed, chapterorange] coordinates {(0,2.360679775e-1) (1,1.180339887e-1) (2,5.901699438e-2) (3,2.950849719e-2) (4,1.475424860e-2) (5,7.377124299e-3)};
+    \addlegendentry{halving reference}
+  \end{axis}
+\end{tikzpicture}
+\caption{Errors for Newton iterates when solving $x^2-5=0$; the log scale reveals rapid convergence.}
+\end{figure}
+
+\section{Failure modes of Newton's method}
+
+Newton's method is powerful, but it is not guaranteed to work from every starting point. Understanding failures is part of understanding the method.
+
+\subsection*{Failure mode 1: derivative equal to zero}
+Newton's formula requires division by $f'(x_n)$. If $f'(x_n)=0$, the next iterate is undefined.
+
+For example, let
+\[
+  f(x)=x^3-2x+2.
+\]
+Then
+\[
+  f'(x)=3x^2-2.
+\]
+If an iteration lands on a point where $3x^2-2=0$, Newton's next step cannot be computed.
+
+\begin{warningbox}{Warning: small derivative}
+If $\abs{f'(x_n)}$ is very small, then
+\[
+  \left|\frac{f(x_n)}{f'(x_n)}\right|
+\]
+may be very large. The tangent line is almost horizontal, so its $x$-intercept may be far away.
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=5.8cm,
+    axis lines=middle,
+    xmin=-2.1,xmax=2.1,ymin=-2.7,ymax=4.8,
+    xlabel={$x$}, ylabel={$f(x)$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.03,0.95)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick, chapterblue, domain=-2.1:2.1, samples=260] {x^3-2*x+2};
+    \addlegendentry{$f(x)=x^3-2x+2$}
+    \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(0,2) (1,1)};
+    \addplot[thick, dashed, chapterorange, domain=-1.2:1.4] {2-2*x};
+    \addplot[thick, dashed, chaptergreen, domain=-0.4:1.8] {1 + 1*(x-1)};
+    \draw[dotted, thick, chapterred] (axis cs:0,0) -- (axis cs:0,2);
+    \draw[dotted, thick, chapterred] (axis cs:1,0) -- (axis cs:1,1);
+    \node[smalllabel, chapterred] at (axis cs:0,-0.35) {$x_0=0$};
+    \node[smalllabel, chapterred] at (axis cs:1,-0.35) {$x_1=1$};
+    \node[warnnode, anchor=west] at (axis cs:-1.9,3.55) {Newton can cycle:\\ $0\to1\to0\to\cdots$};
+  \end{axis}
+\end{tikzpicture}
+\caption{For $f(x)=x^3-2x+2$, the starting value $x_0=0$ creates a two-cycle.}
+\end{figure}
+
+\subsection*{Failure mode 2: cycling}
+Newton's method can repeat a cycle instead of converging. Consider again
+\[
+  f(x)=x^3-2x+2.
+\]
+Starting from $x_0=0$, we get
+\[
+  x_1=0-\frac{2}{-2}=1.
+\]
+At $x_1=1$,
+\[
+  f(1)=1, \qquad f'(1)=1.
+\]
+Therefore,
+\[
+  x_2=1-\frac{1}{1}=0.
+\]
+The method cycles between $0$ and $1$ forever.
+
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+$n$ & $x_n$ & $f(x_n)$ \\
+\midrule
+0 & 0 & 2 \\
+1 & 1 & 1 \\
+2 & 0 & 2 \\
+3 & 1 & 1 \\
+4 & 0 & 2 \\
+5 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Failure mode 3: wrong root}
+If a function has several roots, Newton's method may converge to a root different from the one expected. The starting value matters. For example,
+\[
+  f(x)=x^3-x
+\]
+has roots $-1$, $0$, and $1$. Starting points near different regions may converge to different roots.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=4.4cm,
+    xmin=-2,xmax=2,ymin=-1.4,ymax=1.4,
+    xlabel={starting value $x_0$}, ylabel={root reached},
+    ytick={-1,0,1},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.03,0.95)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[only marks, mark=*, mark size=1.8pt, chapterblue] coordinates {
+      (-2,-1) (-1.8,-1) (-1.6,-1) (-1.4,-1) (-1.2,-1) (-1.0,-1)
+      (-0.9,-1) (-0.8,-1) (-0.7,1) (-0.6,1) (-0.5,1) (-0.45,1)
+      (-0.4,0) (-0.3,0) (-0.2,0) (-0.1,0) (0,0) (0.1,0) (0.2,0) (0.3,0) (0.4,0)
+      (0.45,-1) (0.5,-1) (0.6,-1) (0.7,-1) (0.8,1) (0.9,1) (1.0,1) (1.2,1) (1.4,1) (1.6,1) (1.8,1) (2,1)
+    };
+    \node[callnode, anchor=south west] at (axis cs:-1.95,0.55) {same formula,\\ different starting values};
+  \end{axis}
+\end{tikzpicture}
+\caption{A schematic one-dimensional basin picture for $f(x)=x^3-x$. Different starting values can lead to different roots.}
+\end{figure}
+
+\subsection*{Failure mode 4: slow convergence at repeated roots}
+If $r$ is a repeated root, then $f'(r)=0$. Newton's method may still converge, but usually more slowly.
+
+For example, let
+\[
+  f(x)=(x-1)^2.
+\]
+Then $f'(x)=2(x-1)$, and Newton's method gives
+\[
+  x_{n+1}=x_n-\frac{(x_n-1)^2}{2(x_n-1)}=x_n-\frac{x_n-1}{2}=\frac{x_n+1}{2}
+\]
+for $x_n\ne1$. Each step cuts the error in half. That is linear convergence, not quadratic convergence.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=5.4cm,
+    axis lines=middle,
+    xmin=0,xmax=3.3,ymin=-0.2,ymax=4.6,
+    xlabel={$x$}, ylabel={$y$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.97,0.94)}, anchor=north east},
+    clip=false
+  ]
+    \addplot[very thick, chapterblue, domain=0:3.3, samples=220] {(x-1)^2};
+    \addlegendentry{$f(x)=(x-1)^2$}
+    \addplot[only marks, mark=*, mark size=2.4pt, chapterred] coordinates {(3,4) (2,1) (1.5,0.25) (1.25,0.0625)};
+    \addplot[thick, dashed, chapterorange, domain=1.6:3.2] {4 + 4*(x-3)};
+    \addplot[thick, dashed, chaptergreen, domain=1.1:2.4] {1 + 2*(x-2)};
+    \addplot[thick, dashed, chapterpurple, domain=0.9:1.7] {0.25 + 1*(x-1.5)};
+    \node[smalllabel, chapterred] at (axis cs:3,3.65) {$x_0$};
+    \node[smalllabel, chapterred] at (axis cs:2,1.35) {$x_1$};
+    \node[smalllabel, chapterred] at (axis cs:1.5,0.57) {$x_2$};
+    \node[warnnode, anchor=west] at (axis cs:0.1,3.7) {repeated root:\\ error halves};
+  \end{axis}
+\end{tikzpicture}
+\caption{At a repeated root, Newton's method may converge only linearly.}
+\end{figure}
+
+\section{Bisection versus Newton}
+
+Bisection and Newton's method represent two different philosophies.
+
+Bisection is global and reliable. If the hypotheses are satisfied, it will continue to trap a root inside a shrinking interval. It does not need derivatives. Its progress is predictable but slow.
+
+Newton's method is local and fast. It uses derivatives and can converge extremely quickly near a simple root. But it can fail if the starting point is poor or the derivative behaves badly.
+
+\begin{center}
+\begin{tabularx}{0.96\textwidth}{>{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Method & Strength & Weakness \\
+\midrule
+Bisection & Guaranteed under sign change and continuity & Slower convergence \\
+Newton & Very fast near simple roots & May fail or converge to unexpected root \\
+Secant & No derivative required and often faster than bisection & Less reliable than bisection \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A good practical strategy is often hybrid: use bisection to locate a safe interval, then use Newton's method once the root is well bracketed.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.05cm]
+  \node[process, minimum width=3.3cm] (plot) {inspect or plot $f$};
+  \node[process, minimum width=3.3cm, below=of plot] (bracket) {bracket a sign change};
+  \node[process, minimum width=3.3cm, below left=0.75cm and 1.4cm of bracket] (bisect) {bisection\\reliable};
+  \node[process, minimum width=3.3cm, below right=0.75cm and 1.4cm of bracket] (newton) {Newton\\fast};
+  \node[goodnode, minimum width=4.2cm, below=2.4cm of bracket] (verify) {verify residual and root meaning};
+  \draw[arrow] (plot) -- (bracket);
+  \draw[arrow] (bracket) -- (bisect);
+  \draw[arrow] (bracket) -- (newton);
+  \draw[arrow] (bisect) -- (verify);
+  \draw[arrow] (newton) -- (verify);
+  \node[smalllabel, align=left] at (4.8,-1.1) {hybrid idea:\\ use bisection for safety,\\ Newton for speed};
+\end{tikzpicture}
+\caption{Practical root-finding often combines global reliability with local speed.}
+\end{figure}
+
+\section{The secant method}
+
+Newton's method requires $f'(x_n)$. If the derivative is hard to compute, approximate it with a secant slope:
+\[
+  f'(x_n)\approx \frac{f(x_n)-f(x_{n-1})}{x_n-x_{n-1}}.
+\]
+Substituting this approximation into Newton's formula gives the \textbf{secant method}:
+\[
+  x_{n+1}=x_n-f(x_n)\frac{x_n-x_{n-1}}{f(x_n)-f(x_{n-1})}.
+\]
+The secant method needs two starting values, $x_0$ and $x_1$, but no derivative formula.
+
+\begin{tipbox}{Secant method interpretation}
+Newton's method uses tangent lines. The secant method uses secant lines through two recent points on the graph.
+\end{tipbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=6.3cm,
+    axis lines=middle,
+    xmin=-0.05,xmax=1.25,ymin=-0.4,ymax=1.2,
+    xlabel={$x$}, ylabel={$y$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.03,0.94)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick, chapterblue, domain=0:1.25, samples=220] {cos(x)-x};
+    \addlegendentry{$f(x)=\cos x-x$}
+    \addplot[thick, dashed, chapterorange, domain=0:1.15] {1 + (-1.45970)*(x-0)};
+    \addplot[only marks, mark=*, mark size=2.7pt, chapterred] coordinates {(0,1) (1,-0.45970) (0.68507,0)};
+    \node[smalllabel, chapterred] at (axis cs:0.0,-0.13) {$x_0$};
+    \node[smalllabel, chapterred] at (axis cs:1.0,-0.13) {$x_1$};
+    \node[smalllabel, chapterred] at (axis cs:0.68507,-0.13) {$x_2$};
+    \node[callnode, anchor=west] at (axis cs:0.05,0.37) {secant line uses\\ two points, not $f'$};
+  \end{axis}
+\end{tikzpicture}
+\caption{The secant method replaces the tangent slope by a slope through two recent points.}
+\end{figure}
+
+\begin{examplebox}{Secant method for $\cos x=x$}
+Starting with $x_0=0$ and $x_1=1$, the secant method produces:
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+$n$ & $x_n$ & $f(x_n)=\cos x_n-x_n$ \\
+\midrule
+0 & 1.000000 & -0.459698 \\
+1 & 0.685073 &  0.089299 \\
+2 & 0.736299 &  0.004660 \\
+3 & 0.739119 & -0.000057 \\
+4 & 0.739085 &  0.000000 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The secant method often converges faster than bisection, but it does not have the same simple sign-change guarantee.
+\end{examplebox}
+
+\section{Fixed-point iteration}
+
+A root-finding problem can sometimes be written as a fixed-point problem.
+
+\begin{definitionbox}{Fixed point}
+A \textbf{fixed point} of a function $g$ is a number $p$ such that
+\[
+  g(p)=p.
+\]
+\end{definitionbox}
+
+Solving $f(x)=0$ can be rewritten as solving $x=g(x)$ in many ways. For example, the equation
+\[
+  \cos x=x
+\]
+is already a fixed-point equation with $g(x)=\cos x$. A simple algorithm is
+\[
+  x_{n+1}=g(x_n).
+\]
+For $g(x)=\cos x$, starting from $x_0=1$ gives a sequence that converges to the same root as Newton's method, but more slowly.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=6.0cm,
+    ymode=log,
+    xmin=-0.2,xmax=11.5,
+    ymin=1e-12,ymax=1,
+    xlabel={iteration}, ylabel={absolute error},
+    grid=both, major grid style={draw=chaptergray}, minor grid style={draw=chaptergray!60},
+    legend style={draw=none, fill=white, at={(0.98,0.95)}, anchor=north east}
+  ]
+    \addplot[very thick, mark=*, chapterblue] coordinates {
+      (0,0.260915) (1,0.198831) (2,0.118150) (3,0.084719) (4,0.054378) (5,0.036758) (6,0.024352) (7,0.016270) (8,0.010846) (9,0.007238) (10,0.004829) (11,0.003222)
+    };
+    \addlegendentry{fixed point $x_{n+1}=\cos x_n$}
+    \addplot[very thick, mark=square*, chapterorange] coordinates {
+      (0,0.260915) (1,0.011453) (2,0.000028) (3,1e-10) (4,1e-12)
+    };
+    \addlegendentry{Newton}
+  \end{axis}
+\end{tikzpicture}
+\caption{Fixed-point iteration converges more slowly than Newton's method for $\cos x=x$.}
+\end{figure}
+
+Fixed-point iteration is a major idea in numerical analysis, optimization, Markov chains, reinforcement learning, and machine learning. But convergence depends on the function $g$. Some fixed-point forms converge; others diverge.
+
+\section{Root-finding and optimization}
+
+Optimization often leads to root-finding. If $L(x)$ is differentiable and has an interior local maximum or minimum at $x^*$, then
+\[
+  L'(x^*)=0.
+\]
+Thus, critical points are roots of the derivative.
+
+Newton's method for solving
+\[
+  L'(x)=0
+\]
+uses the function $f(x)=L'(x)$. Since $f'(x)=L''(x)$, the Newton update becomes
+\[
+  x_{n+1}=x_n-\frac{L'(x_n)}{L''(x_n)}.
+\]
+This is called \textbf{Newton's method for optimization} in one variable.
+
+\begin{methodbox}{Newton update for one-variable optimization}
+To find a critical point of $L$, Newton's method applies to $L'(x)=0$:
+\[
+  x_{n+1}=x_n-\frac{L'(x_n)}{L''(x_n)}.
+\]
+\end{methodbox}
+
+\begin{examplebox}{Minimizing a quartic loss}
+Let
+\[
+  L(x)=(x-2)^4+(x-2)^2+1.
+\]
+This function is minimized at $x=2$. We can find the minimizer by solving $L'(x)=0$. Here
+\[
+  L'(x)=4(x-2)^3+2(x-2),
+  \qquad
+  L''(x)=12(x-2)^2+2.
+\]
+Newton optimization gives
+\[
+  x_{n+1}=x_n-\frac{4(x_n-2)^3+2(x_n-2)}{12(x_n-2)^2+2}.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=6cm,
+    axis lines=middle,
+    xmin=-1.5,xmax=4,ymin=0,ymax=110,
+    xlabel={$x$}, ylabel={$L(x)$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.98,0.95)}, anchor=north east},
+    clip=false
+  ]
+    \addplot[very thick, chapterblue, domain=-1.5:4, samples=300] {(x-2)^4+(x-2)^2+1};
+    \addlegendentry{$L(x)$}
+    \addplot[only marks, mark=*, mark size=2.8pt, chapterred] coordinates {(-1,91) (-0.012195,17.411) (0.6534,4.189) (1.1985,1.669) (1.6606,1.129) (1.9420,1.0034)};
+    \node[smalllabel, chapterred] at (axis cs:-1,97) {$x_0$};
+    \node[smalllabel, chapterred] at (axis cs:-0.012195,24) {$x_1$};
+    \node[smalllabel, chapterred] at (axis cs:0.6534,10) {$x_2$};
+    \node[callnode, anchor=west] at (axis cs:2.45,55) {solve $L'(x)=0$\\using $L''(x)$};
+  \end{axis}
+\end{tikzpicture}
+\caption{Newton optimization steps for a one-variable loss function.}
+\end{figure}
+
+Newton optimization can be much faster than gradient descent near a well-behaved minimum, but it requires second derivatives. In many high-dimensional machine-learning problems, exact second derivatives are expensive, so modified methods are used.
+
+\section{Root-finding in statistics and machine learning}
+
+Root-finding appears naturally in statistical estimation. Suppose a parameter $\theta$ controls a probability model. The likelihood $L(\theta)$ measures how plausible the observed data are under parameter value $\theta$. Instead of maximizing $L(\theta)$ directly, one often maximizes the log-likelihood
+\[
+  \ell(\theta)=\ln L(\theta).
+\]
+A maximum likelihood estimate often satisfies the score equation
+\[
+  \ell'(\theta)=0.
+\]
+This is a root-finding problem.
+
+\begin{examplebox}{Estimating a Poisson rate}
+Suppose observations $y_1,\ldots,y_n$ are modeled as Poisson with unknown rate $\lambda>0$. The log-likelihood has the form
+\[
+  \ell(\lambda)=\sum_{i=1}^n y_i\ln \lambda-n\lambda+\text{constant}.
+\]
+Its derivative is
+\[
+  \ell'(\lambda)=\frac{\sum_{i=1}^n y_i}{\lambda}-n.
+\]
+Setting $\ell'(\lambda)=0$ gives
+\[
+  \lambda=\frac1n\sum_{i=1}^n y_i.
+\]
+This example has an exact solution. In more complicated models, the score equation may need Newton's method or a related algorithm.
+\end{examplebox}
+
+\begin{aibox}{AI-age connection}
+Training a model often means finding parameters where a derivative or gradient is zero, or nearly zero. Root-finding is therefore one of the mathematical ancestors of modern optimization algorithms.
+\end{aibox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[process, minimum width=3cm] (data) at (-5.0,0.8) {data\\ $y_1,\ldots,y_n$};
+  \node[process, minimum width=3cm] (ll) at (-1.7,0.8) {log-likelihood\\ $\ell(\theta)$};
+  \node[process, minimum width=3cm] (score) at (1.7,0.8) {score equation\\ $\ell'(\theta)=0$};
+  \node[goodnode, minimum width=3cm] (est) at (5.0,0.8) {estimate\\ $\hat\theta$};
+  \draw[arrow] (data) -- (ll);
+  \draw[arrow] (ll) -- (score);
+  \draw[arrow] (score) -- (est);
+  \node[ainode, minimum width=4.6cm] at (0,-1.0) {many modern algorithms solve equations approximately};
+\end{tikzpicture}
+\caption{In statistical estimation, score equations convert fitting into root-finding.}
+\end{figure}
+
+\section{Inverse problems}
+
+A function can be viewed as a machine that maps input to output:
+\[
+  x\mapsto f(x).
+\]
+An inverse problem asks: which input produced a given output $y_0$? This means solving
+\[
+  f(x)=y_0.
+\]
+Equivalently, find a root of
+\[
+  F(x)=f(x)-y_0.
+\]
+
+\begin{examplebox}{Calibrating a sigmoid response}
+The logistic sigmoid function is
+\[
+  s(x)=\frac{1}{1+\e^{-x}}.
+\]
+Suppose a model output is $s(x)$, and we want the input $x$ that gives probability $0.9$. We solve
+\[
+  \frac{1}{1+\e^{-x}}=0.9.
+\]
+This can be solved exactly, but it also illustrates inverse root-finding. The root-finding form is
+\[
+  F(x)=\frac{1}{1+\e^{-x}}-0.9=0.
+\]
+The computed root is close to
+\[
+  \ln\frac{0.9}{0.1}=\ln 9.
+\]
+In neural networks and logistic regression, sigmoid-like functions map scores to probabilities. Inverse problems ask which score corresponds to a desired probability threshold.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=6cm,
+    axis lines=middle,
+    xmin=-5,xmax=5,ymin=-0.08,ymax=1.08,
+    xlabel={$x$}, ylabel={$s(x)$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.03,0.95)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick, chapterblue, domain=-5:5, samples=300] {1/(1+exp(-x))};
+    \addlegendentry{$s(x)=1/(1+\e^{-x})$}
+    \addplot[thick, dashed, chapterred, domain=-5:5] {0.9};
+    \addplot[thick, dashed, chapterred] coordinates {(2.197224,0) (2.197224,0.9)};
+    \addplot[only marks, mark=*, mark size=2.7pt, chapterred] coordinates {(2.197224,0.9)};
+    \node[smalllabel, chapterred, anchor=west] at (axis cs:2.26,0.55) {$x=\ln 9$};
+    \node[callnode, anchor=west] at (axis cs:-4.75,0.70) {inverse problem:\\ choose $x$ so $s(x)=0.9$};
+  \end{axis}
+\end{tikzpicture}
+\caption{Calibrating a sigmoid output is a root-finding problem.}
+\end{figure}
+
+\section{Practical guidelines}
+
+Root-finding is not just a formula. It is a workflow.
+
+\begin{tipbox}{Root-finding workflow}
+\begin{enumerate}
+  \item Rewrite the problem as $f(x)=0$.
+  \item Plot or inspect $f$ to understand the number and location of roots.
+  \item Use signs and continuity to bracket roots when possible.
+  \item Choose an algorithm: bisection for reliability, Newton for speed, secant when derivatives are unavailable.
+  \item Use stopping criteria based on both $\abs{f(x_n)}$ and $\abs{x_{n+1}-x_n}$.
+  \item Verify the result in the original problem, not only in the transformed equation.
+\end{enumerate}
+\end{tipbox}
+
+A responsible numerical answer should include enough information for someone else to trust it:
+\begin{itemize}
+  \item the function being solved;
+  \item the starting value or interval;
+  \item the method used;
+  \item the approximate root;
+  \item the residual $\abs{f(x)}$;
+  \item any warning about multiple roots or possible failure.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.0cm]
+  \node[process, minimum width=3.2cm] (rewrite) {rewrite\\ $f(x)=0$};
+  \node[process, minimum width=3.2cm, right=of rewrite] (inspect) {inspect signs\\ and graph};
+  \node[process, minimum width=3.2cm, right=of inspect] (choose) {choose\\ algorithm};
+  \node[process, minimum width=3.2cm, below=of choose] (iterate) {iterate with\\ safeguards};
+  \node[process, minimum width=3.2cm, left=of iterate] (stop) {check stopping\\ criteria};
+  \node[goodnode, minimum width=3.2cm, left=of stop] (verify) {verify in\\ original problem};
+  \draw[arrow] (rewrite) -- (inspect);
+  \draw[arrow] (inspect) -- (choose);
+  \draw[arrow] (choose) -- (iterate);
+  \draw[arrow] (iterate) -- (stop);
+  \draw[arrow] (stop) -- (verify);
+  \draw[arrow, chapterpurple] (stop.north) to[bend left=35] node[above,smalllabel] {not done} (choose.south);
+\end{tikzpicture}
+\caption{A responsible root-finding workflow includes formulation, computation, and verification.}
+\end{figure}
+
+\section{Summary}
+
+The main ideas of this chapter are:
+\begin{enumerate}
+  \item Solving equations can be rewritten as finding roots of functions.
+  \item The Intermediate Value Theorem guarantees roots for continuous functions with sign changes.
+  \item Bisection is reliable because it repeatedly preserves a sign-changing interval.
+  \item Newton's method is derived from tangent-line approximation.
+  \item The Newton update is
+  \[
+    x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.
+  \]
+  \item Newton's method is usually very fast near a simple root.
+  \item Newton's method can fail because of zero derivatives, small derivatives, cycles, poor starting points, repeated roots, or multiple roots.
+  \item The secant method replaces the derivative by a secant slope.
+  \item Fixed-point iteration solves equations of the form $x=g(x)$.
+  \item Root-finding is central to optimization, statistics, machine learning, inverse problems, and numerical modeling.
+\end{enumerate}
+
+\section{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}[label=\arabic*.]
+  \item Explain the difference between a root of a function and a solution of an equation.
+  \item Rewrite each equation as a root-finding problem $f(x)=0$:
+  \begin{enumerate}[label=(\alph*)]
+    \item $x^2=\e^{-x}$;
+    \item $\ln x=2-x$;
+    \item $\sin x=0.4x$;
+    \item $x=g(x)$.
+  \end{enumerate}
+  \item Why does a sign change of a continuous function guarantee a root?
+  \item Give an example of a function with a root but no sign change at that root.
+  \item Explain why bisection is slower but more reliable than Newton's method.
+  \item Explain geometrically where the Newton formula comes from.
+  \item What can go wrong if $f'(x_n)$ is close to zero?
+  \item Why does Newton's method need a starting value?
+  \item Why can different starting values lead to different roots?
+  \item What does it mean for Newton's method to converge quadratically?
+  \item Why might $\abs{f(x_n)}$ be small even if $x_n$ is not very close to a root?
+  \item Explain the difference between Newton's method for solving $f(x)=0$ and Newton's method for minimizing $L(x)$.
+\end{enumerate}
+
+\subsection*{Hand calculation exercises}
+\begin{enumerate}[label=\arabic*.,resume]
+  \item Use two steps of bisection to approximate a root of $f(x)=x^3+x-1$ on $[0,1]$.
+  \item Use three steps of bisection to approximate a root of $f(x)=x^2-3$ on $[1,2]$.
+  \item Apply Newton's method to $f(x)=x^2-3$ starting from $x_0=2$. Compute $x_1$, $x_2$, and $x_3$.
+  \item Apply Newton's method to $f(x)=x^3-2$ starting from $x_0=1$. Compute $x_1$ and $x_2$.
+  \item Apply Newton's method to $f(x)=\cos x-x$ starting from $x_0=1$. Compute $x_1$ and $x_2$ to four decimal places.
+  \item Derive the Newton iteration for solving $x^2-a=0$, where $a>0$.
+  \item Derive the Newton iteration for solving $x^3-a=0$, where $a>0$.
+  \item Use Newton's method to approximate $\sqrt{10}$ starting from $x_0=3$.
+  \item Use Newton's method to approximate $\sqrt[3]{10}$ starting from $x_0=2$.
+  \item Use Newton's method to solve $\e^x=3$ starting from $x_0=1$.
+  \item Use Newton's method to solve $\ln x=1$ starting from $x_0=2$.
+  \item Use Newton's method to solve $x+\ln x=2$ starting from $x_0=1$.
+  \item Use Newton's method to solve $x^3-x-1=0$ starting from $x_0=1$.
+  \item Find the Newton iteration for $f(x)=x^4-5$.
+  \item Find the Newton iteration for $f(x)=\e^{-x}-x$.
+  \item Find the Newton iteration for $f(x)=\ln(1+x)-x/2$.
+  \item Find all roots of $f(x)=x^3-x$ and compute one Newton step from $x_0=0.8$.
+  \item For $f(x)=(x-2)^2$, show algebraically that Newton's method gives $x_{n+1}=(x_n+2)/2$.
+\end{enumerate}
+
+\subsection*{Theory and proof exercises}
+\begin{enumerate}[label=\arabic*.,resume]
+  \item Prove that after $n$ bisection steps, the interval length is $(b-a)/2^n$.
+  \item Prove that the bisection midpoint error is at most half the final interval length.
+  \item Suppose $f$ is continuous on $[a,b]$ and $f(a)f(b)<0$. Explain why bisection never loses all roots.
+  \item Derive Newton's method from the tangent line equation.
+  \item Suppose $r$ is a simple root and $f$ is twice differentiable near $r$. Use Taylor's theorem informally to explain why Newton's method is quadratically convergent.
+  \item Show that if $f(x)=(x-r)^m$ with $m>1$, then Newton's method satisfies
+  \[
+    x_{n+1}-r=\left(1-\frac1m\right)(x_n-r).
+  \]
+  \item Explain why the result in the previous exercise implies slower convergence for repeated roots.
+  \item Let $g(x)=\cos x$. Explain why a fixed point of $g$ is a root of $f(x)=\cos x-x$.
+  \item Show that Newton's method for optimizing $L(x)$ is obtained by applying Newton's method to $f(x)=L'(x)$.
+  \item If $L''(x_n)=0$, explain why Newton optimization fails at $x_n$.
+\end{enumerate}
+
+\subsection*{Modeling exercises}
+\begin{enumerate}[label=\arabic*.,resume]
+  \item A medication concentration is modeled by $C(t)=50\e^{-0.2t}$. Use root-finding language to find when $C(t)=5$.
+  \item A cooling object has temperature $T(t)=20+80\e^{-0.1t}$. Write a root-finding problem for the time when $T(t)=35$.
+  \item A revenue model is $R(p)=p(1000-25p)$. Write a root-finding equation for the price where marginal revenue is zero.
+  \item A loss function is $L(w)=(w-3)^2+\ln(1+w^2)$. Write the equation whose root gives a critical point.
+  \item A probability model outputs $s(x)=1/(1+\e^{-x})$. Write a root-finding problem for the score $x$ giving probability $0.75$.
+  \item A population model is $P(t)=1000/(1+9\e^{-0.4t})$. Write a root-finding problem for the time when $P(t)=800$.
+  \item A sensor calibration curve is $y=x+0.1x^3$. Write a root-finding problem for the input $x$ that produces output $y=2$.
+  \item A one-parameter model predicts $\hat y=ax$. Given data $(x_i,y_i)$, the least-squares loss is $L(a)=\sum_i (a x_i-y_i)^2$. Derive the root equation $L'(a)=0$.
+\end{enumerate}
+
+\subsection*{Python exercises}
+\begin{enumerate}[label=\arabic*.,resume]
+  \item Write a Python function implementing bisection for a continuous function with a sign-changing interval.
+  \item Use your bisection function to solve $x^3+x-1=0$ on $[0,1]$.
+  \item Write a Python function implementing Newton's method.
+  \item Use Newton's method to approximate $\sqrt7$ by solving $x^2-7=0$.
+  \item Use Newton's method to solve $\cos x=x$ from starting values $x_0=0$, $1$, and $2$. Compare the results.
+  \item Plot $f(x)=x^3-2x+2$ and explain why starting from $x_0=0$ creates a cycle.
+  \item For $f(x)=x^3-x$, run Newton's method from many starting values between $-2$ and $2$. Plot which root is reached.
+  \item Compare bisection and Newton's method for $f(x)=\e^{-x}-x$.
+  \item Implement the secant method and test it on $f(x)=\cos x-x$.
+  \item Use fixed-point iteration $x_{n+1}=\cos x_n$ and compare it with Newton's method for $\cos x=x$.
+  \item For $f(x)=(x-1)^2$, plot the error after each Newton step and verify linear convergence.
+  \item Use Newton optimization to minimize $L(x)=x^4+x^2-3x$.
+  \item Use Python to solve the score equation from Exercise 48 for a small synthetic data set.
+  \item Use Newton's method to invert the sigmoid function for probabilities $0.1$, $0.5$, and $0.9$.
+\end{enumerate}
+
+\subsection*{Challenge exercises}
+\begin{enumerate}[label=\arabic*.,resume]
+  \item Find a function and starting value for which Newton's method diverges.
+  \item Find a function with two roots where Newton's method converges to different roots from different starting values.
+  \item For $f(x)=x^3-2x+2$, prove that starting from $x_0=0$ gives a two-cycle.
+  \item Investigate Newton's method for $f(x)=\tan x$ starting from different values near $\pi/2$.
+  \item Suppose $f$ is increasing and concave up on an interval containing a root. Describe how Newton iterates behave when started to the right of the root.
+  \item Suppose $f$ is increasing and concave down on an interval containing a root. Describe how Newton iterates behave when started to the right of the root.
+  \item Derive a modified Newton method for a root of known multiplicity $m$ by using
+  \[
+    x_{n+1}=x_n-m\frac{f(x_n)}{f'(x_n)}.
+  \]
+  Test it on $f(x)=(x-1)^3$.
+  \item Research the Newton fractal for a complex polynomial such as $z^3-1$. Explain how it generalizes the one-dimensional starting-value picture from this chapter.
+\end{enumerate}
+
+\section*{Python lab}
+\textbf{Lab file:} \texttt{calculus-single-chapter-10-lab.ipynb}
+
+The lab for this chapter asks you to implement bisection, Newton's method, the secant method, and fixed-point iteration. You will compare convergence rates, visualize tangent-line steps, and explore failure modes caused by poor starting points.
+
+\section*{Interactive HTML page}
+\textbf{Interactive page:} \texttt{calculus-single-chapter-10-interactive.html}
+
+The interactive page for this chapter should allow you to change the starting point for Newton's method and watch how the tangent-line iteration changes.
+
+\end{document}

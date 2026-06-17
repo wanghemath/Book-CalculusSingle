@@ -1,0 +1,1252 @@
+---
+title: "Chapter 9: Optimization in One Variable"
+---
+
+# Optimization in One Variable {#sec-optimization-one-variable}
+
+Optimization is the problem of choosing the best input. A farmer wants the largest possible enclosed area for a fixed amount of fencing. A company wants the lowest cost. A statistician wants the parameter value that makes the observed data most plausible. A machine-learning algorithm wants model parameters that make prediction error small. In each case, a quantity depends on a choice, and the goal is to make that quantity as large or as small as possible.
+
+Single-variable optimization is the simplest setting in which this language becomes precise. We study a function
+
+$$
+f:D\to \mathbb R,
+$$
+
+where $D$ is a set of allowed inputs. A **maximum problem** asks for an input where $f$ is largest. A **minimum problem** asks for an input where $f$ is smallest. The function $f$ is often called an **objective function**. The set $D$ is the **feasible set** or **domain of feasible choices**.
+
+The derivative gives a powerful way to search for optimal points. If a differentiable function reaches a local maximum or minimum at an interior point, then the tangent line must be horizontal. This simple geometric fact leads to critical points, derivative tests, and the closed-interval method. At the same time, calculus also teaches caution: endpoints, corners, discontinuities, and nonconvex functions can all produce surprises.
+
+This chapter develops optimization as both a classical calculus topic and a modern computational habit. The same ideas appear later in multivariable calculus, numerical optimization, statistics, machine learning, artificial intelligence, and scientific computing.
+
+::: {.callout-note}
+## Chapter theme
+Optimization is not only the act of taking a derivative and setting it equal to zero. It is the full process of defining a quantity to optimize, determining the feasible set, finding candidates, and comparing values.
+:::
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. distinguish local and global maxima and minima;
+2. identify interior points, endpoints, and feasible domains;
+3. state and use the Extreme Value Theorem;
+4. state and use Fermat's theorem for interior extrema;
+5. find critical points of differentiable and nondifferentiable functions;
+6. apply the closed-interval method;
+7. use first derivative sign charts to classify critical points;
+8. use the second derivative test when it applies;
+9. translate word problems into one-variable optimization problems;
+10. recognize the role of endpoints and constraints;
+11. explain why convex functions have especially nice optimization behavior;
+12. use Python to search, plot, and verify one-variable optima;
+13. connect one-variable optimization to loss functions and parameter fitting.
+
+## 9.1 Optimization as a modeling problem
+
+An optimization problem has three main ingredients.
+
+::: {.callout-important}
+## Definition: one-variable optimization problem
+A **one-variable optimization problem** consists of:
+
+1. an input variable $x$;
+2. a feasible set $D$ of allowed values of $x$;
+3. an objective function $f(x)$ to maximize or minimize.
+
+A solution is an input $x^*\in D$ such that $f(x^*)$ is largest or smallest among all feasible values.
+:::
+
+The notation $x^*$ is often read as "x star." It means an optimal choice, not multiplication.
+
+### Example 9.1: choosing a price
+
+Suppose a simple demand model says that if a product is sold at price $p$, then the number sold is approximately
+
+$$
+q(p)=1200-30p,
+$$
+
+where $0\le p\le 40$. The revenue is price times quantity:
+
+$$
+R(p)=p q(p)=p(1200-30p)=1200p-30p^2.
+$$
+
+The optimization problem is:
+
+$$
+\text{maximize } R(p)=1200p-30p^2 \quad \text{for } 0\le p\le 40.
+$$
+
+The derivative is
+
+$$
+R'(p)=1200-60p.
+$$
+
+Setting $R'(p)=0$ gives $p=20$. Since
+
+$$
+R(0)=0,\qquad R(20)=12000,\qquad R(40)=0,
+$$
+
+the revenue is maximized at $p=20$.
+
+This example illustrates the complete optimization pattern: choose a variable, build a function, specify the domain, find candidates, and compare values.
+
+::: {.callout-warning}
+## Common mistake
+Do not optimize a formula before identifying its domain. The domain contains the constraints of the problem. In applications, the best algebraic critical point may be impossible, meaningless, or outside the feasible set.
+:::
+
+## 9.2 Local and global extrema
+
+Optimization requires careful language. A function may be largest compared with nearby points but not largest overall.
+
+::: {.callout-important}
+## Definition: local and global extrema
+Let $f$ be defined on a domain $D$, and let $c\in D$.
+
+The function $f$ has a **global maximum** at $c$ if
+
+$$
+f(c)\ge f(x) \quad \text{for every } x\in D.
+$$
+
+The function $f$ has a **global minimum** at $c$ if
+
+$$
+f(c)\le f(x) \quad \text{for every } x\in D.
+$$
+
+The function $f$ has a **local maximum** at $c$ if $f(c)\ge f(x)$ for all $x\in D$ sufficiently close to $c$.
+
+The function $f$ has a **local minimum** at $c$ if $f(c)\le f(x)$ for all $x\in D$ sufficiently close to $c$.
+
+A local maximum or local minimum is called a **local extremum**. A global maximum or global minimum is called an **absolute extremum** or **global extremum**.
+:::
+
+A global extremum compares one point with every feasible point. A local extremum compares one point only with nearby feasible points.
+
+### Example 9.2: local extrema need not be global
+
+Consider
+
+$$
+f(x)=x^4-4x^2+x.
+$$
+
+This function has several turning points. Some are local maxima or local minima. Among them, the lowest local minimum is the global minimum if the domain is all real numbers. The function has no global maximum on $\mathbb R$, because $f(x)\to \infty$ as $x\to \pm\infty$.
+
+```{python}
+#| label: fig-ch09-local-global-extrema
+#| fig-cap: "Local and global extrema for a quartic function."
+#| fig-width: 7
+#| fig-height: 4.8
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-2.5, 2.5, 600)
+f = x**4 - 4*x**2 + x
+
+plt.figure(figsize=(7, 4.8))
+plt.plot(x, f, linewidth=2)
+plt.axhline(0, linewidth=1)
+plt.axvline(0, linewidth=1)
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.title("A function can have several local extrema")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+The graph is useful, but it is not proof. Calculus gives a systematic method for finding the candidate points.
+
+## 9.3 Existence of global extrema
+
+Before searching for the largest or smallest value, we should ask whether such a value must exist.
+
+::: {.callout-important}
+## Theorem: Extreme Value Theorem
+If $f$ is continuous on a closed interval $[a,b]$, then $f$ attains both a global maximum and a global minimum on $[a,b]$.
+
+That is, there exist points $c,d\in [a,b]$ such that
+
+$$
+f(c)\le f(x)\le f(d)
+$$
+
+for every $x\in [a,b]$.
+:::
+
+The assumptions are important. The interval must be closed and bounded, and the function must be continuous.
+
+### Example 9.3: why closed intervals matter
+
+The function
+
+$$
+f(x)=x
+$$
+
+on the open interval $(0,1)$ has no global maximum and no global minimum. The values get close to $0$ and close to $1$, but neither endpoint is included.
+
+On the closed interval $[0,1]$, the same function has a global minimum at $x=0$ and a global maximum at $x=1$.
+
+### Example 9.4: why continuity matters
+
+Define
+
+$$
+f(x)=
+\begin{cases}
+x, & 0\le x<1,\\
+0, & x=1.
+\end{cases}
+$$
+
+The domain $[0,1]$ is closed and bounded, but $f$ is not continuous at $x=1$. The function has no global maximum. Its values approach $1$ from below, but no point actually has value $1$.
+
+::: {.callout-note}
+## Practical interpretation
+The Extreme Value Theorem is an existence theorem. It does not tell us where the maximum or minimum occurs. It tells us that, under the right assumptions, it is meaningful to search for one.
+:::
+
+## 9.4 Fermat's theorem and critical points
+
+The derivative gives a necessary condition for an interior optimum.
+
+::: {.callout-important}
+## Theorem: Fermat's theorem
+Suppose $f$ has a local maximum or local minimum at an interior point $c$ of its domain. If $f'(c)$ exists, then
+
+$$
+f'(c)=0.
+$$
+:::
+
+Geometrically, an interior differentiable local maximum or minimum has a horizontal tangent line. If the tangent line tilted upward or downward, the function would increase on one side and decrease on the other in a way incompatible with a smooth local extremum.
+
+Fermat's theorem is a necessary condition, not a sufficient condition. If $f'(c)=0$, then $c$ might be a local maximum, a local minimum, or neither.
+
+### Example 9.5: a horizontal tangent with no extremum
+
+Let
+
+$$
+f(x)=x^3.
+$$
+
+Then
+
+$$
+f'(x)=3x^2,
+$$
+
+so $f'(0)=0$. But $x=0$ is neither a local maximum nor a local minimum. The function increases through the origin.
+
+::: {.callout-important}
+## Definition: critical point
+A point $c$ in the domain of $f$ is a **critical point** if either
+
+$$
+f'(c)=0
+$$
+
+or $f'(c)$ does not exist.
+
+Critical points are candidates for local extrema. Endpoints of a domain are also candidates for global extrema on closed intervals.
+:::
+
+### Example 9.6: a nondifferentiable minimum
+
+The function
+
+$$
+f(x)=|x|
+$$
+
+has a global minimum at $x=0$. But $f'(0)$ does not exist. This is why the definition of critical point includes points where the derivative fails to exist.
+
+```{python}
+#| label: fig-ch09-absolute-value-minimum
+#| fig-cap: "The absolute value function has a sharp minimum where the derivative does not exist."
+#| fig-width: 6.5
+#| fig-height: 4.5
+
+x = np.linspace(-3, 3, 400)
+y = np.abs(x)
+
+plt.figure(figsize=(6.5, 4.5))
+plt.plot(x, y, linewidth=2)
+plt.scatter([0], [0], s=60)
+plt.axhline(0, linewidth=1)
+plt.axvline(0, linewidth=1)
+plt.xlabel("x")
+plt.ylabel("|x|")
+plt.title("A corner can be an optimum")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 9.5 The closed-interval method
+
+For a continuous function on a closed interval, the Extreme Value Theorem guarantees a global maximum and a global minimum. Fermat's theorem tells us where interior smooth extrema can occur. Combining these ideas gives a reliable algorithm.
+
+::: {.callout-important}
+## Method: closed-interval optimization
+To find the global maximum and global minimum of a continuous function $f$ on $[a,b]$:
+
+1. Find all critical points of $f$ in $(a,b)$.
+2. Evaluate $f$ at each critical point.
+3. Evaluate $f(a)$ and $f(b)$.
+4. Compare all values.
+
+The largest value is the global maximum value. The smallest value is the global minimum value.
+:::
+
+### Example 9.7: closed interval with one critical point
+
+Find the global maximum and minimum of
+
+$$
+f(x)=x^3-3x+1
+$$
+
+on $[-2,3]$.
+
+First compute
+
+$$
+f'(x)=3x^2-3=3(x^2-1)=3(x-1)(x+1).
+$$
+
+The critical points in $(-2,3)$ are
+
+$$
+x=-1,\qquad x=1.
+$$
+
+Now compare values:
+
+$$
+f(-2)=-1,
+$$
+
+$$
+f(-1)=3,
+$$
+
+$$
+f(1)=-1,
+$$
+
+$$
+f(3)=19.
+$$
+
+Therefore, the global minimum value is $-1$, attained at $x=-2$ and $x=1$. The global maximum value is $19$, attained at $x=3$.
+
+Notice that the global maximum occurs at an endpoint, not at a critical point.
+
+### Example 9.8: a cost function with a natural domain
+
+Suppose a model for the cost, in thousands of dollars, of producing $x$ units is
+
+$$
+C(x)=0.01x^2-2\ln(x)+20,
+$$
+
+where $1\le x\le 50$. Find the production level that minimizes cost.
+
+The derivative is
+
+$$
+C'(x)=0.02x-\frac{2}{x}.
+$$
+
+Set $C'(x)=0$:
+
+$$
+0.02x-\frac{2}{x}=0.
+$$
+
+Multiplying by $x>0$ gives
+
+$$
+0.02x^2-2=0,
+$$
+
+so
+
+$$
+x^2=100,
+$$
+
+and $x=10$ is the critical point in the domain. Compare:
+
+$$
+C(1)=20.01,
+$$
+
+$$
+C(10)=1-2\ln(10)+20\approx 16.3948,
+$$
+
+$$
+C(50)=25-2\ln(50)+20\approx 37.1760.
+$$
+
+The minimum occurs at $x=10$.
+
+```{python}
+#| label: fig-ch09-closed-interval-cost
+#| fig-cap: "A cost function minimized on a closed interval."
+#| fig-width: 7
+#| fig-height: 4.8
+
+x = np.linspace(1, 50, 500)
+C = 0.01*x**2 - 2*np.log(x) + 20
+
+plt.figure(figsize=(7, 4.8))
+plt.plot(x, C, linewidth=2)
+plt.scatter([1, 10, 50], [0.01*1**2 - 2*np.log(1) + 20,
+                          0.01*10**2 - 2*np.log(10) + 20,
+                          0.01*50**2 - 2*np.log(50) + 20], s=60)
+plt.xlabel("x")
+plt.ylabel("C(x)")
+plt.title("Closed-interval optimization: compare endpoints and critical points")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 9.6 The first derivative test
+
+A derivative sign chart tells us where a function is increasing or decreasing. This gives a reliable way to classify critical points.
+
+::: {.callout-important}
+## Theorem: first derivative test
+Suppose $c$ is a critical point of $f$ and $f$ is continuous near $c$.
+
+- If $f'$ changes from positive to negative at $c$, then $f$ has a local maximum at $c$.
+- If $f'$ changes from negative to positive at $c$, then $f$ has a local minimum at $c$.
+- If $f'$ does not change sign at $c$, then $f$ has no local extremum at $c$.
+:::
+
+The first derivative test is often the most informative classification method because it describes behavior on both sides of a critical point.
+
+### Example 9.9: classifying critical points
+
+Let
+
+$$
+f(x)=x^3-3x^2-9x+4.
+$$
+
+Then
+
+$$
+f'(x)=3x^2-6x-9=3(x-3)(x+1).
+$$
+
+The critical points are $x=-1$ and $x=3$.
+
+Build a sign chart for $f'$:
+
+- for $x<-1$, both $x-3$ and $x+1$ are negative, so $f'(x)>0$;
+- for $-1<x<3$, $x-3<0$ and $x+1>0$, so $f'(x)<0$;
+- for $x>3$, both factors are positive, so $f'(x)>0$.
+
+Thus $f$ changes from increasing to decreasing at $x=-1$, so $x=-1$ is a local maximum. It changes from decreasing to increasing at $x=3$, so $x=3$ is a local minimum.
+
+```{python}
+#| label: fig-ch09-first-derivative-test
+#| fig-cap: "The first derivative test classifies critical points by sign changes."
+#| fig-width: 7
+#| fig-height: 4.8
+
+x = np.linspace(-3.2, 5.2, 600)
+f = x**3 - 3*x**2 - 9*x + 4
+fp = 3*x**2 - 6*x - 9
+
+plt.figure(figsize=(7, 4.8))
+plt.plot(x, f, label="f(x)", linewidth=2)
+plt.plot(x, fp, label="f'(x)", linestyle="--", linewidth=2)
+plt.axhline(0, linewidth=1)
+plt.axvline(-1, linestyle=":", linewidth=1)
+plt.axvline(3, linestyle=":", linewidth=1)
+plt.xlabel("x")
+plt.title("Function and derivative")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+::: {.callout-note}
+## Reading the derivative
+Where $f'(x)>0$, the graph of $f$ rises as $x$ increases. Where $f'(x)<0$, the graph of $f$ falls as $x$ increases. Critical points occur where this pattern can change.
+:::
+
+## 9.7 The second derivative test
+
+The second derivative describes concavity. At a critical point, concavity can identify whether the graph bends upward or downward.
+
+::: {.callout-important}
+## Theorem: second derivative test
+Suppose $f'(c)=0$ and $f''(c)$ exists.
+
+- If $f''(c)>0$, then $f$ has a local minimum at $c$.
+- If $f''(c)<0$, then $f$ has a local maximum at $c$.
+- If $f''(c)=0$, the test is inconclusive.
+:::
+
+Why does this make sense? If $f'(c)=0$ and $f''(c)>0$, then the graph is concave up at $c$. A horizontal tangent with concave-up shape is like the bottom of a bowl. If $f''(c)<0$, the graph is concave down, like the top of a hill.
+
+### Example 9.10: using the second derivative test
+
+Let
+
+$$
+f(x)=x^4-8x^2+3.
+$$
+
+Then
+
+$$
+f'(x)=4x^3-16x=4x(x^2-4)=4x(x-2)(x+2).
+$$
+
+The critical points are
+
+$$
+x=-2,\qquad x=0,\qquad x=2.
+$$
+
+The second derivative is
+
+$$
+f''(x)=12x^2-16.
+$$
+
+Now evaluate:
+
+$$
+f''(-2)=32>0,
+$$
+
+so $x=-2$ is a local minimum.
+
+$$
+f''(0)=-16<0,
+$$
+
+so $x=0$ is a local maximum.
+
+$$
+f''(2)=32>0,
+$$
+
+so $x=2$ is a local minimum.
+
+### Example 9.11: inconclusive second derivative test
+
+Let
+
+$$
+f(x)=x^4.
+$$
+
+Then $f'(0)=0$ and $f''(0)=0$, but $x=0$ is a local and global minimum.
+
+Let
+
+$$
+g(x)=x^3.
+$$
+
+Then $g'(0)=0$ and $g''(0)=0$, but $x=0$ is not a local extremum.
+
+Let
+
+$$
+h(x)=-x^4.
+$$
+
+Then $h'(0)=0$ and $h''(0)=0$, but $x=0$ is a local and global maximum.
+
+Thus $f''(c)=0$ tells us that the second derivative test gives no conclusion. We must use another method, such as the first derivative test or direct comparison.
+
+## 9.8 Endpoint extrema and one-sided behavior
+
+Endpoints require special attention. Fermat's theorem applies to interior points, not endpoints. A function can have a global maximum or minimum at an endpoint even when the derivative there is not zero.
+
+### Example 9.12: endpoint maximum
+
+On the interval $[0,2]$, the function
+
+$$
+f(x)=4-x^2
+$$
+
+has a global maximum at $x=0$. But
+
+$$
+f'(0)=0
+$$
+
+also happens to be true in this example.
+
+Now consider
+
+$$
+g(x)=4-x
+$$
+
+on $[0,2]$. The global maximum is still at $x=0$, but
+
+$$
+g'(0)=-1.
+$$
+
+The derivative need not vanish at an endpoint maximum because there is no feasible interval to the left of $0$.
+
+::: {.callout-warning}
+## Endpoint warning
+When optimizing on $[a,b]$, always evaluate $f(a)$ and $f(b)$. The derivative test alone can miss global extrema at the boundary.
+:::
+
+## 9.9 Translating word problems into optimization problems
+
+Many optimization problems are difficult not because the calculus is hard, but because the model must be built carefully. The following method is useful.
+
+::: {.callout-important}
+## Method: modeling an optimization problem
+1. Identify the quantity to maximize or minimize.
+2. Draw a picture if the problem is geometric.
+3. Choose a variable.
+4. Write the objective function in terms of that variable.
+5. Use constraints to eliminate all other variables.
+6. Determine the feasible domain.
+7. Optimize using derivatives and endpoint checks.
+8. Interpret the answer in the original context.
+:::
+
+### Example 9.13: maximum area with fixed perimeter
+
+A rectangle has perimeter $100$. What dimensions maximize its area?
+
+Let $x$ be the width and $y$ be the height. The perimeter constraint is
+
+$$
+2x+2y=100,
+$$
+
+so
+
+$$
+y=50-x.
+$$
+
+The area is
+
+$$
+A=xy=x(50-x)=50x-x^2.
+$$
+
+The feasible domain is
+
+$$
+0\le x\le 50.
+$$
+
+Differentiate:
+
+$$
+A'(x)=50-2x.
+$$
+
+Set $A'(x)=0$:
+
+$$
+50-2x=0,
+$$
+
+so
+
+$$
+x=25.
+$$
+
+Then
+
+$$
+y=50-25=25.
+$$
+
+The maximum area occurs for a square $25\times 25$.
+
+The endpoint values are $A(0)=A(50)=0$, while $A(25)=625$, so the critical point gives the global maximum.
+
+### Example 9.14: minimizing material for a cylindrical can
+
+Suppose a closed cylindrical can must have volume $V=500$ cubic centimeters. Find the radius and height that minimize surface area.
+
+Let $r$ be the radius and $h$ be the height. The volume constraint is
+
+$$
+\pi r^2 h=500,
+$$
+
+so
+
+$$
+h=\frac{500}{\pi r^2}.
+$$
+
+The surface area of a closed cylinder is
+
+$$
+S=2\pi r^2+2\pi r h.
+$$
+
+Substitute the constraint:
+
+$$
+S(r)=2\pi r^2+2\pi r\left(\frac{500}{\pi r^2}\right)
+=2\pi r^2+\frac{1000}{r}.
+$$
+
+The domain is $r>0$. Differentiate:
+
+$$
+S'(r)=4\pi r-\frac{1000}{r^2}.
+$$
+
+Set $S'(r)=0$:
+
+$$
+4\pi r=\frac{1000}{r^2}.
+$$
+
+Thus
+
+$$
+4\pi r^3=1000,
+$$
+
+and
+
+$$
+r^3=\frac{250}{\pi}.
+$$
+
+So
+
+$$
+r=\left(\frac{250}{\pi}\right)^{1/3}.
+$$
+
+The corresponding height is
+
+$$
+h=\frac{500}{\pi r^2}.
+$$
+
+Using $4\pi r^3=1000$, we have $500=2\pi r^3$, so
+
+$$
+h=\frac{2\pi r^3}{\pi r^2}=2r.
+$$
+
+The optimal closed cylinder has height equal to diameter.
+
+```{python}
+#| label: fig-ch09-cylinder-optimization
+#| fig-cap: "Surface area of a closed cylinder with fixed volume."
+#| fig-width: 7
+#| fig-height: 4.8
+
+V = 500
+r = np.linspace(0.5, 10, 500)
+S = 2*np.pi*r**2 + 2*V/r
+r_star = (V/(2*np.pi))**(1/3)
+S_star = 2*np.pi*r_star**2 + 2*V/r_star
+
+plt.figure(figsize=(7, 4.8))
+plt.plot(r, S, linewidth=2)
+plt.scatter([r_star], [S_star], s=70)
+plt.xlabel("radius r")
+plt.ylabel("surface area S(r)")
+plt.title("Minimizing surface area with fixed volume")
+plt.grid(True, alpha=0.3)
+plt.show()
+
+print("Optimal radius:", r_star)
+print("Optimal height:", V/(np.pi*r_star**2))
+print("Height divided by radius:", (V/(np.pi*r_star**2))/r_star)
+```
+
+## 9.10 Optimization and convexity
+
+Convexity is one of the most important ideas in modern optimization. A convex function has no false local minima. This is why convex optimization is central in applied mathematics, statistics, machine learning, signal processing, and economics.
+
+::: {.callout-important}
+## Definition: convex function
+A function $f$ defined on an interval is **convex** if for any two points $x_1$ and $x_2$ in the interval and any $0\le t\le 1$,
+
+$$
+f(tx_1+(1-t)x_2)\le t f(x_1)+(1-t)f(x_2).
+$$
+
+Geometrically, the graph of a convex function lies below or on every secant line connecting two points on the graph.
+:::
+
+For twice differentiable functions, there is a simple test.
+
+::: {.callout-important}
+## Theorem: second derivative test for convexity
+If $f''(x)\ge 0$ for every $x$ in an interval, then $f$ is convex on that interval.
+
+If $f''(x)>0$ for every $x$ in an interval, then $f$ is strictly convex on that interval.
+:::
+
+A strictly convex function can have at most one global minimizer.
+
+### Example 9.15: a convex loss function
+
+Consider the one-parameter least-squares loss
+
+$$
+L(m)=\sum_{i=1}^n (mx_i-y_i)^2.
+$$
+
+Here $m$ is a slope parameter, and the data points are $(x_i,y_i)$. Expanding,
+
+$$
+L(m)=\sum_{i=1}^n (m^2x_i^2-2m x_i y_i+y_i^2).
+$$
+
+Differentiate:
+
+$$
+L'(m)=2\sum_{i=1}^n x_i(mx_i-y_i).
+$$
+
+Differentiate again:
+
+$$
+L''(m)=2\sum_{i=1}^n x_i^2.
+$$
+
+If at least one $x_i$ is nonzero, then $L''(m)>0$. Therefore $L$ is strictly convex, and any critical point is the unique global minimum.
+
+Solving $L'(m)=0$ gives
+
+$$
+\sum_{i=1}^n x_i(mx_i-y_i)=0.
+$$
+
+Thus
+
+$$
+m\sum_{i=1}^n x_i^2=\sum_{i=1}^n x_i y_i,
+$$
+
+and
+
+$$
+m^*=\frac{\sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2}.
+$$
+
+This is one of the simplest examples of training a model by minimizing a loss function.
+
+```{python}
+#| label: fig-ch09-one-parameter-least-squares
+#| fig-cap: "A one-parameter least-squares loss is a convex function of the slope."
+#| fig-width: 7
+#| fig-height: 4.8
+
+x_data = np.array([1, 2, 3, 4, 5], dtype=float)
+y_data = np.array([1.2, 1.9, 3.2, 3.8, 5.1], dtype=float)
+
+m_grid = np.linspace(0, 2, 400)
+loss = np.array([np.sum((m*x_data - y_data)**2) for m in m_grid])
+m_star = np.sum(x_data*y_data) / np.sum(x_data**2)
+loss_star = np.sum((m_star*x_data - y_data)**2)
+
+plt.figure(figsize=(7, 4.8))
+plt.plot(m_grid, loss, linewidth=2)
+plt.scatter([m_star], [loss_star], s=70)
+plt.xlabel("slope m")
+plt.ylabel("L(m)")
+plt.title("Least-squares loss for a one-parameter model")
+plt.grid(True, alpha=0.3)
+plt.show()
+
+print("Optimal slope:", m_star)
+```
+
+::: {.callout-note}
+## AI-age connection
+Training many machine-learning models means minimizing a loss function. In one dimension, this chapter gives the complete calculus picture: critical points, boundary checks, convexity, nonsmooth points, and numerical search. In many dimensions, the same ideas become gradients, Hessians, and optimization algorithms.
+:::
+
+## 9.11 Nonconvexity and false local minima
+
+A nonconvex function may have multiple local minima. Some local minima may not be global. This is a major challenge in optimization.
+
+### Example 9.16: a nonconvex objective
+
+Consider
+
+$$
+f(x)=x^4-6x^2+4x+5.
+$$
+
+The derivative is
+
+$$
+f'(x)=4x^3-12x+4.
+$$
+
+This cubic derivative can have several zeros. Each zero is a critical point. Some may be local minima, and one may be lower than the others.
+
+```{python}
+#| label: fig-ch09-convex-vs-nonconvex
+#| fig-cap: "Convex and nonconvex functions have different optimization behavior."
+#| fig-width: 7
+#| fig-height: 4.8
+
+x = np.linspace(-3, 3, 800)
+convex = (x - 0.5)**2 + 1
+nonconvex = x**4 - 6*x**2 + 4*x + 5
+
+plt.figure(figsize=(7, 4.8))
+plt.plot(x, convex, label="convex", linewidth=2)
+plt.plot(x, nonconvex, label="nonconvex", linewidth=2)
+plt.axhline(0, linewidth=1)
+plt.xlabel("x")
+plt.ylabel("objective value")
+plt.title("Convex versus nonconvex objectives")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+In applied work, a graph may not be available. Algorithms may find a local minimum, but additional analysis is needed to determine whether it is global.
+
+## 9.12 Nonsmooth optimization
+
+Not all important objective functions are differentiable everywhere. Absolute value loss, hinge loss, median estimation, and many regularization penalties contain corners.
+
+### Example 9.17: absolute deviation loss
+
+Suppose data values are
+
+$$
+1,\quad 2,\quad 10.
+$$
+
+Consider the absolute deviation loss
+
+$$
+L(a)=|a-1|+|a-2|+|a-10|.
+$$
+
+This function is not differentiable at $a=1$, $a=2$, and $a=10$. Nevertheless, it has a global minimum at the median $a=2$.
+
+```{python}
+#| label: fig-ch09-absolute-deviation-loss
+#| fig-cap: "Absolute deviation loss is convex but not differentiable at data points."
+#| fig-width: 7
+#| fig-height: 4.8
+
+a = np.linspace(-1, 12, 600)
+data = np.array([1, 2, 10])
+L = np.array([np.sum(np.abs(t - data)) for t in a])
+
+plt.figure(figsize=(7, 4.8))
+plt.plot(a, L, linewidth=2)
+plt.scatter([2], [np.sum(np.abs(2 - data))], s=70)
+plt.xlabel("a")
+plt.ylabel("L(a)")
+plt.title("Absolute deviation loss is minimized at the median")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+This example teaches an important lesson: derivatives are powerful, but optimization is broader than differentiability. At nonsmooth points, one-sided derivatives or subgradient ideas are needed. In this book we will only use elementary methods, but the idea becomes important in modern optimization.
+
+## 9.13 Numerical optimization in one variable
+
+Symbolic calculus is not always enough. The derivative may be complicated, unavailable, noisy, or expensive to compute. In such cases, numerical search is useful.
+
+A simple method is **grid search**: evaluate the objective function at many points and choose the best value found. Grid search is easy to understand but can be inefficient or inaccurate unless the grid is fine.
+
+### Example 9.18: grid search
+
+Minimize
+
+$$
+f(x)=e^{0.2x}+0.1(x-3)^2
+$$
+
+on $[-5,5]$.
+
+```{python}
+#| label: fig-ch09-grid-search
+#| fig-cap: "Grid search approximates a minimizer by checking many feasible points."
+#| fig-width: 7
+#| fig-height: 4.8
+
+x_grid = np.linspace(-5, 5, 1001)
+f_grid = np.exp(0.2*x_grid) + 0.1*(x_grid - 3)**2
+idx = np.argmin(f_grid)
+x_best = x_grid[idx]
+f_best = f_grid[idx]
+
+plt.figure(figsize=(7, 4.8))
+plt.plot(x_grid, f_grid, linewidth=2)
+plt.scatter([x_best], [f_best], s=70)
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.title("Numerical minimization by grid search")
+plt.grid(True, alpha=0.3)
+plt.show()
+
+print("Grid-search minimizer:", x_best)
+print("Minimum value on grid:", f_best)
+```
+
+Grid search does not replace calculus. It complements calculus. A graph or numerical search can suggest where an optimum lies, while derivatives can explain why.
+
+### Gradient descent in one dimension
+
+For differentiable functions, a basic minimization method is
+
+$$
+x_{k+1}=x_k-\alpha f'(x_k),
+$$
+
+where $\alpha>0$ is a step size, often called a learning rate.
+
+If $f'(x_k)>0$, then the function increases as $x$ increases, so we move left. If $f'(x_k)<0$, then the function decreases as $x$ increases, so we move right. The formula moves opposite the derivative.
+
+```{python}
+#| label: fig-ch09-gradient-descent-one-variable
+#| fig-cap: "Gradient descent moves opposite the derivative to reduce the objective."
+#| fig-width: 7
+#| fig-height: 4.8
+
+def f_obj(x):
+    return (x - 2)**2 + 1
+
+def fp_obj(x):
+    return 2*(x - 2)
+
+alpha = 0.25
+x_current = -4.0
+path = [x_current]
+for _ in range(12):
+    x_current = x_current - alpha*fp_obj(x_current)
+    path.append(x_current)
+
+x_plot = np.linspace(-5, 5, 500)
+path = np.array(path)
+
+plt.figure(figsize=(7, 4.8))
+plt.plot(x_plot, f_obj(x_plot), linewidth=2)
+plt.scatter(path, f_obj(path), s=50)
+plt.plot(path, f_obj(path), linestyle="--")
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.title("Gradient descent on a convex quadratic")
+plt.grid(True, alpha=0.3)
+plt.show()
+
+print("Iterates:", path)
+```
+
+Gradient descent is simple, but the step size matters. If $\alpha$ is too small, the method may be slow. If $\alpha$ is too large, the method may oscillate or diverge. This idea returns later when we study Newton's method, differential equations, and machine learning.
+
+## 9.14 Strategy summary
+
+One-variable optimization problems can be solved by a combination of modeling, calculus, and comparison.
+
+::: {.callout-tip}
+## Optimization checklist
+For a symbolic problem:
+
+1. Determine the domain.
+2. Identify whether the domain is closed, open, bounded, or unbounded.
+3. Find critical points where $f'(x)=0$ or $f'(x)$ does not exist.
+4. Include endpoints when they belong to the domain.
+5. Use the first derivative test, second derivative test, or value comparison.
+6. Interpret the result in context.
+
+For a computational problem:
+
+1. Plot the objective if possible.
+2. Evaluate the objective on a grid.
+3. Use derivative information when available.
+4. Check sensitivity to starting points and step sizes.
+5. Remember that numerical evidence is not the same as proof.
+:::
+
+## 9.15 Chapter summary
+
+Optimization asks for the best feasible input. The key ideas are:
+
+- Global extrema compare all feasible points.
+- Local extrema compare nearby feasible points.
+- A continuous function on a closed interval attains global maximum and minimum values.
+- Interior differentiable local extrema must occur where $f'(x)=0$.
+- Critical points include points where $f'(x)=0$ and points where $f'(x)$ does not exist.
+- On closed intervals, endpoints must be checked.
+- The first derivative test classifies extrema by sign changes in $f'$.
+- The second derivative test classifies some critical points using concavity.
+- Word problems require careful construction of an objective function and domain.
+- Convex functions have especially reliable minimization behavior.
+- Numerical methods such as grid search and gradient descent complement analytic calculus.
+
+In the next chapter, we study Newton's method and root-finding. Optimization and root-finding are closely related because many optimization problems lead to equations of the form
+
+$$
+f'(x)=0.
+$$
+
+Solving this equation efficiently is one of the central tasks of computational calculus.
+
+## Exercises
+
+### Conceptual exercises
+
+1. Explain the difference between a local maximum and a global maximum.
+2. Explain why a function can have a local minimum that is not a global minimum.
+3. State the Extreme Value Theorem in your own words.
+4. Give an example of a function on an open interval that has no global maximum.
+5. Give an example of a function on a closed interval that has no global maximum because the function is not continuous.
+6. Explain why endpoints must be checked in closed-interval optimization.
+7. State Fermat's theorem. Is the converse true?
+8. Explain why $f'(c)=0$ does not guarantee a local extremum at $c$.
+9. Give an example of a function with a local minimum at a point where the derivative does not exist.
+10. Explain the difference between a critical point and an endpoint.
+11. Describe the first derivative test in words.
+12. Describe the second derivative test in words.
+13. Explain why the second derivative test is inconclusive when $f''(c)=0$.
+14. Explain why convexity is useful in minimization problems.
+15. What is an objective function?
+16. What is a feasible set?
+17. Why is domain analysis important in applied optimization?
+18. Explain why numerical optimization does not automatically provide a proof.
+19. Explain why a graph can be useful but misleading.
+20. Give a real-world example of a quantity that should be maximized and another that should be minimized.
+
+### Critical points and closed intervals
+
+Find all critical points of the functions in Exercises 21--30.
+
+21. $f(x)=x^2-6x+5$.
+22. $f(x)=x^3-3x^2+2$.
+23. $f(x)=x^4-8x^2+1$.
+24. $f(x)=x+\frac{4}{x}$, with domain $x>0$.
+25. $f(x)=\sqrt{x}(4-x)$, with domain $x\ge 0$.
+26. $f(x)=|x-3|+2$.
+27. $f(x)=x^{2/3}$.
+28. $f(x)=e^x-x$.
+29. $f(x)=\ln x - x$, with domain $x>0$.
+30. $f(x)=x^2 e^{-x}$.
+
+Use the closed-interval method in Exercises 31--40.
+
+31. Find the global maximum and minimum of $f(x)=x^2-4x+1$ on $[0,5]$.
+32. Find the global maximum and minimum of $f(x)=x^3-3x$ on $[-2,3]$.
+33. Find the global maximum and minimum of $f(x)=x^4-4x^2$ on $[-3,3]$.
+34. Find the global maximum and minimum of $f(x)=\sqrt{x}(6-x)$ on $[0,6]$.
+35. Find the global maximum and minimum of $f(x)=\ln x - x$ on $[1,5]$.
+36. Find the global maximum and minimum of $f(x)=x+1/x$ on $[1,4]$.
+37. Find the global maximum and minimum of $f(x)=e^{-x^2}$ on $[-2,2]$.
+38. Find the global maximum and minimum of $f(x)=x^2 e^{-x}$ on $[0,5]$.
+39. Find the global maximum and minimum of $f(x)=\sin x$ on $[0,2\pi]$.
+40. Find the global maximum and minimum of $f(x)=x\sqrt{9-x^2}$ on $[-3,3]$.
+
+### First derivative and second derivative tests
+
+Use the first derivative test to classify the critical points in Exercises 41--48.
+
+41. $f(x)=x^3-6x^2+9x$.
+42. $f(x)=x^4-2x^2$.
+43. $f(x)=x^3+3x^2-9x$.
+44. $f(x)=x+\frac{9}{x}$, $x>0$.
+45. $f(x)=x^2 e^{-x}$.
+46. $f(x)=\frac{x}{x^2+1}$.
+47. $f(x)=|x^2-4|$.
+48. $f(x)=x^{1/3}(x-4)$.
+
+Use the second derivative test when possible in Exercises 49--56. If it is inconclusive, use another method.
+
+49. $f(x)=x^2+4x+7$.
+50. $f(x)=-x^2+6x-1$.
+51. $f(x)=x^4-4x^2$.
+52. $f(x)=x^3$.
+53. $f(x)=x^4$.
+54. $f(x)=e^x+x^2$.
+55. $f(x)=\ln x + 1/x$, $x>0$.
+56. $f(x)=x^2\ln x$, $x>0$.
+
+### Modeling problems
+
+57. A rectangle has perimeter $80$. Find the dimensions that maximize its area.
+58. A rectangle has area $100$. Find the dimensions that minimize its perimeter.
+59. A farmer has $300$ meters of fencing and wants to enclose a rectangular field along a straight river. No fencing is needed along the river. Find the maximum possible area.
+60. A box with square base and open top must have volume $500$ cubic centimeters. Find dimensions that minimize surface area.
+61. A closed box with square base must have volume $1000$ cubic centimeters. Find dimensions that minimize surface area.
+62. A right triangle has hypotenuse $10$. Find the dimensions that maximize its area.
+63. Find the point on the parabola $y=x^2$ closest to the point $(0,3)$.
+64. Find the point on the line $y=2x+1$ closest to the origin.
+65. A poster must have total area $500$ square centimeters and margins of $2$ centimeters on the left and right and $3$ centimeters on the top and bottom. Find dimensions that maximize printed area.
+66. A cylindrical can with closed top and bottom must have volume $1000$ cubic centimeters. Find the ratio of height to radius that minimizes surface area.
+67. A company models revenue by $R(p)=p(1000-20p)$ for $0\le p\le 50$. Find the price that maximizes revenue.
+68. A cost model is $C(x)=0.05x^2+20x+500$ and revenue is $R(x)=100x$. Find the production level that maximizes profit on $0\le x\le 1000$.
+69. A drug concentration model is $C(t)=t e^{-0.2t}$ for $t\ge 0$. Find the time at which concentration is maximized.
+70. A learning curve is modeled by $A(t)=1-e^{-kt}$ with $k>0$. On a finite interval $[0,T]$, where is $A(t)$ maximized? Where is its rate of improvement maximized?
+
+### Convexity and loss functions
+
+71. Show that $f(x)=x^2+3x+5$ is convex on $\mathbb R$.
+72. Show that $f(x)=e^x$ is convex on $\mathbb R$.
+73. Determine where $f(x)=x^4-6x^2$ is convex and where it is concave.
+74. Let $L(a)=\sum_{i=1}^n (a-y_i)^2$. Show that $L$ is minimized when $a$ is the mean of the data values $y_i$.
+75. Let $L(a)=|a-1|+|a-4|$. Find all minimizers of $L$.
+76. Let $L(a)=|a-1|+|a-2|+|a-10|$. Show that $a=2$ is a minimizer.
+77. For data $(x_i,y_i)$, derive the one-parameter least-squares slope $m^*=\frac{\sum x_i y_i}{\sum x_i^2}$ for the model $\hat y=mx$.
+78. Explain why a strictly convex differentiable function has at most one critical point.
+79. Give an example of a convex function with no critical point and no global minimum on $\mathbb R$.
+80. Give an example of a nonconvex function with two local minima.
+
+### Python exercises
+
+81. Use Python to plot $f(x)=x^4-6x^2+4x+5$ on $[-3,3]$. Estimate all local minima and maxima from the graph.
+82. Use Python to compute and plot the derivative of $f(x)=x^3-3x^2-9x+4$. Verify the first derivative test visually.
+83. Write a Python function that performs grid search for a minimum on $[a,b]$ using $N$ equally spaced points.
+84. Use grid search to approximate the minimum of $f(x)=e^{0.2x}+0.1(x-3)^2$ on $[-5,5]$.
+85. Implement gradient descent for $f(x)=(x-2)^2+1$. Try several learning rates and compare convergence.
+86. Implement gradient descent for $f(x)=x^4-6x^2+4x+5$. Try several initial points. Do all runs converge to the same local minimum?
+87. Generate noisy data from $y=2x+\epsilon$. Compute the one-parameter least-squares slope using the formula in this chapter.
+88. Plot the absolute deviation loss for the data $1,2,10$. Verify that it is minimized at the median.
+89. For the closed-cylinder problem with volume $V$, write Python code that plots surface area as a function of radius for several values of $V$.
+90. Use numerical differentiation to approximate critical points of a function chosen from Exercises 31--40.
+
+### Challenge exercises
+
+91. Prove Fermat's theorem using the definition of the derivative.
+92. Prove that if $f$ is differentiable and increasing on an interval, then $f'(x)\ge 0$ need not hold at every point unless additional assumptions are included. Investigate examples and formulate a correct statement.
+93. Suppose $f$ is differentiable on $(a,b)$ and has exactly one critical point $c$. If $f'$ changes from negative to positive at $c$, prove that $c$ is the global minimizer on $(a,b)$.
+94. Suppose $f''(x)>0$ on an interval. Prove that $f'$ is increasing on that interval.
+95. Suppose $f$ is twice differentiable and $f''(x)>0$ for all $x$. Prove that any critical point is a global minimum.
+96. Find the dimensions of the rectangle of largest area that can be inscribed under the curve $y=9-x^2$ and above the $x$-axis.
+97. Find the point on the graph of $y=\sqrt{x}$ closest to $(4,0)$.
+98. A cone is formed by cutting a sector from a circle and joining the edges. Formulate an optimization problem for maximizing the volume of the cone.
+99. For $f(x)=x^4+ax^2+b$, determine how the number of local extrema depends on $a$.
+100. Consider $f(x)=x^4+ax^3+bx^2+cx+d$. Explain why derivative analysis reduces extrema of quartic functions to solving a cubic equation.

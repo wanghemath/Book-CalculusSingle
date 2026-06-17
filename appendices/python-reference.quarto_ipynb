@@ -1,0 +1,106 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"Python Reference\"\n",
+        "---\n",
+        "\n",
+        "# Python Reference\n",
+        "\n",
+        "## Standard imports"
+      ],
+      "id": "36b518a2"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| eval: false\n",
+        "import numpy as np\n",
+        "import matplotlib.pyplot as plt\n",
+        "import sympy as sp"
+      ],
+      "id": "22b0362d",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Plotting a function"
+      ],
+      "id": "9514bc9e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| eval: false\n",
+        "x = np.linspace(-2, 2, 400)\n",
+        "y = x**2\n",
+        "plt.plot(x, y)\n",
+        "plt.axhline(0, linewidth=0.8)\n",
+        "plt.axvline(0, linewidth=0.8)\n",
+        "plt.show()"
+      ],
+      "id": "5fff6eeb",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Symbolic differentiation"
+      ],
+      "id": "1a3e761b"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| eval: false\n",
+        "x = sp.symbols('x')\n",
+        "f = sp.exp(-x**2)\n",
+        "sp.diff(f, x)"
+      ],
+      "id": "6cbbde51",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Numerical integration"
+      ],
+      "id": "d15aa001"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| eval: false\n",
+        "from scipy.integrate import quad\n",
+        "value, error = quad(lambda x: np.exp(-x**2), 0, 1)"
+      ],
+      "id": "7daa0a18",
+      "execution_count": null,
+      "outputs": []
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "/Users/he.wang/miniconda3/share/jupyter/kernels/python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

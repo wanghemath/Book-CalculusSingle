@@ -1,0 +1,1296 @@
+---
+title: "Chapter 10: Newton's Method and Root-Finding"
+---
+
+# Newton's Method and Root-Finding {#sec-newtons-method-root-finding}
+
+Many problems in calculus and applied mathematics reduce to solving an equation. Sometimes the equation is explicit and familiar, such as
+
+$$
+x^2-5=0.
+$$
+
+Sometimes it comes from a model:
+
+$$
+100e^{-0.08t}=40.
+$$
+
+Sometimes it comes from optimization:
+
+$$
+L'(x)=0.
+$$
+
+Sometimes it comes from statistics or machine learning, where the best parameter is defined by a score equation, a calibration equation, or a zero-gradient condition. In each case, we are looking for an input where a function becomes zero.
+
+::: {.callout-note}
+## Chapter theme
+Root-finding is the computational version of solving equations. Newton's method uses the tangent line as a local linear model for a nonlinear function, then repeatedly solves the linear model instead of the original equation.
+:::
+
+A **root** of a function $f$ is a number $r$ such that
+
+$$
+f(r)=0.
+$$
+
+The same number is also called a **zero** of $f$ and a **solution** of the equation $f(x)=0$. Algebra classes emphasize exact roots. Calculus and computation emphasize something broader: when exact roots are unavailable, unstable, or unnecessary, we approximate them with controlled error.
+
+This chapter develops root-finding from four points of view.
+
+First, the geometric view: roots are $x$-intercepts of graphs. Second, the analytic view: the Intermediate Value Theorem guarantees roots under sign changes. Third, the local linear view: the derivative gives a tangent-line approximation, which leads to Newton's method. Fourth, the computational view: algorithms require stopping rules, error checks, and awareness of failure modes.
+
+Root-finding is also a bridge between calculus and modern computation. It prepares us for numerical optimization, differential equations, statistical estimation, nonlinear modeling, and algorithms used throughout data science and artificial intelligence.
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. define roots, zeros, and solution sets of equations;
+2. interpret root-finding geometrically, algebraically, and computationally;
+3. use the Intermediate Value Theorem to guarantee the existence of a root;
+4. implement the bisection method and explain why it is reliable;
+5. derive Newton's method from tangent-line approximation;
+6. use Newton's iteration formula by hand and with Python;
+7. choose reasonable stopping criteria for numerical root-finding;
+8. recognize convergence, divergence, cycling, and slow convergence;
+9. explain why Newton's method is fast near a simple root;
+10. identify failure modes caused by small derivatives or poor starting points;
+11. compare Newton's method with bisection and the secant method;
+12. apply root-finding to inverse problems, optimization, and parameter estimation.
+
+## 10.1 Equations as root-finding problems
+
+An equation can usually be rewritten as a root-finding problem. For example, to solve
+
+$$
+e^x=4-x,
+$$
+
+we move all terms to one side and define
+
+$$
+f(x)=e^x+x-4.
+$$
+
+Solving the original equation is equivalent to finding roots of $f$.
+
+::: {.callout-important}
+## Definition: root of a function
+Let $f$ be a real-valued function. A number $r$ in the domain of $f$ is a **root** or **zero** of $f$ if
+
+$$
+f(r)=0.
+$$
+
+The set of all roots of $f$ is the solution set of $f(x)=0$.
+:::
+
+Root-finding often appears in disguised form.
+
+| Original problem | Root-finding form |
+|---|---|
+| Solve $g(x)=h(x)$ | Find roots of $f(x)=g(x)-h(x)$ |
+| Find where $g(x)$ equals a target $y_0$ | Find roots of $f(x)=g(x)-y_0$ |
+| Find a critical point of $L(x)$ | Find roots of $f(x)=L'(x)$ |
+| Find a fixed point $x=g(x)$ | Find roots of $f(x)=g(x)-x$ |
+| Fit a parameter by a score equation | Find roots of $f(\theta)=0$ |
+
+The transformation from an equation to $f(x)=0$ is not just notational. It changes the problem into a form that can be attacked using graphs, signs, derivatives, and algorithms.
+
+### Example 10.1: a root from a model
+
+Suppose a quantity decays according to
+
+$$
+Q(t)=80e^{-0.15t}.
+$$
+
+When will it reach $20$? We solve
+
+$$
+80e^{-0.15t}=20.
+$$
+
+Equivalently, define
+
+$$
+f(t)=80e^{-0.15t}-20.
+$$
+
+The desired time is the root of $f(t)$. In this example, exact algebra works:
+
+$$
+80e^{-0.15t}=20
+$$
+
+implies
+
+$$
+e^{-0.15t}=\frac14,
+$$
+
+so
+
+$$
+-0.15t=\ln\frac14=-\ln 4.
+$$
+
+Therefore,
+
+$$
+t=\frac{\ln 4}{0.15}.
+$$
+
+However, many models do not lead to such clean formulas. For example,
+
+$$
+80e^{-0.15t}+4\sin t=20
+$$
+
+cannot usually be solved by elementary algebra. Numerical root-finding becomes the natural tool.
+
+## 10.2 Existence before approximation
+
+Before approximating a root, it is useful to know that a root exists. One of the most important tools is the Intermediate Value Theorem.
+
+::: {.callout-important}
+## The Intermediate Value Theorem for roots
+Suppose $f$ is continuous on $[a,b]$. If $f(a)$ and $f(b)$ have opposite signs, then there exists at least one number $r$ in $(a,b)$ such that
+
+$$
+f(r)=0.
+$$
+:::
+
+The reason is geometric. A continuous graph that starts above the $x$-axis and ends below the $x$-axis must cross the $x$-axis somewhere in between. A continuous graph cannot jump over zero.
+
+The sign-change condition is sufficient but not necessary. The function
+
+$$
+f(x)=(x-2)^2
+$$
+
+has a root at $x=2$, but $f$ does not change sign there. Such a root is called an even-multiplicity root in polynomial examples. Algorithms based only on sign changes may miss it.
+
+### Example 10.2: guaranteeing a root
+
+Let
+
+$$
+f(x)=x^3+x-1.
+$$
+
+Then
+
+$$
+f(0)=-1
+$$
+
+and
+
+$$
+f(1)=1.
+$$
+
+Since $f$ is continuous on $[0,1]$ and changes sign, the Intermediate Value Theorem guarantees at least one root in $(0,1)$.
+
+The theorem does not give the root. It gives permission to search.
+
+```{python}
+#| label: fig-ch10-root-existence
+#| fig-cap: 'A sign change guarantees a root for a continuous function.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-0.2, 1.2, 400)
+f = x**3 + x - 1
+
+plt.figure(figsize=(6.5, 4))
+plt.axhline(0, linewidth=1)
+plt.plot(x, f, label="f(x) = x^3 + x - 1")
+plt.scatter([0, 1], [-1, 1], zorder=3)
+plt.text(0, -1.15, "f(0) < 0", ha="left")
+plt.text(1, 1.1, "f(1) > 0", ha="right")
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.title("Root guaranteed by a sign change")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 10.3 The bisection method
+
+The bisection method is the most reliable root-finding method based on a sign change. It is not the fastest, but it is stable and easy to understand.
+
+Suppose $f$ is continuous on $[a,b]$ and $f(a)$ and $f(b)$ have opposite signs. The midpoint is
+
+$$
+m=\frac{a+b}{2}.
+$$
+
+There are three possibilities:
+
+1. if $f(m)=0$, then $m$ is a root;
+2. if $f(a)$ and $f(m)$ have opposite signs, then a root lies in $[a,m]$;
+3. if $f(m)$ and $f(b)$ have opposite signs, then a root lies in $[m,b]$.
+
+The method keeps the half-interval that still contains a sign change. Each step cuts the interval length in half.
+
+::: {.callout-important}
+## Algorithm: bisection method
+Given a continuous function $f$ and an interval $[a,b]$ with $f(a)f(b)<0$:
+
+1. compute $m=(a+b)/2$;
+2. evaluate $f(m)$;
+3. replace $[a,b]$ by the half-interval where the sign change remains;
+4. repeat until the interval is sufficiently small.
+:::
+
+After $n$ bisection steps, the interval length is
+
+$$
+\frac{b-a}{2^n}.
+$$
+
+Thus, if $r$ is the true root and $m_n$ is the midpoint after $n$ steps, then
+
+$$
+|m_n-r|\le \frac{b-a}{2^{n+1}}.
+$$
+
+This is an explicit error bound. That is one reason bisection is so trustworthy.
+
+### Example 10.3: bisection for $x^3+x-1=0$
+
+We know a root lies in $[0,1]$. The midpoint is $0.5$, and
+
+$$
+f(0.5)=0.5^3+0.5-1=-0.375.
+$$
+
+Since $f(0.5)<0$ and $f(1)>0$, a root lies in $[0.5,1]$. The next midpoint is $0.75$, and
+
+$$
+f(0.75)=0.75^3+0.75-1=0.171875.
+$$
+
+So a root lies in $[0.5,0.75]$. Continuing produces a sequence of shrinking intervals.
+
+```{python}
+#| label: tbl-ch10-bisection
+#| warning: false
+#| message: false
+
+import pandas as pd
+
+def f(x):
+    return x**3 + x - 1
+
+a, b = 0.0, 1.0
+rows = []
+for k in range(8):
+    m = (a + b) / 2
+    rows.append({
+        "step": k,
+        "a": a,
+        "b": b,
+        "midpoint": m,
+        "f(midpoint)": f(m),
+        "interval length": b - a
+    })
+    if f(a) * f(m) <= 0:
+        b = m
+    else:
+        a = m
+
+pd.DataFrame(rows)
+```
+
+Bisection gives guaranteed progress, but it does not use the derivative. Newton's method uses derivative information to move much faster when the starting point is good.
+
+## 10.4 Deriving Newton's method from tangent lines
+
+Suppose we want to solve
+
+$$
+f(x)=0.
+$$
+
+Assume that $x_n$ is our current approximation to a root. Near $x_n$, we approximate $f$ by its tangent line:
+
+$$
+f(x)\approx f(x_n)+f'(x_n)(x-x_n).
+$$
+
+Instead of solving the nonlinear equation $f(x)=0$, solve the linear approximation
+
+$$
+f(x_n)+f'(x_n)(x-x_n)=0.
+$$
+
+Solving for $x$ gives
+
+$$
+x=x_n-\frac{f(x_n)}{f'(x_n)}.
+$$
+
+This becomes the next approximation.
+
+::: {.callout-important}
+## Newton's method
+Given a differentiable function $f$ and a starting value $x_0$, Newton's method is the iteration
+
+$$
+x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)},
+$$
+
+provided $f'(x_n)\ne 0$.
+:::
+
+The formula says: draw the tangent line at $x_n$, find where that tangent line crosses the $x$-axis, and call that intercept $x_{n+1}$.
+
+### Example 10.4: approximating $\sqrt{5}$
+
+To compute $\sqrt{5}$, solve
+
+$$
+x^2-5=0.
+$$
+
+Let
+
+$$
+f(x)=x^2-5.
+$$
+
+Then
+
+$$
+f'(x)=2x.
+$$
+
+Newton's method gives
+
+$$
+x_{n+1}=x_n-\frac{x_n^2-5}{2x_n}.
+$$
+
+Simplifying,
+
+$$
+x_{n+1}=\frac12\left(x_n+\frac5{x_n}\right).
+$$
+
+Starting at $x_0=2$, we obtain
+
+$$
+x_1=\frac12\left(2+\frac52\right)=2.25.
+$$
+
+Then
+
+$$
+x_2=\frac12\left(2.25+\frac5{2.25}\right)=2.236111\ldots.
+$$
+
+The true value is $\sqrt{5}=2.2360679\ldots$. Already after two steps, the approximation is accurate to several decimal places.
+
+```{python}
+#| label: tbl-ch10-newton-sqrt5
+#| warning: false
+#| message: false
+
+import math
+import pandas as pd
+
+x = 2.0
+rows = []
+true_value = math.sqrt(5)
+for n in range(6):
+    rows.append({
+        "n": n,
+        "x_n": x,
+        "absolute error": abs(x - true_value)
+    })
+    x = 0.5 * (x + 5 / x)
+
+pd.DataFrame(rows)
+```
+
+```{python}
+#| label: fig-ch10-newton-tangent-sqrt5
+#| fig-cap: 'Newton steps for solving x squared minus 5 equals zero.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: x**2 - 5
+fp = lambda x: 2*x
+
+xs = np.linspace(1.5, 2.7, 400)
+plt.figure(figsize=(6.5, 4.5))
+plt.axhline(0, linewidth=1)
+plt.plot(xs, f(xs), label="f(x) = x^2 - 5")
+
+x0 = 2.0
+for k in range(3):
+    tangent = f(x0) + fp(x0) * (xs - x0)
+    x1 = x0 - f(x0) / fp(x0)
+    plt.plot(xs, tangent, linestyle="--", alpha=0.8)
+    plt.scatter([x0, x1], [f(x0), 0], zorder=3)
+    plt.plot([x0, x0], [0, f(x0)], linestyle=":", alpha=0.7)
+    plt.text(x1, -0.45, f"x{k+1}", ha="center")
+    x0 = x1
+
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Newton's method as tangent-line root-finding")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.ylim(-2, 3)
+plt.show()
+```
+
+## 10.5 Newton's method as local linearization
+
+Newton's method is not magic. It is the repeated use of the local linear approximation
+
+$$
+f(x_n+h)\approx f(x_n)+f'(x_n)h.
+$$
+
+To make $f(x_n+h)$ approximately zero, choose $h$ so that
+
+$$
+f(x_n)+f'(x_n)h=0.
+$$
+
+Then
+
+$$
+h=-\frac{f(x_n)}{f'(x_n)}.
+$$
+
+Therefore,
+
+$$
+x_{n+1}=x_n+h=x_n-\frac{f(x_n)}{f'(x_n)}.
+$$
+
+This interpretation is important. Newton's method works well when the local linear model is accurate enough over the step from $x_n$ to $x_{n+1}$. It can fail when the tangent line is a poor guide to the graph, especially far from the root.
+
+::: {.callout-tip}
+## Computational interpretation
+Newton's method uses a first-order model of the function. It asks: if the function behaved linearly near $x_n$, where would it become zero?
+:::
+
+## 10.6 Stopping criteria and numerical responsibility
+
+In exact mathematics, an iteration could continue forever. In computation, we need a rule for stopping.
+
+Common stopping criteria include:
+
+$$
+|f(x_n)|<\varepsilon,
+$$
+
+which means the function value is close to zero, and
+
+$$
+|x_{n+1}-x_n|<\varepsilon,
+$$
+
+which means the iterates have stabilized. A relative stopping rule is often better when the scale of $x$ is large:
+
+$$
+\frac{|x_{n+1}-x_n|}{1+|x_{n+1}|}<\varepsilon.
+$$
+
+No single stopping rule is perfect. A small step does not always mean a small residual. A small residual does not always mean the root is accurate if the graph is extremely flat. Good numerical work often checks both the change in $x$ and the size of $f(x)$.
+
+::: {.callout-warning}
+## Warning: small residual versus accurate root
+The condition $|f(x_n)|$ small means the output is close to zero. It does not automatically guarantee that $x_n$ is close to a true root. If $f$ is very flat near the root, many different $x$ values can produce small function values.
+:::
+
+Here is a practical implementation.
+
+```{python}
+#| label: code-ch10-newton-function
+#| warning: false
+#| message: false
+
+import math
+
+def newton(f, fp, x0, tol=1e-10, max_iter=50):
+    """Newton's method for one-variable root-finding."""
+    x = float(x0)
+    history = []
+    for n in range(max_iter):
+        fx = f(x)
+        fpx = fp(x)
+        history.append((n, x, fx, fpx))
+        if abs(fx) < tol:
+            return x, history, "residual tolerance met"
+        if fpx == 0:
+            return x, history, "zero derivative encountered"
+        x_next = x - fx / fpx
+        if abs(x_next - x) / (1 + abs(x_next)) < tol:
+            history.append((n + 1, x_next, f(x_next), fp(x_next)))
+            return x_next, history, "step tolerance met"
+        x = x_next
+    return x, history, "maximum iterations reached"
+
+f = lambda x: math.cos(x) - x
+fp = lambda x: -math.sin(x) - 1
+root, history, status = newton(f, fp, x0=1.0)
+root, status, len(history)
+```
+
+The equation
+
+$$
+\cos x=x
+$$
+
+has no simple closed-form solution. Newton's method finds its famous fixed-point root near $0.739085$.
+
+```{python}
+#| label: tbl-ch10-newton-cosx
+#| warning: false
+#| message: false
+
+pd.DataFrame(history, columns=["n", "x_n", "f(x_n)", "f'(x_n)"])
+```
+
+## 10.7 Why Newton's method can be fast
+
+Newton's method often converges very quickly near a simple root. A **simple root** is a root $r$ such that
+
+$$
+f(r)=0
+$$
+
+and
+
+$$
+f'(r)\ne 0.
+$$
+
+Near a simple root, Newton's method usually has **quadratic convergence**. Roughly, this means that the number of correct digits approximately doubles at each step once the iterates are close enough to the root.
+
+A full proof belongs to numerical analysis, but the idea comes from Taylor's theorem. Suppose $r$ is a root and $x_n$ is close to $r$. Let
+
+$$
+e_n=x_n-r
+$$
+
+be the error. Taylor expansion around $r$ gives
+
+$$
+f(x_n)=f'(r)e_n+\frac12 f''(r)e_n^2+\text{higher-order terms}.
+$$
+
+Also,
+
+$$
+f'(x_n)=f'(r)+f''(r)e_n+\text{higher-order terms}.
+$$
+
+Substituting these into Newton's formula shows that the next error satisfies approximately
+
+$$
+e_{n+1}\approx C e_n^2
+$$
+
+for some constant $C$ depending on the function near the root. Squaring a small number makes it much smaller. For example, if $e_n\approx 10^{-3}$, then $e_n^2\approx 10^{-6}$.
+
+::: {.callout-important}
+## Informal convergence principle
+Near a simple root, Newton's method is usually much faster than bisection because its error is approximately squared at each step.
+:::
+
+### Example 10.5: error squaring
+
+Consider again $f(x)=x^2-5$. The true positive root is $r=\sqrt5$. Starting with $x_0=2$, the error quickly shrinks.
+
+```{python}
+#| label: fig-ch10-quadratic-convergence
+#| fig-cap: 'Errors for Newton iterates when solving x squared minus 5 equals zero.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+
+r = math.sqrt(5)
+x = 2.0
+errors = []
+for n in range(7):
+    errors.append(abs(x - r))
+    x = 0.5 * (x + 5 / x)
+
+plt.figure(figsize=(6.5, 4))
+plt.semilogy(range(len(errors)), errors, marker="o")
+plt.xlabel("iteration n")
+plt.ylabel("absolute error on log scale")
+plt.title("Newton error decreases rapidly near the root")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 10.8 Failure modes of Newton's method
+
+Newton's method is powerful, but it is not guaranteed to work from every starting point. Understanding failures is part of understanding the method.
+
+### Failure mode 1: derivative equal to zero
+
+Newton's formula requires division by $f'(x_n)$. If $f'(x_n)=0$, the next iterate is undefined.
+
+For example, let
+
+$$
+f(x)=x^3-2x+2.
+$$
+
+Then
+
+$$
+f'(x)=3x^2-2.
+$$
+
+If an iteration lands on a point where $3x^2-2=0$, Newton's next step cannot be computed.
+
+Even if $f'(x_n)$ is not exactly zero, a very small derivative can create a huge step.
+
+::: {.callout-warning}
+## Warning: small derivative
+If $|f'(x_n)|$ is very small, then
+
+$$
+\left|\frac{f(x_n)}{f'(x_n)}\right|
+$$
+
+may be very large. The tangent line is almost horizontal, so its $x$-intercept may be far away.
+:::
+
+### Failure mode 2: cycling
+
+Newton's method can repeat a cycle instead of converging. Consider
+
+$$
+f(x)=x^3-2x+2.
+$$
+
+Starting from $x_0=0$, we get
+
+$$
+x_1=0-\frac{2}{-2}=1.
+$$
+
+At $x_1=1$,
+
+$$
+f(1)=1
+$$
+
+and
+
+$$
+f'(1)=1.
+$$
+
+Therefore,
+
+$$
+x_2=1-\frac{1}{1}=0.
+$$
+
+The method cycles between $0$ and $1$ forever.
+
+```{python}
+#| label: tbl-ch10-newton-cycle
+#| warning: false
+#| message: false
+
+f = lambda x: x**3 - 2*x + 2
+fp = lambda x: 3*x**2 - 2
+x = 0.0
+rows = []
+for n in range(8):
+    rows.append({"n": n, "x_n": x, "f(x_n)": f(x)})
+    x = x - f(x) / fp(x)
+
+pd.DataFrame(rows)
+```
+
+### Failure mode 3: wrong root
+
+If a function has several roots, Newton's method may converge to a root different from the one expected. The starting value matters.
+
+For example,
+
+$$
+f(x)=x^3-x
+$$
+
+has roots $-1$, $0$, and $1$. Starting points near different regions may converge to different roots.
+
+```{python}
+#| label: fig-ch10-basins-one-dimensional
+#| fig-cap: 'Different starting points can converge to different roots.'
+#| fig-width: 7
+#| warning: false
+#| message: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: x**3 - x
+fp = lambda x: 3*x**2 - 1
+
+def newton_root_label(x0, max_iter=30, tol=1e-8):
+    x = float(x0)
+    for _ in range(max_iter):
+        d = fp(x)
+        if abs(d) < 1e-10:
+            return np.nan
+        x = x - f(x) / d
+        if abs(f(x)) < tol:
+            roots = np.array([-1.0, 0.0, 1.0])
+            return roots[np.argmin(np.abs(roots - x))]
+    return np.nan
+
+starts = np.linspace(-2, 2, 401)
+labels = np.array([newton_root_label(s) for s in starts])
+
+plt.figure(figsize=(7, 2.8))
+plt.scatter(starts, labels, s=8)
+plt.yticks([-1, 0, 1])
+plt.xlabel("starting value x0")
+plt.ylabel("root reached")
+plt.title("Newton's method depends on the starting value")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+### Failure mode 4: slow convergence at repeated roots
+
+If $r$ is a repeated root, then $f'(r)=0$. Newton's method may still converge, but usually more slowly.
+
+For example, let
+
+$$
+f(x)=(x-1)^2.
+$$
+
+Then
+
+$$
+f'(x)=2(x-1).
+$$
+
+Newton's method gives
+
+$$
+x_{n+1}=x_n-\frac{(x_n-1)^2}{2(x_n-1)}=x_n-\frac{x_n-1}{2}=\frac{x_n+1}{2}
+$$
+
+for $x_n\ne 1$. Each step cuts the error in half. That is linear convergence, not quadratic convergence.
+
+```{python}
+#| label: tbl-ch10-repeated-root
+#| warning: false
+#| message: false
+
+x = 3.0
+rows = []
+for n in range(8):
+    rows.append({"n": n, "x_n": x, "error": abs(x - 1)})
+    x = (x + 1) / 2
+
+pd.DataFrame(rows)
+```
+
+## 10.9 Bisection versus Newton
+
+Bisection and Newton's method represent two different philosophies.
+
+Bisection is global and reliable. If the hypotheses are satisfied, it will continue to trap a root inside a shrinking interval. It does not need derivatives. Its progress is predictable but slow.
+
+Newton's method is local and fast. It uses derivatives and can converge extremely quickly near a simple root. But it can fail if the starting point is poor or the derivative behaves badly.
+
+| Method | Strength | Weakness |
+|---|---|---|
+| Bisection | guaranteed under sign change and continuity | slower convergence |
+| Newton | very fast near simple roots | may fail or converge to unexpected root |
+| Secant | no derivative required, often faster than bisection | less reliable than bisection |
+
+A good practical strategy is often hybrid: use bisection to locate a safe interval, then use Newton's method once the root is well bracketed.
+
+## 10.10 The secant method
+
+Newton's method requires $f'(x_n)$. If the derivative is hard to compute, we can approximate it with a secant slope:
+
+$$
+f'(x_n)\approx \frac{f(x_n)-f(x_{n-1})}{x_n-x_{n-1}}.
+$$
+
+Substituting this approximation into Newton's formula gives the **secant method**:
+
+$$
+x_{n+1}=x_n-f(x_n)\frac{x_n-x_{n-1}}{f(x_n)-f(x_{n-1})}.
+$$
+
+The secant method needs two starting values, $x_0$ and $x_1$, but no derivative formula.
+
+::: {.callout-note}
+## Secant method interpretation
+Newton's method uses tangent lines. The secant method uses secant lines through two recent points on the graph.
+:::
+
+### Example 10.6: secant method for $\cos x=x$
+
+```{python}
+#| label: tbl-ch10-secant
+#| warning: false
+#| message: false
+
+import math
+import pandas as pd
+
+f = lambda x: math.cos(x) - x
+x0, x1 = 0.0, 1.0
+rows = []
+for n in range(8):
+    rows.append({"n": n, "x_n": x1, "f(x_n)": f(x1)})
+    denom = f(x1) - f(x0)
+    if abs(denom) < 1e-14:
+        break
+    x2 = x1 - f(x1) * (x1 - x0) / denom
+    x0, x1 = x1, x2
+
+pd.DataFrame(rows)
+```
+
+## 10.11 Fixed-point iteration
+
+A root-finding problem can sometimes be written as a fixed-point problem. A **fixed point** of a function $g$ is a number $p$ such that
+
+$$
+g(p)=p.
+$$
+
+Solving $f(x)=0$ can be rewritten as solving $x=g(x)$ in many ways. For example, the equation
+
+$$
+\cos x=x
+$$
+
+is already a fixed-point equation with
+
+$$
+g(x)=\cos x.
+$$
+
+A simple algorithm is
+
+$$
+x_{n+1}=g(x_n).
+$$
+
+For $g(x)=\cos x$, starting from $x_0=1$ gives a sequence that converges to the same root as Newton's method, but more slowly.
+
+```{python}
+#| label: fig-ch10-fixed-point-vs-newton
+#| fig-cap: 'Fixed-point iteration converges more slowly than Newton method for cos x equals x.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+
+true_root = 0.7390851332151607
+
+# Fixed-point iteration
+x = 1.0
+fixed_errors = []
+for n in range(12):
+    fixed_errors.append(abs(x - true_root))
+    x = math.cos(x)
+
+# Newton iteration
+x = 1.0
+newton_errors = []
+for n in range(6):
+    newton_errors.append(abs(x - true_root))
+    x = x - (math.cos(x) - x) / (-math.sin(x) - 1)
+
+plt.figure(figsize=(6.5, 4))
+plt.semilogy(range(len(fixed_errors)), fixed_errors, marker="o", label="fixed point")
+plt.semilogy(range(len(newton_errors)), newton_errors, marker="s", label="Newton")
+plt.xlabel("iteration")
+plt.ylabel("absolute error on log scale")
+plt.title("Comparison of convergence speed")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+Fixed-point iteration is a major idea in numerical analysis, optimization, Markov chains, reinforcement learning, and machine learning. But convergence depends on the function $g$. Some fixed-point forms converge; others diverge.
+
+## 10.12 Root-finding and optimization
+
+Optimization often leads to root-finding. If $L(x)$ is differentiable and has an interior local maximum or minimum at $x^*$, then
+
+$$
+L'(x^*)=0.
+$$
+
+Thus, critical points are roots of the derivative.
+
+Newton's method for solving
+
+$$
+L'(x)=0
+$$
+
+uses the function $f(x)=L'(x)$. Since $f'(x)=L''(x)$, the Newton update becomes
+
+$$
+x_{n+1}=x_n-\frac{L'(x_n)}{L''(x_n)}.
+$$
+
+This is called **Newton's method for optimization** in one variable.
+
+::: {.callout-important}
+## Newton update for one-variable optimization
+To find a critical point of $L$, Newton's method applies to $L'(x)=0$:
+
+$$
+x_{n+1}=x_n-\frac{L'(x_n)}{L''(x_n)}.
+$$
+:::
+
+### Example 10.7: minimizing a quartic loss
+
+Let
+
+$$
+L(x)=(x-2)^4+(x-2)^2+1.
+$$
+
+This function is minimized at $x=2$. We can find the minimizer by solving $L'(x)=0$.
+
+```{python}
+#| label: fig-ch10-newton-optimization
+#| fig-cap: 'Newton optimization steps for a one-variable loss function.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+L = lambda x: (x - 2)**4 + (x - 2)**2 + 1
+Lp = lambda x: 4*(x - 2)**3 + 2*(x - 2)
+Lpp = lambda x: 12*(x - 2)**2 + 2
+
+x = -1.0
+steps = []
+for n in range(6):
+    steps.append(x)
+    x = x - Lp(x) / Lpp(x)
+
+xs = np.linspace(-1.5, 4, 500)
+plt.figure(figsize=(6.5, 4))
+plt.plot(xs, L(xs), label="L(x)")
+plt.scatter(steps, [L(s) for s in steps], zorder=3, label="Newton iterates")
+for n, s in enumerate(steps[:4]):
+    plt.text(s, L(s) + 0.3, f"x{n}", ha="center")
+plt.xlabel("x")
+plt.ylabel("L(x)")
+plt.title("Newton's method applied to L'(x) = 0")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+Newton optimization can be much faster than gradient descent near a well-behaved minimum, but it requires second derivatives. In many high-dimensional machine-learning problems, exact second derivatives are expensive, so modified methods are used.
+
+## 10.13 Root-finding in statistics and machine learning
+
+Root-finding appears naturally in statistical estimation. Suppose a parameter $\theta$ controls a probability model. The likelihood $L(\theta)$ measures how plausible the observed data are under parameter value $\theta$. Instead of maximizing $L(\theta)$ directly, one often maximizes the log-likelihood
+
+$$
+\ell(\theta)=\ln L(\theta).
+$$
+
+A maximum likelihood estimate often satisfies the score equation
+
+$$
+\ell'(\theta)=0.
+$$
+
+This is a root-finding problem.
+
+### Example 10.8: estimating a Poisson rate
+
+Suppose observations $y_1,\ldots,y_n$ are modeled as Poisson with unknown rate $\lambda>0$. The log-likelihood has the form
+
+$$
+\ell(\lambda)=\sum_{i=1}^n y_i\ln \lambda-n\lambda+\text{constant}.
+$$
+
+Its derivative is
+
+$$
+\ell'(\lambda)=\frac{\sum_{i=1}^n y_i}{\lambda}-n.
+$$
+
+Setting $\ell'(\lambda)=0$ gives
+
+$$
+\lambda=\frac1n\sum_{i=1}^n y_i.
+$$
+
+This example has an exact solution. In more complicated models, the score equation may need Newton's method or a related algorithm.
+
+::: {.callout-note}
+## AI-age connection
+Training a model often means finding parameters where a derivative or gradient is zero, or nearly zero. Root-finding is therefore one of the mathematical ancestors of modern optimization algorithms.
+:::
+
+## 10.14 Inverse problems
+
+A function can be viewed as a machine that maps input to output:
+
+$$
+x\mapsto f(x).
+$$
+
+An inverse problem asks: which input produced a given output $y_0$? This means solving
+
+$$
+f(x)=y_0.
+$$
+
+Equivalently, find a root of
+
+$$
+F(x)=f(x)-y_0.
+$$
+
+### Example 10.9: calibrating a sigmoid response
+
+The logistic sigmoid function is
+
+$$
+s(x)=\frac{1}{1+e^{-x}}.
+$$
+
+Suppose a model output is $s(x)$, and we want the input $x$ that gives probability $0.9$. We solve
+
+$$
+\frac{1}{1+e^{-x}}=0.9.
+$$
+
+This can be solved exactly, but it also illustrates inverse root-finding.
+
+```{python}
+#| label: tbl-ch10-sigmoid-inverse-newton
+#| warning: false
+#| message: false
+
+import math
+import pandas as pd
+
+sigmoid = lambda x: 1 / (1 + math.exp(-x))
+f = lambda x: sigmoid(x) - 0.9
+fp = lambda x: sigmoid(x) * (1 - sigmoid(x))
+
+root, history, status = newton(f, fp, x0=1.0, tol=1e-12)
+pd.DataFrame(history, columns=["n", "x_n", "f(x_n)", "f'(x_n)"])
+```
+
+The computed root is close to
+
+$$
+\ln\frac{0.9}{0.1}=\ln 9.
+$$
+
+In neural networks and logistic regression, sigmoid-like functions map scores to probabilities. Inverse problems ask which score corresponds to a desired probability threshold.
+
+## 10.15 Practical guidelines
+
+Root-finding is not just a formula. It is a workflow.
+
+::: {.callout-tip}
+## Root-finding workflow
+1. Rewrite the problem as $f(x)=0$.
+2. Plot or inspect $f$ to understand the number and location of roots.
+3. Use signs and continuity to bracket roots when possible.
+4. Choose an algorithm: bisection for reliability, Newton for speed, secant when derivatives are unavailable.
+5. Use stopping criteria based on both $|f(x_n)|$ and $|x_{n+1}-x_n|$.
+6. Verify the result in the original problem, not only in the transformed equation.
+:::
+
+A responsible numerical answer should include enough information for someone else to trust it:
+
+- the function being solved;
+- the starting value or interval;
+- the method used;
+- the approximate root;
+- the residual $|f(x)|$;
+- any warning about multiple roots or possible failure.
+
+## 10.16 Summary
+
+The main ideas of this chapter are:
+
+1. Solving equations can be rewritten as finding roots of functions.
+2. The Intermediate Value Theorem guarantees roots for continuous functions with sign changes.
+3. Bisection is reliable because it repeatedly preserves a sign-changing interval.
+4. Newton's method is derived from tangent-line approximation.
+5. The Newton update is
+
+$$
+x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.
+$$
+
+6. Newton's method is usually very fast near a simple root.
+7. Newton's method can fail because of zero derivatives, small derivatives, cycles, poor starting points, repeated roots, or multiple roots.
+8. The secant method replaces the derivative by a secant slope.
+9. Fixed-point iteration solves equations of the form $x=g(x)$.
+10. Root-finding is central to optimization, statistics, machine learning, inverse problems, and numerical modeling.
+
+## Exercises
+
+### Conceptual exercises
+
+1. Explain the difference between a root of a function and a solution of an equation.
+2. Rewrite each equation as a root-finding problem $f(x)=0$:
+   a. $x^2=e^{-x}$;
+   b. $\ln x=2-x$;
+   c. $\sin x=0.4x$;
+   d. $x=g(x)$.
+3. Why does a sign change of a continuous function guarantee a root?
+4. Give an example of a function with a root but no sign change at that root.
+5. Explain why bisection is slower but more reliable than Newton's method.
+6. Explain geometrically where the Newton formula comes from.
+7. What can go wrong if $f'(x_n)$ is close to zero?
+8. Why does Newton's method need a starting value?
+9. Why can different starting values lead to different roots?
+10. What does it mean for Newton's method to converge quadratically?
+11. Why might $|f(x_n)|$ be small even if $x_n$ is not very close to a root?
+12. Explain the difference between Newton's method for solving $f(x)=0$ and Newton's method for minimizing $L(x)$.
+
+### Hand calculation exercises
+
+13. Use two steps of bisection to approximate a root of $f(x)=x^3+x-1$ on $[0,1]$.
+14. Use three steps of bisection to approximate a root of $f(x)=x^2-3$ on $[1,2]$.
+15. Apply Newton's method to $f(x)=x^2-3$ starting from $x_0=2$. Compute $x_1$, $x_2$, and $x_3$.
+16. Apply Newton's method to $f(x)=x^3-2$ starting from $x_0=1$. Compute $x_1$ and $x_2$.
+17. Apply Newton's method to $f(x)=\cos x-x$ starting from $x_0=1$. Compute $x_1$ and $x_2$ to four decimal places.
+18. Derive the Newton iteration for solving $x^2-a=0$, where $a>0$.
+19. Derive the Newton iteration for solving $x^3-a=0$, where $a>0$.
+20. Use Newton's method to approximate $\sqrt{10}$ starting from $x_0=3$.
+21. Use Newton's method to approximate $\sqrt[3]{10}$ starting from $x_0=2$.
+22. Use Newton's method to solve $e^x=3$ starting from $x_0=1$.
+23. Use Newton's method to solve $\ln x=1$ starting from $x_0=2$.
+24. Use Newton's method to solve $x+\ln x=2$ starting from $x_0=1$.
+25. Use Newton's method to solve $x^3-x-1=0$ starting from $x_0=1$.
+26. Find the Newton iteration for $f(x)=x^4-5$.
+27. Find the Newton iteration for $f(x)=e^{-x}-x$.
+28. Find the Newton iteration for $f(x)=\ln(1+x)-x/2$.
+29. Find all roots of $f(x)=x^3-x$ and compute one Newton step from $x_0=0.8$.
+30. For $f(x)=(x-2)^2$, show algebraically that Newton's method gives $x_{n+1}=(x_n+2)/2$.
+
+### Theory and proof exercises
+
+31. Prove that after $n$ bisection steps, the interval length is $(b-a)/2^n$.
+32. Prove that the bisection midpoint error is at most half the final interval length.
+33. Suppose $f$ is continuous on $[a,b]$ and $f(a)f(b)<0$. Explain why bisection never loses all roots.
+34. Derive Newton's method from the tangent line equation.
+35. Suppose $r$ is a simple root and $f$ is twice differentiable near $r$. Use Taylor's theorem informally to explain why Newton's method is quadratically convergent.
+36. Show that if $f(x)=(x-r)^m$ with $m>1$, then Newton's method satisfies
+
+$$
+x_{n+1}-r=\left(1-\frac1m\right)(x_n-r).
+$$
+
+37. Explain why the result in Exercise 36 implies slower convergence for repeated roots.
+38. Let $g(x)=\cos x$. Explain why a fixed point of $g$ is a root of $f(x)=\cos x-x$.
+39. Show that Newton's method for optimizing $L(x)$ is obtained by applying Newton's method to $f(x)=L'(x)$.
+40. If $L''(x_n)=0$, explain why Newton optimization fails at $x_n$.
+
+### Modeling exercises
+
+41. A medication concentration is modeled by $C(t)=50e^{-0.2t}$. Use root-finding language to find when $C(t)=5$.
+42. A cooling object has temperature $T(t)=20+80e^{-0.1t}$. Write a root-finding problem for the time when $T(t)=35$.
+43. A revenue model is $R(p)=p(1000-25p)$. Write a root-finding equation for the price where marginal revenue is zero.
+44. A loss function is $L(w)=(w-3)^2+\ln(1+w^2)$. Write the equation whose root gives a critical point.
+45. A probability model outputs $s(x)=1/(1+e^{-x})$. Write a root-finding problem for the score $x$ giving probability $0.75$.
+46. A population model is $P(t)=1000/(1+9e^{-0.4t})$. Write a root-finding problem for the time when $P(t)=800$.
+47. A sensor calibration curve is $y=x+0.1x^3$. Write a root-finding problem for the input $x$ that produces output $y=2$.
+48. A one-parameter model predicts $\hat y=a x$. Given data $(x_i,y_i)$, the least-squares loss is $L(a)=\sum_i (a x_i-y_i)^2$. Derive the root equation $L'(a)=0$.
+
+### Python exercises
+
+49. Write a Python function implementing bisection for a continuous function with a sign-changing interval.
+50. Use your bisection function to solve $x^3+x-1=0$ on $[0,1]$.
+51. Write a Python function implementing Newton's method.
+52. Use Newton's method to approximate $\sqrt{7}$ by solving $x^2-7=0$.
+53. Use Newton's method to solve $\cos x=x$ from starting values $x_0=0$, $1$, and $2$. Compare the results.
+54. Plot $f(x)=x^3-2x+2$ and explain why starting from $x_0=0$ creates a cycle.
+55. For $f(x)=x^3-x$, run Newton's method from many starting values between $-2$ and $2$. Plot which root is reached.
+56. Compare bisection and Newton's method for $f(x)=e^{-x}-x$.
+57. Implement the secant method and test it on $f(x)=\cos x-x$.
+58. Use fixed-point iteration $x_{n+1}=\cos x_n$ and compare it with Newton's method for $\cos x=x$.
+59. For $f(x)=(x-1)^2$, plot the error after each Newton step and verify linear convergence.
+60. Use Newton optimization to minimize $L(x)=x^4+x^2-3x$.
+61. Use Python to solve the score equation from Exercise 48 for a small synthetic data set.
+62. Use Newton's method to invert the sigmoid function for probabilities $0.1$, $0.5$, and $0.9$.
+
+### Challenge exercises
+
+63. Find a function and starting value for which Newton's method diverges.
+64. Find a function with two roots where Newton's method converges to different roots from different starting values.
+65. For $f(x)=x^3-2x+2$, prove that starting from $x_0=0$ gives a two-cycle.
+66. Investigate Newton's method for $f(x)=\tan x$ starting from different values near $\pi/2$.
+67. Suppose $f$ is increasing and concave up on an interval containing a root. Describe how Newton iterates behave when started to the right of the root.
+68. Suppose $f$ is increasing and concave down on an interval containing a root. Describe how Newton iterates behave when started to the right of the root.
+69. Derive a modified Newton method for a root of known multiplicity $m$ by using
+
+$$
+x_{n+1}=x_n-m\frac{f(x_n)}{f'(x_n)}.
+$$
+
+Test it on $f(x)=(x-1)^3$.
+70. Research the Newton fractal for a complex polynomial such as $z^3-1$. Explain how it generalizes the one-dimensional starting-value picture from this chapter.
+
+## Python lab
+
+**Lab file:** [calculus-single-chapter-10-lab.ipynb](../labs/calculus-single-chapter-10-lab.ipynb)
+
+The lab for this chapter asks you to implement bisection, Newton's method, the secant method, and fixed-point iteration. You will compare convergence rates, visualize tangent-line steps, and explore failure modes caused by poor starting points.
+
+## Interactive HTML page
+
+**Interactive page:** [calculus-single-chapter-10-interactive.html](../htmls/calculus-single-chapter-10-interactive.html)
+
+The interactive page for this chapter should allow you to change the starting point for Newton's method and watch how the tangent-line iteration changes.

@@ -1,0 +1,1437 @@
+% Chapter 18 LaTeX source generated from chapter-18-techniques-of-integration.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol,makecell}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,patterns.meta,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings,matrix}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 18: Techniques of Integration}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Formula~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinarrow/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm},
+  tri/.style={draw=chapterdark, very thick, line join=round}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\dx}{\,dx}
+\newcommand{\dt}{\,dt}
+\newcommand{\du}{\,du}
+\newcommand{\dv}{\,dv}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\erf}{erf}
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.08in}
+{\Huge\bfseries Techniques of Integration\par}
+\vspace{0.15in}
+{\Large Chapter 18\par}
+\vspace{0.25in}
+
+\begin{tikzpicture}[scale=0.80, transform shape, every node/.append style={font=\small}]
+  \node[process, minimum width=3.0cm] (start) at (0,6.0) {integrand\\$\displaystyle \int f(x)\,dx$};
+  \node[goodnode, minimum width=3.25cm] (simplify) at (0,4.55) {simplify first\\factor, split, divide};
+  \node[callnode, minimum width=3.0cm] (sub) at (-6.0,2.85) {inside function?\\substitution};
+  \node[callnode, minimum width=3.0cm] (parts) at (-2.0,2.85) {product?\\parts};
+  \node[callnode, minimum width=3.0cm] (trig) at (2.0,2.85) {trig powers?\\identities};
+  \node[callnode, minimum width=3.0cm] (rat) at (6.0,2.85) {rational?\\partial fractions};
+  \node[ainode, minimum width=3.05cm] (rad) at (-5.0,1.00) {quadratic radical?\\trig/hyperbolic\\substitution};
+  \node[ainode, minimum width=3.05cm] (def) at (0,1.00) {definite integral?\\symmetry/geometry};
+  \node[ainode, minimum width=3.05cm] (num) at (5.0,1.00) {no simple form?\\numeric or special\\function};
+  \draw[arrow] (start) -- (simplify);
+  \draw[arrow] (simplify) -- (sub);
+  \draw[arrow] (simplify) -- (parts);
+  \draw[arrow] (simplify) -- (trig);
+  \draw[arrow] (simplify) -- (rat);
+  \draw[arrow] (sub) -- (rad);
+  \draw[arrow] (parts) -- (def);
+  \draw[arrow] (trig) -- (def);
+  \draw[arrow] (rat) -- (num);
+\end{tikzpicture}
+
+\vfill
+{\large A strategic chapter on recognizing structure, selecting methods, and checking answers.\par}
+\vspace{0.15in}
+{\large With TikZ and PGFPlots figures for a print-ready calculus text.\par}
+\end{titlepage}
+
+\tableofcontents
+
+\mainmatter
+\setcounter{chapter}{17}
+\chapter{Techniques of Integration}
+
+\begin{chaptertheme}
+A good integration strategy begins with this question:
+\[
+\textit{What structure does the integrand have?}
+\]
+Products suggest integration by parts or substitution. Rational functions suggest algebra and partial fractions. Square roots of quadratic expressions suggest trigonometric or hyperbolic substitutions. Powers of trigonometric functions suggest identities. Highly irregular functions usually suggest numerical integration.
+\end{chaptertheme}
+
+The Fundamental Theorem of Calculus tells us that many definite integrals can be evaluated by finding an antiderivative. The difficulty is that antiderivatives do not obey a simple universal rule. Differentiation is algorithmic for elementary functions: after the rules are learned, most derivatives can be computed by following a finite set of instructions. Integration is different. A product may call for substitution, integration by parts, a trigonometric identity, a partial fraction decomposition, or no elementary method at all.
+
+This chapter is about \emph{recognition}. The goal is not to memorize a long list of isolated tricks. The goal is to learn how the structure of an integrand suggests a method. In applied mathematics, statistics, data science, and machine learning, integration appears in probability, expected loss, normalization constants, signal processing, Fourier methods, energy functions, and continuous-time models. Sometimes we need an exact formula. Sometimes we need a stable numerical approximation. Sometimes we need to know that no elementary formula is likely to exist.
+
+\section*{Learning goals}
+\addcontentsline{toc}{section}{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{enumerate}
+  \item choose integration techniques based on the structure of the integrand;
+  \item use integration by parts in indefinite and definite integrals;
+  \item apply repeated integration by parts and recognize cyclic examples;
+  \item integrate powers and products of trigonometric functions using identities;
+  \item use trigonometric substitution for square roots involving $a^2-x^2$, $a^2+x^2$, and $x^2-a^2$;
+  \item decompose rational functions using partial fractions and integrate the resulting terms;
+  \item decide when algebraic simplification should be attempted before applying a named technique;
+  \item verify antiderivatives by differentiation and definite integrals by numerical approximation;
+  \item use Python and SymPy responsibly to explore symbolic integration;
+  \item explain why some elementary functions have no elementary antiderivative;
+  \item connect integration techniques to probability, Fourier analysis, signal processing, and model-based computation.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.95cm and 1.1cm]
+  \node[process, minimum width=4.0cm] (chain) {Chain rule\\$\dfrac{d}{dx}F(g(x))$};
+  \node[process, below=of chain, minimum width=4.0cm] (product) {Product rule\\$\dfrac{d}{dx}(uv)$};
+  \node[process, below=of product, minimum width=4.0cm] (log) {Derivative of logarithm\\$\dfrac{d}{dx}\ln|x|=1/x$};
+  \node[process, below=of log, minimum width=4.0cm] (trigder) {Trig identities\\and trig derivatives};
+  \node[process, below=of trigder, minimum width=4.0cm] (invtrig) {Inverse trig derivatives\\$1/(1+x^2)$, $1/\sqrt{1-x^2}$};
+
+  \node[goodnode, right=3.2cm of chain, minimum width=4.2cm] (sub) {Substitution};
+  \node[goodnode, right=3.2cm of product, minimum width=4.2cm] (parts) {Integration by parts};
+  \node[goodnode, right=3.2cm of log, minimum width=4.2cm] (pf) {Partial fractions};
+  \node[goodnode, right=3.2cm of trigder, minimum width=4.2cm] (trigi) {Trig integrals};
+  \node[goodnode, right=3.2cm of invtrig, minimum width=4.2cm] (square) {Complete square\\and arctangent forms};
+
+  \foreach \a/\b in {chain/sub,product/parts,log/pf,trigder/trigi,invtrig/square}{\draw[arrow] (\a) -- (\b);}
+  \node[smalllabel, above=0.1cm of chain] {Differentiation pattern};
+  \node[smalllabel, above=0.1cm of sub] {Integration response};
+\end{tikzpicture}
+\caption{Integration techniques are reverse-engineered from differentiation rules. The table is a map, not a mechanical algorithm.}
+\end{figure}
+
+\section{Strategy before technique}
+
+A common beginner mistake is to treat integration as a search for a formula that looks exactly like the integrand. A more mature approach is to ask what operation may have produced the integrand by differentiation.
+
+\begin{principlebox}{Strategy principle}
+Before applying a technique, simplify the integrand if possible. Useful first moves include:
+\begin{multicols}{2}
+\begin{enumerate}
+  \item expand or factor;
+  \item split sums;
+  \item rewrite radicals as powers;
+  \item divide polynomials when the numerator has degree at least the denominator;
+  \item complete the square;
+  \item use identities such as $1+\tan^2x=\sec^2x$ and $\sin^2x+\cos^2x=1$;
+  \item check whether the numerator resembles the derivative of the denominator.
+\end{enumerate}
+\end{multicols}
+\end{principlebox}
+
+\begin{examplebox}{A substitution hidden inside a rational expression}
+Consider
+\[
+\int \frac{2x+1}{x^2+x+5}\dx.
+\]
+The numerator is exactly the derivative of the denominator. If $u=x^2+x+5$, then $du=(2x+1)\dx$, so
+\[
+\int \frac{2x+1}{x^2+x+5}\dx
+=\int \frac{1}{u}\du
+=\ln|u|+C
+=\ln(x^2+x+5)+C.
+\]
+The expression inside the logarithm is always positive because its discriminant is $1-20<0$ and the leading coefficient is positive.
+\end{examplebox}
+
+\begin{examplebox}{Algebra before technique}
+The integral
+\[
+\int \frac{x^2+1}{x+1}\dx
+\]
+should not be attacked immediately by partial fractions. First divide:
+\[
+\frac{x^2+1}{x+1}=x-1+\frac{2}{x+1}.
+\]
+Therefore
+\[
+\int \frac{x^2+1}{x+1}\dx
+=\frac{x^2}{2}-x+2\ln|x+1|+C.
+\]
+The lesson is simple: integration is often easier after algebra.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.82\textwidth,height=0.43\textwidth,
+    xmin=-4,xmax=4,ymin=-7,ymax=7,
+    axis lines=middle,
+    xlabel={$x$},ylabel={},
+    samples=200,
+    domain=-4:4,
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white},
+    every axis plot/.append style={very thick}
+  ]
+    \addplot[chapterblue] {(x^2+1)/(x+1)};
+    \addlegendentry{$(x^2+1)/(x+1)$}
+    \addplot[chapterorange, dashed] {x-1+2/(x+1)};
+    \addlegendentry{$x-1+2/(x+1)$}
+    \draw[densely dashed, chapterred, thick] (axis cs:-1,-7) -- (axis cs:-1,7);
+    \node[chapterred, anchor=west] at (axis cs:-0.8,6) {$x=-1$};
+  \end{axis}
+\end{tikzpicture}
+\caption{Polynomial division rewrites a rational function as a simpler expression plus a simple logarithmic term. The algebraic forms agree on their common domain.}
+\end{figure}
+
+\begin{aibox}{Computer check: differentiating the antiderivative}
+\begin{lstlisting}[style=pythonstyle]
+import sympy as sp
+x = sp.symbols('x')
+f = (x**2 + 1)/(x + 1)
+F = x**2/2 - x + 2*sp.log(x + 1)
+sp.simplify(sp.diff(F, x) - f)
+\end{lstlisting}
+On any interval where $x+1>0$, the expression simplifies to $0$. On an interval where $x+1<0$, the correct real antiderivative uses $\ln|x+1|$.
+\end{aibox}
+
+\section{Integration by parts}
+
+Integration by parts is the reverse of the product rule. If $u$ and $v$ are differentiable functions of $x$, then
+\[
+\frac{d}{dx}(uv)=u\frac{dv}{dx}+v\frac{du}{dx}.
+\]
+Integrating both sides gives
+\[
+uv=\int u\dv+\int v\du.
+\]
+Thus:
+
+\begin{theorembox}{Integration by parts}
+\[
+\boxed{\displaystyle \int u\dv=uv-\int v\du.}
+\]
+For definite integrals,
+\[
+\boxed{\displaystyle \int_a^b u\dv=\left[uv\right]_a^b-\int_a^b v\du.}
+\]
+\end{theorembox}
+
+The method is useful when the new integral $\int v\du$ is simpler than the original integral.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.0cm and 1.3cm]
+  \node[process, minimum width=2.7cm] (prod) {product rule\\$d(uv)$};
+  \node[goodnode, below left=of prod, minimum width=2.8cm] (udv) {$u\dv$};
+  \node[goodnode, below right=of prod, minimum width=2.8cm] (vdu) {$v\du$};
+  \node[ainode, below=2.05cm of prod, minimum width=5.7cm] (solve) {$\displaystyle \int u\dv=uv-\int v\du$};
+  \draw[arrow] (prod) -- node[left, smalllabel] {one term} (udv);
+  \draw[arrow] (prod) -- node[right, smalllabel] {other term} (vdu);
+  \draw[arrow] (udv) -- (solve);
+  \draw[arrow] (vdu) -- (solve);
+  \node[smalllabel] at (0,-3.35) {Integration by parts solves the integrated product rule for one of the two terms.};
+\end{tikzpicture}
+\caption{The product rule splits $d(uv)$ into two pieces. Integration by parts moves one piece to the other side.}
+\end{figure}
+
+\subsection*{Choosing $u$ and $dv$}
+A useful guideline is sometimes called \textbf{LIATE}:
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Letter & Function type & Typical reason to choose as $u$ \\
+\midrule
+L & logarithmic & derivative is simpler \\
+I & inverse trigonometric & derivative is rational \\
+A & algebraic powers & repeated derivatives eventually simplify \\
+T & trigonometric & useful when paired with exponentials or powers \\
+E & exponential & often left as $dv$ because it integrates to itself \\
+\bottomrule
+\end{tabular}
+\end{center}
+This is a guideline, not a theorem. The true criterion is whether differentiating $u$ and integrating $dv$ makes the problem simpler.
+
+\begin{examplebox}{Polynomial times exponential}
+Evaluate
+\[
+\int xe^x\dx.
+\]
+Let $u=x$ and $dv=e^x\dx$. Then $du=\dx$ and $v=e^x$. Hence
+\[
+\int xe^x\dx=xe^x-\int e^x\dx=xe^x-e^x+C=e^x(x-1)+C.
+\]
+\end{examplebox}
+
+\begin{examplebox}{A logarithm alone}
+The integral $\int \ln x\dx$ looks unlike a product, but we may write it as $\int \ln x\cdot 1\dx$. Let $u=\ln x$ and $dv=\dx$. Then $du=\dx/x$ and $v=x$. Therefore
+\[
+\int \ln x\dx=x\ln x-\int x\frac{1}{x}\dx=x\ln x-x+C.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Inverse tangent}
+Evaluate
+\[
+\int \tan^{-1}x\dx.
+\]
+Let $u=\tan^{-1}x$ and $dv=\dx$. Then
+\[
+du=\frac{1}{1+x^2}\dx,\qquad v=x.
+\]
+Thus
+\[
+\int \tan^{-1}x\dx=x\tan^{-1}x-\int\frac{x}{1+x^2}\dx.
+\]
+The remaining integral is a substitution with $w=1+x^2$:
+\[
+\int\frac{x}{1+x^2}\dx=\frac12\ln(1+x^2)+C.
+\]
+Therefore
+\[
+\int \tan^{-1}x\dx=x\tan^{-1}x-\frac12\ln(1+x^2)+C.
+\]
+\end{examplebox}
+
+\subsection*{Repeated and cyclic integration by parts}
+Some integrals require applying the method more than once. For example,
+\[
+\int x^2e^x\dx=x^2e^x-2\int xe^x\dx=e^x(x^2-2x+2)+C.
+\]
+Other integrals eventually return to the original integral. This is not a failure if the returned copy has a sign or coefficient that allows us to solve algebraically.
+
+\begin{examplebox}{Cyclic integration by parts}
+Let
+\[
+I=\int e^x\cos x\dx.
+\]
+Choose $u=e^x$ and $dv=\cos x\dx$. Then
+\[
+I=e^x\sin x-\int e^x\sin x\dx.
+\]
+Apply integration by parts again to $\int e^x\sin x\dx$ with $u=e^x$ and $dv=\sin x\dx$:
+\[
+\int e^x\sin x\dx=-e^x\cos x+\int e^x\cos x\dx.
+\]
+Substitute this into the previous line:
+\[
+I=e^x\sin x+e^x\cos x-I.
+\]
+Thus
+\[
+2I=e^x(\sin x+\cos x),
+\]
+and therefore
+\[
+\int e^x\cos x\dx=\frac{e^x(\sin x+\cos x)}{2}+C.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[process, minimum width=3.7cm] (I) at (0,2.6) {$I=\int e^x\cos x\dx$};
+  \node[goodnode, minimum width=4.7cm] (step1) at (-3.9,0.8) {$I=e^x\sin x-J$};
+  \node[goodnode, minimum width=4.7cm] (step2) at (3.9,0.8) {$J=-e^x\cos x+I$};
+  \node[ainode, minimum width=5.2cm] (solve) at (0,-1.2) {$2I=e^x(\sin x+\cos x)$};
+  \draw[arrow] (I) -- (step1);
+  \draw[arrow] (step1) -- node[smalllabel, below] {integrate $J$ by parts} (step2);
+  \draw[arrow] (step2) -- (solve);
+  \draw[arrow] (solve) to[bend left=35] node[smalllabel, left] {solve for $I$} (I);
+\end{tikzpicture}
+\caption{Cyclic integration by parts returns to the original integral and then solves an algebraic equation.}
+\end{figure}
+
+\begin{aibox}{Symbolic verification}
+\begin{lstlisting}[style=pythonstyle]
+import sympy as sp
+x = sp.symbols('x')
+F = sp.exp(x)*(sp.sin(x) + sp.cos(x))/2
+sp.simplify(sp.diff(F, x) - sp.exp(x)*sp.cos(x))
+\end{lstlisting}
+A correct antiderivative differentiates back to the original integrand. This is the most reliable check for indefinite integration.
+\end{aibox}
+
+For a definite example,
+\[
+\int_0^1 xe^x\dx=\left[xe^x\right]_0^1-\int_0^1 e^x\dx=e-(e-1)=1.
+\]
+This form is especially useful in probability and statistics. It appears in moment calculations, tail bounds, integration of densities, and derivations involving expectations.
+
+\section{Trigonometric integrals}
+
+Trigonometric integrals often depend on identities. The most important identities are
+\[
+\sin^2x+\cos^2x=1,
+\]
+\[
+1+\tan^2x=\sec^2x,
+\]
+\[
+\sin^2x=\frac{1-\cos(2x)}{2},\qquad
+\cos^2x=\frac{1+\cos(2x)}{2},
+\]
+and the product-to-sum formulas
+\[
+\sin ax\sin bx=\frac12\bigl[\cos((a-b)x)-\cos((a+b)x)\bigr],
+\]
+\[
+\cos ax\cos bx=\frac12\bigl[\cos((a-b)x)+\cos((a+b)x)\bigr],
+\]
+\[
+\sin ax\cos bx=\frac12\bigl[\sin((a+b)x)+\sin((a-b)x)\bigr].
+\]
+These identities are not merely algebraic tricks. They are the foundation of Fourier analysis, signal processing, and many modern data representations.
+
+\begin{methodbox}{Powers of sine and cosine}
+For integrals of the form
+\[
+\int \sin^m x\cos^n x\dx,
+\]
+use the following strategy:
+\begin{enumerate}
+  \item If the power of sine is odd, save one $\sin x$ factor and convert the remaining sine powers to cosines using $\sin^2x=1-\cos^2x$.
+  \item If the power of cosine is odd, save one $\cos x$ factor and convert the remaining cosine powers to sines using $\cos^2x=1-\sin^2x$.
+  \item If both powers are even, use half-angle identities.
+\end{enumerate}
+\end{methodbox}
+
+\begin{examplebox}{An odd sine power}
+Evaluate
+\[
+\int \sin^3x\cos^2x\dx.
+\]
+Write
+\[
+\sin^3x=\sin^2x\sin x=(1-\cos^2x)\sin x.
+\]
+Then
+\[
+\int \sin^3x\cos^2x\dx=\int (1-\cos^2x)\cos^2x\sin x\dx.
+\]
+Let $u=\cos x$, so $du=-\sin x\dx$. Then
+\[
+\int \sin^3x\cos^2x\dx=-\int(1-u^2)u^2\du
+=-\int(u^2-u^4)\du.
+\]
+Therefore
+\[
+\int \sin^3x\cos^2x\dx=-\frac{\cos^3x}{3}+\frac{\cos^5x}{5}+C.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Both powers even}
+Evaluate
+\[
+\int \sin^2x\cos^2x\dx.
+\]
+Since $\sin x\cos x=\frac12\sin(2x)$,
+\[
+\sin^2x\cos^2x=\frac14\sin^2(2x)=\frac18(1-\cos(4x)).
+\]
+Thus
+\[
+\int \sin^2x\cos^2x\dx=\frac{x}{8}-\frac{\sin(4x)}{32}+C.
+\]
+\end{examplebox}
+
+\subsection*{Products and orthogonality}
+The product-to-sum identities imply important definite integral formulas. For positive integers $m$ and $n$,
+\[
+\int_{-\pi}^{\pi}\sin(mx)\sin(nx)\dx=0\qquad\text{if }m\ne n,
+\]
+and similarly for many sine-cosine and cosine-cosine products. This means that different frequencies are orthogonal under the inner product
+\[
+\langle f,g\rangle=\int_{-\pi}^{\pi}f(x)g(x)\dx.
+\]
+This is the one-variable calculus beginning of Fourier series, signal compression, and feature extraction.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.78]
+  \foreach \i in {1,...,6}{
+    \foreach \j in {1,...,6}{
+      \pgfmathparse{\i==\j ? 70 : 7}
+      \let\shade\pgfmathresult
+      \fill[chapterblue!\shade!white] (\j,-\i) rectangle +(1,1);
+      \draw[white, line width=0.6pt] (\j,-\i) rectangle +(1,1);
+    }
+  }
+  \foreach \i in {1,...,6}{
+    \node[smalllabel] at (\i+0.5,0.35) {$n=\i$};
+    \node[smalllabel] at (0.25,-\i+0.5) {$m=\i$};
+    \node[white, font=\footnotesize\bfseries] at (\i+0.5,-\i+0.5) {$\pi$};
+  }
+  \node[smalllabel, align=center] at (3.9,-6.75) {Discrete picture of $\int_{-\pi}^{\pi}\sin(mx)\sin(nx)\dx$};
+  \node[smalllabel, align=center, chapterblue] at (8.1,-2.0) {diagonal entries\\are nonzero};
+  \node[smalllabel, align=center, chapterdark] at (8.1,-4.0) {off-diagonal entries\\are zero};
+\end{tikzpicture}
+\caption{Orthogonality of sine waves: different frequencies have zero inner product over $[-\pi,\pi]$, while a sine wave has positive inner product with itself.}
+\end{figure}
+
+\section{Trigonometric substitution}
+
+Trigonometric substitution is useful when square roots contain quadratic expressions whose form resembles a Pythagorean identity.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Expression & Substitution & Identity \\
+\midrule
+$\sqrt{a^2-x^2}$ & $x=a\sin\theta$ & $1-\sin^2\theta=\cos^2\theta$ \\
+$\sqrt{a^2+x^2}$ & $x=a\tan\theta$ & $1+\tan^2\theta=\sec^2\theta$ \\
+$\sqrt{x^2-a^2}$ & $x=a\sec\theta$ & $\sec^2\theta-1=\tan^2\theta$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The substitution should be chosen so that the square root simplifies.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.31\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (3,2);
+  \draw[tri] (A)--(B)--(C)--cycle;
+  \draw (2.72,0) -- (2.72,0.28) -- (3,0.28);
+  \node[smalllabel, below] at (1.5,0) {$\sqrt{a^2-x^2}$};
+  \node[smalllabel, right] at (3,1) {$x$};
+  \node[smalllabel, above left] at (1.55,1.02) {$a$};
+  \draw[chapterorange, thick] (0.65,0) arc (0:33.7:0.65);
+  \node[smalllabel] at (0.85,0.24) {$\theta$};
+  \node[smalllabel, align=center] at (1.6,-0.9) {$x=a\sin\theta$};
+\end{tikzpicture}
+\caption{$a^2-x^2$}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (3,2);
+  \draw[tri] (A)--(B)--(C)--cycle;
+  \draw (2.72,0) -- (2.72,0.28) -- (3,0.28);
+  \node[smalllabel, below] at (1.5,0) {$a$};
+  \node[smalllabel, right] at (3,1) {$x$};
+  \node[smalllabel, above left] at (1.55,1.02) {$\sqrt{a^2+x^2}$};
+  \draw[chapterorange, thick] (0.65,0) arc (0:33.7:0.65);
+  \node[smalllabel] at (0.85,0.24) {$\theta$};
+  \node[smalllabel, align=center] at (1.6,-0.9) {$x=a\tan\theta$};
+\end{tikzpicture}
+\caption{$a^2+x^2$}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (3,2);
+  \draw[tri] (A)--(B)--(C)--cycle;
+  \draw (2.72,0) -- (2.72,0.28) -- (3,0.28);
+  \node[smalllabel, below] at (1.5,0) {$a$};
+  \node[smalllabel, right] at (3,1) {$\sqrt{x^2-a^2}$};
+  \node[smalllabel, above left] at (1.55,1.02) {$x$};
+  \draw[chapterorange, thick] (0.65,0) arc (0:33.7:0.65);
+  \node[smalllabel] at (0.85,0.24) {$\theta$};
+  \node[smalllabel, align=center] at (1.6,-0.9) {$x=a\sec\theta$};
+\end{tikzpicture}
+\caption{$x^2-a^2$}
+\end{subfigure}
+\caption{Reference triangles for the three standard trigonometric substitutions.}
+\end{figure}
+
+\begin{examplebox}{The semicircle integral}
+Evaluate
+\[
+\int \sqrt{a^2-x^2}\dx,\qquad a>0.
+\]
+Let $x=a\sin\theta$. Then $dx=a\cos\theta\dd\theta$ and
+\[
+\sqrt{a^2-x^2}=\sqrt{a^2-a^2\sin^2\theta}=a\cos\theta,
+\]
+where $\theta$ is chosen in a range where $\cos\theta\ge 0$. Therefore
+\[
+\int \sqrt{a^2-x^2}\dx=a^2\int \cos^2\theta\dd\theta.
+\]
+Using $\cos^2\theta=(1+\cos 2\theta)/2$,
+\[
+\int \sqrt{a^2-x^2}\dx=\frac{a^2}{2}\theta+\frac{a^2}{2}\sin\theta\cos\theta+C.
+\]
+Since $\theta=\sin^{-1}(x/a)$, $\sin\theta=x/a$, and $a\cos\theta=\sqrt{a^2-x^2}$,
+\[
+\int \sqrt{a^2-x^2}\dx=\frac{x\sqrt{a^2-x^2}}{2}+\frac{a^2}{2}\sin^{-1}\left(\frac{x}{a}\right)+C.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.78\textwidth,height=0.43\textwidth,
+    xmin=-1.15,xmax=1.15,ymin=-0.05,ymax=1.15,
+    axis lines=middle,
+    xlabel={$x$},ylabel={$y$},
+    samples=250,
+    domain=-1:1,
+    every axis plot/.append style={very thick}
+  ]
+    \addplot[name path=curve, chapterblue] {sqrt(1-x^2)};
+    \addplot[name path=axisline, draw=none] {0};
+    \addplot[softblue] fill between[of=curve and axisline];
+    \node[chapterblue] at (axis cs:0,0.55) {$y=\sqrt{1-x^2}$};
+    \node[chapterdark] at (axis cs:0,-0.02) [below] {area $=\pi/2$ on $[-1,1]$};
+  \end{axis}
+\end{tikzpicture}
+\caption{The integral of a semicircle function measures area under a circular arc.}
+\end{figure}
+
+\begin{examplebox}{A denominator involving $a^2+x^2$}
+Evaluate
+\[
+\int \frac{\dx}{x^2+a^2},\qquad a>0.
+\]
+Let $x=a\tan\theta$. Then $dx=a\sec^2\theta\dd\theta$ and
+\[
+x^2+a^2=a^2(\tan^2\theta+1)=a^2\sec^2\theta.
+\]
+Hence
+\[
+\int \frac{\dx}{x^2+a^2}=\int\frac{a\sec^2\theta}{a^2\sec^2\theta}\dd\theta
+=\frac{1}{a}\theta+C=\frac{1}{a}\tan^{-1}\left(\frac{x}{a}\right)+C.
+\]
+\end{examplebox}
+
+\begin{examplebox}{A square root involving $x^2-a^2$}
+For $x>a>0$, evaluate
+\[
+\int \frac{\dx}{\sqrt{x^2-a^2}}.
+\]
+Let $x=a\sec\theta$. Then $dx=a\sec\theta\tan\theta\dd\theta$ and $\sqrt{x^2-a^2}=a\tan\theta$. Thus
+\[
+\int \frac{\dx}{\sqrt{x^2-a^2}}=\int \sec\theta\dd\theta=\ln|\sec\theta+\tan\theta|+C.
+\]
+Since $\sec\theta=x/a$ and $\tan\theta=\sqrt{x^2-a^2}/a$,
+\[
+\int \frac{\dx}{\sqrt{x^2-a^2}}=\ln\left|x+\sqrt{x^2-a^2}\right|+C,
+\]
+where the constant $\ln a$ has been absorbed into $C$.
+\end{examplebox}
+
+\begin{tipbox}{Hyperbolic alternatives}
+Some square-root integrals are cleaner with hyperbolic substitutions. For example, $x=a\sinh t$ simplifies $\sqrt{x^2+a^2}$ because $1+\sinh^2t=\cosh^2t$. Hyperbolic functions are especially natural in optimization, relativity, and some probability distributions.
+\end{tipbox}
+
+\section{Partial fractions}
+
+A rational function is a quotient of polynomials:
+\[
+R(x)=\frac{P(x)}{Q(x)}.
+\]
+Partial fractions turn a complicated rational function into a sum of simpler rational functions. The method is algebraic, but its purpose is analytic: simpler fractions have known antiderivatives.
+
+\begin{methodbox}{Partial fraction workflow}
+\begin{enumerate}
+  \item \textbf{Divide first.} If $\deg P\ge \deg Q$, use polynomial division.
+  \item \textbf{Factor the denominator.} Over the real numbers, use linear factors and irreducible quadratic factors.
+  \item \textbf{Write the correct template.} Linear factors get constants; irreducible quadratics get linear numerators.
+  \item \textbf{Solve for coefficients.} Use substitution, coefficient comparison, or linear systems.
+  \item \textbf{Integrate the pieces.} Expect logarithms, arctangents, and rational powers.
+\end{enumerate}
+\end{methodbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.9cm]
+  \node[process, minimum width=3.2cm] (start) {rational function\\$P(x)/Q(x)$};
+  \node[goodnode, below=of start, minimum width=3.2cm] (divide) {make proper\\polynomial division};
+  \node[goodnode, below=of divide, minimum width=3.2cm] (factor) {factor $Q(x)$};
+  \node[goodnode, below left=0.8cm and 2.3cm of factor, minimum width=3.0cm] (linear) {linear factors\\$A/(x-a)$};
+  \node[goodnode, below right=0.8cm and 2.3cm of factor, minimum width=3.2cm] (quad) {quadratic factors\\$(Bx+C)/(x^2+bx+c)$};
+  \node[ainode, below=2.55cm of factor, minimum width=5.2cm] (integrate) {integrate: logs, arctangents, rational terms};
+  \draw[arrow] (start) -- (divide);
+  \draw[arrow] (divide) -- (factor);
+  \draw[arrow] (factor) -- (linear);
+  \draw[arrow] (factor) -- (quad);
+  \draw[arrow] (linear) -- (integrate);
+  \draw[arrow] (quad) -- (integrate);
+\end{tikzpicture}
+\caption{Partial fractions are an algebraic preprocessing step for rational integration.}
+\end{figure}
+
+\subsection*{Templates}
+The basic patterns are
+\[
+\frac{A}{x-a}
+\]
+for a non-repeated linear factor,
+\[
+\frac{A_1}{x-a}+\frac{A_2}{(x-a)^2}+\cdots+\frac{A_k}{(x-a)^k}
+\]
+for a repeated linear factor, and
+\[
+\frac{Bx+C}{x^2+bx+c}
+\]
+for an irreducible quadratic factor.
+
+\begin{examplebox}{Distinct linear factors}
+Evaluate
+\[
+\int \frac{5x+1}{x^2-x-2}\dx.
+\]
+Factor the denominator:
+\[
+x^2-x-2=(x-2)(x+1).
+\]
+We seek constants $A$ and $B$ such that
+\[
+\frac{5x+1}{(x-2)(x+1)}=\frac{A}{x-2}+\frac{B}{x+1}.
+\]
+Multiplying by $(x-2)(x+1)$ gives
+\[
+5x+1=A(x+1)+B(x-2).
+\]
+Set $x=2$ to get $11=3A$, so $A=11/3$. Set $x=-1$ to get $-4=-3B$, so $B=4/3$. Therefore
+\[
+\int \frac{5x+1}{x^2-x-2}\dx=\frac{11}{3}\ln|x-2|+\frac{4}{3}\ln|x+1|+C.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Irreducible quadratic}
+Evaluate
+\[
+\int \frac{x+3}{x^2+4x+8}\dx.
+\]
+Complete the square:
+\[
+x^2+4x+8=(x+2)^2+4.
+\]
+Rewrite the numerator as $x+3=(x+2)+1$. Then
+\[
+\int \frac{x+3}{x^2+4x+8}\dx
+=\int\frac{x+2}{(x+2)^2+4}\dx+\int\frac{1}{(x+2)^2+4}\dx.
+\]
+The first integral uses $u=(x+2)^2+4$. The second is an arctangent form. Thus
+\[
+\int \frac{x+3}{x^2+4x+8}\dx
+=\frac12\ln(x^2+4x+8)+\frac12\tan^{-1}\left(\frac{x+2}{2}\right)+C.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Repeated linear factor}
+Evaluate
+\[
+\int \frac{3x+5}{(x-1)^2}\dx.
+\]
+Write the numerator in powers of $x-1$:
+\[
+3x+5=3(x-1)+8.
+\]
+Then
+\[
+\frac{3x+5}{(x-1)^2}=\frac{3}{x-1}+\frac{8}{(x-1)^2}.
+\]
+Therefore
+\[
+\int\frac{3x+5}{(x-1)^2}\dx=3\ln|x-1|-\frac{8}{x-1}+C.
+\]
+This example shows that repeated factors are easiest when the numerator is written in powers of the repeated factor.
+\end{examplebox}
+
+\begin{aibox}{Computer algebra can confirm, but not replace, the setup}
+\begin{lstlisting}[style=pythonstyle]
+import sympy as sp
+x = sp.symbols('x')
+expr = (5*x + 1)/(x**2 - x - 2)
+sp.apart(expr, x)
+\end{lstlisting}
+SymPy can confirm a partial fraction decomposition, but a student still needs to know why the decomposition has the correct form.
+\end{aibox}
+
+\section{Rational substitution and hidden rational functions}
+
+Some integrals that are not rational in $x$ become rational after a substitution. This is especially common with radicals.
+
+\begin{examplebox}{A square-root substitution}
+Evaluate
+\[
+\int \frac{\dx}{x\sqrt{x+1}}.
+\]
+Let
+\[
+u=\sqrt{x+1}.
+\]
+Then $u^2=x+1$, so $x=u^2-1$ and $dx=2u\du$. The integral becomes
+\[
+\int \frac{2u\du}{(u^2-1)u}=\int\frac{2}{u^2-1}\du.
+\]
+Now use partial fractions:
+\[
+\frac{2}{u^2-1}=\frac{1}{u-1}-\frac{1}{u+1}.
+\]
+Therefore
+\[
+\int \frac{\dx}{x\sqrt{x+1}}=\ln|u-1|-\ln|u+1|+C.
+\]
+Substituting back gives
+\[
+\int \frac{\dx}{x\sqrt{x+1}}
+=\ln|\sqrt{x+1}-1|-\ln|\sqrt{x+1}+1|+C.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.0cm and 1.2cm]
+  \node[process, minimum width=3.4cm] (orig) {$\displaystyle \int\frac{\dx}{x\sqrt{x+1}}$};
+  \node[goodnode, right=of orig, minimum width=3.4cm] (sub) {$u=\sqrt{x+1}$\\$x=u^2-1$};
+  \node[goodnode, right=of sub, minimum width=3.4cm] (rat) {$\displaystyle \int\frac{2}{u^2-1}\du$};
+  \node[ainode, below=of rat, minimum width=3.4cm] (pf) {partial fractions};
+  \node[ainode, left=of pf, minimum width=3.4cm] (log) {$\ln|u-1|-\ln|u+1|+C$};
+  \node[ainode, left=of log, minimum width=3.4cm] (back) {substitute back};
+  \foreach \a/\b in {orig/sub,sub/rat,rat/pf,pf/log,log/back}{\draw[arrow] (\a) -- (\b);}
+\end{tikzpicture}
+\caption{A radical integral may become a rational integral after a well-chosen substitution.}
+\end{figure}
+
+\section{Definite integrals, symmetry, and structure}
+
+Techniques of integration are not only for indefinite integrals. Definite integrals often simplify by using symmetry before calculating an antiderivative.
+
+\begin{theorembox}{Symmetry rules}
+If $f$ is odd, then
+\[
+\int_{-a}^{a}f(x)\dx=0.
+\]
+If $f$ is even, then
+\[
+\int_{-a}^{a}f(x)\dx=2\int_0^a f(x)\dx.
+\]
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=\textwidth,height=0.58\textwidth,
+    xmin=-2.2,xmax=2.2,ymin=-2.4,ymax=2.4,
+    axis lines=middle,
+    samples=250,
+    domain=-2:2,
+    xlabel={$x$},ylabel={},
+    every axis plot/.append style={very thick}
+  ]
+    \addplot[name path=odd, chapterred] {x^3/(1+x^2)};
+    \addplot[name path=axis, draw=none] {0};
+    \addplot[softred] fill between[of=odd and axis, soft clip={domain=-2:0}];
+    \addplot[softblue] fill between[of=axis and odd, soft clip={domain=0:2}];
+    \node[chapterred] at (axis cs:-1.25,-1.3) {negative};
+    \node[chapterblue] at (axis cs:1.25,1.3) {positive};
+  \end{axis}
+\end{tikzpicture}
+\caption{Odd function: cancellation}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=\textwidth,height=0.58\textwidth,
+    xmin=-2.2,xmax=2.2,ymin=-0.1,ymax=1.1,
+    axis lines=middle,
+    samples=250,
+    domain=-2:2,
+    xlabel={$x$},ylabel={},
+    every axis plot/.append style={very thick}
+  ]
+    \addplot[name path=even, chapterblue] {1/(1+x^2)};
+    \addplot[name path=axis, draw=none] {0};
+    \addplot[softblue] fill between[of=even and axis];
+    \draw[dashed, chapterdark] (axis cs:0,0) -- (axis cs:0,1.0);
+    \node[chapterblue] at (axis cs:1.1,0.55) {mirror};
+  \end{axis}
+\end{tikzpicture}
+\caption{Even function: double half-area}
+\end{subfigure}
+\caption{Symmetry can simplify a definite integral before any antiderivative is found.}
+\end{figure}
+
+\begin{examplebox}{Symmetry first}
+Consider
+\[
+\int_{-2}^{2}\frac{x^3}{1+x^2}\dx.
+\]
+The numerator $x^3$ is odd and the denominator $1+x^2$ is even. Therefore the quotient is odd. Hence
+\[
+\int_{-2}^{2}\frac{x^3}{1+x^2}\dx=0.
+\]
+No partial fraction decomposition is needed.
+\end{examplebox}
+
+\begin{examplebox}{A Gaussian moment}
+The Gaussian density involves $e^{-x^2/2}$. The function has no elementary antiderivative, but some definite integrals involving it are easy by symmetry. For example,
+\[
+\int_{-a}^{a}xe^{-x^2/2}\dx=0,
+\]
+because the integrand is odd.
+
+For
+\[
+\int_0^a xe^{-x^2/2}\dx,
+\]
+substitution gives
+\[
+\int_0^a xe^{-x^2/2}\dx=1-e^{-a^2/2}.
+\]
+The difference between these two examples is structural: $e^{-x^2/2}$ alone is not elementary-integrable, but multiplying by $x$ creates the derivative of the exponent.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.82\textwidth,height=0.43\textwidth,
+    xmin=-3,xmax=3,ymin=-0.8,ymax=1.15,
+    axis lines=middle,
+    samples=300,
+    xlabel={$x$},ylabel={},
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white},
+    every axis plot/.append style={very thick}
+  ]
+    \addplot[chapterblue, domain=-3:3] {exp(-x^2/2)};
+    \addlegendentry{$e^{-x^2/2}$}
+    \addplot[chapterorange, domain=-3:3] {x*exp(-x^2/2)};
+    \addlegendentry{$x e^{-x^2/2}$}
+    \draw[dashed, chapterdark] (axis cs:-3,0) -- (axis cs:3,0);
+  \end{axis}
+\end{tikzpicture}
+\caption{The Gaussian integrand has no elementary antiderivative, but $x$ times the Gaussian has a simple substitution.}
+\end{figure}
+
+\section{Computer algebra and responsible verification}
+
+Computer algebra systems can integrate many expressions symbolically. Python's SymPy can perform substitutions, integration by parts, partial fractions, and many special-function integrations. But symbolic output is not always simpler, and the absence of a clean answer does not mean an integral is unimportant.
+
+\begin{aibox}{Responsible symbolic workflow}
+\begin{enumerate}
+  \item Simplify the integrand by hand.
+  \item Identify a likely method.
+  \item Compute the antiderivative if possible.
+  \item Differentiate the answer to check it.
+  \item Compare definite integrals with numerical integration.
+  \item Accept numerical or special-function answers when no elementary formula exists.
+\end{enumerate}
+\end{aibox}
+
+\begin{lstlisting}[style=pythonstyle, caption={Symbolic and numerical integration answer different but complementary questions.}]
+import sympy as sp
+x = sp.symbols('x')
+
+integrands = [
+    x*sp.exp(x),
+    sp.exp(-x**2),
+    (5*x + 1)/(x**2 - x - 2),
+    sp.sin(x)**4,
+]
+
+for f in integrands:
+    print("integrand:", f)
+    print("antiderivative:", sp.integrate(f, x))
+    print()
+\end{lstlisting}
+
+The integral of $e^{-x^2}$ is expressed using the error function:
+\[
+\int e^{-x^2}\dx=\frac{\sqrt{\pi}}{2}\erf(x)+C.
+\]
+This is not a failure. It is a sign that mathematics extends beyond elementary functions. In probability and statistics, special functions are ordinary tools.
+
+\section{A practical decision tree}
+
+The following decision tree is not perfect, but it is a good starting point.
+
+\begin{tipbox}{Integration decision tree}
+Given $\int f(x)\dx$:
+\begin{enumerate}
+  \item \textbf{Simplify first.} Split sums, factor, cancel, divide, or complete the square.
+  \item \textbf{Look for substitution.} Is there an inside function whose derivative also appears?
+  \item \textbf{Look for parts.} Is the integrand a product where one factor simplifies after differentiation?
+  \item \textbf{If rational, use partial fractions.} Make the rational function proper first.
+  \item \textbf{If trig powers appear, use identities.} Odd powers suggest saving one factor; even powers suggest half-angle identities.
+  \item \textbf{If square roots of quadratics appear, try trig or hyperbolic substitution.}
+  \item \textbf{If definite, check symmetry and geometry.}
+  \item \textbf{If no elementary path appears, use numerical integration or special functions.}
+\end{enumerate}
+\end{tipbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.75cm and 1.0cm, scale=0.92, transform shape]
+  \node[process, minimum width=3.0cm] (q0) {start};
+  \node[goodnode, below=of q0, minimum width=4.0cm] (q1) {simplify algebraically};
+  \node[callnode, below left=of q1, minimum width=3.3cm] (q2) {derivative of inside?};
+  \node[callnode, below=of q1, minimum width=3.3cm] (q3) {product?};
+  \node[callnode, below right=of q1, minimum width=3.3cm] (q4) {rational?};
+  \node[ainode, below=of q2, minimum width=3.3cm] (a2) {substitution};
+  \node[ainode, below=of q3, minimum width=3.3cm] (a3) {parts};
+  \node[ainode, below=of q4, minimum width=3.3cm] (a4) {partial fractions};
+  \node[callnode, below=of a3, minimum width=3.5cm] (q5) {trig/radical/definite?};
+  \node[ainode, below left=of q5, minimum width=3.2cm] (a5) {identities or\\trig substitution};
+  \node[ainode, below right=of q5, minimum width=3.2cm] (a6) {symmetry, numeric,\\or special function};
+  \foreach \a/\b in {q0/q1,q1/q2,q1/q3,q1/q4,q2/a2,q3/a3,q4/a4,a3/q5,a2/q5,a4/q5,q5/a5,q5/a6}{\draw[arrow] (\a) -- (\b);}
+\end{tikzpicture}
+\caption{A practical integration decision tree. It guides inspection, but mathematical judgment still matters.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle, caption={A simple rule-based classifier illustrates how integration strategy depends on structure.}]
+examples = [
+    "x*exp(x)",
+    "(2*x+1)/(x**2+x+5)",
+    "sqrt(1-x**2)",
+    "sin(x)**3*cos(x)**2",
+    "(5*x+1)/(x**2-x-2)",
+    "exp(-x**2)",
+]
+
+def suggest_method(s):
+    if "exp(-x**2)" in s:
+        return "special functions or numerical methods"
+    if "sqrt(1-x**2)" in s:
+        return "trigonometric substitution"
+    if "/" in s and "x**2-x-2" in s:
+        return "partial fractions"
+    if "sin" in s and "cos" in s:
+        return "trigonometric identities or substitution"
+    if "(2*x+1)/(x**2+x+5)" in s:
+        return "substitution using derivative of denominator"
+    if "exp" in s and "x*" in s:
+        return "integration by parts"
+    return "simplify and inspect structure"
+\end{lstlisting}
+
+This toy classifier is deliberately simple. A real computer algebra system uses far deeper algorithms. But the principle is the same: structure matters.
+
+\section{Connections to statistics, data science, and AI}
+
+Integration techniques may look classical, but they remain central in modern applied mathematics.
+
+\subsection*{Probability normalization}
+Many probability densities are defined up to a constant:
+\[
+f(x)=Ce^{-x^2/2}.
+\]
+To determine $C$, we need
+\[
+\int_{-\infty}^{\infty}Ce^{-x^2/2}\dx=1.
+\]
+This integral is not evaluated by elementary antiderivatives; it requires a special argument from multivariable calculus or probability. Still, the substitution and symmetry ideas from this chapter remain essential.
+
+\subsection*{Expected loss}
+In machine learning, one often minimizes an expected loss
+\[
+R(\theta)=\int L(\theta,x)f(x)\dx.
+\]
+Sometimes the integral can be simplified analytically. Sometimes it is approximated numerically. Sometimes it is replaced by an empirical average over data:
+\[
+\widehat R(\theta)=\frac{1}{n}\sum_{i=1}^n L(\theta,x_i).
+\]
+This is one reason numerical integration, probability, and optimization are tightly connected.
+
+\subsection*{Fourier features}
+The orthogonality of sine and cosine functions is an integral statement. Fourier methods decompose functions into weighted sums of waves. In machine learning, related ideas appear in kernel methods, random Fourier features, signal representation, image processing, and neural networks with sinusoidal features.
+
+\subsection*{Symbolic and numerical computation}
+Symbolic integration gives formulas when formulas exist. Numerical integration gives approximations when formulas are unavailable or unnecessary. A modern user of calculus should know both.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+This chapter developed integration as a strategic activity rather than a collection of disconnected tricks.
+\begin{itemize}
+  \item Integration by parts reverses the product rule.
+  \item Trigonometric integrals are usually handled by identities.
+  \item Trigonometric substitution simplifies square roots of quadratic expressions.
+  \item Partial fractions reduce rational functions to simpler pieces.
+  \item Symmetry can simplify definite integrals before any antiderivative is found.
+  \item Some elementary functions do not have elementary antiderivatives.
+  \item Python can help verify, explore, and approximate, but it does not replace mathematical judgment.
+\end{itemize}
+
+The next chapter studies improper integrals, where the interval may be infinite or the integrand may become unbounded. The techniques from this chapter will be used repeatedly, but convergence becomes the central question.
+
+\section*{Python lab and interactive page}
+\addcontentsline{toc}{section}{Python lab and interactive page}
+\textbf{Lab file:} \texttt{calculus-single-chapter-18-lab.ipynb}
+
+\textbf{Interactive page:} \texttt{calculus-single-chapter-18-interactive.html}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}
+\item Explain why integration is generally harder to automate by hand than differentiation.
+\item What differentiation rule is reversed by substitution?
+\item What differentiation rule is reversed by integration by parts?
+\item Explain why $\int f(x)g(x)\dx$ is not usually equal to $\int f(x)\dx\int g(x)\dx$.
+\item Give an example of an integral where algebraic simplification should be done before applying a named technique.
+\item Explain why $\int e^{-x^2}\dx$ is different in character from $\int xe^{-x^2}\dx$.
+\item Explain why symmetry can be more efficient than finding an antiderivative.
+\item What kind of denominator suggests partial fractions?
+\item What kind of square root suggests trigonometric substitution?
+\item Why is completing the square important when integrating rational functions with irreducible quadratics?
+\end{enumerate}
+
+\subsection*{Integration by parts}
+Use integration by parts to evaluate the integrals.
+\begin{multicols}{2}
+\begin{enumerate}[start=11]
+\item $\displaystyle \int xe^{2x}\dx$
+\item $\displaystyle \int x\cos x\dx$
+\item $\displaystyle \int x\sin(3x)\dx$
+\item $\displaystyle \int x^2e^x\dx$
+\item $\displaystyle \int x^2\cos x\dx$
+\item $\displaystyle \int \ln(2x)\dx$
+\item $\displaystyle \int x\ln x\dx$
+\item $\displaystyle \int x^3\ln x\dx$
+\item $\displaystyle \int \tan^{-1}(2x)\dx$
+\item $\displaystyle \int \sin^{-1}x\dx$
+\item $\displaystyle \int e^x\sin x\dx$
+\item $\displaystyle \int e^{2x}\cos(3x)\dx$
+\item $\displaystyle \int_0^1 xe^{-x}\dx$
+\item $\displaystyle \int_1^e \ln x\dx$
+\item $\displaystyle \int_0^{\pi} x\sin x\dx$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Trigonometric integrals}
+Evaluate the integrals.
+\begin{multicols}{2}
+\begin{enumerate}[start=26]
+\item $\displaystyle \int \sin^3x\dx$
+\item $\displaystyle \int \cos^3x\dx$
+\item $\displaystyle \int \sin^4x\dx$
+\item $\displaystyle \int \cos^4x\dx$
+\item $\displaystyle \int \sin^2x\cos^2x\dx$
+\item $\displaystyle \int \sin^5x\cos^2x\dx$
+\item $\displaystyle \int \sin^2x\cos^3x\dx$
+\item $\displaystyle \int \tan^3x\dx$
+\item $\displaystyle \int \sec^2x\tan^4x\dx$
+\item $\displaystyle \int \sec^4x\dx$
+\item $\displaystyle \int \sin(3x)\cos(5x)\dx$
+\item $\displaystyle \int \cos(4x)\cos(2x)\dx$
+\item $\displaystyle \int \sin(5x)\sin(2x)\dx$
+\item Show that $\displaystyle \int_{-\pi}^{\pi}\sin(3x)\sin(4x)\dx=0$.
+\item Compute $\displaystyle \int_{-\pi}^{\pi}\sin^2(3x)\dx$.
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Trigonometric substitution}
+Evaluate the integrals.
+\begin{multicols}{2}
+\begin{enumerate}[start=41]
+\item $\displaystyle \int \sqrt{9-x^2}\dx$
+\item $\displaystyle \int \frac{\dx}{\sqrt{16-x^2}}$
+\item $\displaystyle \int \frac{x^2}{\sqrt{25-x^2}}\dx$
+\item $\displaystyle \int \sqrt{x^2+4}\dx$
+\item $\displaystyle \int \frac{\dx}{x^2+9}$
+\item $\displaystyle \int \frac{\dx}{(x^2+4)^2}$
+\item $\displaystyle \int \frac{\dx}{\sqrt{x^2-9}}$, for $x>3$
+\item $\displaystyle \int \sqrt{x^2-16}\dx$, for $x>4$
+\item $\displaystyle \int \frac{x^2}{\sqrt{x^2+1}}\dx$
+\item $\displaystyle \int \frac{x^2}{\sqrt{x^2-1}}\dx$, for $x>1$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Partial fractions}
+Use partial fractions to evaluate the integrals.
+\begin{multicols}{2}
+\begin{enumerate}[start=51]
+\item $\displaystyle \int \frac{3x+1}{x^2-1}\dx$
+\item $\displaystyle \int \frac{x+4}{x^2+5x+6}\dx$
+\item $\displaystyle \int \frac{2x-1}{x^2-3x+2}\dx$
+\item $\displaystyle \int \frac{1}{x^2+3x+2}\dx$
+\item $\displaystyle \int \frac{x^2+1}{x-1}\dx$
+\item $\displaystyle \int \frac{x^3}{x^2+1}\dx$
+\item $\displaystyle \int \frac{3x+5}{(x-2)^2}\dx$
+\item $\displaystyle \int \frac{x+1}{x(x+2)^2}\dx$
+\item $\displaystyle \int \frac{x+3}{x^2+2x+5}\dx$
+\item $\displaystyle \int \frac{2x+1}{(x-1)(x^2+1)}\dx$
+\item $\displaystyle \int \frac{1}{x^3-x}\dx$
+\item $\displaystyle \int \frac{x^2}{x^2-4}\dx$
+\item $\displaystyle \int \frac{5}{x^2+4x+8}\dx$
+\item $\displaystyle \int \frac{x}{(x^2+1)(x-1)}\dx$
+\item $\displaystyle \int \frac{4x^2+1}{x(x^2+1)}\dx$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Definite integrals and symmetry}
+Evaluate without unnecessary computation.
+\begin{multicols}{2}
+\begin{enumerate}[start=66]
+\item $\displaystyle \int_{-3}^{3}x^5\cos x\dx$
+\item $\displaystyle \int_{-2}^{2}\frac{x}{1+x^4}\dx$
+\item $\displaystyle \int_{-1}^{1}\frac{x^2}{1+x^2}\dx$
+\item $\displaystyle \int_{-\pi}^{\pi}\sin x\cos^2x\dx$
+\item $\displaystyle \int_0^{\pi}x\sin x\dx$
+\item $\displaystyle \int_0^1x\ln x\dx$
+\item $\displaystyle \int_0^1x^2e^x\dx$
+\item $\displaystyle \int_0^{\pi/2}\sin^3x\cos x\dx$
+\item $\displaystyle \int_0^{\pi/2}\sin^2x\dx$
+\item $\displaystyle \int_{-a}^{a}xe^{-x^2}\dx$, where $a>0$.
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Modeling and applications}
+\begin{enumerate}[start=76]
+\item A force is given by $F(x)=xe^{-x}$ newtons. Compute the work done from $x=0$ to $x=2$.
+\item A probability density is proportional to $xe^{-x}$ on $[0,\infty)$. Use integration by parts or improper-integral knowledge to determine the normalizing constant.
+\item A learning model has loss derivative $L'(w)=we^w$. Find $L(w)$ up to an additive constant.
+\item A signal is $s(t)=3\sin(2t)+5\cos(4t)$. Compute $\int_{-\pi}^{\pi}s(t)\sin(2t)\dt$.
+\item In Fourier analysis, coefficients are found by integrating products of a signal with sine and cosine waves. Explain why orthogonality matters.
+\item Suppose a density has the form $f(x)=C/(x^2+4)$ on $(-\infty,\infty)$. Use the arctangent antiderivative to find $C$.
+\item Suppose a model response is $r(t)=t\cos t$. Compute total signed response from $0$ to $\pi$.
+\item Find the accumulated value $\int_0^T te^{-at}\dt$, where $a>0$.
+\item A center-of-mass computation requires $\int_0^1x\ln(1+x)\dx$. Evaluate it.
+\item A rational transfer function is $H(s)=1/(s(s+2))$. Decompose it into partial fractions.
+\end{enumerate}
+
+\subsection*{Python exercises}
+\begin{enumerate}[start=86]
+\item Use SymPy to verify the antiderivative of $\int x^2e^x\dx$.
+\item Use Python to compare numerical values of $\int_0^1e^{-x^2}\dx$ with SymPy's symbolic expression.
+\item Use \texttt{sp.apart} to decompose $\dfrac{2x+1}{(x-1)(x^2+1)}$.
+\item Use numerical integration to approximate $\int_0^{\pi}\sin^5x\dx$ and compare with an exact symbolic answer.
+\item Build a table of $\int_{-\pi}^{\pi}\sin(mx)\sin(nx)\dx$ for $m,n=1,2,3,4,5$.
+\item Write a Python function that checks whether a polynomial numerator has degree at least a polynomial denominator.
+\item Use SymPy to integrate $\sqrt{1-x^2}$ and interpret the result geometrically.
+\item Use numerical integration to show that $\int_{-a}^{a}xe^{-x^2}\dx=0$ for several values of $a$.
+\item Use SymPy to integrate $e^{-x^2}$ and explain why the answer involves a special function.
+\item Write a small rule-based program that suggests one of the methods in this chapter based on a string expression.
+\end{enumerate}
+
+\subsection*{Challenge exercises}
+\begin{enumerate}[start=96]
+\item Derive the reduction formula
+\[
+\int \sin^n x\dx=-\frac1n\sin^{n-1}x\cos x+\frac{n-1}{n}\int \sin^{n-2}x\dx.
+\]
+\item Derive the reduction formula
+\[
+\int \cos^n x\dx=\frac1n\cos^{n-1}x\sin x+\frac{n-1}{n}\int \cos^{n-2}x\dx.
+\]
+\item Show that
+\[
+\int e^{ax}\cos(bx)\dx=\frac{e^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}+C.
+\]
+\item Show that
+\[
+\int e^{ax}\sin(bx)\dx=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C.
+\]
+\item Prove that any proper rational function with denominator factored into real linear and irreducible quadratic factors can be integrated using logarithms, arctangents, and rational terms.
+\item Evaluate
+\[
+\int \frac{\dx}{x^4-1}
+\]
+by factoring the denominator and using partial fractions.
+\item Evaluate
+\[
+\int \frac{\dx}{x^4+1}
+\]
+after factoring $x^4+1$ into real quadratic factors.
+\item Show that the substitution $x=a\sinh t$ gives a clean derivation of
+\[
+\int \frac{\dx}{\sqrt{x^2+a^2}}.
+\]
+\item Explain why symbolic integration systems must sometimes introduce special functions.
+\item Let
+\[
+I_n=\int_0^\infty x^ne^{-x}\dx.
+\]
+Assuming convergence, use integration by parts to show $I_n=nI_{n-1}$ for positive integers $n$.
+\end{enumerate}
+
+\end{document}

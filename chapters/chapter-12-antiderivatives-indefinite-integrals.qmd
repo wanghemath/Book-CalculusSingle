@@ -1,0 +1,1045 @@
+---
+title: "Chapter 12: Antiderivatives and Indefinite Integrals"
+---
+
+# Antiderivatives and Indefinite Integrals {#sec-antiderivatives-indefinite-integrals}
+
+Differential calculus begins with a quantity and asks how it changes. Integral calculus begins with change and asks what quantity could have produced it. If $F'(x)=f(x)$, then $f$ is the derivative of $F$, but $F$ is an antiderivative of $f$. This reversal is one of the central ideas of calculus.
+
+In applications, the antiderivative problem appears whenever we know a rate and want to recover a total quantity. Velocity gives position. Acceleration gives velocity. Marginal cost gives cost. A probability density gives cumulative probability. A gradient gives a potential function. A model may provide an estimated derivative, and we may want to reconstruct the underlying signal.
+
+This chapter introduces antiderivatives and indefinite integrals. The definite integral will be developed in Chapters 13 and 14 from Riemann sums and the Fundamental Theorem of Calculus. For now, the word **integral** means **a family of antiderivatives**.
+
+::: {.callout-note}
+## Chapter theme
+An antiderivative solves the inverse problem of differentiation: given a rate $f(x)$, find a quantity $F(x)$ whose rate of change is $f(x)$.
+:::
+
+The chapter has three goals. First, we learn the basic language and rules of antiderivatives. Second, we learn to recognize antiderivatives by reversing derivative rules. Third, we connect symbolic integration with computation: checking answers by differentiation, using Python to explore families of solutions, and understanding when no elementary formula exists.
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. define an antiderivative and an indefinite integral;
+2. explain why antiderivatives differ by constants on an interval;
+3. compute basic indefinite integrals using known derivative rules;
+4. use the power rule for integration and recognize the special case $p=-1$;
+5. use linearity of integration correctly;
+6. solve initial-value antiderivative problems;
+7. interpret constants of integration in motion, cost, and modeling problems;
+8. use substitution as the reverse of the chain rule;
+9. check an antiderivative by differentiating;
+10. distinguish symbolic, numerical, and graphical viewpoints on integration;
+11. recognize examples of functions with no elementary antiderivative;
+12. use Python and SymPy to compute and verify antiderivatives.
+
+## 12.1 The inverse problem of differentiation
+
+Suppose a function $F$ is differentiable and
+
+$$
+F'(x)=f(x).
+$$
+
+Differentiation moves from $F$ to $f$. The antiderivative problem moves in the opposite direction: given $f$, recover $F$.
+
+::: {.callout-important}
+## Definition: antiderivative
+Let $f$ be defined on an interval $I$. A function $F$ is an **antiderivative** of $f$ on $I$ if
+
+$$
+F'(x)=f(x)
+$$
+
+for every $x$ in $I$ where the derivative is considered.
+:::
+
+For example, $F(x)=x^3$ is an antiderivative of $f(x)=3x^2$ because $F'(x)=3x^2$. But it is not the only one. The functions
+
+$$
+x^3+5, \qquad x^3-12, \qquad x^3+\pi
+$$
+
+all have derivative $3x^2$.
+
+The reason is simple but fundamental: constants disappear under differentiation. If $C$ is constant, then
+
+$$
+\frac{d}{dx}\bigl(F(x)+C\bigr)=F'(x).
+$$
+
+Thus one antiderivative always gives infinitely many antiderivatives by adding constants.
+
+### The constant is the missing initial information
+
+If we know only the rate of change, we do not know the starting value. Suppose a particle moves on a line and its velocity is
+
+$$
+v(t)=2t.
+$$
+
+A position function $s(t)$ must satisfy
+
+$$
+s'(t)=2t.
+$$
+
+One such position is $s(t)=t^2$. But $s(t)=t^2+10$ and $s(t)=t^2-4$ have the same velocity. The velocity tells us how the position changes, not where the particle started.
+
+This is why initial conditions matter. If we also know $s(0)=10$, then
+
+$$
+s(t)=t^2+C
+$$
+
+and $10=s(0)=C$, so $s(t)=t^2+10$.
+
+::: {.callout-tip}
+## Modeling principle
+A derivative describes local change. An antiderivative recovers a quantity only up to an additive constant. The constant represents missing baseline information.
+:::
+
+### The family of antiderivatives
+
+The collection of all antiderivatives is denoted by an indefinite integral.
+
+::: {.callout-important}
+## Definition: indefinite integral
+If $F'(x)=f(x)$ on an interval, then the **indefinite integral** of $f$ with respect to $x$ is written
+
+$$
+\int f(x)\,dx=F(x)+C.
+$$
+
+The function $f(x)$ is called the **integrand**, $dx$ indicates the variable of integration, and $C$ is an arbitrary constant.
+:::
+
+The notation $\int f(x)\,dx$ should be read as a family of functions, not as a single function. For example,
+
+$$
+\int 3x^2\,dx=x^3+C.
+$$
+
+Every choice of $C$ gives one member of the family.
+
+### Why all antiderivatives differ by a constant
+
+The following theorem is the key structural result.
+
+::: {.callout-important}
+## Theorem: antiderivatives differ by constants
+Suppose $F$ and $G$ are antiderivatives of $f$ on an interval $I$. Then there is a constant $C$ such that
+
+$$
+G(x)=F(x)+C
+$$
+
+for all $x$ in $I$.
+:::
+
+**Proof idea.** Since $F'(x)=f(x)$ and $G'(x)=f(x)$, the difference $H(x)=G(x)-F(x)$ satisfies
+
+$$
+H'(x)=G'(x)-F'(x)=0.
+$$
+
+By the Mean Value Theorem, a differentiable function with derivative $0$ on an interval must be constant. Therefore $G-F=C$.
+
+The interval condition matters. If the domain has gaps, constants may be different on different pieces. For example, $f(x)=1/x$ is defined on $(-\infty,0)$ and $(0,\infty)$. The antiderivative on either interval is $\ln|x|+C$, but the constant may be chosen independently on the two intervals.
+
+## 12.2 Basic integration rules
+
+Most elementary integration rules come from derivative rules read backward.
+
+### Linearity
+
+Differentiation is linear:
+
+$$
+\frac{d}{dx}\bigl(aF(x)+bG(x)\bigr)=aF'(x)+bG'(x).
+$$
+
+Therefore antidifferentiation is also linear.
+
+::: {.callout-important}
+## Theorem: linearity of indefinite integrals
+If $a$ and $b$ are constants, then
+
+$$
+\int \bigl(a f(x)+b g(x)\bigr)\,dx
+= a\int f(x)\,dx+b\int g(x)\,dx.
+$$
+
+In practice, compute one antiderivative for each term and write a single $+C$ at the end.
+:::
+
+For example,
+
+$$
+\int (6x^2-4x+9)\,dx
+=2x^3-2x^2+9x+C.
+$$
+
+We do not write a separate constant after each term. All constants combine into one arbitrary constant.
+
+::: {.callout-warning}
+## Common mistake
+Do not write
+
+$$
+\int f(x)g(x)\,dx=\left(\int f(x)\,dx\right)\left(\int g(x)\,dx\right).
+$$
+
+There is no product rule for integrals of this form. Products require special methods such as substitution or integration by parts, which will be developed later.
+:::
+
+### The power rule
+
+Since
+
+$$
+\frac{d}{dx}\left(\frac{x^{p+1}}{p+1}\right)=x^p
+$$
+
+when $p\ne -1$, we obtain the power rule for integration.
+
+::: {.callout-important}
+## Theorem: power rule for integration
+If $p\ne -1$, then
+
+$$
+\int x^p\,dx=\frac{x^{p+1}}{p+1}+C.
+$$
+
+The special case $p=-1$ is
+
+$$
+\int \frac{1}{x}\,dx=\ln|x|+C.
+$$
+:::
+
+### Example 12.1: power rule with fractional exponents
+
+Compute
+
+$$
+\int \left(4\sqrt{x}-\frac{3}{x^2}+7\right)\,dx.
+$$
+
+Rewrite using powers:
+
+$$
+4\sqrt{x}-\frac{3}{x^2}+7=4x^{1/2}-3x^{-2}+7.
+$$
+
+Then
+
+$$
+\begin{aligned}
+\int \left(4x^{1/2}-3x^{-2}+7\right)\,dx
+&=4\frac{x^{3/2}}{3/2}-3\frac{x^{-1}}{-1}+7x+C \\
+&=\frac{8}{3}x^{3/2}+3x^{-1}+7x+C.
+\end{aligned}
+$$
+
+So
+
+$$
+\int \left(4\sqrt{x}-\frac{3}{x^2}+7\right)\,dx
+=\frac{8}{3}x^{3/2}+\frac{3}{x}+7x+C.
+$$
+
+### Why $p=-1$ is different
+
+The formula
+
+$$
+\frac{x^{p+1}}{p+1}
+$$
+
+requires division by $p+1$. If $p=-1$, this denominator is zero. The correct antiderivative is logarithmic because
+
+$$
+\frac{d}{dx}\ln|x|=\frac1x
+$$
+
+on intervals not containing $0$.
+
+::: {.callout-warning}
+## A serious warning
+It is not true that
+
+$$
+\int \frac{1}{g(x)}\,dx=\ln|g(x)|+C.
+$$
+
+Differentiating $\ln|g(x)|$ gives $g'(x)/g(x)$, not $1/g(x)$. The numerator must match the derivative of the inside function.
+:::
+
+### Basic table of antiderivatives
+
+The following formulas should become automatic.
+
+$$
+\int 1\,dx=x+C
+$$
+
+$$
+\int e^x\,dx=e^x+C
+$$
+
+$$
+\int \cos x\,dx=\sin x+C
+$$
+
+$$
+\int \sin x\,dx=-\cos x+C
+$$
+
+$$
+\int \sec^2 x\,dx=\tan x+C
+$$
+
+$$
+\int \frac{1}{1+x^2}\,dx=\tan^{-1}x+C
+$$
+
+$$
+\int \frac{1}{\sqrt{1-x^2}}\,dx=\sin^{-1}x+C
+$$
+
+These are not separate facts to memorize blindly. Each is the reverse of a derivative formula.
+
+## 12.3 Constants, initial conditions, and motion
+
+Antiderivatives become unique when we impose one value condition.
+
+::: {.callout-important}
+## Definition: initial-value antiderivative problem
+An initial-value antiderivative problem asks for a function $F$ such that
+
+$$
+F'(x)=f(x)
+$$
+
+and
+
+$$
+F(x_0)=y_0.
+$$
+
+First find the general antiderivative $F(x)=A(x)+C$, then use the condition to determine $C$.
+:::
+
+### Example 12.2: recover a function from its derivative
+
+Find $F$ if
+
+$$
+F'(x)=6x^2-4x+1, \qquad F(2)=5.
+$$
+
+First integrate:
+
+$$
+F(x)=2x^3-2x^2+x+C.
+$$
+
+Use the condition:
+
+$$
+5=F(2)=2(8)-2(4)+2+C=10+C.
+$$
+
+Thus $C=-5$, and
+
+$$
+F(x)=2x^3-2x^2+x-5.
+$$
+
+### Motion in one dimension
+
+If $s(t)$ is position, then
+
+$$
+s'(t)=v(t), \qquad v'(t)=a(t).
+$$
+
+Therefore
+
+$$
+v(t)=\int a(t)\,dt, \qquad s(t)=\int v(t)\,dt.
+$$
+
+### Example 12.3: acceleration to velocity to position
+
+Suppose a particle has acceleration
+
+$$
+a(t)=12t-6,
+$$
+
+initial velocity $v(0)=4$, and initial position $s(0)=-3$. Find $v(t)$ and $s(t)$.
+
+Integrate acceleration:
+
+$$
+v(t)=\int (12t-6)\,dt=6t^2-6t+C_1.
+$$
+
+Use $v(0)=4$:
+
+$$
+4=C_1.
+$$
+
+So
+
+$$
+v(t)=6t^2-6t+4.
+$$
+
+Now integrate velocity:
+
+$$
+s(t)=\int (6t^2-6t+4)\,dt=2t^3-3t^2+4t+C_2.
+$$
+
+Use $s(0)=-3$:
+
+$$
+C_2=-3.
+$$
+
+Therefore
+
+$$
+s(t)=2t^3-3t^2+4t-3.
+$$
+
+The two constants $C_1$ and $C_2$ have different meanings: $C_1$ is initial velocity and $C_2$ is initial position.
+
+### Units
+
+If $f(x)$ has units $U$ per unit of $x$, then an antiderivative has units $U$. More generally, the symbol $f(x)\,dx$ suggests that the units of an antiderivative are
+
+$$
+(\text{units of } f)(\text{units of } x).
+$$
+
+For example, if velocity is measured in meters per second and time is measured in seconds, then
+
+$$
+(\text{meters per second})(\text{seconds})=\text{meters}.
+$$
+
+Units provide a powerful check on antiderivative calculations.
+
+```{python}
+#| label: fig-ch12-antiderivative-family
+#| fig-cap: "A family of antiderivatives differs by vertical shifts."
+#| echo: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-2, 2, 400)
+for C in [-3, -1, 0, 2, 4]:
+    F = x**3 + C
+    plt.plot(x, F, label=f"C={C}")
+
+plt.axhline(0, linewidth=0.8)
+plt.axvline(0, linewidth=0.8)
+plt.xlabel("x")
+plt.ylabel("F(x)")
+plt.title("Antiderivatives of f(x)=3x^2")
+plt.legend()
+plt.show()
+```
+
+The graph shows that every curve has the same slope at the same $x$-value. The curves differ only by vertical translation.
+
+## 12.4 Substitution: the reverse chain rule
+
+The chain rule says
+
+$$
+\frac{d}{dx}F(g(x))=F'(g(x))g'(x).
+$$
+
+Reading this backward gives substitution.
+
+::: {.callout-important}
+## Theorem: substitution for indefinite integrals
+If $u=g(x)$ and $du=g'(x)\,dx$, then
+
+$$
+\int F'(g(x))g'(x)\,dx=F(g(x))+C.
+$$
+
+Equivalently,
+
+$$
+\int F'(u)\,du=F(u)+C.
+$$
+:::
+
+Substitution works when part of the integrand is the derivative of another part. The common strategy is:
+
+1. identify an inside expression $u=g(x)$;
+2. compute $du=g'(x)\,dx$;
+3. rewrite the integral in terms of $u$;
+4. integrate with respect to $u$;
+5. substitute back to $x$.
+
+### Example 12.4: a direct substitution
+
+Compute
+
+$$
+\int 2x\cos(x^2+1)\,dx.
+$$
+
+Let
+
+$$
+u=x^2+1.
+$$
+
+Then
+
+$$
+du=2x\,dx.
+$$
+
+So
+
+$$
+\int 2x\cos(x^2+1)\,dx
+=\int \cos u\,du
+=\sin u+C
+=\sin(x^2+1)+C.
+$$
+
+Check by differentiating:
+
+$$
+\frac{d}{dx}\sin(x^2+1)=\cos(x^2+1)\cdot 2x.
+$$
+
+### Example 12.5: fixing a constant factor
+
+Compute
+
+$$
+\int x e^{5x^2}\,dx.
+$$
+
+Let $u=5x^2$. Then
+
+$$
+du=10x\,dx,
+$$
+
+so
+
+$$
+x\,dx=\frac{1}{10}\,du.
+$$
+
+Therefore
+
+$$
+\int x e^{5x^2}\,dx
+=\frac{1}{10}\int e^u\,du
+=\frac{1}{10}e^u+C
+=\frac{1}{10}e^{5x^2}+C.
+$$
+
+A constant mismatch is harmless. A variable mismatch is not.
+
+### Example 12.6: logarithmic pattern
+
+Compute
+
+$$
+\int \frac{3x^2}{x^3+7}\,dx.
+$$
+
+Let
+
+$$
+u=x^3+7.
+$$
+
+Then
+
+$$
+du=3x^2\,dx.
+$$
+
+Thus
+
+$$
+\int \frac{3x^2}{x^3+7}\,dx
+=\int \frac{1}{u}\,du
+=\ln|u|+C
+=\ln|x^3+7|+C.
+$$
+
+The numerator matters. The integral is logarithmic because the numerator is the derivative of the denominator.
+
+### Example 12.7: a failed substitution
+
+Consider
+
+$$
+\int \frac{x}{1+x}\,dx.
+$$
+
+If we let $u=1+x$, then $du=dx$, but the numerator $x$ remains. This is not a direct logarithmic substitution. Instead rewrite
+
+$$
+\frac{x}{1+x}=\frac{(1+x)-1}{1+x}=1-\frac{1}{1+x}.
+$$
+
+Then
+
+$$
+\int \frac{x}{1+x}\,dx
+=\int \left(1-\frac{1}{1+x}\right)\,dx
+=x-\ln|1+x|+C.
+$$
+
+Integration often requires algebra before calculus.
+
+::: {.callout-tip}
+## Strategy
+Before applying a technique, simplify the integrand. Expand, factor, divide, rewrite powers, complete the square, or split a fraction when doing so reveals a familiar derivative pattern.
+:::
+
+```{python}
+#| label: fig-ch12-substitution-check
+#| fig-cap: "Numerical check of an antiderivative found by substitution."
+#| echo: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-2, 2, 500)
+f = 2*x*np.cos(x**2 + 1)
+F = np.sin(x**2 + 1)
+
+# Numerical derivative of F using central differences on the grid
+h = x[1] - x[0]
+dF = np.gradient(F, h)
+
+plt.plot(x, f, label="integrand f(x)")
+plt.plot(x, dF, "--", label="numerical derivative of F(x)")
+plt.xlabel("x")
+plt.ylabel("value")
+plt.title("Checking F'(x)=f(x)")
+plt.legend()
+plt.show()
+```
+
+The two curves nearly overlap. Small differences are numerical differentiation error, especially near the endpoints.
+
+## 12.5 Solving simple differential equations
+
+An equation involving an unknown function and its derivative is a differential equation. The simplest differential equations have the form
+
+$$
+\frac{dy}{dx}=f(x).
+$$
+
+Their solutions are exactly the antiderivatives of $f$.
+
+### Example 12.8: a differential equation with initial condition
+
+Solve
+
+$$
+\frac{dy}{dx}=\frac{1}{1+x^2}, \qquad y(0)=2.
+$$
+
+Since
+
+$$
+\int \frac{1}{1+x^2}\,dx=\tan^{-1}x+C,
+$$
+
+we have
+
+$$
+y=\tan^{-1}x+C.
+$$
+
+Use $y(0)=2$:
+
+$$
+2=\tan^{-1}(0)+C=C.
+$$
+
+Thus
+
+$$
+y=\tan^{-1}x+2.
+$$
+
+### A general observation
+
+Every antiderivative problem can be written as a differential equation:
+
+$$
+F'(x)=f(x).
+$$
+
+In Chapter 20, we will study more general first-order differential equations such as
+
+$$
+\frac{dy}{dx}=ky, \qquad \frac{dy}{dx}=k y(M-y), \qquad \frac{dy}{dx}=f(x,y).
+$$
+
+For now, the derivative depends only on $x$, so antidifferentiation is enough.
+
+## 12.6 Symbolic checking with Python
+
+Because an antiderivative is defined by its derivative, every answer can be checked by differentiating. This is one of the best habits in calculus.
+
+```{python}
+#| label: ch12-sympy-basic-check
+#| echo: true
+import sympy as sp
+
+x = sp.symbols('x')
+f = 6*x**2 - 4*x + 1
+F = sp.integrate(f, x)
+
+print("f(x) =", f)
+print("An antiderivative F(x) =", F)
+print("Derivative check:", sp.simplify(sp.diff(F, x) - f))
+```
+
+The final output should be $0$, meaning that the derivative of the computed antiderivative equals the original integrand.
+
+### SymPy and constants of integration
+
+Computer algebra systems often return one representative antiderivative, not the full family. For example, SymPy may return $x^3$ instead of $x^3+C$ for the integral of $3x^2$. In textbook mathematics, the $+C$ is essential.
+
+```{python}
+#| label: ch12-sympy-substitution
+#| echo: true
+x = sp.symbols('x')
+f = x * sp.exp(5*x**2)
+F = sp.integrate(f, x)
+check = sp.simplify(sp.diff(F, x) - f)
+
+print("Integral returned by SymPy:", F)
+print("Check F'(x)-f(x):", check)
+```
+
+A symbolic answer may look different from a hand-computed answer but still be correct. To compare antiderivatives, differentiate both. If their derivatives match the same integrand, then the answers differ by a constant on any interval where both are defined.
+
+## 12.7 Antiderivatives from data
+
+In applications, rates are often measured at discrete times rather than given by exact formulas. Suppose velocity is measured at times
+
+$$
+t_0,t_1,\ldots,t_n.
+$$
+
+If the time step is $\Delta t$ and $v(t_i)$ is known, then the position can be approximated by accumulating small changes:
+
+$$
+s(t_{k+1})\approx s(t_k)+v(t_k)\Delta t.
+$$
+
+This is not yet the definite integral, but it points directly toward it. Antidifferentiation is exact when a symbolic formula is available. Accumulation is numerical when only sampled data are available.
+
+```{python}
+#| label: fig-ch12-rate-data-reconstruction
+#| fig-cap: "Reconstructing position from sampled velocity data."
+#| echo: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Sample velocity data
+T = 6
+n = 60
+t = np.linspace(0, T, n + 1)
+dt = t[1] - t[0]
+v = 2 + np.sin(t)
+
+# Approximate position using left-endpoint accumulation
+s0 = 5
+s = np.empty_like(t)
+s[0] = s0
+for k in range(n):
+    s[k+1] = s[k] + v[k]*dt
+
+# Exact position for comparison: integral of 2 + sin(t) is 2t - cos(t) + C
+s_exact = s0 + 2*t + (1 - np.cos(t))
+
+plt.plot(t, s, label="reconstructed from samples")
+plt.plot(t, s_exact, "--", label="exact position")
+plt.xlabel("time t")
+plt.ylabel("position s(t)")
+plt.title("From velocity to position")
+plt.legend()
+plt.show()
+```
+
+This example previews Chapters 13--15. The idea of adding many small contributions is the bridge from indefinite integrals to definite integrals and numerical integration.
+
+## 12.8 Non-elementary antiderivatives
+
+Differentiation is usually straightforward: the derivative of an elementary function is another elementary function. Antidifferentiation is harder. Some simple-looking functions do not have antiderivatives expressible using elementary functions.
+
+Examples include
+
+$$
+e^{-x^2}, \qquad \sin(x^2), \qquad \frac{\sin x}{x}.
+$$
+
+These functions still have antiderivatives in a broader sense, but not elementary formulas made from polynomials, exponentials, logarithms, trigonometric functions, inverse trigonometric functions, and algebraic combinations.
+
+This fact is important in statistics and data science. The normal density is proportional to $e^{-x^2/2}$. Its cumulative distribution function cannot be written using elementary functions, so probability calculations rely on special functions, tables, numerical integration, or software.
+
+::: {.callout-note}
+## Conceptual lesson
+The Fundamental Theorem of Calculus will later guarantee that continuous functions have antiderivatives defined by accumulation. But it does not guarantee that those antiderivatives have elementary formulas.
+:::
+
+```{python}
+#| label: fig-ch12-non-elementary
+#| fig-cap: "Numerical accumulation for a function with no elementary antiderivative."
+#| echo: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 3, 600)
+f = np.exp(-x**2)
+
+# cumulative trapezoidal approximation from 0 to x
+F = np.zeros_like(x)
+for k in range(1, len(x)):
+    dx = x[k] - x[k-1]
+    F[k] = F[k-1] + 0.5*(f[k-1] + f[k])*dx
+
+plt.plot(x, f, label="f(x)=exp(-x^2)")
+plt.plot(x, F, label="numerical antiderivative from 0")
+plt.xlabel("x")
+plt.ylabel("value")
+plt.title("A numerical antiderivative")
+plt.legend()
+plt.show()
+```
+
+The numerical antiderivative is meaningful even when no elementary formula exists.
+
+## 12.9 Antiderivatives in data science and AI
+
+Antiderivatives appear in modern applied mathematics in several ways.
+
+### From densities to probabilities
+
+If $p(x)$ is a probability density, then a cumulative distribution function $P(x)$ satisfies
+
+$$
+P'(x)=p(x).
+$$
+
+Thus $P$ is an antiderivative of $p$. This is the one-variable version of a central idea in probability: local density accumulates into global probability.
+
+### From marginal quantities to total quantities
+
+If $C(q)$ is total cost and $C'(q)$ is marginal cost, then
+
+$$
+C(q)=\int C'(q)\,dq.
+$$
+
+The constant of integration is fixed by baseline cost, such as fixed startup cost.
+
+### From forces to potentials
+
+If $F(x)$ is a force in one dimension and $U(x)$ is potential energy, then often
+
+$$
+F(x)=-U'(x).
+$$
+
+Recovering $U$ from $F$ is an antiderivative problem:
+
+$$
+U(x)=-\int F(x)\,dx.
+$$
+
+### From gradients to objectives
+
+In optimization and machine learning, one may know the derivative of a loss function from a gradient computation. Recovering a loss from its derivative is an antiderivative problem in one dimension. In many dimensions, the corresponding question becomes: when is a vector field the gradient of some scalar potential? That question will return in multivariable calculus.
+
+## 12.10 A practical integration checklist
+
+When computing an indefinite integral, use the following checklist.
+
+1. **Rewrite first.** Convert radicals to powers, split sums, simplify fractions, and factor when useful.
+2. **Look for basic forms.** Use the power rule, exponential rule, logarithmic rule, and trigonometric rules.
+3. **Look for the reverse chain rule.** If an inside function and its derivative both appear, try substitution.
+4. **Track the variable.** The differential $dx$ tells you the variable of integration.
+5. **Add $+C$.** Indefinite integrals represent families.
+6. **Check by differentiating.** This is the most reliable verification method.
+7. **Use computation wisely.** A computer algebra system can suggest an answer, but differentiation is still the definition of correctness.
+
+## Chapter summary
+
+An antiderivative of $f$ is a function $F$ such that $F'=f$. The indefinite integral $\int f(x)\,dx$ denotes the family of all antiderivatives, written $F(x)+C$. The constant $C$ represents missing baseline information and is determined by an initial condition when one is given.
+
+The main rules of this chapter come from reading derivative rules backward. Linearity allows term-by-term integration. The power rule gives $\int x^p\,dx=x^{p+1}/(p+1)+C$ for $p\ne -1$, while $\int 1/x\,dx=\ln|x|+C$. Substitution is the reverse of the chain rule and is one of the most important techniques in integration.
+
+Antiderivatives are checked by differentiation. Symbolic computation can help, but it does not remove the need for mathematical interpretation. Some elementary functions have no elementary antiderivative, which motivates numerical integration and special functions.
+
+## Python lab
+
+**Lab file:** [calculus-single-chapter-12-lab.ipynb](../labs/calculus-single-chapter-12-lab.ipynb)
+
+Lab theme: Use symbolic antiderivatives and verify answers by differentiation. Explore antiderivative families, initial conditions, substitution, and numerical reconstruction from rate data.
+
+## Interactive HTML page
+
+**Interactive page:** [calculus-single-chapter-12-interactive.html](../htmls/calculus-single-chapter-12-interactive.html)
+
+## Exercises
+
+### Conceptual exercises
+
+1. In your own words, explain the difference between a derivative and an antiderivative.
+2. Why does $\int f(x)\,dx$ include an arbitrary constant?
+3. Explain why $x^3+2$ and $x^3-10$ are both antiderivatives of $3x^2$.
+4. What information is missing if you know the velocity of a particle but not its initial position?
+5. Explain why two antiderivatives of the same function differ by a constant on an interval.
+6. Why does the interval condition matter in the theorem about antiderivatives differing by constants?
+7. Give a physical interpretation of the constant of integration in a position problem.
+8. Give an economic interpretation of the constant of integration if marginal cost is known.
+9. Explain why checking an antiderivative is easier than finding one.
+10. Explain why $\int 1/x\,dx$ is not given by the ordinary power rule.
+11. Why is $\ln|x|$ used instead of just $\ln x$ in $\int 1/x\,dx$?
+12. Explain why $\int 1/(1+x^2)\,dx=\tan^{-1}x+C$.
+13. What does the differential $dx$ tell you in an integral?
+14. Explain the phrase "substitution is the reverse chain rule."
+15. Why is it dangerous to integrate a product by integrating each factor separately?
+
+### Basic antiderivatives
+
+Compute the indefinite integrals.
+
+16. $\displaystyle \int 7x^6\,dx$
+17. $\displaystyle \int (3x^2-5x+9)\,dx$
+18. $\displaystyle \int \left(4\sqrt{x}+\frac{2}{x^3}\right)\,dx$
+19. $\displaystyle \int \left(x^{-1/2}+x^{-2}\right)\,dx$
+20. $\displaystyle \int \left(5e^x-2\cos x\right)\,dx$
+21. $\displaystyle \int \left(6\sin x+4\sec^2 x\right)\,dx$
+22. $\displaystyle \int \left(\frac{3}{x}+\frac{2}{1+x^2}\right)\,dx$
+23. $\displaystyle \int \left(x^4-\frac{1}{x}+e^x\right)\,dx$
+24. $\displaystyle \int \left(2x^3-7x^{-3}+8\right)\,dx$
+25. $\displaystyle \int \left(\frac{1}{\sqrt{1-x^2}}+\frac{1}{1+x^2}\right)\,dx$
+
+### Initial-value problems
+
+Find the function satisfying the derivative and initial condition.
+
+26. $F'(x)=4x^3$, $F(1)=7$.
+27. $G'(x)=6x-5$, $G(0)=2$.
+28. $H'(t)=\cos t$, $H(\pi/2)=4$.
+29. $P'(r)=r^{-1/2}$, $P(4)=10$.
+30. $Q'(x)=e^x+1$, $Q(0)=-3$.
+31. $S'(t)=3t^2-2t+1$, $S(1)=0$.
+32. $Y'(x)=1/(1+x^2)$, $Y(0)=5$.
+33. $Z'(x)=1/x$, $Z(1)=2$, with domain $x>0$.
+34. $A'(x)=2\sin x-3\cos x$, $A(0)=1$.
+35. $B'(x)=5x^{-2}+6x^2$, $B(1)=0$.
+
+### Motion and modeling
+
+36. A particle has velocity $v(t)=3t^2-4t+1$ and position $s(0)=2$. Find $s(t)$.
+37. A particle has acceleration $a(t)=6t$ and initial velocity $v(0)=-1$. Find $v(t)$.
+38. A particle has acceleration $a(t)=2t+4$, initial velocity $v(0)=3$, and initial position $s(0)=5$. Find $s(t)$.
+39. A car has velocity $v(t)=20+5\sin t$ meters per second and initial position $s(0)=0$. Find $s(t)$.
+40. The marginal cost of producing $q$ units is $C'(q)=0.02q+5$. If fixed cost is $C(0)=1000$, find $C(q)$.
+41. The marginal revenue is $R'(q)=100-0.5q$. If $R(0)=0$, find $R(q)$.
+42. A population has rate of change $P'(t)=100e^{0.02t}$ and $P(0)=5000$. Find $P(t)$.
+43. A sensor reports temperature rate $T'(t)=0.3t-2$ degrees per hour. If $T(0)=70$, find $T(t)$.
+44. A force satisfies $F(x)=-kx$. If $F(x)=-U'(x)$ and $U(0)=0$, find $U(x)$.
+45. A model has derivative of loss $L'(\theta)=4\theta-8$. Find all loss functions with this derivative. Which one satisfies $L(0)=10$?
+
+### Substitution exercises
+
+Compute the indefinite integrals using substitution.
+
+46. $\displaystyle \int 2x(x^2+1)^5\,dx$
+47. $\displaystyle \int 3x^2 e^{x^3}\,dx$
+48. $\displaystyle \int \cos(5x)\,dx$
+49. $\displaystyle \int \sin(2x+1)\,dx$
+50. $\displaystyle \int \frac{2x}{x^2+9}\,dx$
+51. $\displaystyle \int \frac{5}{5x+1}\,dx$
+52. $\displaystyle \int x\sqrt{x^2+4}\,dx$
+53. $\displaystyle \int \frac{x}{\sqrt{1-x^2}}\,dx$
+54. $\displaystyle \int e^{3x+2}\,dx$
+55. $\displaystyle \int \frac{\cos x}{1+\sin x}\,dx$
+56. $\displaystyle \int \frac{1}{x\ln x}\,dx$ for $x>1$.
+57. $\displaystyle \int \tan x\,dx$ by rewriting $\tan x=\sin x/\cos x$.
+58. $\displaystyle \int x\cos(x^2)\,dx$
+59. $\displaystyle \int \frac{4x^3}{1+x^4}\,dx$
+60. $\displaystyle \int \frac{e^x}{1+e^x}\,dx$
+
+### Algebra before integration
+
+61. Compute $\displaystyle \int \frac{x+3}{x}\,dx$ by simplifying first.
+62. Compute $\displaystyle \int \frac{x^2+1}{x}\,dx$ by splitting the fraction.
+63. Compute $\displaystyle \int \frac{x}{x+2}\,dx$ by rewriting $x=(x+2)-2$.
+64. Compute $\displaystyle \int \frac{x^2}{x+1}\,dx$ using polynomial division.
+65. Compute $\displaystyle \int \frac{2x+1}{x^2+x+5}\,dx$.
+66. Compute $\displaystyle \int \frac{x+1}{x^2+2x+10}\,dx$.
+
+### Verification and reasoning
+
+67. Differentiate your answer to Exercise 46 to verify it.
+68. Differentiate your answer to Exercise 50 to verify it.
+69. Suppose $F'(x)=G'(x)$ for all $x$ in an interval. Prove that $F-G$ is constant.
+70. Give two different-looking antiderivatives of $\sin x\cos x$ and show that they differ by a constant.
+71. Is $\ln(1+x^2)+C$ an antiderivative of $1/(1+x^2)$? Explain.
+72. Is $\frac12\ln(1+x^2)+C$ an antiderivative of $x/(1+x^2)$? Explain.
+73. Find a function whose derivative is always positive but whose antiderivatives can take negative values.
+74. Find a nonzero function $f$ such that one antiderivative of $f$ has a local minimum.
+75. If $F$ is an antiderivative of $f$, what is an antiderivative of $f(ax+b)$ when $a\ne 0$?
+
+### Python exercises
+
+76. Use SymPy to compute $\int (x^4-3x+2)\,dx$ and verify the result by differentiation.
+77. Use SymPy to compute $\int x e^{x^2}\,dx$ and compare with a hand substitution.
+78. Plot several antiderivatives of $f(x)=\cos x$ on the same graph.
+79. Numerically approximate the derivative of $F(x)=\ln(1+x^2)$ and compare it with the correct derivative.
+80. Generate sample velocity data $v(t)=1+t^2$ on $0\le t\le 5$ and reconstruct approximate position using cumulative sums.
+81. Use Python to compare the exact position in Exercise 80 with the approximation for several time step sizes.
+82. Use SymPy to integrate $e^{-x^2}$. What does the output suggest?
+83. Numerically approximate an antiderivative of $e^{-x^2}$ from $0$ to $x$ using the trapezoidal rule.
+84. Use Python to check that two antiderivatives of the same function differ by an approximately constant amount on a grid.
+85. Use SymPy to find an antiderivative of $\sin(3x+4)$ and verify it.
+
+### Challenge problems
+
+86. Find $F$ such that $F''(x)=12x^2-4$, $F'(0)=3$, and $F(0)=5$.
+87. Find $s(t)$ if $s''(t)=\cos t$, $s'(0)=1$, and $s(0)=2$.
+88. Suppose $f$ is continuous and $F$ and $G$ are antiderivatives of $f$ on an interval. Prove that every function halfway between them, $H=(F+G)/2$, is also an antiderivative of $f$.
+89. Let $f(x)=|x|$. Find an antiderivative valid on all real numbers and explain why your answer is differentiable at $0$.
+90. Find an antiderivative of $f(x)=\operatorname{sgn}(x)$ on $(-\infty,0)$ and on $(0,\infty)$. Can one formula work on all real numbers if differentiability at $0$ is required?
+91. Suppose $L'(\theta)=2(\theta-a)$, where $a$ is a constant. Find $L(\theta)$ and explain why every such $L$ has the same minimizer.
+92. Let $F'(x)=f(x)$ and define $G(x)=F(ax+b)$. Find $G'(x)$ and use this to derive an integration formula for $\int f(ax+b)\,dx$.
+93. Show that $\int e^{ax}\,dx=e^{ax}/a+C$ for $a\ne 0$.
+94. Show that $\int \cos(ax+b)\,dx=\sin(ax+b)/a+C$ for $a\ne 0$.
+95. Show that if $f$ is odd, then one antiderivative of $f$ is even, up to a constant, when the antiderivative is defined by accumulation from $0$.
+96. Suppose $F$ is an antiderivative of $f$ and $f$ is increasing. What can you say about the concavity of $F$?
+97. Suppose $f(x)>0$ for all $x$. What can you say about any antiderivative of $f$?
+98. Suppose $f'(x)=g'(x)$ except at one point. Must $f-g$ be constant? Discuss carefully.
+99. Find two functions that agree in derivative wherever both derivatives exist but whose difference is not constant on the entire domain because the domain is disconnected.
+100. Explain why the inability to express an antiderivative in elementary functions does not prevent the function from being useful in probability or machine learning.

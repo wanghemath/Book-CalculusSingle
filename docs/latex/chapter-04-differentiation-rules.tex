@@ -1,0 +1,1474 @@
+
+% Chapter 4 LaTeX source generated from chapter-04-differentiation-rules.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{booktabs,array,tabularx,multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,shapes.geometric,fit,backgrounds,intersections,shadows.blur}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+
+\pgfplotsset{compat=1.18}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 4: Differentiation Rules}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\D}{\dfrac{d}{dx}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.8in}
+{\Huge\bfseries Differentiation Rules and\\[0.1em] Computational Differentiation\par}
+\vspace{0.18in}
+{\Large Chapter 4\par}
+\vspace{0.35in}
+\begin{tikzpicture}[scale=1.0]
+  \node[process, minimum width=2.2cm] (x) at (0,0) {$x$};
+  \node[process, minimum width=2.2cm, right=1.1cm of x] (u) {$u=3x^2+1$};
+  \node[process, minimum width=2.2cm, right=1.1cm of u] (y) {$y=u^5$};
+  \node[ainode, minimum width=2.6cm, right=1.1cm of y] (grad) {$\dfrac{dy}{dx}=5u^4(6x)$};
+  \draw[arrow] (x) -- node[above,smalllabel] {$du/dx=6x$} (u);
+  \draw[arrow] (u) -- node[above,smalllabel] {$dy/du=5u^4$} (y);
+  \draw[arrow] (y) -- node[above,smalllabel] {chain rule} (grad);
+  \node[smalllabel, below=0.55cm of u] {break a complicated function into elementary operations};
+\end{tikzpicture}
+\vspace{0.45in}
+
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.2cm,height=6.0cm,
+    axis lines=middle,
+    xmin=-2.3,xmax=2.3,ymin=-4.5,ymax=4.5,
+    xlabel={$x$}, ylabel={value},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick,chapterblue,domain=-2.1:2.1,samples=160] {x^3 - 2*x};
+    \addplot[very thick,chapterorange,dashed,domain=-2.1:2.1,samples=160] {3*x^2 - 2};
+    \legend{$f(x)=x^3-2x$, $f'(x)=3x^2-2$}
+  \end{axis}
+\end{tikzpicture}
+\vfill
+{\large A polished standalone \LaTeX{} chapter with theorem boxes, examples, computational notes, and TikZ/PGFPlots figures.\par}
+\end{titlepage}
+
+\tableofcontents
+
+\mainmatter
+\setcounter{chapter}{3}
+\chapter{Differentiation Rules and Computational Differentiation}
+
+In Chapter 3, the derivative was defined from first principles as a limit of difference quotients. That definition is conceptually central, but it is not always the most efficient way to compute derivatives. If every derivative had to be found by expanding
+\[
+\frac{f(x+h)-f(x)}{h}
+\]
+and then taking a limit as $h\to 0$, even simple modeling problems would become slow and repetitive.
+
+This chapter develops the \textbf{calculus of derivative rules}. The main idea is that complicated functions are usually built from simpler functions using algebraic operations and composition. Once we know the derivatives of the basic building blocks, the rules in this chapter tell us how to differentiate the functions built from them.
+
+The same idea is central in modern computation. Symbolic differentiation systems, numerical differentiation methods, and automatic differentiation libraries all rely on the same structural principle: a complicated function can be decomposed into simpler operations, and local sensitivities can be propagated through that decomposition. In machine learning, this is the heart of gradient-based optimization and backpropagation.
+
+\begin{chaptertheme}
+Differentiation rules convert the definition of the derivative into a practical language for computing local change. Computational differentiation extends this language to numerical algorithms, symbolic systems, and learning models.
+\end{chaptertheme}
+
+\section*{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item state and use the constant, identity, constant multiple, sum, difference, and power rules;
+\item compute derivatives of polynomial and simple algebraic functions efficiently;
+\item use the product rule and explain why the derivative of a product is not the product of derivatives;
+\item use the quotient rule and recognize when rewriting a quotient is simpler;
+\item use the chain rule to differentiate composite functions;
+\item combine several differentiation rules in a single calculation;
+\item compute symbolic derivatives with Python and verify hand calculations;
+\item estimate derivatives numerically using forward, backward, and central differences;
+\item explain the competing roles of truncation error and roundoff error;
+\item describe the chain rule as the mathematical foundation of automatic differentiation and backpropagation.
+\end{enumerate}
+
+\section{Why rules are necessary}
+
+The derivative of $f$ at $x$ is defined by
+\[
+f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h},
+\]
+when this limit exists. This definition explains what a derivative means: it is the limiting slope of secant lines and the instantaneous rate of change of $f$ with respect to $x$.
+
+However, definitions and calculations play different roles. The definition is the source of the concept. The rules are the tools that make the concept usable. Suppose
+\[
+f(x)=7x^5-3x^2+4x-9.
+\]
+A direct calculation from the limit definition is possible, but it is not the best way to proceed. Once we know how derivatives interact with sums, constant multiples, and powers of $x$, the derivative can be found immediately:
+\[
+f'(x)=35x^4-6x+4.
+\]
+The purpose of this chapter is to make calculations like this automatic, while still preserving the meaning of the derivative as local change.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.8cm]
+  \node[process, minimum width=2.4cm] (def) {definition\\$\displaystyle \lim_{h\to0}\frac{f(x+h)-f(x)}{h}$};
+  \node[process, minimum width=2.4cm, right=1.3cm of def] (rules) {rules\\linearity, power,\\product, quotient, chain};
+  \node[process, minimum width=2.4cm, right=1.3cm of rules] (models) {models\\cost, motion, loss,\\normalization};
+  \node[ainode, minimum width=2.4cm, below=0.9cm of rules] (comp) {computation\\symbolic, numerical,\\automatic};
+  \draw[arrow] (def) -- node[above,smalllabel] {meaning} (rules);
+  \draw[arrow] (rules) -- node[above,smalllabel] {efficient calculation} (models);
+  \draw[arrow] (rules) -- (comp);
+  \draw[arrow] (comp) -- (models);
+\end{tikzpicture}
+\caption{The derivative definition gives meaning; derivative rules make that meaning usable in models and computation.}
+\end{figure}
+
+\begin{warningbox}{Rules do not replace meaning}
+Derivative rules are efficient computational tools. They should not make the derivative feel like a purely mechanical symbol game. Every derivative still measures local rate of change, slope, sensitivity, or first-order behavior.
+\end{warningbox}
+
+\section{The most basic derivative rules}
+
+We begin with the simplest functions.
+
+\begin{theorembox}{Constant and identity rules}
+Let $c$ be a constant. Then
+\[
+\frac{d}{dx}c=0.
+\]
+Also,
+\[
+\frac{d}{dx}x=1.
+\]
+\end{theorembox}
+
+The constant rule says that a quantity that does not change has zero rate of change. The identity rule says that if the output equals the input, then one unit of input change produces one unit of output change.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=5.3cm,
+    axis lines=middle,
+    xmin=-2.2,xmax=2.2,ymin=-0.7,ymax=3.0,
+    xlabel={$x$}, ylabel={$y$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west}
+  ]
+    \addplot[very thick,chaptergreen,domain=-2.1:2.1,samples=2] {2};
+    \addplot[very thick,chapterblue,domain=-0.5:2.0,samples=2] {x};
+    \legend{$y=2$: slope $0$, $y=x$: slope $1$}
+  \end{axis}
+\end{tikzpicture}
+\caption{The two basic rules: a horizontal line has zero slope, and the identity line has slope one.}
+\end{figure}
+
+\begin{examplebox}{Two elementary derivatives}
+If $f(x)=8$, then $f'(x)=0$. The graph is horizontal, so its slope is zero everywhere.
+
+If $g(x)=x$, then $g'(x)=1$. The graph is a line of slope $1$.
+\end{examplebox}
+
+\section{Linearity of the derivative}
+
+The derivative is a \textbf{linear operator}. This means that it respects sums and constant multiples.
+
+\begin{theorembox}{Linearity of differentiation}
+Suppose $f$ and $g$ are differentiable at $x$, and let $a$ and $b$ be constants. Then $af+bg$ is differentiable at $x$, and
+\[
+\frac{d}{dx}\bigl(af(x)+bg(x)\bigr)=a f'(x)+b g'(x).
+\]
+Equivalently,
+\[
+(af+bg)'=af'+bg'.
+\]
+\end{theorembox}
+
+Linearity contains two common rules:
+\[
+\frac{d}{dx}\bigl(cf(x)\bigr)=c f'(x),
+\qquad
+\frac{d}{dx}\bigl(f(x)+g(x)\bigr)=f'(x)+g'(x).
+\]
+The same rule applies to differences:
+\[
+\frac{d}{dx}\bigl(f(x)-g(x)\bigr)=f'(x)-g'(x).
+\]
+
+\subsection*{Proof sketch}
+Using the limit definition,
+\[
+\begin{aligned}
+\frac{(af+bg)(x+h)-(af+bg)(x)}{h}
+&=\frac{a f(x+h)+b g(x+h)-a f(x)-b g(x)}{h}\\
+&=a\frac{f(x+h)-f(x)}{h}+b\frac{g(x+h)-g(x)}{h}.
+\end{aligned}
+\]
+Taking the limit as $h\to 0$ gives
+\[
+(af+bg)'(x)=a f'(x)+b g'(x).
+\]
+The proof shows why linearity is true: difference quotients themselves distribute over sums and constant multiples.
+
+\begin{examplebox}{A linear combination}
+Let
+\[
+f(x)=5x^2-7x+3.
+\]
+Using linearity,
+\[
+f'(x)=5\frac{d}{dx}(x^2)-7\frac{d}{dx}(x)+\frac{d}{dx}(3).
+\]
+Once the derivative of $x^2$ is known, this becomes
+\[
+f'(x)=10x-7.
+\]
+\end{examplebox}
+
+\section{The power rule}
+
+The power rule is one of the most frequently used rules in calculus.
+
+\begin{theorembox}{Power rule}
+For any real number $p$ for which the expression is defined on an interval, the derivative of $x^p$ is
+\[
+\frac{d}{dx}x^p=p x^{p-1}.
+\]
+\end{theorembox}
+
+For positive integers, the rule can be proved directly from the binomial theorem. For general real powers, a full proof uses logarithms and exponential functions. For now, we use the rule as a computational principle and verify it in many examples.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=6cm,
+    axis lines=middle,
+    xmin=-1.6,xmax=2.2,ymin=-1.5,ymax=7.0,
+    xlabel={$x$}, ylabel={$y$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick,chapterblue,domain=-1.35:1.9,samples=160] {x^3};
+    \addplot[very thick,chapterorange,dashed,domain=-1.35:1.9,samples=160] {3*x^2};
+    \addplot[only marks,mark=*,chapterblue] coordinates {(1.2,1.728)};
+    \addplot[chaptergreen,thick,domain=0.2:2.0,samples=2] {4.32*(x-1.2)+1.728};
+    \node[smalllabel, anchor=west] at (axis cs:1.25,4.6) {slope at $x=1.2$ is $3(1.2)^2$};
+    \legend{$f(x)=x^3$, $f'(x)=3x^2$, tangent line}
+  \end{axis}
+\end{tikzpicture}
+\caption{For $f(x)=x^3$, the power rule gives $f'(x)=3x^2$. The derivative value is the tangent slope.}
+\end{figure}
+
+\subsection*{Integer powers}
+For $p=2$, $\frac{d}{dx}x^2=2x$. For $p=5$, $\frac{d}{dx}x^5=5x^4$. For $p=1$, $\frac{d}{dx}x=1x^0=1$. For $p=0$, $\frac{d}{dx}x^0=\frac{d}{dx}1=0$, which agrees with the constant rule.
+
+\subsection*{Negative and fractional powers}
+The power rule also gives
+\[
+\frac{d}{dx}x^{-1}=-x^{-2}=-\frac{1}{x^2},\qquad x\neq 0,
+\]
+and
+\[
+\frac{d}{dx}\sqrt{x}=\frac{d}{dx}x^{1/2}=\frac{1}{2}x^{-1/2}=\frac{1}{2\sqrt{x}},\qquad x>0.
+\]
+
+\begin{warningbox}{Domain matters}
+The formula $\frac{d}{dx}x^p=p x^{p-1}$ must be interpreted on intervals where $x^p$ is defined as a real-valued differentiable function. For example, $\sqrt{x}$ is naturally considered on $x\geq 0$, but its derivative formula only makes sense for $x>0$.
+\end{warningbox}
+
+\begin{examplebox}{Differentiating a polynomial}
+Let
+\[
+f(x)=4x^6-9x^4+2x^2-11x+5.
+\]
+Then
+\[
+f'(x)=24x^5-36x^3+4x-11.
+\]
+The derivative of the constant term $5$ is zero.
+\end{examplebox}
+
+\begin{examplebox}{Fractional and negative powers}
+Let
+\[
+g(x)=3\sqrt{x}-\frac{4}{x^2}+7x^{1/3}.
+\]
+Rewrite using powers:
+\[
+g(x)=3x^{1/2}-4x^{-2}+7x^{1/3}.
+\]
+Then
+\[
+\begin{aligned}
+g'(x)
+&=3\cdot \frac{1}{2}x^{-1/2}-4(-2)x^{-3}+7\cdot \frac{1}{3}x^{-2/3}\\
+&=\frac{3}{2\sqrt{x}}+\frac{8}{x^3}+\frac{7}{3x^{2/3}}.
+\end{aligned}
+\]
+This derivative is defined where the original function and the derivative formula make sense.
+\end{examplebox}
+
+\section{Differentiating polynomials and simple algebraic models}
+
+A polynomial is a finite sum of powers of $x$ with nonnegative integer exponents:
+\[
+p(x)=a_0+a_1x+a_2x^2+\cdots+a_nx^n.
+\]
+By linearity and the power rule,
+\[
+p'(x)=a_1+2a_2x+3a_3x^2+\cdots+n a_n x^{n-1}.
+\]
+This formula is important in computation because polynomials are easy to evaluate, easy to differentiate, and often used to approximate more complicated functions.
+
+\begin{examplebox}{A cost model}
+Suppose the total cost, in thousands of dollars, of producing $q$ thousand units of a product is modeled by
+\[
+C(q)=0.04q^3-0.9q^2+8q+30.
+\]
+Then
+\[
+C'(q)=0.12q^2-1.8q+8.
+\]
+The derivative $C'(q)$ is the \textbf{marginal cost}. It measures the approximate additional cost, in thousands of dollars per thousand units, when production is near $q$ thousand units. At $q=10$,
+\[
+C'(10)=0.12(100)-1.8(10)+8=12-18+8=2.
+\]
+Near $10$ thousand units, increasing production by $1$ thousand units is predicted to increase cost by approximately $2$ thousand dollars.
+\end{examplebox}
+
+\begin{tipbox}{Units of a derivative}
+If $y=f(x)$, then the units of $f'(x)$ are
+\[
+\frac{\text{units of }y}{\text{units of }x}.
+\]
+For a cost function measured in dollars and a quantity measured in items, the derivative has units of dollars per item.
+\end{tipbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=5.8cm,
+    axis lines=middle,
+    xmin=0,xmax=20,ymin=0,ymax=170,
+    xlabel={$q$ thousand units}, ylabel={cost},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick,chapterblue,domain=0:20,samples=160] {0.04*x^3 - 0.9*x^2 + 8*x + 30};
+    \addplot[very thick,chapterorange,dashed,domain=0:20,samples=160] {0.12*x^2 - 1.8*x + 8};
+    \addplot[only marks,mark=*,chapterblue] coordinates {(10,60)};
+    \node[smalllabel, anchor=west] at (axis cs:10.4,70) {$C'(10)=2$};
+    \legend{$C(q)$, $C'(q)$ marginal cost}
+  \end{axis}
+\end{tikzpicture}
+\caption{The derivative of a cost model is a marginal cost model.}
+\end{figure}
+
+\section{The product rule}
+
+Linearity tells us how to differentiate sums. It does not tell us how to differentiate products. A common mistake is to write
+\[
+(fg)'=f'g'.
+\]
+This is false. For example, let $f(x)=x$ and $g(x)=x$. Then $f(x)g(x)=x^2$, so $(fg)'(x)=2x$. But $f'(x)g'(x)=1\cdot 1=1$.
+
+\begin{theorembox}{Product rule}
+If $f$ and $g$ are differentiable at $x$, then $fg$ is differentiable at $x$, and
+\[
+\frac{d}{dx}\bigl(f(x)g(x)\bigr)=f'(x)g(x)+f(x)g'(x).
+\]
+Equivalently,
+\[
+(fg)'=f'g+fg'.
+\]
+\end{theorembox}
+
+The product rule says that a product changes for two reasons: the first factor changes while the second factor is held fixed, and the second factor changes while the first factor is held fixed.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (O) at (0,0);
+  \draw[fill=softblue,draw=chapterblue,very thick] (O) rectangle (4,2.4);
+  \draw[fill=softgreen,draw=chaptergreen,thick] (4,0) rectangle (5.0,2.4);
+  \draw[fill=softorange,draw=chapterorange,thick] (0,2.4) rectangle (4,3.0);
+  \draw[fill=softred,draw=chapterred,thick] (4,2.4) rectangle (5.0,3.0);
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt}] (0,-0.15)--(4,-0.15) node[midway,below=6pt] {$f(x)$};
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt}] (4,-0.15)--(5.0,-0.15) node[midway,below=6pt] {$df$};
+  \draw[decorate,decoration={brace,amplitude=5pt}] (-0.15,0)--(-0.15,2.4) node[midway,left=6pt] {$g(x)$};
+  \draw[decorate,decoration={brace,amplitude=5pt}] (-0.15,2.4)--(-0.15,3.0) node[midway,left=6pt] {$dg$};
+  \node[smalllabel] at (2,1.2) {$fg$};
+  \node[smalllabel] at (4.5,1.2) {$g\,df$};
+  \node[smalllabel] at (2,2.7) {$f\,dg$};
+  \node[smalllabel] at (4.5,2.7) {$df\,dg$};
+  \node[smalllabel, align=left] at (7.6,1.6) {linear part of area change:\\[0.25em]
+  $d(fg)\approx g\,df+f\,dg$\\[0.25em]
+  after dividing by $dx$:\\[0.25em]
+  $(fg)'=f'g+fg'$};
+\end{tikzpicture}
+\caption{A geometric picture of the product rule: the first-order area change has two main strips. The tiny corner is second order.}
+\end{figure}
+
+\subsection*{Proof sketch}
+Start with the difference quotient
+\[
+\frac{f(x+h)g(x+h)-f(x)g(x)}{h}.
+\]
+Add and subtract $f(x+h)g(x)$ in the numerator:
+\[
+\frac{f(x+h)g(x+h)-f(x+h)g(x)+f(x+h)g(x)-f(x)g(x)}{h}.
+\]
+Group the terms:
+\[
+f(x+h)\frac{g(x+h)-g(x)}{h}+g(x)\frac{f(x+h)-f(x)}{h}.
+\]
+Taking $h\to 0$, and using the fact that differentiability implies continuity, gives
+\[
+f(x)g'(x)+g(x)f'(x).
+\]
+
+\begin{examplebox}{Product of a polynomial and a power}
+Let
+\[
+y=(x^2+1)(x^3-4x).
+\]
+Let $f(x)=x^2+1$ and $g(x)=x^3-4x$. Then
+\[
+f'(x)=2x,\qquad g'(x)=3x^2-4.
+\]
+Therefore
+\[
+\begin{aligned}
+y'
+&=f'(x)g(x)+f(x)g'(x)\\
+&=2x(x^3-4x)+(x^2+1)(3x^2-4)\\
+&=5x^4-9x^2-4.
+\end{aligned}
+\]
+In this example, another method would have been to expand the original function first. Both methods agree.
+\end{examplebox}
+
+\begin{tipbox}{Strategy}
+Before applying a rule, ask whether algebraic simplification makes the problem easier. Sometimes expanding is simpler than using the product rule. Sometimes the product rule avoids messy expansion.
+\end{tipbox}
+
+\begin{examplebox}{Marginal revenue from price and demand}
+Suppose price depends on demand according to
+\[
+p(q)=100-0.2q,
+\]
+where $q$ is the number of units sold. Revenue is
+\[
+R(q)=q p(q)=q(100-0.2q).
+\]
+Using the product rule,
+\[
+R'(q)=1\cdot (100-0.2q)+q(-0.2)=100-0.4q.
+\]
+This is the marginal revenue. At $q=50$, $R'(50)=80$.
+\end{examplebox}
+
+\section{The quotient rule}
+
+Quotients arise in average quantities, ratios, densities, normalized features, and many statistical models. The derivative of a quotient is not the quotient of derivatives.
+
+\begin{theorembox}{Quotient rule}
+If $f$ and $g$ are differentiable at $x$ and $g(x)\neq 0$, then
+\[
+\frac{d}{dx}\left(\frac{f(x)}{g(x)}\right)=\frac{g(x)f'(x)-f(x)g'(x)}{g(x)^2}.
+\]
+Equivalently,
+\[
+\left(\frac{f}{g}\right)'=\frac{gf'-fg'}{g^2}.
+\]
+\end{theorembox}
+
+The order in the numerator matters: denominator times derivative of numerator, minus numerator times derivative of denominator, all over denominator squared.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.75cm]
+  \node[process] (quot) {$\displaystyle y=\frac{f}{g}$};
+  \node[process, right=1cm of quot] (prod) {$y=f\,g^{-1}$};
+  \node[process, right=1cm of prod] (apply) {product + chain};
+  \node[goodnode, right=1cm of apply] (form) {$\displaystyle y'=\frac{gf'-fg'}{g^2}$};
+  \draw[arrow] (quot)--node[above,smalllabel]{rewrite}(prod);
+  \draw[arrow] (prod)--(apply);
+  \draw[arrow] (apply)--(form);
+  \node[warnnode, below=0.9cm of apply] {The numerator is $gf'-fg'$, not $fg'-gf'$.};
+\end{tikzpicture}
+\caption{The quotient rule can be understood by rewriting a quotient as a product with $g^{-1}$.}
+\end{figure}
+
+\begin{examplebox}{Differentiating a rational function}
+Let
+\[
+y=\frac{x^2+1}{x^3-2x}.
+\]
+Here $f(x)=x^2+1$ and $g(x)=x^3-2x$. Then
+\[
+f'(x)=2x,\qquad g'(x)=3x^2-2.
+\]
+Thus
+\[
+\begin{aligned}
+y'
+&=\frac{(x^3-2x)(2x)-(x^2+1)(3x^2-2)}{(x^3-2x)^2}\\
+&=\frac{-x^4-5x^2+2}{(x^3-2x)^2}.
+\end{aligned}
+\]
+The original function is undefined when $x^3-2x=0$, that is, when $x=0$ or $x=\pm\sqrt{2}$.
+\end{examplebox}
+
+\begin{examplebox}{Rewriting may be better}
+Let
+\[
+h(x)=\frac{3x^4-2x^2+x}{x}.
+\]
+A quotient rule calculation is possible, but unnecessary. For $x\neq 0$,
+\[
+h(x)=3x^3-2x+1.
+\]
+Therefore
+\[
+h'(x)=9x^2-2.
+\]
+The simplified formula is valid on the domain of the original function, namely $x\neq 0$.
+\end{examplebox}
+
+\begin{warningbox}{Simplifying does not repair the original domain}
+The expression $\frac{3x^4-2x^2+x}{x}$ is not defined at $x=0$, even though the simplified expression $3x^3-2x+1$ is. When simplifying before differentiating, keep track of the original domain.
+\end{warningbox}
+
+\section{The chain rule}
+
+The chain rule is the most important differentiation rule for modern applied mathematics. It describes how derivatives behave under composition. A composite function has the form
+\[
+y=f(g(x)).
+\]
+The input $x$ first passes through $g$, then the output $g(x)$ passes through $f$. The chain rule says that the rate of change of the composite is the product of the outer rate of change and the inner rate of change.
+
+\begin{theorembox}{Chain rule}
+If $g$ is differentiable at $x$ and $f$ is differentiable at $g(x)$, then the composite function $f\circ g$ is differentiable at $x$, and
+\[
+\frac{d}{dx}f(g(x))=f'(g(x))g'(x).
+\]
+Equivalently,
+\[
+(f\circ g)'(x)=f'(g(x))g'(x).
+\]
+\end{theorembox}
+
+Using Leibniz notation, if $y=f(u)$ and $u=g(x)$, then
+\[
+\frac{dy}{dx}=\frac{dy}{du}\frac{du}{dx}.
+\]
+This notation captures the meaning of the chain rule: local changes are transmitted through intermediate variables.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.1cm]
+  \node[process, minimum width=1.6cm] (x) {$x$};
+  \node[process, right=of x, minimum width=2.5cm] (u) {$u=g(x)$};
+  \node[process, right=of u, minimum width=2.5cm] (y) {$y=f(u)$};
+  \node[ainode, below=0.9cm of u, minimum width=5.2cm] (chain) {$\displaystyle \frac{dy}{dx}=\frac{dy}{du}\frac{du}{dx}=f'(g(x))g'(x)$};
+  \draw[arrow] (x)--node[above,smalllabel] {$du/dx=g'(x)$}(u);
+  \draw[arrow] (u)--node[above,smalllabel] {$dy/du=f'(u)$}(y);
+  \draw[arrow] (u)--(chain);
+  \draw[arrow] (y)--(chain);
+\end{tikzpicture}
+\caption{The chain rule is a propagation rule for local sensitivities through intermediate variables.}
+\end{figure}
+
+\begin{examplebox}{A power of an inside function}
+Let
+\[
+y=(3x^2-5x+1)^7.
+\]
+Think of the function as
+\[
+y=u^7,\qquad u=3x^2-5x+1.
+\]
+Then $\frac{dy}{du}=7u^6$ and $\frac{du}{dx}=6x-5$. Therefore
+\[
+\frac{dy}{dx}=7(3x^2-5x+1)^6(6x-5).
+\]
+\end{examplebox}
+
+\begin{examplebox}{A square root of a model}
+Let
+\[
+f(t)=\sqrt{1+t^4}=(1+t^4)^{1/2}.
+\]
+Then
+\[
+f'(t)=\frac{1}{2}(1+t^4)^{-1/2}(4t^3)=\frac{2t^3}{\sqrt{1+t^4}}.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Composition with reciprocal powers}
+Let
+\[
+g(x)=\frac{1}{(2x^3+1)^4}=(2x^3+1)^{-4}.
+\]
+Then
+\[
+\begin{aligned}
+g'(x)&=-4(2x^3+1)^{-5}(6x^2)\\
+&=-\frac{24x^2}{(2x^3+1)^5}.
+\end{aligned}
+\]
+\end{examplebox}
+
+\begin{examplebox}{Repeated chain rule}
+Let
+\[
+y=\left(1+(x^2+3)^5\right)^4.
+\]
+There are several layers:
+\[
+x \longmapsto x^2+3 \longmapsto (x^2+3)^5 \longmapsto 1+(x^2+3)^5 \longmapsto \left(1+(x^2+3)^5\right)^4.
+\]
+Working from outside to inside,
+\[
+y'=4\left(1+(x^2+3)^5\right)^3\cdot 5(x^2+3)^4\cdot 2x.
+\]
+Thus
+\[
+y'=40x(x^2+3)^4\left(1+(x^2+3)^5\right)^3.
+\]
+\end{examplebox}
+
+\section{Combining rules}
+
+Most real differentiation problems use several rules at once. The main skill is recognizing structure.
+
+\begin{tipbox}{A practical checklist}
+When differentiating a formula, ask:
+\begin{enumerate}
+\item Is the expression a sum or difference?
+\item Is there a constant multiple?
+\item Is there a product?
+\item Is there a quotient?
+\item Is there a composition?
+\item Can the expression be simplified before differentiating?
+\end{enumerate}
+\end{tipbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[level distance=1.1cm,
+  level 1/.style={sibling distance=4.8cm},
+  level 2/.style={sibling distance=2.1cm}]
+  \node[process] {$f(x)=x^3(2x^2+1)^5$}
+    child {node[opnode] {product}
+      child {node[process] {$u=x^3$}}
+      child {node[process] {$v=(2x^2+1)^5$}
+        child {node[opnode] {chain}}
+      }
+    };
+  \node[goodnode] at (0,-4.0) {$f'=u'v+uv'$, with $v'=5(2x^2+1)^4(4x)$};
+\end{tikzpicture}
+\caption{Recognizing structure: the function is a product, and one factor is also a composition.}
+\end{figure}
+
+\begin{examplebox}{Product and chain rules}
+Let
+\[
+f(x)=x^3(2x^2+1)^5.
+\]
+This is a product. Let $u=x^3$ and $v=(2x^2+1)^5$. Then
+\[
+u'=3x^2,\qquad v'=5(2x^2+1)^4(4x)=20x(2x^2+1)^4.
+\]
+The product rule gives
+\[
+\begin{aligned}
+f'(x)
+&=3x^2(2x^2+1)^5+x^3\cdot 20x(2x^2+1)^4\\
+&=x^2(2x^2+1)^4(26x^2+3).
+\end{aligned}
+\]
+\end{examplebox}
+
+\begin{examplebox}{Quotient and chain rules}
+Let
+\[
+y=\frac{x^2+1}{(3x-4)^5}=(x^2+1)(3x-4)^{-5}.
+\]
+Using the product rule,
+\[
+\begin{aligned}
+y'
+&=2x(3x-4)^{-5}+(x^2+1)(-5)(3x-4)^{-6}(3)\\
+&=\frac{2x}{(3x-4)^5}-\frac{15(x^2+1)}{(3x-4)^6}.
+\end{aligned}
+\]
+A common denominator gives
+\[
+y'=\frac{2x(3x-4)-15(x^2+1)}{(3x-4)^6}
+=\frac{-9x^2-8x-15}{(3x-4)^6}.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Sensitivity of a normalized score}
+Suppose a simple normalized score is defined by
+\[
+S(x)=\frac{x}{\sqrt{1+x^2}}=x(1+x^2)^{-1/2}.
+\]
+Then
+\[
+\begin{aligned}
+S'(x)
+&=(1+x^2)^{-1/2}-x^2(1+x^2)^{-3/2}\\
+&=\frac{1}{(1+x^2)^{3/2}}.
+\end{aligned}
+\]
+The derivative is positive but becomes small for large $|x|$. The transformation is sensitive near $x=0$ but less sensitive for large inputs.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=5.8cm,
+    axis lines=middle,
+    xmin=-4.2,xmax=4.2,ymin=-1.2,ymax=1.2,
+    xlabel={$x$}, ylabel={value},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick,chapterblue,domain=-4:4,samples=180] {x/sqrt(1+x^2)};
+    \addplot[very thick,chapterorange,dashed,domain=-4:4,samples=180] {1/(1+x^2)^(1.5)};
+    \legend{$S(x)=x/\sqrt{1+x^2}$, $S'(x)$}
+  \end{axis}
+\end{tikzpicture}
+\caption{A normalized score saturates: its derivative is largest near the origin and small for large $|x|$.}
+\end{figure}
+
+\section{Symbolic differentiation with Python}
+
+Symbolic computation treats variables as mathematical symbols rather than floating-point numbers. In Python, the package \texttt{sympy} can compute exact symbolic derivatives.
+
+\begin{lstlisting}[style=pythonstyle,caption={Symbolic derivative of a product-composition formula.}]
+import sympy as sp
+
+x = sp.symbols('x')
+f = x**3 * (2*x**2 + 1)**5
+fp = sp.diff(f, x)
+
+sp.factor(fp)
+\end{lstlisting}
+
+The command \texttt{sp.diff(f, x)} differentiates $f$ with respect to $x$. The command \texttt{sp.factor} asks SymPy to express the answer in factored form.
+
+Symbolic computation is useful for checking hand work, exploring patterns, and generating exact expressions. It is not a substitute for understanding structure. A symbolic system may give a correct derivative in a form that is difficult to interpret.
+
+\begin{examplebox}{Comparing symbolic forms}
+The derivative of
+\[
+f(x)=x^3(2x^2+1)^5
+\]
+can be written as
+\[
+3x^2(2x^2+1)^5+20x^4(2x^2+1)^4
+\]
+or as
+\[
+x^2(2x^2+1)^4(26x^2+3).
+\]
+Both are correct. The second form makes the factors clearer. The first form reflects the product rule calculation more directly.
+\end{examplebox}
+
+\begin{lstlisting}[style=pythonstyle,caption={Verifying that two symbolic forms are equivalent.}]
+form1 = 3*x**2*(2*x**2 + 1)**5 + 20*x**4*(2*x**2 + 1)**4
+form2 = x**2*(2*x**2 + 1)**4*(26*x**2 + 3)
+
+sp.simplify(form1 - form2)
+\end{lstlisting}
+
+\begin{warningbox}{Symbolic answers can look different}
+Two correct derivatives may look different. To check equivalence, simplify their difference. If the difference simplifies to $0$ on the appropriate domain, the formulas agree there.
+\end{warningbox}
+
+\section{Numerical differentiation}
+
+Symbolic differentiation requires an explicit formula. In applications, we may only have data values or a black-box function. Then we estimate derivatives numerically.
+
+The derivative definition suggests the \textbf{forward difference} formula
+\[
+f'(x)\approx \frac{f(x+h)-f(x)}{h},
+\]
+where $h$ is small and positive. Other common formulas are the \textbf{backward difference}
+\[
+f'(x)\approx \frac{f(x)-f(x-h)}{h}
+\]
+and the \textbf{central difference}
+\[
+f'(x)\approx \frac{f(x+h)-f(x-h)}{2h}.
+\]
+The central difference often gives better accuracy for smooth functions because the leading first-order error cancels.
+
+\begin{theorembox}{Numerical derivative formulas}
+For small $h>0$,
+\[
+D_+f(x)=\frac{f(x+h)-f(x)}{h}
+\]
+is the forward difference,
+\[
+D_-f(x)=\frac{f(x)-f(x-h)}{h}
+\]
+is the backward difference, and
+\[
+D_0f(x)=\frac{f(x+h)-f(x-h)}{2h}
+\]
+is the central difference.
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=6.1cm,
+    axis lines=middle,
+    xmin=0.1,xmax=3.1,ymin=-0.5,ymax=9.5,
+    xlabel={$x$}, ylabel={$f(x)$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick,chapterblue,domain=0.2:3.0,samples=160] {x^3 - 2*x + 1};
+    \addplot[chapterorange,very thick,dashed,domain=1.85:2.45,samples=2] {10*(x-2)+5};
+    \addplot[chaptergreen,very thick,dashdotted,domain=2:2.4,samples=2] {(6.424-5)/0.2*(x-2)+5};
+    \addplot[chapterpurple,very thick,dotted,domain=1.8:2.2,samples=2] {(6.424-3.232)/0.4*(x-1.8)+3.232};
+    \addplot[only marks,mark=*,chapterblue] coordinates {(2,5) (2.2,6.424) (1.8,3.232)};
+    \legend{$f$, tangent slope $f'(2)$, forward secant, central secant}
+  \end{axis}
+\end{tikzpicture}
+\caption{Finite differences estimate tangent slope by nearby secant slopes.}
+\end{figure}
+
+\begin{examplebox}{Numerical derivative of a polynomial}
+Let
+\[
+f(x)=x^3-2x+1.
+\]
+Then $f'(x)=3x^2-2$, so $f'(2)=10$. Finite differences approximate this value from nearby function values.
+\end{examplebox}
+
+\begin{lstlisting}[style=pythonstyle,caption={Forward and central differences for a polynomial.}]
+import numpy as np
+import pandas as pd
+
+def f_num(x):
+    return x**3 - 2*x + 1
+
+x0 = 2.0
+true_value = 10.0
+hs = [10**(-k) for k in range(1, 8)]
+rows = []
+
+for h in hs:
+    forward = (f_num(x0 + h) - f_num(x0)) / h
+    central = (f_num(x0 + h) - f_num(x0 - h)) / (2*h)
+    rows.append({
+        "h": h,
+        "forward": forward,
+        "forward_error": abs(forward - true_value),
+        "central": central,
+        "central_error": abs(central - true_value),
+    })
+
+pd.DataFrame(rows)
+\end{lstlisting}
+
+For moderately small values of $h$, the central difference is usually more accurate than the forward difference.
+
+\section{Truncation error and roundoff error}
+
+It is tempting to think that numerical differentiation becomes more accurate as $h$ becomes smaller. This is only partly true.
+
+There are two competing sources of error. First, \textbf{truncation error} comes from replacing a limit with a finite value of $h$. For smooth functions, smaller $h$ usually reduces truncation error. Second, \textbf{roundoff error} comes from finite precision arithmetic. Computers store most real numbers approximately. When $h$ is extremely small, the values $f(x+h)$ and $f(x)$ may be very close. Subtracting nearly equal floating-point numbers can cause significant loss of precision.
+
+Thus, numerical differentiation has a balance point: $h$ should be small, but not too small.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{loglogaxis}[
+    width=12cm,height=6cm,
+    xmin=1e-16,xmax=1e-1,ymin=1e-14,ymax=1e1,
+    xlabel={$h$}, ylabel={absolute error},
+    grid=both, major grid style={draw=chaptergray},
+    legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick,chapterblue,domain=1e-16:1e-1,samples=200] {0.5*x + 2e-16/x};
+    \addplot[chapterorange,dashed,domain=1e-16:1e-1,samples=100] {0.5*x};
+    \addplot[chapterred,dashdotted,domain=1e-16:1e-1,samples=100] {2e-16/x};
+    \legend{total error model, truncation term, roundoff term}
+  \end{loglogaxis}
+\end{tikzpicture}
+\caption{A schematic error curve for forward differences: decreasing $h$ first helps, then roundoff error dominates.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle,caption={Roundoff error in a forward difference approximation.}]
+import numpy as np
+import matplotlib.pyplot as plt
+
+x0 = 1.0
+true = np.cos(x0)   # derivative of sin(x) at x=1
+hs = np.logspace(-16, -1, 200)
+errors = []
+
+for h in hs:
+    approx = (np.sin(x0 + h) - np.sin(x0)) / h
+    errors.append(abs(approx - true))
+
+plt.figure(figsize=(7, 4.5))
+plt.loglog(hs, errors)
+plt.xlabel("h")
+plt.ylabel("absolute error")
+plt.title("Error in forward difference approximation")
+plt.grid(True, which="both")
+plt.show()
+\end{lstlisting}
+
+\begin{warningbox}{Smaller is not always better}
+In numerical differentiation, choosing $h$ too small can make the answer worse. This is one reason numerical derivatives are more delicate than numerical evaluations of functions.
+\end{warningbox}
+
+\section{Visualizing derivative rules}
+
+Derivative rules can be visualized by comparing a function and its derivative. The derivative is positive where the function increases, negative where it decreases, and zero where the graph has a horizontal tangent.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=6.3cm,
+    axis lines=middle,
+    xmin=-3.1,xmax=3.1,ymin=-8,ymax=24,
+    xlabel={$x$}, ylabel={value},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick,chapterblue,domain=-3:3,samples=200] {x^4 - 3*x^2 + x};
+    \addplot[very thick,chapterorange,dashed,domain=-3:3,samples=200] {4*x^3 - 6*x + 1};
+    \addplot[chapterdark,thin] coordinates {(-3,0) (3,0)};
+    \legend{$f(x)=x^4-3x^2+x$, $f'(x)=4x^3-6x+1$}
+  \end{axis}
+\end{tikzpicture}
+\caption{A polynomial and its derivative. The derivative records local slope, not height.}
+\end{figure}
+
+When reading such a plot, do not confuse the height of the derivative graph with the height of the original graph. The derivative graph shows slope, not output value.
+
+\section{Computational graphs and the chain rule}
+
+A complicated formula can be represented as a \textbf{computational graph}: a sequence of elementary operations. The chain rule tells us how to propagate derivatives through this graph.
+
+Consider
+\[
+L(w)=(w^2+3w-1)^2.
+\]
+This can be decomposed as
+\[
+u=w^2,\qquad v=3w,\qquad z=u+v-1,\qquad L=z^2.
+\]
+The derivative is
+\[
+\frac{dL}{dw}=\frac{dL}{dz}\frac{dz}{dw}.
+\]
+Since $\frac{dL}{dz}=2z$ and $\frac{dz}{dw}=2w+3$, we get
+\[
+L'(w)=2(w^2+3w-1)(2w+3).
+\]
+This is a one-variable example of the idea behind automatic differentiation. In large machine learning models, the formulas involve many variables and many layers, but the local principle is still the chain rule.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.85cm]
+  \node[process] (w) {$w$};
+  \node[opnode, above right=0.8cm and 1.0cm of w] (sq) {square};
+  \node[process, right=1.0cm of sq] (u) {$u=w^2$};
+  \node[opnode, below right=0.8cm and 1.0cm of w] (mul) {$\times 3$};
+  \node[process, right=1.0cm of mul] (v) {$v=3w$};
+  \node[opnode, right=1.35cm of $(u)!0.5!(v)$] (sum) {$u+v-1$};
+  \node[process, right=1.1cm of sum] (z) {$z$};
+  \node[opnode, right=1.1cm of z] (sq2) {square};
+  \node[ainode, right=1.1cm of sq2] (L) {$L=z^2$};
+  \draw[arrow] (w) -- (sq); \draw[arrow] (sq)--(u);
+  \draw[arrow] (w) -- (mul); \draw[arrow] (mul)--(v);
+  \draw[arrow] (u)--(sum); \draw[arrow] (v)--(sum);
+  \draw[arrow] (sum)--(z); \draw[arrow] (z)--(sq2); \draw[arrow] (sq2)--(L);
+  \node[smalllabel, below=0.9cm of sum] {Forward pass computes values; reverse/local sensitivity propagation computes derivatives.};
+\end{tikzpicture}
+\caption{A computational graph for $L(w)=(w^2+3w-1)^2$.}
+\end{figure}
+
+\begin{examplebox}{A one-parameter loss function}
+Suppose we want to fit a model
+\[
+\widehat y=w x
+\]
+to one data point $(x,y)=(2,5)$ using squared error loss
+\[
+L(w)=(2w-5)^2.
+\]
+The derivative is
+\[
+L'(w)=2(2w-5)(2)=4(2w-5)=8w-20.
+\]
+The loss decreases fastest in the negative derivative direction. A gradient descent update has the form
+\[
+w_{\text{new}}=w-\eta L'(w),
+\]
+where $\eta>0$ is the learning rate. If $w=0$, then $L'(0)=-20$. For $\eta=0.05$, this gives $w_{\text{new}}=1$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=6cm,
+    axis lines=middle,
+    xmin=-0.8,xmax=4.0,ymin=-2,ymax=30,
+    xlabel={$w$}, ylabel={$L(w)$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.97,0.95)}, anchor=north east},
+    clip=false
+  ]
+    \addplot[very thick,chapterblue,domain=-0.5:3.8,samples=200] {(2*x-5)^2};
+    \addplot[only marks,mark=*,chapterorange,mark size=2.5pt] coordinates {(0,25) (1,9) (1.6,3.24) (1.96,1.1664) (2.176,0.419904) (2.3056,0.15116544)};
+    \addplot[chapterorange,thick,dashed] coordinates {(0,25) (1,9) (1.6,3.24) (1.96,1.1664) (2.176,0.419904) (2.3056,0.15116544)};
+    \node[smalllabel, anchor=west] at (axis cs:2.52,0.8) {minimum at $w=2.5$};
+    \legend{$L(w)=(2w-5)^2$, gradient descent iterates}
+  \end{axis}
+\end{tikzpicture}
+\caption{Gradient descent uses derivative information to move toward a lower loss value.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle,caption={One-dimensional gradient descent.}]
+eta = 0.05
+w = 0.0
+history = [w]
+
+def loss(w):
+    return (2*w - 5)**2
+
+def grad_loss(w):
+    return 8*w - 20
+
+for _ in range(12):
+    w = w - eta * grad_loss(w)
+    history.append(w)
+\end{lstlisting}
+
+\section{Derivatives from data}
+
+In many real problems, a function is not given by a formula. Instead, we observe values at discrete points. For example, a sensor may record temperature every minute, or a financial data set may record price once per day.
+
+Suppose we have sampled values
+\[
+(x_0,y_0),(x_1,y_1),\ldots,(x_n,y_n),
+\]
+where $y_i\approx f(x_i)$. A simple derivative estimate at an interior point $x_i$ is
+\[
+f'(x_i)\approx \frac{y_{i+1}-y_{i-1}}{x_{i+1}-x_{i-1}}.
+\]
+This is a central difference estimate based on neighboring data points.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=6cm,
+    axis lines=middle,
+    xmin=0,xmax=6.2,ymin=-1.2,ymax=2.2,
+    xlabel={$x$}, ylabel={$y$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick,chapterblue,domain=0:6,samples=160] {sin(deg(x)) + 0.2*x};
+    \addplot[only marks,mark=*,chapterorange,mark size=1.6pt] coordinates {
+      (0,0.05) (0.4,0.52) (0.8,0.82) (1.2,1.20) (1.6,1.28) (2.0,1.29)
+      (2.4,1.10) (2.8,0.86) (3.2,0.47) (3.6,0.34) (4.0,0.02) (4.4,-0.03)
+      (4.8,-0.01) (5.2,0.22) (5.6,0.48) (6.0,0.87)};
+    \legend{smooth signal, sampled noisy data}
+  \end{axis}
+\end{tikzpicture}
+\caption{Derivative estimates from data use local differences; noise makes those differences unstable.}
+\end{figure}
+
+Noise makes numerical differentiation difficult because differentiation amplifies local fluctuations. In data science, it is often better to smooth the data or fit a model before differentiating.
+
+\begin{tipbox}{Differentiation amplifies noise}
+Small random changes in data values can produce large changes in difference quotients, especially when the spacing between data points is small. Numerical differentiation of noisy data requires care.
+\end{tipbox}
+
+\section{A derivative rule table}
+
+The following table summarizes the rules developed in this chapter.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Function or operation} & \textbf{Derivative rule}\\
+\midrule
+$c$ & $0$\\
+$x$ & $1$\\
+$x^p$ & $p x^{p-1}$\\
+$c f(x)$ & $c f'(x)$\\
+$f(x)+g(x)$ & $f'(x)+g'(x)$\\
+$f(x)-g(x)$ & $f'(x)-g'(x)$\\
+$f(x)g(x)$ & $f'(x)g(x)+f(x)g'(x)$\\
+$\dfrac{f(x)}{g(x)}$ & $\dfrac{g(x)f'(x)-f(x)g'(x)}{g(x)^2}$\\[0.45em]
+$f(g(x))$ & $f'(g(x))g'(x)$\\
+\bottomrule
+\end{tabularx}
+\caption{The basic derivative rules for algebraic operations and composition.}
+\end{table}
+
+In the next chapter, we expand the list of basic functions to include exponential, logarithmic, trigonometric, and inverse trigonometric functions. The rules in this chapter will then allow us to differentiate much richer models.
+
+\section{Common mistakes}
+
+\begin{warningbox}{Mistake 1: Differentiating each factor separately}
+Incorrect:
+\[
+\frac{d}{dx}\bigl(x^2(x+1)^3\bigr)=2x\cdot 3(x+1)^2.
+\]
+Correct:
+\[
+\frac{d}{dx}\bigl(x^2(x+1)^3\bigr)=2x(x+1)^3+x^2\cdot 3(x+1)^2.
+\]
+\end{warningbox}
+
+\begin{warningbox}{Mistake 2: Forgetting the inner derivative}
+Incorrect:
+\[
+\frac{d}{dx}(5x^2+1)^4=4(5x^2+1)^3.
+\]
+Correct:
+\[
+\frac{d}{dx}(5x^2+1)^4=4(5x^2+1)^3(10x).
+\]
+\end{warningbox}
+
+\begin{warningbox}{Mistake 3: Reversing the quotient rule}
+Incorrect:
+\[
+\left(\frac{f}{g}\right)'=\frac{fg'-gf'}{g^2}.
+\]
+Correct:
+\[
+\left(\frac{f}{g}\right)'=\frac{gf'-fg'}{g^2}.
+\]
+\end{warningbox}
+
+\begin{warningbox}{Mistake 4: Losing domain information}
+The functions
+\[
+\frac{x^2-1}{x-1}
+\]
+and
+\[
+x+1
+\]
+agree for $x\neq 1$, but the first expression is undefined at $x=1$. Simplification should not erase this information.
+\end{warningbox}
+
+\section{Chapter summary}
+
+This chapter developed the practical machinery of differentiation. The key points are:
+\begin{itemize}
+\item The derivative is linear: constants factor out, and derivatives distribute over sums and differences.
+\item The power rule gives $\frac{d}{dx}x^p=p x^{p-1}$.
+\item The derivative of a product is not the product of derivatives; the correct formula is $(fg)'=f'g+fg'$.
+\item The quotient rule is $\left(\frac{f}{g}\right)'=\frac{gf'-fg'}{g^2}$.
+\item The chain rule is $\frac{d}{dx}f(g(x))=f'(g(x))g'(x)$.
+\item Most real calculations combine several rules.
+\item Symbolic differentiation can verify exact formulas.
+\item Numerical differentiation estimates derivatives from values but is sensitive to step size and noise.
+\item The chain rule is the mathematical foundation of automatic differentiation, backpropagation, and many learning algorithms.
+\end{itemize}
+
+\section{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Explain in words why the derivative of a constant is zero.
+\item Explain why the derivative of $x$ is $1$.
+\item What does it mean to say that differentiation is linear?
+\item Give an example showing that $(fg)'$ is not usually equal to $f'g'$.
+\item Give an example showing that $\left(\frac{f}{g}\right)'$ is not usually equal to $\frac{f'}{g'}$.
+\item In the chain rule, what is meant by the outer function and the inner function?
+\item Explain why the derivative of $(3x^2+1)^5$ is not simply $5(3x^2+1)^4$.
+\item Why can numerical differentiation become inaccurate when $h$ is extremely small?
+\item Why does differentiating noisy data often produce a noisy derivative estimate?
+\item In the context of machine learning, what role does the derivative of a loss function play?
+\end{enumerate}
+
+\subsection*{Basic derivative calculations}
+Find the derivative of each function.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},start=11]
+\item $f(x)=7x^4-3x^2+9x-1$
+\item $g(x)=5x^6-4x^3+2x-8$
+\item $h(x)=\sqrt{x}+x^4$
+\item $p(t)=t^{-2}+3t^{-1}+4$
+\item $q(s)=\frac{1}{s^3}-2\sqrt{s}$
+\item $r(x)=4x^{3/2}-7x^{1/2}+5x^{-1/2}$
+\item $F(z)=z^5(3z^2-1)$
+\item $G(u)=(u^2+1)(u^4-u)$
+\item $H(x)=\frac{x^2+3}{x-1}$
+\item $K(y)=\frac{y^3-2y}{y^2+1}$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Product, quotient, and chain rule practice}
+Find the derivative. Simplify when reasonable.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},start=21]
+\item $f(x)=x^2(x^3+1)^4$
+\item $g(x)=(2x-5)^7$
+\item $h(x)=\sqrt{4x^2+1}$
+\item $p(t)=(t^2+3t+1)^{-3}$
+\item $q(x)=\frac{x}{\sqrt{1+x^2}}$
+\item $r(x)=\frac{(x^2+1)^3}{x^4+2}$
+\item $F(x)=(x^3-2x)(5x^2+1)^2$
+\item $G(x)=\left(1+\frac{1}{x}\right)^5$
+\item $H(t)=\frac{1}{(t^2+4)^3}$
+\item $M(x)=\sqrt{\frac{x+1}{x-1}}$
+\item $A(x)=x^4(1-3x)^6$
+\item $B(x)=\frac{x^2}{(1+x^2)^2}$
+\item $C(x)=\left(x+\sqrt{x}\right)^4$
+\item $D(x)=\frac{\sqrt{x}}{1+x}$
+\item $E(x)=\left(\frac{x^2+1}{x^2-1}\right)^3$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Applied exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=36]
+\item A position function is given by $s(t)=t^3-6t^2+9t+4$. Find the velocity function $v(t)=s'(t)$. Then compute $v(1)$, $v(2)$, and $v(4)$.
+\item A cost function is $C(q)=0.01q^3-0.4q^2+20q+100$. Find the marginal cost $C'(q)$ and evaluate it at $q=10$.
+\item A revenue function is $R(q)=q(80-0.5q)$. Find the marginal revenue and determine where it is zero.
+\item A normalized feature is defined by $S(x)=\frac{x}{1+|x|}$ for $x>0$. On this domain, find $S'(x)$.
+\item A simple loss function is $L(w)=(3w-7)^2$. Find $L'(w)$ and the value of $w$ where the derivative is zero.
+\item Suppose a model prediction is $\widehat y(w)=w^2+1$ and the loss for one target value $y=10$ is $L(w)=(\widehat y(w)-10)^2$. Find $L'(w)$ using the chain rule.
+\item Let $P(t)=\sqrt{1+t^2}$ represent a simplified productivity score after $t$ hours of practice. Find $P'(t)$ and interpret its sign and size for large $t$.
+\item The average cost is $A(q)=\frac{C(q)}{q}$, where $C(q)=q^2+10q+100$ and $q>0$. Find $A'(q)$.
+\item A transformation is defined by $T(x)=(1+x^2)^{-1}$. Find $T'(x)$ and explain why $T$ becomes less sensitive when $|x|$ is large.
+\end{enumerate}
+
+\subsection*{Symbolic computation exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=45]
+\item Use SymPy to differentiate $f(x)=x^3(2x^2+1)^5$. Compare your answer with Example 4.14.
+\item Use SymPy to differentiate $g(x)=\frac{x^2+1}{x^3-2x}$. Factor or simplify the result.
+\item Use SymPy to verify that
+\[
+\frac{d}{dx}\left(\frac{x}{\sqrt{1+x^2}}\right)=\frac{1}{(1+x^2)^{3/2}}.
+\]
+\item Use SymPy to compute the derivative of $h(x)=(1+(x^2+3)^5)^4$.
+\item Use SymPy to show that the expanded and factored forms of the derivative in Exercise 45 are equivalent.
+\item Use SymPy to find the derivative of $L(w)=(2w-5)^2$ and solve $L'(w)=0$.
+\end{enumerate}
+
+\subsection*{Numerical differentiation exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=51]
+\item Let $f(x)=x^4-3x^2+x$. Estimate $f'(1)$ using forward differences with $h=10^{-1},10^{-2},10^{-3},10^{-4}$. Compare with the exact derivative.
+\item Repeat Exercise 51 using central differences. Which method is more accurate for the same values of $h$?
+\item Let $f(x)=\sqrt{1+x^2}$. Estimate $f'(2)$ numerically and compare with the exact derivative.
+\item Write a Python function \texttt{forward\_difference(f, x, h)} that returns $\frac{f(x+h)-f(x)}{h}$.
+\item Write a Python function \texttt{central\_difference(f, x, h)} that returns $\frac{f(x+h)-f(x-h)}{2h}$.
+\item For $f(x)=\sin x$, estimate $f'(1)$ for $h=10^{-1},10^{-2},\ldots,10^{-15}$. Plot the error against $h$ on a log-log scale.
+\item Generate noisy data from $f(x)=x^2$ on $[0,2]$. Estimate the derivative from the noisy data using finite differences. Compare with the true derivative $2x$.
+\item Explain why the derivative estimates in Exercise 57 become worse as the noise level increases.
+\end{enumerate}
+
+\subsection*{Challenge exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=59]
+\item Prove the product rule from the limit definition by adding and subtracting $f(x+h)g(x)$.
+\item Derive the quotient rule by writing $\frac{f}{g}=f g^{-1}$ and using the product rule and chain rule.
+\item Let $f(x)=x^n$, where $n$ is a positive integer. Use the binomial theorem to prove that $f'(x)=nx^{n-1}$.
+\item Suppose $f$ is differentiable and $f(x)>0$. Find the derivative of $[f(x)]^3$ using the chain rule.
+\item Let $L(w)=(aw-b)^2$, where $a$ and $b$ are constants. Find $L'(w)$ and solve $L'(w)=0$ when $a\neq 0$.
+\item Let $f(x)=\frac{x}{(1+x^2)^p}$, where $p$ is a constant. Find $f'(x)$.
+\item Let $g(x)=x^a(1+x)^b$, where $a$ and $b$ are constants. Assuming the expression is defined and differentiable, find $g'(x)$.
+\item Let $F(x)=f(g(h(x)))$, where all functions are differentiable. Write $F'(x)$ in terms of $f'$, $g'$, $h'$, $f$, $g$, and $h$.
+\item Suppose $f(2)=5$, $f'(2)=3$, $g(2)=-1$, and $g'(2)=4$. Find $(fg)'(2)$ and $\left(\frac{f}{g}\right)'(2)$.
+\item Suppose $u=g(x)$ and $y=f(u)$. Explain the chain rule using units. If $dy/du$ has units of dollars per unit and $du/dx$ has units of units per hour, what are the units of $dy/dx$?
+\item Let $f(x)=\frac{x^2-1}{x-1}$ for $x\neq 1$. Simplify $f$, find $f'$, and explain why the original function still has a domain restriction.
+\item Consider $L(w)=(w^2+3w-1)^2$. Starting from $w=0$, perform five gradient descent updates with learning rate $\eta=0.05$. Report the values of $w$ and $L(w)$ at each step.
+\end{enumerate}
+
+\end{document}

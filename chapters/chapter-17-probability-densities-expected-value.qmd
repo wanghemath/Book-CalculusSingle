@@ -1,0 +1,1306 @@
+---
+title: "Chapter 17: Probability Densities and Expected Value"
+---
+
+# Probability Densities and Expected Value {#sec-probability-densities-expected-value}
+
+Calculus and probability meet at the idea of continuous accumulation.  In the previous chapters, an integral measured area, volume, work, mass, and total change.  In this chapter, an integral measures probability.
+
+A probability density is not itself a probability.  It is a rate of probability per unit of the variable.  The probability that a continuous quantity falls in an interval is obtained by integrating the density over that interval.  This is why probability densities are a natural application of single-variable calculus.
+
+This chapter is also a bridge to statistics, data science, machine learning, and AI.  Statistical models are probability models.  Expected values are averages with respect to probability.  Variance measures uncertainty.  Likelihood functions compare probability models with observed data.  Loss functions in machine learning are often optimized by minimizing expected loss.  Simulation replaces difficult integrals by random sampling.  These ideas all begin with one-variable density functions.
+
+::: {.callout-note}
+## Chapter theme
+For a continuous random quantity $X$ with density $f$, probability is accumulated by
+
+$$
+P(a \leq X \leq b)=\int_a^b f(x)\,dx.
+$$
+
+Expected value is accumulated by weighting each value by its probability density:
+
+$$
+E[X]=\int_{-\infty}^{\infty} x f(x)\,dx.
+$$
+:::
+
+Classical calculus texts often introduce probability as an application of integration after area, work, and average value [@stewart2012single].  Massey's integral text also emphasizes the role of continuous sums and includes probability-adjacent applications through mass, density, moments, and numerical integration [@massey2014integral].  This chapter develops the same core calculus, but places it in the modern language of statistical modeling and data-driven computation.
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. explain why a density is a rate of probability rather than a probability;
+2. verify that a function is a probability density function;
+3. compute probabilities by integrating density functions;
+4. define and use cumulative distribution functions;
+5. compute expected value, variance, and standard deviation;
+6. interpret expectation as a center of mass and as a long-run average;
+7. use the normal density and standardization to compute probabilities;
+8. approximate probabilities and expectations from sampled data;
+9. transform densities under one-variable changes of variables;
+10. use Python for numerical probability, simulation, and visualization;
+11. recognize expected loss as a bridge from calculus to statistics and machine learning.
+
+## 17.1 Random variables and continuous probability
+
+A random experiment is a process with uncertain outcome: selecting a person from a population, measuring tomorrow's temperature, recording a waiting time, observing an error in a model prediction, or drawing a data point from a distribution.
+
+A **random variable** is a numerical quantity determined by the outcome of a random experiment.  Examples include:
+
+- $X=$ waiting time until the next bus arrives;
+- $X=$ height of a randomly selected adult;
+- $X=$ measurement error in a sensor;
+- $X=$ return of a stock over one day;
+- $X=$ prediction error of a machine learning model.
+
+Some random variables are discrete, such as the number of heads in ten coin flips.  Others are continuous, such as time, temperature, or measurement error.  This chapter focuses on continuous random variables because they are governed by integrals.
+
+::: {.callout-important}
+## Probability density function
+A function $f$ is a probability density function, or pdf, for a continuous random variable $X$ if
+
+1. $f(x) \geq 0$ for all $x$;
+2. the total area under the graph is $1$:
+
+   $$
+   \int_{-\infty}^{\infty} f(x)\,dx=1;
+   $$
+
+3. probabilities are computed by area:
+
+   $$
+   P(a \leq X \leq b)=\int_a^b f(x)\,dx.
+   $$
+:::
+
+The density $f(x)$ may be greater than $1$.  This is not a contradiction because $f(x)$ is not a probability.  It has units of probability per unit $x$.  Only area under the density curve gives probability.
+
+### Example: a uniform density
+
+Suppose $X$ is equally likely to fall anywhere in the interval $[2,6]$.  The density must be constant on this interval and must integrate to $1$.  If $f(x)=c$ for $2 \leq x \leq 6$, then
+
+$$
+1=\int_2^6 c\,dx=4c,
+$$
+
+so $c=1/4$.  Therefore
+
+$$
+f(x)=
+\begin{cases}
+\frac{1}{4}, & 2 \leq x \leq 6, \\
+0, & \text{otherwise}.
+\end{cases}
+$$
+
+The probability that $X$ lies between $3$ and $5$ is
+
+$$
+P(3 \leq X \leq 5)=\int_3^5 \frac{1}{4}\,dx=\frac{2}{4}=\frac{1}{2}.
+$$
+
+### Example: a triangular density
+
+Let
+
+$$
+f(x)=
+\begin{cases}
+x, & 0 \leq x \leq 1, \\
+2-x, & 1 < x \leq 2, \\
+0, & \text{otherwise}.
+\end{cases}
+$$
+
+This is nonnegative.  Its total area is
+
+$$
+\int_0^1 x\,dx+\int_1^2 (2-x)\,dx=\frac{1}{2}+\frac{1}{2}=1.
+$$
+
+Thus $f$ is a density.  The probability that $X$ lies between $0.5$ and $1.5$ is
+
+$$
+P(0.5 \leq X \leq 1.5)
+=\int_{0.5}^1 x\,dx+\int_1^{1.5}(2-x)\,dx.
+$$
+
+Computing each piece,
+
+$$
+\int_{0.5}^1 x\,dx=\frac{1}{2}-\frac{0.25}{2}=0.375,
+$$
+
+and
+
+$$
+\int_1^{1.5}(2-x)\,dx=\left[2x-\frac{x^2}{2}\right]_1^{1.5}=0.375.
+$$
+
+Therefore
+
+$$
+P(0.5 \leq X \leq 1.5)=0.75.
+$$
+
+```{python}
+#| label: fig-ch17-triangular-density
+#| fig-cap: "A probability is an area under a density curve."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-0.3, 2.3, 500)
+f = np.piecewise(x, [x < 0, (0 <= x) & (x <= 1), (1 < x) & (x <= 2), x > 2],
+                 [0, lambda z: z, lambda z: 2 - z, 0])
+mask = (0.5 <= x) & (x <= 1.5)
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, f, linewidth=2)
+plt.fill_between(x[mask], 0, f[mask], alpha=0.25)
+plt.xlabel("x")
+plt.ylabel("density f(x)")
+plt.title("Probability as area under a triangular density")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+::: {.callout-warning}
+## Common misconception
+For a continuous random variable, $P(X=a)=0$ for any single value $a$.  This does not mean that the value $a$ is impossible in an informal sense.  It means that a single point has zero width, so the area over that point is zero.
+:::
+
+Indeed,
+
+$$
+P(X=a)=\int_a^a f(x)\,dx=0.
+$$
+
+Consequently, for continuous random variables,
+
+$$
+P(a<X<b)=P(a\leq X\leq b)=P(a<X\leq b)=P(a\leq X<b).
+$$
+
+The endpoints do not affect the probability.
+
+## 17.2 Cumulative distribution functions
+
+A density describes probability locally.  A cumulative distribution function describes probability accumulated up to a point.
+
+::: {.callout-important}
+## Cumulative distribution function
+The cumulative distribution function, or CDF, of a random variable $X$ is
+
+$$
+F(x)=P(X\leq x).
+$$
+
+If $X$ has density $f$, then
+
+$$
+F(x)=\int_{-\infty}^x f(t)\,dt.
+$$
+:::
+
+The CDF satisfies:
+
+1. $0 \leq F(x) \leq 1$;
+2. $F$ is nondecreasing;
+3. $\lim_{x\to -\infty}F(x)=0$;
+4. $\lim_{x\to \infty}F(x)=1$;
+5. if $f$ is continuous at $x$, then $F'(x)=f(x)$.
+
+The last property is a direct application of the Fundamental Theorem of Calculus.  Density is the derivative of accumulated probability.
+
+### Example: CDF of a uniform distribution
+
+For the uniform density on $[2,6]$,
+
+$$
+f(x)=
+\begin{cases}
+\frac{1}{4}, & 2 \leq x \leq 6, \\
+0, & \text{otherwise},
+\end{cases}
+$$
+
+the CDF is
+
+$$
+F(x)=
+\begin{cases}
+0, & x<2, \\
+\frac{x-2}{4}, & 2 \leq x \leq 6, \\
+1, & x>6.
+\end{cases}
+$$
+
+This formula says that accumulated probability grows linearly across the interval where the density is constant.
+
+### Example: exponential waiting time
+
+A common model for waiting time is the exponential density
+
+$$
+f(x)=
+\begin{cases}
+\lambda e^{-\lambda x}, & x\geq 0, \\
+0, & x<0,
+\end{cases}
+$$
+
+where $\lambda>0$ is a rate parameter.  First check that this is a density:
+
+$$
+\int_0^{\infty} \lambda e^{-\lambda x}\,dx
+=\left[-e^{-\lambda x}\right]_0^{\infty}
+=1.
+$$
+
+For $x\geq 0$, the CDF is
+
+$$
+F(x)=\int_0^x \lambda e^{-\lambda t}\,dt
+=1-e^{-\lambda x}.
+$$
+
+Thus
+
+$$
+P(X>x)=1-F(x)=e^{-\lambda x}.
+$$
+
+The probability of waiting more than $x$ units of time decays exponentially.
+
+```{python}
+#| label: fig-ch17-exponential-cdf
+#| fig-cap: "For an exponential waiting time, the density decreases while the CDF increases toward 1."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+lam = 0.7
+x = np.linspace(0, 8, 500)
+f = lam * np.exp(-lam * x)
+F = 1 - np.exp(-lam * x)
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, f, label="density f(x)", linewidth=2)
+plt.plot(x, F, label="CDF F(x)", linewidth=2)
+plt.xlabel("x")
+plt.ylabel("value")
+plt.title("Exponential density and cumulative distribution function")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 17.3 Quantiles, medians, and percentiles
+
+The CDF answers questions of the form: what is the probability that $X$ is at most $x$?  The inverse question is also important: what value $x$ captures a given probability?
+
+::: {.callout-important}
+## Quantiles
+A number $q_p$ is a $p$-quantile of $X$ if
+
+$$
+P(X\leq q_p)=p.
+$$
+
+When the CDF is continuous and strictly increasing, this means
+
+$$
+F(q_p)=p,
+$$
+
+so
+
+$$
+q_p=F^{-1}(p).
+$$
+:::
+
+The median is the $0.5$-quantile.  The 90th percentile is the $0.90$-quantile.  Quantiles are used throughout statistics: confidence intervals, hypothesis tests, tail-risk calculations, model diagnostics, and machine learning calibration all depend on them.
+
+### Example: median of an exponential distribution
+
+Let $X$ have exponential density with parameter $\lambda$.  Its CDF is
+
+$$
+F(x)=1-e^{-\lambda x}.
+$$
+
+The median $m$ solves $F(m)=0.5$:
+
+$$
+1-e^{-\lambda m}=0.5.
+$$
+
+Thus
+
+$$
+e^{-\lambda m}=0.5,
+$$
+
+so
+
+$$
+-\lambda m=\ln(0.5)=-\ln 2.
+$$
+
+Therefore
+
+$$
+m=\frac{\ln 2}{\lambda}.
+$$
+
+This is smaller than the mean $1/\lambda$, which we will compute later.  The reason is that the exponential distribution is right-skewed: rare large waiting times pull the mean to the right.
+
+## 17.4 Expected value as a continuous average
+
+For a finite list of numbers $x_1,\ldots,x_n$, the ordinary average is
+
+$$
+\bar{x}=\frac{x_1+\cdots+x_n}{n}.
+$$
+
+If the values are not equally likely, a weighted average is
+
+$$
+\mu=w_1x_1+\cdots+w_nx_n,
+$$
+
+where $w_i\geq 0$ and $w_1+\cdots+w_n=1$.  For a continuous random variable, the weights are replaced by infinitesimal probabilities $f(x)dx$.
+
+::: {.callout-important}
+## Expected value
+If $X$ has density $f$, then the expected value, or mean, of $X$ is
+
+$$
+E[X]=\mu=\int_{-\infty}^{\infty} x f(x)\,dx,
+$$
+
+provided the improper integral converges absolutely.
+:::
+
+The expression $x f(x)dx$ is approximately
+
+$$
+\text{value} \times \text{probability of a small interval near }x.
+$$
+
+Thus the expected value is the continuous weighted average of all possible values.
+
+### Example: expected value of a uniform distribution
+
+Let $X$ be uniform on $[a,b]$.  Its density is
+
+$$
+f(x)=\frac{1}{b-a}, \qquad a\leq x\leq b.
+$$
+
+Then
+
+$$
+E[X]=\int_a^b x\frac{1}{b-a}\,dx
+=\frac{1}{b-a}\left[\frac{x^2}{2}\right]_a^b.
+$$
+
+Since $b^2-a^2=(b-a)(a+b)$,
+
+$$
+E[X]=\frac{a+b}{2}.
+$$
+
+The mean of a uniform distribution is the midpoint of its interval.
+
+### Example: expected value of an exponential distribution
+
+Let $X$ have exponential density
+
+$$
+f(x)=\lambda e^{-\lambda x}, \qquad x\geq 0.
+$$
+
+Then
+
+$$
+E[X]=\int_0^{\infty} x\lambda e^{-\lambda x}\,dx.
+$$
+
+Use integration by parts with $u=x$ and $dv=\lambda e^{-\lambda x}dx$.  Then $du=dx$ and $v=-e^{-\lambda x}$.  Therefore
+
+$$
+\int_0^{\infty} x\lambda e^{-\lambda x}\,dx
+=\left[-xe^{-\lambda x}\right]_0^{\infty}+\int_0^{\infty} e^{-\lambda x}\,dx
+=\frac{1}{\lambda}.
+$$
+
+So the mean waiting time is the reciprocal of the rate.
+
+::: {.callout-note}
+## Center of mass interpretation
+If $f(x)$ is viewed as mass density along a line and total mass is $1$, then
+
+$$
+E[X]=\int x f(x)\,dx
+$$
+
+is the center of mass.  Probability expectation is mathematically the same as center of mass with total mass equal to $1$.
+:::
+
+```{python}
+#| label: fig-ch17-mean-center-density
+#| fig-cap: "The expected value is the balance point of a probability density."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 8, 500)
+lam = 0.7
+f = lam * np.exp(-lam * x)
+mean = 1 / lam
+median = np.log(2) / lam
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, f, linewidth=2)
+plt.axvline(mean, linestyle="--", label="mean")
+plt.axvline(median, linestyle=":", label="median")
+plt.xlabel("x")
+plt.ylabel("density")
+plt.title("Mean and median for a right-skewed density")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 17.5 Expected value of a function
+
+Often we do not want the average value of $X$ itself.  We want the average value of some function of $X$.  For example:
+
+- if $X$ is an error, we may want the expected squared error $E[X^2]$;
+- if $X$ is a financial loss, we may want the expected cost $E[C(X)]$;
+- if $X$ is a measurement, we may want $E[e^X]$ or $E[\log X]$;
+- if $X$ is a random input to a model, we may want expected loss.
+
+::: {.callout-important}
+## Law of the unconscious statistician
+If $X$ has density $f$ and $g$ is a function, then
+
+$$
+E[g(X)]=\int_{-\infty}^{\infty} g(x)f(x)\,dx,
+$$
+
+provided the integral exists.
+:::
+
+This formula is sometimes called the law of the unconscious statistician because it lets us compute the expectation of $g(X)$ without first finding the density of $g(X)$.
+
+### Example: expected squared value for a uniform distribution
+
+If $X$ is uniform on $[0,1]$, then
+
+$$
+E[X^2]=\int_0^1 x^2\,dx=\frac{1}{3}.
+$$
+
+This is not the square of $E[X]$.  Since $E[X]=1/2$, we have
+
+$$
+(E[X])^2=\frac{1}{4},
+$$
+
+while
+
+$$
+E[X^2]=\frac{1}{3}.
+$$
+
+The difference between these quantities is the variance.
+
+## 17.6 Variance and standard deviation
+
+The mean describes location.  It does not describe spread.  Two distributions can have the same mean but very different uncertainty.
+
+::: {.callout-important}
+## Variance and standard deviation
+If $X$ has mean $\mu=E[X]$, then the variance of $X$ is
+
+$$
+\operatorname{Var}(X)=E[(X-\mu)^2].
+$$
+
+The standard deviation is
+
+$$
+\sigma=\sqrt{\operatorname{Var}(X)}.
+$$
+:::
+
+Variance is measured in squared units.  Standard deviation is measured in the same units as $X$, which makes it easier to interpret.
+
+A useful computational formula is
+
+$$
+\operatorname{Var}(X)=E[X^2]-(E[X])^2.
+$$
+
+To prove it, expand the square:
+
+$$
+E[(X-\mu)^2]
+=E[X^2-2\mu X+\mu^2]
+=E[X^2]-2\mu E[X]+\mu^2.
+$$
+
+Since $E[X]=\mu$,
+
+$$
+E[(X-\mu)^2]=E[X^2]-\mu^2.
+$$
+
+### Example: variance of a uniform distribution on $[0,1]$
+
+For $X$ uniform on $[0,1]$,
+
+$$
+E[X]=\frac{1}{2},
+$$
+
+and
+
+$$
+E[X^2]=\frac{1}{3}.
+$$
+
+Therefore
+
+$$
+\operatorname{Var}(X)=\frac{1}{3}-\frac{1}{4}=\frac{1}{12}.
+$$
+
+The standard deviation is
+
+$$
+\sigma=\frac{1}{\sqrt{12}}.
+$$
+
+### Scaling and shifting
+
+If $Y=aX+b$, then
+
+$$
+E[Y]=aE[X]+b,
+$$
+
+and
+
+$$
+\operatorname{Var}(Y)=a^2\operatorname{Var}(X).
+$$
+
+Adding $b$ shifts the distribution but does not change spread.  Multiplying by $a$ stretches distances from the mean by $|a|$, so variance scales by $a^2$.
+
+```{python}
+#| label: fig-ch17-same-mean-different-variance
+#| fig-cap: "Two densities can have the same mean but different spread."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-4, 4, 600)
+normal1 = (1 / np.sqrt(2*np.pi*0.5**2)) * np.exp(-x**2 / (2*0.5**2))
+normal2 = (1 / np.sqrt(2*np.pi*1.5**2)) * np.exp(-x**2 / (2*1.5**2))
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, normal1, label="smaller standard deviation", linewidth=2)
+plt.plot(x, normal2, label="larger standard deviation", linewidth=2)
+plt.axvline(0, linestyle="--", label="common mean")
+plt.xlabel("x")
+plt.ylabel("density")
+plt.title("Same mean, different spread")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 17.7 The normal density and standardization
+
+The normal distribution is central in statistics, applied mathematics, and data science.  It appears in measurement error, sums of many small random effects, asymptotic approximations, regression, Bayesian inference, signal processing, and machine learning.
+
+::: {.callout-important}
+## Normal density
+A random variable $X$ has a normal distribution with mean $\mu$ and standard deviation $\sigma>0$ if its density is
+
+$$
+f(x)=\frac{1}{\sigma\sqrt{2\pi}}\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right).
+$$
+
+We write
+
+$$
+X\sim N(\mu,\sigma^2).
+$$
+:::
+
+The standard normal distribution has $\mu=0$ and $\sigma=1$.  Its density is
+
+$$
+\phi(z)=\frac{1}{\sqrt{2\pi}}e^{-z^2/2}.
+$$
+
+Its CDF is usually denoted by
+
+$$
+\Phi(z)=\int_{-\infty}^z \frac{1}{\sqrt{2\pi}}e^{-t^2/2}\,dt.
+$$
+
+There is no elementary antiderivative for $e^{-t^2/2}$.  Therefore normal probabilities are usually computed numerically or by software.
+
+### Standardization
+
+If
+
+$$
+X\sim N(\mu,\sigma^2),
+$$
+
+then the standardized variable
+
+$$
+Z=\frac{X-\mu}{\sigma}
+$$
+
+has the standard normal distribution.  Therefore
+
+$$
+P(a\leq X\leq b)
+=P\left(\frac{a-\mu}{\sigma}\leq Z\leq \frac{b-\mu}{\sigma}\right).
+$$
+
+So
+
+$$
+P(a\leq X\leq b)=\Phi\left(\frac{b-\mu}{\sigma}\right)-\Phi\left(\frac{a-\mu}{\sigma}\right).
+$$
+
+### Example: a normal probability
+
+Suppose test scores are approximately normal with mean $75$ and standard deviation $8$.  What proportion of scores lie between $70$ and $90$?
+
+Let $X\sim N(75,8^2)$.  Then
+
+$$
+P(70\leq X\leq 90)
+=\Phi\left(\frac{90-75}{8}\right)-\Phi\left(\frac{70-75}{8}\right).
+$$
+
+Thus
+
+$$
+P(70\leq X\leq 90)=\Phi(1.875)-\Phi(-0.625).
+$$
+
+Python can evaluate this numerically.
+
+```{python}
+#| label: fig-ch17-normal-probability
+#| fig-cap: "A normal probability is an area under the normal density."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+from math import erf, sqrt
+
+mu = 75
+sigma = 8
+x = np.linspace(45, 105, 600)
+f = (1 / (sigma * np.sqrt(2*np.pi))) * np.exp(-(x - mu)**2 / (2*sigma**2))
+mask = (70 <= x) & (x <= 90)
+
+def Phi(z):
+    return 0.5 * (1 + erf(z / sqrt(2)))
+
+prob = Phi((90 - mu) / sigma) - Phi((70 - mu) / sigma)
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, f, linewidth=2)
+plt.fill_between(x[mask], 0, f[mask], alpha=0.25)
+plt.xlabel("score")
+plt.ylabel("density")
+plt.title(f"Normal probability between 70 and 90 is approximately {prob:.3f}")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+::: {.callout-note}
+## The 68--95--99.7 rule
+For a normal random variable, approximately:
+
+- $68\%$ of values lie within one standard deviation of the mean;
+- $95\%$ lie within two standard deviations;
+- $99.7\%$ lie within three standard deviations.
+
+This rule is a quick interpretation of normal areas.
+:::
+
+## 17.8 Histograms, densities, and data
+
+In real data analysis, we often do not know the true density.  We observe data and estimate the shape of the distribution.
+
+A histogram divides the number line into bins.  A density-scaled histogram is normalized so that the total area of all bars is $1$.  This makes the histogram comparable to a probability density curve.
+
+Suppose $x_1,\ldots,x_n$ are observed data values.  The sample mean
+
+$$
+\bar{x}=\frac{1}{n}\sum_{i=1}^n x_i
+$$
+
+estimates $E[X]$.  The sample variance
+
+$$
+s^2=\frac{1}{n-1}\sum_{i=1}^n (x_i-\bar{x})^2
+$$
+
+estimates $\operatorname{Var}(X)$.
+
+These are discrete sums, not integrals, because data are finite.  But conceptually they estimate the corresponding continuous averages.
+
+```{python}
+#| label: fig-ch17-histogram-density
+#| fig-cap: "A density-scaled histogram estimates the underlying density."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2321)
+sample = rng.normal(loc=2.0, scale=1.5, size=1200)
+
+x = np.linspace(-4, 8, 500)
+true_density = (1 / (1.5*np.sqrt(2*np.pi))) * np.exp(-(x - 2.0)**2 / (2*1.5**2))
+
+plt.figure(figsize=(7, 4.5))
+plt.hist(sample, bins=35, density=True, alpha=0.35, edgecolor="black")
+plt.plot(x, true_density, linewidth=2, label="true density")
+plt.axvline(np.mean(sample), linestyle="--", label="sample mean")
+plt.xlabel("x")
+plt.ylabel("density")
+plt.title("Histogram as an estimate of a probability density")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+::: {.callout-warning}
+## Histogram warning
+A histogram depends on bin width.  Too few bins hide structure.  Too many bins amplify noise.  The goal is not to make a perfect picture, but to reveal the main distributional pattern.
+:::
+
+## 17.9 Density transformations
+
+If $X$ has a density and $Y=g(X)$, then $Y$ may have a new density.  This is a probability version of change of variables.
+
+### Monotone transformations
+
+Suppose $g$ is differentiable and strictly increasing.  Let
+
+$$
+Y=g(X).
+$$
+
+Then
+
+$$
+P(Y\leq y)=P(g(X)\leq y)=P(X\leq g^{-1}(y)).
+$$
+
+Therefore
+
+$$
+F_Y(y)=F_X(g^{-1}(y)).
+$$
+
+Differentiate both sides:
+
+$$
+f_Y(y)=f_X(g^{-1}(y))\frac{d}{dy}g^{-1}(y).
+$$
+
+If $g$ is strictly decreasing, an absolute value is needed.  The general monotone formula is:
+
+::: {.callout-important}
+## One-variable density transformation
+If $Y=g(X)$ and $g$ is differentiable and one-to-one, then
+
+$$
+f_Y(y)=f_X(g^{-1}(y))\left|\frac{d}{dy}g^{-1}(y)\right|.
+$$
+:::
+
+The derivative factor is necessary because probability must be preserved when intervals are stretched or compressed.
+
+### Example: squaring a uniform random variable
+
+Let $X$ be uniform on $[0,1]$ and let
+
+$$
+Y=X^2.
+$$
+
+Since $g(x)=x^2$ is increasing on $[0,1]$, its inverse is
+
+$$
+x=\sqrt{y}.
+$$
+
+For $0\leq y\leq 1$,
+
+$$
+f_Y(y)=f_X(\sqrt{y})\left|\frac{d}{dy}\sqrt{y}\right|.
+$$
+
+Since $f_X(x)=1$ on $[0,1]$,
+
+$$
+f_Y(y)=\frac{1}{2\sqrt{y}}, \qquad 0<y\leq 1.
+$$
+
+This density becomes large near $0$, because the transformation $x\mapsto x^2$ compresses small values of $x$ near $0$.
+
+Check normalization:
+
+$$
+\int_0^1 \frac{1}{2\sqrt{y}}\,dy
+=\left[\sqrt{y}\right]_0^1=1.
+$$
+
+```{python}
+#| label: fig-ch17-density-transformation
+#| fig-cap: "The transformation Y equals X squared changes a uniform density into a density concentrated near 0."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2321)
+X = rng.uniform(0, 1, 20000)
+Y = X**2
+
+y = np.linspace(0.002, 1, 500)
+fY = 1 / (2*np.sqrt(y))
+
+plt.figure(figsize=(7, 4.5))
+plt.hist(Y, bins=50, density=True, alpha=0.35, edgecolor="black")
+plt.plot(y, fY, linewidth=2, label="transformed density")
+plt.xlabel("y")
+plt.ylabel("density")
+plt.title("Density of Y = X squared when X is uniform on [0,1]")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 17.10 Expected loss and risk
+
+In statistics and machine learning, a model often makes a prediction, and a loss function measures the cost of being wrong.  If the data are random, then the loss is random.  The central objective is often to minimize expected loss.
+
+::: {.callout-important}
+## Expected risk
+If a model depends on a parameter $\theta$ and has loss $L(x,\theta)$ when the random input is $X=x$, then its expected risk is
+
+$$
+R(\theta)=E[L(X,\theta)]
+=\int_{-\infty}^{\infty} L(x,\theta)f(x)\,dx.
+$$
+:::
+
+This is a calculus expression: an integral defines a function of $\theta$.  Then differentiation and optimization can be used to choose a good parameter.
+
+### Example: squared loss is minimized by the mean
+
+Suppose we want to choose a constant prediction $c$ for a random variable $X$.  Under squared loss,
+
+$$
+L(X,c)=(X-c)^2.
+$$
+
+The expected risk is
+
+$$
+R(c)=E[(X-c)^2].
+$$
+
+Expand:
+
+$$
+R(c)=E[X^2-2cX+c^2]=E[X^2]-2cE[X]+c^2.
+$$
+
+Differentiate with respect to $c$:
+
+$$
+R'(c)=-2E[X]+2c.
+$$
+
+Setting $R'(c)=0$ gives
+
+$$
+c=E[X].
+$$
+
+Thus the best constant prediction under squared loss is the mean.
+
+### Example: absolute loss is minimized by a median
+
+Under absolute loss,
+
+$$
+L(X,c)=|X-c|.
+$$
+
+The minimizer is a median.  This is why the median is more robust to outliers than the mean: it solves a different optimization problem.
+
+```{python}
+#| label: fig-ch17-expected-loss
+#| fig-cap: "For squared loss, expected risk is minimized at the mean."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2321)
+data = rng.exponential(scale=1.5, size=200000)
+cs = np.linspace(0, 4.5, 250)
+risk_squared = np.array([np.mean((data - c)**2) for c in cs])
+risk_absolute = np.array([np.mean(np.abs(data - c)) for c in cs])
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(cs, risk_squared, label="squared loss risk", linewidth=2)
+plt.plot(cs, risk_absolute, label="absolute loss risk", linewidth=2)
+plt.axvline(np.mean(data), linestyle="--", label="mean")
+plt.axvline(np.median(data), linestyle=":", label="median")
+plt.xlabel("constant prediction c")
+plt.ylabel("estimated expected loss")
+plt.title("Expected loss chooses different centers")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 17.11 Numerical integration and simulation
+
+Many probability integrals cannot be computed exactly.  Two major computational strategies are numerical integration and simulation.
+
+### Numerical integration
+
+If the density is known as a function, we can approximate
+
+$$
+P(a\leq X\leq b)=\int_a^b f(x)\,dx
+$$
+
+using quadrature methods from Chapter 15.
+
+For example, the standard normal probability
+
+$$
+P(-1\leq Z\leq 1)=\int_{-1}^1 \frac{1}{\sqrt{2\pi}}e^{-z^2/2}\,dz
+$$
+
+has no elementary antiderivative, but it is easy to approximate numerically.
+
+```{python}
+#| label: fig-ch17-normal-quadrature
+#| fig-cap: "Numerical integration approximates probability under the standard normal curve."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+phi = lambda z: (1 / np.sqrt(2*np.pi)) * np.exp(-z**2 / 2)
+
+a, b = -1, 1
+n = 20
+xs = np.linspace(a, b, n + 1)
+midpoints = (xs[:-1] + xs[1:]) / 2
+width = (b - a) / n
+approx = np.sum(phi(midpoints)) * width
+
+z = np.linspace(-3.5, 3.5, 600)
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(z, phi(z), linewidth=2)
+plt.bar(midpoints, phi(midpoints), width=width, alpha=0.3, align="center", edgecolor="black")
+plt.xlabel("z")
+plt.ylabel("density")
+plt.title(f"Midpoint approximation of P(-1 <= Z <= 1): {approx:.4f}")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+### Simulation
+
+Simulation estimates an expectation by generating many random samples and averaging.  If $X_1,\ldots,X_n$ are independent samples from the same distribution as $X$, then
+
+$$
+E[g(X)] \approx \frac{1}{n}\sum_{i=1}^n g(X_i).
+$$
+
+This is the Monte Carlo idea.  It is especially useful when the integral is high-dimensional, complicated, or unavailable in closed form.
+
+### Example: estimating a probability by simulation
+
+To estimate $P(X>2)$ for an exponential random variable with mean $1.5$, generate many samples and compute the fraction greater than $2$.
+
+```{python}
+#| label: fig-ch17-monte-carlo-tail
+#| fig-cap: "Monte Carlo estimates approach the true tail probability as the number of samples grows."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2321)
+scale = 1.5
+true_prob = np.exp(-2 / scale)
+N = 5000
+samples = rng.exponential(scale=scale, size=N)
+indicators = (samples > 2).astype(float)
+running_estimate = np.cumsum(indicators) / np.arange(1, N + 1)
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(np.arange(1, N + 1), running_estimate, linewidth=1.5)
+plt.axhline(true_prob, linestyle="--", label="true probability")
+plt.xlabel("number of samples")
+plt.ylabel("estimated probability")
+plt.title("Monte Carlo estimate of a tail probability")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+::: {.callout-tip}
+## Numerical integration versus simulation
+Numerical integration is often more accurate for one-dimensional integrals with known densities.  Simulation is often more flexible and becomes essential for complicated models, empirical distributions, and high-dimensional problems.
+:::
+
+## 17.12 Summary of core formulas
+
+For a continuous random variable $X$ with density $f$:
+
+$$
+P(a\leq X\leq b)=\int_a^b f(x)\,dx.
+$$
+
+The CDF is
+
+$$
+F(x)=P(X\leq x)=\int_{-\infty}^x f(t)\,dt.
+$$
+
+If $f$ is continuous, then
+
+$$
+F'(x)=f(x).
+$$
+
+The expected value is
+
+$$
+E[X]=\int_{-\infty}^{\infty}x f(x)\,dx.
+$$
+
+The expected value of a function of $X$ is
+
+$$
+E[g(X)]=\int_{-\infty}^{\infty}g(x)f(x)\,dx.
+$$
+
+The variance is
+
+$$
+\operatorname{Var}(X)=E[(X-E[X])^2]=E[X^2]-(E[X])^2.
+$$
+
+The standard deviation is
+
+$$
+\sigma=\sqrt{\operatorname{Var}(X)}.
+$$
+
+For a normal random variable $X\sim N(\mu,\sigma^2)$,
+
+$$
+Z=\frac{X-\mu}{\sigma}
+$$
+
+is standard normal.
+
+For a one-to-one transformation $Y=g(X)$,
+
+$$
+f_Y(y)=f_X(g^{-1}(y))\left|\frac{d}{dy}g^{-1}(y)\right|.
+$$
+
+## Python lab
+
+**Lab file:** [calculus-single-chapter-17-lab.ipynb](../labs/calculus-single-chapter-17-lab.ipynb)
+
+Lab theme: approximate probabilities and expectations using numerical integration, histograms, density curves, and simulation.
+
+## Interactive HTML page
+
+**Interactive page:** [calculus-single-chapter-17-interactive.html](../htmls/calculus-single-chapter-17-interactive.html)
+
+## Exercises
+
+### Conceptual exercises
+
+1. Explain why a density value $f(3)$ is not the same thing as $P(X=3)$.
+2. What two conditions must a function satisfy to be a probability density function?
+3. Why can a probability density be greater than $1$?
+4. Explain why $P(a<X<b)=P(a\leq X\leq b)$ for a continuous random variable.
+5. In your own words, explain the relationship between a density function and a cumulative distribution function.
+6. If $F$ is a CDF and $F'(x)=f(x)$, what does $f(x)$ measure?
+7. Explain why the expected value is a continuous weighted average.
+8. Explain why variance uses squared deviations from the mean.
+9. Give an example of two distributions with the same mean but different spread.
+10. Explain why standard deviation is easier to interpret than variance.
+11. What does it mean to standardize a normal random variable?
+12. Why do normal probabilities usually require numerical methods or tables?
+13. What is the difference between numerical integration and simulation?
+14. Explain why the mean minimizes expected squared loss.
+15. Explain why the median is often more robust to outliers than the mean.
+
+### Density and probability calculations
+
+16. Let $f(x)=c$ on $[0,5]$ and $0$ otherwise.  Find $c$.
+17. For the density in Exercise 16, compute $P(1\leq X\leq 3)$.
+18. Let $f(x)=cx$ on $[0,2]$ and $0$ otherwise.  Find $c$.
+19. For the density in Exercise 18, compute $P(0.5\leq X\leq 1.5)$.
+20. Let $f(x)=c(1-x)$ on $[0,1]$ and $0$ otherwise.  Find $c$.
+21. For the density in Exercise 20, compute $P(X\leq 0.25)$.
+22. Let $f(x)=ce^{-2x}$ for $x\geq 0$ and $0$ otherwise.  Find $c$.
+23. For the density in Exercise 22, compute $P(X>1)$.
+24. Let $f(x)=\frac{3}{8}x^2$ on $[0,2]$ and $0$ otherwise.  Verify that $f$ is a density.
+25. For the density in Exercise 24, compute $P(1\leq X\leq 2)$.
+26. Let $f(x)=\frac{1}{2}e^{-|x|}$ for all real $x$.  Verify that $f$ is a density.
+27. For the density in Exercise 26, compute $P(-1\leq X\leq 1)$.
+28. Let $f(x)=c(4-x^2)$ on $[-2,2]$ and $0$ otherwise.  Find $c$.
+29. For the density in Exercise 28, compute $P(0\leq X\leq 1)$.
+30. Let $f(x)=\frac{1}{\pi(1+x^2)}$ for all real $x$.  Verify that $f$ is a density.
+
+### CDF and quantile exercises
+
+31. Find the CDF for the uniform distribution on $[a,b]$.
+32. Find the CDF for the density $f(x)=2x$ on $[0,1]$.
+33. Using Exercise 32, find the median.
+34. Find the CDF for the density $f(x)=3x^2$ on $[0,1]$.
+35. Using Exercise 34, find the 90th percentile.
+36. Find the CDF for the exponential density $f(x)=\lambda e^{-\lambda x}$ for $x\geq 0$.
+37. For an exponential random variable with $\lambda=2$, find $P(X\leq 1)$.
+38. For an exponential random variable with $\lambda=2$, find the median.
+39. Suppose $F(x)=1-e^{-3x}$ for $x\geq 0$.  Find the density.
+40. Suppose $F(x)=x^4$ for $0\leq x\leq 1$, with $F(x)=0$ for $x<0$ and $F(x)=1$ for $x>1$.  Find the density.
+
+### Expected value and variance exercises
+
+41. Find $E[X]$ if $X$ is uniform on $[3,9]$.
+42. Find $\operatorname{Var}(X)$ if $X$ is uniform on $[0,1]$.
+43. Find $\operatorname{Var}(X)$ if $X$ is uniform on $[a,b]$.
+44. Let $f(x)=2x$ on $[0,1]$.  Find $E[X]$.
+45. Let $f(x)=2x$ on $[0,1]$.  Find $E[X^2]$ and $\operatorname{Var}(X)$.
+46. Let $f(x)=3x^2$ on $[0,1]$.  Find $E[X]$.
+47. Let $f(x)=3x^2$ on $[0,1]$.  Find $\operatorname{Var}(X)$.
+48. Let $X$ be exponential with rate $\lambda$.  Show that $E[X]=1/\lambda$.
+49. Let $X$ be exponential with rate $\lambda$.  Show that $E[X^2]=2/\lambda^2$.
+50. Use Exercise 49 to find $\operatorname{Var}(X)$ for an exponential random variable.
+51. Let $f(x)=\frac{1}{2}e^{-|x|}$.  Use symmetry to find $E[X]$.
+52. For the density in Exercise 51, compute $E[|X|]$.
+53. If $E[X]=4$ and $\operatorname{Var}(X)=9$, find $E[3X-2]$ and $\operatorname{Var}(3X-2)$.
+54. If $X$ has mean $\mu$ and standard deviation $\sigma$, show that $(X-\mu)/\sigma$ has mean $0$ and variance $1$.
+55. Suppose $X$ is uniform on $[0,1]$.  Compute $E[e^X]$.
+
+### Normal distribution exercises
+
+56. Let $Z$ be standard normal.  Express $P(-1.5\leq Z\leq 2)$ using $\Phi$.
+57. Let $X\sim N(10,4)$.  Express $P(8\leq X\leq 13)$ using $\Phi$.
+58. Let $X\sim N(100,15^2)$.  Express $P(X>130)$ using $\Phi$.
+59. Let $X\sim N(70,10^2)$.  Express $P(X<60)$ using $\Phi$.
+60. Let $X\sim N(5,2^2)$.  Find the $z$-score for $x=8$.
+61. Let $X\sim N(5,2^2)$.  What original value corresponds to $z=-1.5$?
+62. Use Python to approximate $P(-2\leq Z\leq 2)$.
+63. Use Python to approximate $P(Z>1.96)$.
+64. Use Python to check the 68--95--99.7 rule numerically.
+65. Explain why the normal density is symmetric about its mean.
+
+### Transformation exercises
+
+66. Let $X$ be uniform on $[0,1]$ and $Y=X^3$.  Find the density of $Y$.
+67. Let $X$ be uniform on $[0,2]$ and $Y=3X+1$.  Find the density of $Y$.
+68. Let $X$ be exponential with rate $\lambda$ and $Y=2X$.  Find the density of $Y$.
+69. Let $X$ be uniform on $[1,e]$ and $Y=\ln X$.  Find the density of $Y$.
+70. Let $X$ have density $f_X(x)=2x$ on $[0,1]$ and let $Y=\sqrt{X}$.  Find the density of $Y$.
+71. Let $X$ be uniform on $[-1,1]$ and $Y=X^2$.  Why is the transformation formula for one-to-one functions not directly applicable on the whole interval?
+72. For Exercise 71, find the density of $Y$ by using the CDF method.
+
+### Modeling and applied exercises
+
+73. A bus arrival time is modeled as uniform on $[0,12]$ minutes.  Find the probability that the wait is less than $5$ minutes.
+74. For Exercise 73, find the expected waiting time and standard deviation.
+75. A device lifetime is modeled as exponential with mean $4$ years.  Find the probability that the device lasts more than $6$ years.
+76. A measurement error is modeled as normal with mean $0$ and standard deviation $0.2$.  Express the probability that the error magnitude is less than $0.1$.
+77. A delivery time is modeled as normal with mean $35$ minutes and standard deviation $6$ minutes.  Express the probability that the delivery takes more than $45$ minutes.
+78. A loss variable has density $f(x)=0.1e^{-0.1x}$ for $x\geq 0$.  Find the probability that the loss exceeds $20$.
+79. A machine learning model has prediction error approximately normal with mean $0$ and standard deviation $3$.  Express the probability that the absolute error is less than $5$.
+80. Suppose a sensor error $X$ has density $f(x)=\frac{3}{4}(1-x^2)$ on $[-1,1]$.  Find the probability that $|X|<0.5$.
+
+### Python exercises
+
+81. Write Python code to plot the density $f(x)=2x$ on $[0,1]$ and shade $P(0.25\leq X\leq 0.75)$.
+82. Use numerical integration in Python to approximate $E[X]$ for the density $f(x)=3x^2$ on $[0,1]$.
+83. Simulate $10000$ samples from a uniform distribution on $[2,6]$ and compare the sample mean with the theoretical mean.
+84. Simulate exponential random variables with mean $3$ and estimate $P(X>5)$.
+85. Plot a density-scaled histogram of simulated normal data and overlay the true normal density.
+86. Use Python to approximate the median of an exponential distribution with rate $0.4$.
+87. Use Python to estimate $E[X^2]$ for $X$ standard normal by simulation.
+88. Use Python to compare the sample mean and sample median for an exponential sample.
+89. Use Python to illustrate that the Monte Carlo estimate of $P(Z>1)$ stabilizes as the number of samples increases.
+90. Use Python to simulate $Y=X^2$ where $X$ is uniform on $[0,1]$, and compare the histogram of $Y$ with the density $f_Y(y)=1/(2\sqrt{y})$.
+
+### Challenge exercises
+
+91. Prove that $E[aX+b]=aE[X]+b$ whenever the expectations exist.
+92. Prove that $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$.
+93. Suppose $X$ is nonnegative.  Prove the tail formula
+
+    $$
+    E[X]=\int_0^{\infty}P(X>t)\,dt,
+    $$
+
+    assuming the integrals converge.
+94. Let $X$ have density $f(x)=c/(1+x^2)$ on $[0,\infty)$.  Find $c$.  Does $E[X]$ exist?
+95. Let $R(c)=E[(X-c)^2]$.  Show that $R(c)=\operatorname{Var}(X)+(c-E[X])^2$.
+96. Let $R(c)=E[|X-c|]$ and suppose $X$ has continuous density.  Show formally that $R'(c)=2F(c)-1$ where differentiable.  Conclude that a median minimizes $R(c)$.
+97. Let $X$ be uniform on $[0,1]$ and define $Y=-\ln X$.  Find the density of $Y$.
+98. Let $X$ be standard normal and $Y=e^X$.  Find the density of $Y$.  This is the lognormal distribution.
+99. For $X\sim N(\mu,\sigma^2)$, use substitution to show that its density integrates to $1$, assuming the standard normal density integrates to $1$.
+100. Choose a continuous density from this chapter, compute one probability by hand, estimate it by numerical integration, and estimate it again by simulation.  Compare the three answers.

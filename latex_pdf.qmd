@@ -1,0 +1,59 @@
+ # LaTeX and PDF Chapter Files {-}
+
+This page collects the LaTeX source files and compiled PDF files for all chapters. The files are assumed to be stored in the `latex/` folder. For each chapter, the `.tex` file and `.pdf` file have the same base file name.
+
+## Chapter File Index
+
+| Chapter | Topic | LaTeX Source | PDF Preview |
+|---:|---|---|---|
+| 1 | Functions as Models | [`.tex`](latex/chapter-01-functions-as-models.tex) | [`.pdf`](latex/chapter-01-functions-as-models.pdf) |
+| 2 | Limits and Continuity | [`.tex`](latex/chapter-02-limits-and-continuity.tex) | [`.pdf`](latex/chapter-02-limits-and-continuity.pdf) |
+| 3 | Derivative as Local Change | [`.tex`](latex/chapter-03-derivative-as-local-change.tex) | [`.pdf`](latex/chapter-03-derivative-as-local-change.pdf) |
+| 4 | Differentiation Rules | [`.tex`](latex/chapter-04-differentiation-rules.tex) | [`.pdf`](latex/chapter-04-differentiation-rules.pdf) |
+| 5 | Transcendental Functions | [`.tex`](latex/chapter-05-transcendental-functions.tex) | [`.pdf`](latex/chapter-05-transcendental-functions.pdf) |
+| 6 | Linear Approximation and Error | [`.tex`](latex/chapter-06-linear-approximation-error.tex) | [`.pdf`](latex/chapter-06-linear-approximation-error.pdf) |
+| 7 | Higher Derivatives, Shape, and Convexity | [`.tex`](latex/chapter-07-higher-derivatives-shape-convexity.tex) | [`.pdf`](latex/chapter-07-higher-derivatives-shape-convexity.pdf) |
+| 8 | Implicit Differentiation, Inverse Functions, and Related Rates | [`.tex`](latex/chapter-08-implicit-inverse-related-rates.tex) | [`.pdf`](latex/chapter-08-implicit-inverse-related-rates.pdf) |
+| 9 | Optimization in One Variable | [`.tex`](latex/chapter-09-optimization-one-variable.tex) | [`.pdf`](latex/chapter-09-optimization-one-variable.pdf) |
+| 10 | Newton's Method and Root Finding | [`.tex`](latex/chapter-10-newtons-method-root-finding.tex) | [`.pdf`](latex/chapter-10-newtons-method-root-finding.pdf) |
+| 11 | Calculus for Data and Learning | [`.tex`](latex/chapter-11-calculus-for-data-learning.tex) | [`.pdf`](latex/chapter-11-calculus-for-data-learning.pdf) |
+| 12 | Antiderivatives and Indefinite Integrals | [`.tex`](latex/chapter-12-antiderivatives-indefinite-integrals.tex) | [`.pdf`](latex/chapter-12-antiderivatives-indefinite-integrals.pdf) |
+| 13 | Riemann Sums and the Definite Integral | [`.tex`](latex/chapter-13-riemann-sums-definite-integral.tex) | [`.pdf`](latex/chapter-13-riemann-sums-definite-integral.pdf) |
+| 14 | Fundamental Theorem of Calculus | [`.tex`](latex/chapter-14-fundamental-theorem-calculus.tex) | [`.pdf`](latex/chapter-14-fundamental-theorem-calculus.pdf) |
+| 15 | Numerical Integration | [`.tex`](latex/chapter-15-numerical-integration.tex) | [`.pdf`](latex/chapter-15-numerical-integration.pdf) |
+| 16 | Applications of Integration | [`.tex`](latex/chapter-16-applications-of-integration.tex) | [`.pdf`](latex/chapter-16-applications-of-integration.pdf) |
+| 17 | Probability Densities and Expected Value | [`.tex`](latex/chapter-17-probability-densities-expected-value.tex) | [`.pdf`](latex/chapter-17-probability-densities-expected-value.pdf) |
+| 18 | Techniques of Integration | [`.tex`](latex/chapter-18-techniques-of-integration.tex) | [`.pdf`](latex/chapter-18-techniques-of-integration.pdf) |
+| 19 | Improper Integrals and Tail Behavior | [`.tex`](latex/chapter-19-improper-integrals-tail-behavior.tex) | [`.pdf`](latex/chapter-19-improper-integrals-tail-behavior.pdf) |
+| 20 | First-Order Differential Equations | [`.tex`](latex/chapter-20-first-order-differential-equations.tex) | [`.pdf`](latex/chapter-20-first-order-differential-equations.pdf) |
+| 21 | Modeling with Differential Equations | [`.tex`](latex/chapter-21-modeling-with-differential-equations.tex) | [`.pdf`](latex/chapter-21-modeling-with-differential-equations.pdf) |
+| 22 | Sequences and Recursion | [`.tex`](latex/chapter-22-sequences-and-recursion.tex) | [`.pdf`](latex/chapter-22-sequences-and-recursion.pdf) |
+| 23 | Infinite Series | [`.tex`](latex/chapter-23-infinite-series.tex) | [`.pdf`](latex/chapter-23-infinite-series.pdf) |
+| 24 | Power Series | [`.tex`](latex/chapter-24-power-series.tex) | [`.pdf`](latex/chapter-24-power-series.pdf) |
+| 25 | Taylor Polynomials and Taylor Series | [`.tex`](latex/chapter-25-taylor-polynomials-series.tex) | [`.pdf`](latex/chapter-25-taylor-polynomials-series.pdf) |
+| 26 | Series Methods, Computation, and AI | [`.tex`](latex/chapter-26-series-methods-computation-ai.tex) | [`.pdf`](latex/chapter-26-series-methods-computation-ai.pdf) |
+| 27 | Parametric and Polar Curves | [`.tex`](latex/chapter-27-parametric-and-polar-curves.tex) | [`.pdf`](latex/chapter-27-parametric-and-polar-curves.pdf) |
+| 28 | From One Variable to Many | [`.tex`](latex/chapter-28-from-one-variable-to-many.tex) | [`.pdf`](latex/chapter-28-from-one-variable-to-many.pdf) |
+
+## Suggested Quarto Book Entry
+
+Add this page to `_quarto.yml` under the appropriate part or appendix section:
+
+```yaml
+- latex_pdf.qmd
+```
+
+## Folder Convention
+
+The expected folder structure is:
+
+```text
+project-root/
+├── latex_pdf.qmd
+└── latex/
+    ├── chapter-01-functions-as-models.tex
+    ├── chapter-01-functions-as-models.pdf
+    ├── chapter-02-limits-and-continuity.tex
+    ├── chapter-02-limits-and-continuity.pdf
+    └── ...
+```

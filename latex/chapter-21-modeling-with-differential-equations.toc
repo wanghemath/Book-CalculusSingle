@@ -1,0 +1,17 @@
+\contentsline {chapter}{\numberline {21}Modeling with Differential Equations}{1}{chapter.21}%
+\contentsline {section}{\numberline {21.1}From rates to models}{2}{section.21.1}%
+\contentsline {section}{\numberline {21.2}The modeling cycle}{3}{section.21.2}%
+\contentsline {section}{\numberline {21.3}Newton's law of cooling and warming}{5}{section.21.3}%
+\contentsline {section}{\numberline {21.4}Mixing models}{6}{section.21.4}%
+\contentsline {section}{\numberline {21.5}Finance, compounding, and repayment}{8}{section.21.5}%
+\contentsline {section}{\numberline {21.6}Population models beyond simple logistic growth}{9}{section.21.6}%
+\contentsline {section}{\numberline {21.7}Epidemic, adoption, and diffusion models}{10}{section.21.7}%
+\contentsline {section}{\numberline {21.8}Learning curves and error decay}{11}{section.21.8}%
+\contentsline {section}{\numberline {21.9}Drug concentration and compartment models}{12}{section.21.9}%
+\contentsline {section}{\numberline {21.10}Parameter estimation and inverse modeling}{14}{section.21.10}%
+\contentsline {section}{\numberline {21.11}Numerical simulation and model comparison}{14}{section.21.11}%
+\contentsline {section}{\numberline {21.12}Sensitivity and nondimensional thinking}{16}{section.21.12}%
+\contentsline {section}{\numberline {21.13}Differential equations in the age of AI}{18}{section.21.13}%
+\contentsline {section}{Chapter summary}{18}{section*.25}%
+\contentsline {section}{Exercises}{19}{section*.26}%
+\contentsline {section}{Computational resources}{24}{section*.33}%

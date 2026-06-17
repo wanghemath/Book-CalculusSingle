@@ -1,0 +1,1184 @@
+---
+title: "Chapter 21: Modeling with Differential Equations"
+---
+
+# Modeling with Differential Equations {#sec-modeling-with-differential-equations}
+
+A differential equation becomes powerful when it is used as a model.  A model is not just an equation to solve.  It is a mathematical story about how a quantity changes, why it changes, what assumptions are being made, what parameters mean, and what predictions should be trusted.
+
+In Chapter 20, we learned basic methods for first-order differential equations: slope fields, separable equations, linear equations, logistic growth, equilibria, and Euler's method.  In this chapter we use those tools to build models.  The emphasis is not on a long list of formulas to memorize.  The emphasis is on a repeatable modeling process:
+
+1. identify the state variable;
+2. write a rate law using the problem assumptions;
+3. determine parameters and units;
+4. solve or simulate the model;
+5. interpret the result;
+6. compare with data or qualitative behavior;
+7. revise the model when it fails.
+
+This is the same cycle used in physics, biology, chemistry, finance, epidemiology, data science, and machine learning.  A single differential equation can represent cooling coffee, drug concentration in the bloodstream, capital in an account, pollution in a lake, population under resource limits, and the training dynamics of a simple learning algorithm.  Classical calculus courses often introduce these models after separation of variables and first-order linear equations [@stewart2012single; @massey2014integral].  We follow that tradition while emphasizing units, parameter estimation, numerical simulation, and model criticism.
+
+::: {.callout-note}
+## Chapter theme
+A differential-equation model converts a verbal assumption about change into a mathematical rule.
+
+The central question is:
+
+> What assumptions about local rates produce the global behavior we observe?
+:::
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. translate verbal modeling assumptions into first-order differential equations;
+2. identify state variables, parameters, inputs, outputs, and units;
+3. derive Newton cooling and warming models;
+4. build and solve simple mixing models;
+5. model finance, compounding, and repayment using differential equations;
+6. analyze population models with immigration, harvesting, and carrying capacity;
+7. construct simple epidemic, adoption, and learning-curve models;
+8. model one-compartment drug concentration and other inflow-outflow systems;
+9. estimate parameters from data using linearization and least squares;
+10. simulate models with Euler and Runge-Kutta ideas;
+11. interpret equilibria, stability, time constants, and sensitivity;
+12. critique differential-equation models in scientific and AI-age applications.
+
+## 21.1 From rates to models
+
+A differential-equation model begins with a quantity that changes.  We call this quantity the **state variable**.  If $y(t)$ is the state, then $dy/dt$ is the rate at which the state changes.  A first-order model has the form
+
+$$
+\frac{dy}{dt}=F(t,y;\theta),
+$$
+
+where $\theta$ denotes one or more parameters.  The function $F$ is the rate law.  It encodes the assumptions of the model.
+
+::: {.callout-tip}
+## Definition: state variable, parameter, and input
+A **state variable** is the quantity whose evolution is being modeled, such as temperature, concentration, population, balance, or error.
+
+A **parameter** is a constant that controls the behavior of the model, such as a cooling rate, growth rate, carrying capacity, volume, or interest rate.
+
+An **input** is an externally specified function of time that affects the system, such as a forcing term, inflow rate, medication dose, or scheduled payment.
+:::
+
+### Example 21.1: four different stories with the same equation
+
+The equation
+
+$$
+\frac{dy}{dt}=ky
+$$
+
+can mean many things:
+
+- if $y(t)$ is money in an account, $k$ is the continuous interest rate;
+- if $y(t)$ is a population in an unlimited environment, $k$ is the per-capita growth rate;
+- if $y(t)$ is the amount of a radioactive material, $k<0$ is the decay rate;
+- if $y(t)$ is the error of a stable algorithm, $k<0$ is a convergence rate.
+
+The mathematics gives
+
+$$
+y(t)=y_0 e^{kt}.
+$$
+
+The interpretation depends on the modeling context.  This is why solving equations is only one part of modeling.
+
+### Units as a modeling check
+
+Units often catch incorrect equations before any computation is done.  Suppose $y$ is measured in grams and $t$ is measured in hours.  Then $dy/dt$ has units grams per hour.  In the model $dy/dt=ky$, the parameter $k$ must have units $1/$hour.  In the model
+
+$$
+\frac{dy}{dt}=a-by,
+$$
+
+$a$ must have units grams per hour, while $b$ has units $1/$hour.
+
+::: {.callout-warning}
+## Common modeling error
+Never add quantities with different units.  An equation such as
+
+$$
+\frac{dy}{dt}=y+t
+$$
+
+is meaningless unless $y$ and $t$ have compatible units after constants with appropriate units have been included.  A corrected version might be
+
+$$
+\frac{dy}{dt}=ay+b t,
+$$
+
+where $a$ and $b$ have units chosen so that both terms have units of $y$ per unit time.
+:::
+
+## 21.2 The modeling cycle
+
+A differential-equation model is best built in stages.
+
+::: {.callout-tip}
+## Modeling cycle for first-order differential equations
+1. **Choose the state.** Decide what quantity $y(t)$ represents.
+2. **Choose the time scale.** Decide whether $t$ is measured in seconds, days, years, epochs, or iterations.
+3. **List mechanisms.** Identify processes that increase or decrease $y$.
+4. **Write a rate law.** Translate each mechanism into a term in $dy/dt$.
+5. **Check units and signs.** Confirm that every term has the correct units and direction.
+6. **Add initial conditions.** Specify $y(t_0)=y_0$.
+7. **Solve, approximate, or simulate.** Use exact methods when possible and numerical methods otherwise.
+8. **Interpret and validate.** Compare predictions with data, constraints, and qualitative expectations.
+:::
+
+### Example 21.2: a generic inflow-outflow model
+
+Suppose $y(t)$ is the amount of a substance in a tank.  The amount increases due to an inflow and decreases due to an outflow.  A natural model is
+
+$$
+\frac{dy}{dt}=\text{rate in}-\text{rate out}.
+$$
+
+If the input rate is constant $a$ and the outflow is proportional to the current amount, then
+
+$$
+\frac{dy}{dt}=a-by.
+$$
+
+This single model appears in mixing tanks, drug clearance, polluted lakes, heat transfer toward an ambient temperature, and exponential smoothing in data science.  The equilibrium satisfies
+
+$$
+0=a-by,
+$$
+
+so
+
+$$
+y^*=\frac{a}{b}.
+$$
+
+Solving the equation gives
+
+$$
+y(t)=y^*+(y_0-y^*)e^{-bt}.
+$$
+
+The state moves exponentially toward its equilibrium.  The parameter $1/b$ is a time scale.  After one time constant, the distance from equilibrium has been multiplied by $e^{-1}$.
+
+```{python}
+#| label: fig-ch21-inflow-outflow
+#| fig-cap: "Solutions of an inflow-outflow model approaching equilibrium."
+#| fig-width: 6.5
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+a = 8.0
+b = 0.4
+y_star = a / b
+t = np.linspace(0, 18, 400)
+
+for y0 in [0, 5, 20, 35]:
+    y = y_star + (y0 - y_star) * np.exp(-b * t)
+    plt.plot(t, y, label=f"y0 = {y0}")
+
+plt.axhline(y_star, linestyle="--", label="equilibrium")
+plt.xlabel("time")
+plt.ylabel("amount")
+plt.title("The model y' = a - b y")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+## 21.3 Newton's law of cooling and warming
+
+Newton's law of cooling is a classic model because it is simple, solvable, and interpretable.  Let $T(t)$ be the temperature of an object and let $A$ be the ambient temperature.  The modeling assumption is:
+
+> The rate at which the object temperature changes is proportional to the difference between the ambient temperature and the object temperature.
+
+Thus
+
+$$
+\frac{dT}{dt}=k(A-T),
+$$
+
+where $k>0$ is a heat-transfer parameter.  If $T>A$, then $A-T<0$ and the object cools.  If $T<A$, then $A-T>0$ and the object warms.  The equilibrium is $T=A$.
+
+Solving by separation or by the linear-equation method gives
+
+$$
+T(t)=A+(T_0-A)e^{-kt}.
+$$
+
+The distance from the ambient temperature decays exponentially:
+
+$$
+T(t)-A=(T_0-A)e^{-kt}.
+$$
+
+::: {.callout-tip}
+## Time constant
+For the model $T'=k(A-T)$, the quantity $1/k$ is the time constant.  Every time interval of length $1/k$ multiplies the temperature difference $T-A$ by $e^{-1}$.
+:::
+
+### Example 21.3: estimating the cooling constant from data
+
+Suppose a cup of coffee is placed in a room at $22^\circ$C.  The coffee begins at $90^\circ$C and after 10 minutes its temperature is $62^\circ$C.  The model gives
+
+$$
+62-22=(90-22)e^{-10k}.
+$$
+
+Therefore
+
+$$
+e^{-10k}=\frac{40}{68},
+$$
+
+and
+
+$$
+k=-\frac{1}{10}\ln\left(\frac{40}{68}\right).
+$$
+
+Once $k$ is known, the whole curve is predicted.
+
+```{python}
+#| label: fig-ch21-newton-cooling
+#| fig-cap: "Newton cooling fitted from one temperature measurement."
+#| fig-width: 6.5
+#| fig-height: 4
+
+A = 22.0
+T0 = 90.0
+T10 = 62.0
+k = -(1 / 10) * np.log((T10 - A) / (T0 - A))
+
+t = np.linspace(0, 60, 400)
+T = A + (T0 - A) * np.exp(-k * t)
+
+plt.plot(t, T, label=f"model, k = {k:.3f}")
+plt.scatter([0, 10], [T0, T10], zorder=3, label="data used")
+plt.axhline(A, linestyle="--", label="room temperature")
+plt.xlabel("minutes")
+plt.ylabel("temperature")
+plt.title("Cooling curve")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+### Estimating from many data points
+
+With noisy data, one point is not enough.  Since
+
+$$
+T(t)-A=(T_0-A)e^{-kt},
+$$
+
+taking logarithms gives
+
+$$
+\ln|T(t)-A|=\ln|T_0-A|-kt.
+$$
+
+This is a line in $t$ with slope $-k$.  Thus the cooling constant can be estimated by linear regression on transformed data.
+
+```{python}
+#| label: fig-ch21-cooling-fit-many
+#| fig-cap: "Estimating a cooling rate from noisy data by linearization."
+#| fig-width: 6.5
+#| fig-height: 4
+
+rng = np.random.default_rng(7)
+A = 21.0
+T0 = 88.0
+k_true = 0.055
+t_data = np.arange(0, 41, 5)
+T_clean = A + (T0 - A) * np.exp(-k_true * t_data)
+T_obs = T_clean + rng.normal(0, 1.2, size=t_data.size)
+
+z = np.log(T_obs - A)
+X = np.column_stack([np.ones_like(t_data), t_data])
+intercept, slope = np.linalg.lstsq(X, z, rcond=None)[0]
+k_hat = -slope
+T0_hat = A + np.exp(intercept)
+
+t_grid = np.linspace(0, 40, 300)
+T_fit = A + (T0_hat - A) * np.exp(-k_hat * t_grid)
+
+plt.scatter(t_data, T_obs, label="noisy observations")
+plt.plot(t_grid, T_fit, label=f"fit, k = {k_hat:.3f}")
+plt.plot(t_grid, A + (T0 - A) * np.exp(-k_true * t_grid), linestyle="--", label="true curve")
+plt.xlabel("minutes")
+plt.ylabel("temperature")
+plt.title("Cooling model fitted from data")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+::: {.callout-warning}
+## Model criticism
+Newton's law of cooling assumes the ambient temperature is constant and the heat-transfer coefficient is constant.  The model may fail if the object changes phase, if the environment changes, if airflow varies strongly, or if the object has a nonuniform internal temperature.
+:::
+
+## 21.4 Mixing models
+
+Mixing problems are a standard source of first-order linear differential equations.  They also teach an important modeling pattern: amount equals concentration times volume.
+
+Suppose a tank initially contains $V$ liters of liquid with $y(t)$ grams of dissolved salt.  Brine flows in at rate $r_{\text{in}}$ liters per minute with concentration $c_{\text{in}}$ grams per liter.  The solution is well mixed and flows out at rate $r_{\text{out}}$ liters per minute.  If the volume stays constant, then $r_{\text{in}}=r_{\text{out}}=r$.
+
+The rate in is
+
+$$
+\text{rate in}=r c_{\text{in}}.
+$$
+
+The concentration in the tank is $y/V$, so the rate out is
+
+$$
+\text{rate out}=r\frac{y}{V}.
+$$
+
+Therefore
+
+$$
+\frac{dy}{dt}=r c_{\text{in}}-\frac{r}{V}y.
+$$
+
+This is the inflow-outflow model $y'=a-by$ with
+
+$$
+a=r c_{\text{in}}, \qquad b=\frac{r}{V}.
+$$
+
+The equilibrium amount is
+
+$$
+y^*=V c_{\text{in}},
+$$
+
+which is exactly the amount of salt that would be present if the whole tank eventually had the inflow concentration.
+
+### Example 21.4: salt tank
+
+A tank contains $100$ liters of pure water.  Brine with concentration $0.3$ grams per liter flows in at $5$ liters per minute and the mixture flows out at the same rate.  Let $y(t)$ be grams of salt.  Then
+
+$$
+\frac{dy}{dt}=5(0.3)-\frac{5}{100}y=1.5-0.05y,
+$$
+
+with $y(0)=0$.  The equilibrium is $30$ grams and
+
+$$
+y(t)=30(1-e^{-0.05t}).
+$$
+
+```{python}
+#| label: fig-ch21-mixing
+#| fig-cap: "Salt amount and concentration in a well-mixed tank."
+#| fig-width: 6.5
+#| fig-height: 4
+
+V = 100.0
+r = 5.0
+c_in = 0.3
+y_star = V * c_in
+t = np.linspace(0, 120, 400)
+y = y_star * (1 - np.exp(-(r / V) * t))
+concentration = y / V
+
+plt.plot(t, y, label="salt amount")
+plt.axhline(y_star, linestyle="--", label="equilibrium amount")
+plt.xlabel("minutes")
+plt.ylabel("grams")
+plt.title("Mixing model")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+plt.plot(t, concentration, label="tank concentration")
+plt.axhline(c_in, linestyle="--", label="inflow concentration")
+plt.xlabel("minutes")
+plt.ylabel("grams per liter")
+plt.title("Concentration approaches inflow concentration")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+### Variable volume
+
+If $r_{\text{in}}\ne r_{\text{out}}$, then the volume is not constant.  If $V(0)=V_0$, then
+
+$$
+V(t)=V_0+(r_{\text{in}}-r_{\text{out}})t.
+$$
+
+The rate law becomes
+
+$$
+\frac{dy}{dt}=r_{\text{in}}c_{\text{in}}-r_{\text{out}}\frac{y}{V(t)}.
+$$
+
+This is still a first-order differential equation, but the coefficient depends on time.  Many realistic systems have time-dependent coefficients because the environment, volume, demand, or input changes.
+
+## 21.5 Finance, compounding, and repayment
+
+Continuous compounding is another first-order differential equation.  Let $B(t)$ be the balance of an account, measured in dollars.  If money earns interest at annual rate $r$, then
+
+$$
+\frac{dB}{dt}=rB.
+$$
+
+With $B(0)=B_0$, the solution is
+
+$$
+B(t)=B_0e^{rt}.
+$$
+
+If deposits are made continuously at rate $s$ dollars per year, then
+
+$$
+\frac{dB}{dt}=rB+s.
+$$
+
+Solving gives
+
+$$
+B(t)=\left(B_0+\frac{s}{r}\right)e^{rt}-\frac{s}{r}, \qquad r\ne 0.
+$$
+
+If instead withdrawals or loan payments are made continuously at rate $p$, then
+
+$$
+\frac{dB}{dt}=rB-p.
+$$
+
+The equilibrium is $B^*=p/r$.  If a debt balance starts below this equilibrium, payments overpower interest and the balance decreases.  If it starts above this equilibrium, interest grows faster than the payment and the debt increases.
+
+::: {.callout-important}
+## Interpretation of the loan equilibrium
+For $B'=rB-p$, the number $p/r$ is not a desired balance.  It is a threshold.  Below it, the debt decreases.  Above it, the debt increases.  This shows why the sign diagram of a differential equation can be more informative than the formula alone.
+:::
+
+```{python}
+#| label: fig-ch21-finance
+#| fig-cap: "Continuous repayment model with a threshold equilibrium."
+#| fig-width: 6.5
+#| fig-height: 4
+
+r = 0.06
+p = 6000.0
+B_star = p / r
+t = np.linspace(0, 20, 400)
+
+for B0 in [40000, 80000, 100000, 140000]:
+    B = B_star + (B0 - B_star) * np.exp(r * t)
+    plt.plot(t, B, label=f"B0 = {B0:,.0f}")
+
+plt.axhline(B_star, linestyle="--", label="threshold p/r")
+plt.xlabel("years")
+plt.ylabel("balance")
+plt.title("Debt balance under continuous repayment")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+This model is idealized.  Real loans use discrete compounding and scheduled payments.  Nevertheless, the continuous model explains the qualitative structure: growth proportional to current balance competes with an external payment rate.
+
+## 21.6 Population models beyond simple logistic growth
+
+The simplest population model is exponential growth:
+
+$$
+\frac{dP}{dt}=rP.
+$$
+
+The logistic model adds a resource limit:
+
+$$
+\frac{dP}{dt}=rP\left(1-\frac{P}{K}\right),
+$$
+
+where $K$ is carrying capacity.  Real populations may also include immigration, harvesting, environmental change, or management decisions.
+
+### Constant immigration
+
+If individuals enter the population at a constant rate $m$, a simple model is
+
+$$
+\frac{dP}{dt}=rP\left(1-\frac{P}{K}\right)+m.
+$$
+
+The immigration term pushes the population upward.  The equilibrium equation is
+
+$$
+rP\left(1-\frac{P}{K}\right)+m=0.
+$$
+
+Depending on parameters, equilibria can shift away from $0$ and $K$.
+
+### Constant harvesting
+
+If individuals are removed at constant rate $h$, then
+
+$$
+\frac{dP}{dt}=rP\left(1-\frac{P}{K}\right)-h.
+$$
+
+Equilibria satisfy
+
+$$
+rP\left(1-\frac{P}{K}\right)=h.
+$$
+
+The left side is a downward-opening parabola with maximum $rK/4$.  Therefore:
+
+- if $h<rK/4$, there are two equilibria;
+- if $h=rK/4$, there is one repeated equilibrium;
+- if $h>rK/4$, there is no equilibrium and the model predicts collapse.
+
+This is a powerful qualitative conclusion obtained without solving the equation explicitly.
+
+```{python}
+#| label: fig-ch21-harvesting
+#| fig-cap: "Logistic growth with constant harvesting and collapse threshold."
+#| fig-width: 6.5
+#| fig-height: 4
+
+def euler_nonnegative(F, y0, t_grid):
+    y = np.zeros_like(t_grid, dtype=float)
+    y[0] = y0
+    for i in range(len(t_grid) - 1):
+        h_step = t_grid[i + 1] - t_grid[i]
+        proposed = y[i] + h_step * F(t_grid[i], y[i])
+        y[i + 1] = max(proposed, 0.0)
+    return y
+
+r = 0.5
+K = 1000.0
+t = np.linspace(0, 30, 1000)
+
+for harvest in [50, 120, 125, 150]:
+    F = lambda time, P, harvest=harvest: r * P * (1 - P / K) - harvest
+    P = euler_nonnegative(F, 800, t)
+    plt.plot(t, P, label=f"h = {harvest}")
+
+plt.xlabel("time")
+plt.ylabel("population")
+plt.title("Constant harvesting in a logistic model")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+::: {.callout-warning}
+## Modeling warning
+A differential equation can predict negative population if it is used outside its meaningful range.  When a model produces impossible values, do not simply accept the graph.  Revisit the assumptions, domain, or numerical method.
+:::
+
+## 21.7 Epidemic, adoption, and diffusion models
+
+Some of the most important modern differential-equation models describe spread: the spread of a disease, rumor, technology, idea, product, or behavior.  A simple model begins with a population of fixed size $N$.  Let $I(t)$ be the number of infected or adopting individuals.  If spread requires contact between adopters and non-adopters, then the rate should be proportional to both $I$ and $N-I$:
+
+$$
+\frac{dI}{dt}=\beta I(N-I).
+$$
+
+This is a logistic-type equation.  It grows slowly when $I$ is small, quickly in the middle, and slowly again as the population saturates.
+
+For disease modeling, recovery may also occur.  A very simple infected-only model is
+
+$$
+\frac{dI}{dt}=\beta I(N-I)-\gamma I.
+$$
+
+The term $\gamma I$ removes infected individuals at a rate proportional to $I$.  More realistic epidemic models separate susceptible, infected, and recovered compartments; those are systems of differential equations and belong naturally to multivariable calculus and differential equations courses.  Still, the one-variable model already teaches the key modeling principle: contact creates a nonlinear rate.
+
+### Example 21.5: adoption curve
+
+Suppose a new app spreads through a population of $N=10000$ potential users.  Let $I(t)$ be the number of adopters.  The model
+
+$$
+I'=\beta I(N-I)
+$$
+
+has the same shape as logistic growth.  The growth rate is largest around $I=N/2$, where there are many adopters and many non-adopters.
+
+```{python}
+#| label: fig-ch21-adoption
+#| fig-cap: "Adoption modeled by contact between adopters and non-adopters."
+#| fig-width: 6.5
+#| fig-height: 4
+
+N = 10000.0
+beta = 0.00008
+I0 = 20.0
+t = np.linspace(0, 15, 800)
+
+# Exact logistic form for I' = beta I(N-I)
+A_const = (N - I0) / I0
+I = N / (1 + A_const * np.exp(-beta * N * t))
+rate = beta * I * (N - I)
+
+plt.plot(t, I, label="adopters")
+plt.xlabel("time")
+plt.ylabel("number of adopters")
+plt.title("Diffusion of adoption")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+plt.plot(I, rate)
+plt.xlabel("adopters I")
+plt.ylabel("adoption rate")
+plt.title("Growth rate is largest near half saturation")
+plt.grid(True)
+plt.show()
+```
+
+This model connects directly to data science.  Adoption curves, diffusion curves, and saturation curves are often fit to user growth, technology adoption, product demand, and cumulative views.  The same S-shaped curve appears in learning curves, neural activation functions, and probabilistic classification.
+
+## 21.8 Learning curves and error decay
+
+Differential equations can model improvement.  Let $E(t)$ represent error after $t$ units of practice, training time, or computation.  A simple assumption is:
+
+> Error decreases at a rate proportional to the remaining reducible error.
+
+If the irreducible error floor is $E_\infty$, then
+
+$$
+\frac{dE}{dt}=-k(E-E_\infty).
+$$
+
+Solving gives
+
+$$
+E(t)=E_\infty+(E_0-E_\infty)e^{-kt}.
+$$
+
+This model appears in learning curves, relaxation processes, exponential smoothing, and convergence of stable algorithms.
+
+### Example 21.6: time to reach a target error
+
+Suppose $E_0=0.50$, $E_\infty=0.08$, and $k=0.3$.  To find the time when $E(t)=0.12$, solve
+
+$$
+0.12=0.08+(0.50-0.08)e^{-0.3t}.
+$$
+
+Thus
+
+$$
+e^{-0.3t}=\frac{0.04}{0.42},
+$$
+
+so
+
+$$
+t=-\frac{1}{0.3}\ln\left(\frac{0.04}{0.42}\right).
+$$
+
+```{python}
+#| label: fig-ch21-learning-curve
+#| fig-cap: "Exponential error decay toward an irreducible error floor."
+#| fig-width: 6.5
+#| fig-height: 4
+
+E0 = 0.50
+E_inf = 0.08
+k = 0.30
+t = np.linspace(0, 20, 400)
+E = E_inf + (E0 - E_inf) * np.exp(-k * t)
+t_target = -(1 / k) * np.log((0.12 - E_inf) / (E0 - E_inf))
+
+plt.plot(t, E, label="error model")
+plt.axhline(E_inf, linestyle="--", label="error floor")
+plt.axhline(0.12, linestyle=":", label="target")
+plt.axvline(t_target, linestyle=":", label=f"target time {t_target:.2f}")
+plt.xlabel("training time")
+plt.ylabel("error")
+plt.title("Learning curve as a differential equation")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+::: {.callout-note}
+## AI-age connection
+A training curve for a machine learning model is not usually governed by a simple one-variable differential equation.  But simple differential equations are useful local models.  They explain exponential convergence, plateaus, saturation, instability, and the role of step size in iterative algorithms.
+:::
+
+## 21.9 Drug concentration and compartment models
+
+A **compartment model** treats a system as one or more well-mixed compartments.  In one variable, the most common example is a drug concentration model.
+
+Let $A(t)$ be the amount of drug in the body.  Suppose the drug is eliminated at a rate proportional to the current amount.  Then
+
+$$
+\frac{dA}{dt}=-kA,
+$$
+
+and
+
+$$
+A(t)=A_0e^{-kt}.
+$$
+
+The half-life $H$ is the time required for the amount to drop by half:
+
+$$
+\frac{1}{2}=e^{-kH}.
+$$
+
+Therefore
+
+$$
+H=\frac{\ln 2}{k}.
+$$
+
+### Constant infusion
+
+If the drug enters at constant rate $R$ and is eliminated proportionally, then
+
+$$
+\frac{dA}{dt}=R-kA.
+$$
+
+The steady-state amount is
+
+$$
+A^*=\frac{R}{k}.
+$$
+
+If the volume of distribution is $V$, the concentration is $C=A/V$.
+
+```{python}
+#| label: fig-ch21-drug-infusion
+#| fig-cap: "Drug amount approaching steady state under constant infusion."
+#| fig-width: 6.5
+#| fig-height: 4
+
+R = 12.0
+k = 0.35
+A_star = R / k
+t = np.linspace(0, 24, 500)
+
+for A0 in [0, 10, 50]:
+    A = A_star + (A0 - A_star) * np.exp(-k * t)
+    plt.plot(t, A, label=f"A0 = {A0}")
+
+plt.axhline(A_star, linestyle="--", label="steady state")
+plt.xlabel("hours")
+plt.ylabel("amount")
+plt.title("One-compartment infusion model")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+This model is intentionally simplified.  Real pharmacokinetics may require absorption delay, multiple compartments, nonlinear elimination, and patient-specific parameters.  The one-compartment model is still valuable because it teaches the inflow-outflow structure and the meaning of half-life and steady state.
+
+## 21.10 Parameter estimation and inverse modeling
+
+A direct modeling problem asks: given the equation and parameters, what solution follows?  An inverse modeling problem asks: given observed behavior, what parameters produced it?
+
+For exponential models, logarithms often turn parameter estimation into a linear problem.  If
+
+$$
+y(t)=Ce^{-kt},
+$$
+
+then
+
+$$
+\ln y(t)=\ln C-kt.
+$$
+
+The slope of the log-transformed data estimates $-k$.  This is the same idea used in the cooling model.
+
+For a model with equilibrium
+
+$$
+y(t)=y^*+(y_0-y^*)e^{-kt},
+$$
+
+we can transform
+
+$$
+\ln|y(t)-y^*|=\ln|y_0-y^*|-kt,
+$$
+
+provided $y^*$ is known or estimated.
+
+### Example 21.7: estimating a clearance rate
+
+Suppose a drug amount decays according to $A'= -kA$.  We observe noisy amounts over time.  The transformed data should be approximately linear.
+
+```{python}
+#| label: fig-ch21-clearance-estimate
+#| fig-cap: "Estimating exponential clearance from noisy observations."
+#| fig-width: 6.5
+#| fig-height: 4
+
+rng = np.random.default_rng(11)
+k_true = 0.22
+A0_true = 80.0
+t_obs = np.arange(0, 13, 1)
+A_true = A0_true * np.exp(-k_true * t_obs)
+A_obs = A_true * np.exp(rng.normal(0, 0.06, size=t_obs.size))
+
+X = np.column_stack([np.ones_like(t_obs), t_obs])
+logA = np.log(A_obs)
+intercept, slope = np.linalg.lstsq(X, logA, rcond=None)[0]
+A0_hat = np.exp(intercept)
+k_hat = -slope
+
+t_grid = np.linspace(0, 12, 300)
+A_fit = A0_hat * np.exp(-k_hat * t_grid)
+
+plt.scatter(t_obs, A_obs, label="observed amount")
+plt.plot(t_grid, A_fit, label=f"fit, k = {k_hat:.3f}")
+plt.plot(t_grid, A0_true * np.exp(-k_true * t_grid), linestyle="--", label="true curve")
+plt.xlabel("time")
+plt.ylabel("amount")
+plt.title("Parameter estimation for exponential decay")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+::: {.callout-warning}
+## Linearization changes the error model
+When we fit $\ln y$ instead of $y$, we are assuming errors are more natural on a multiplicative scale.  This may be appropriate for exponential growth and decay, but it is not always correct.  Good modeling requires thinking about the data-generating process, not only the algebra.
+:::
+
+## 21.11 Numerical simulation and model comparison
+
+Not every model has a convenient exact solution.  Even when exact solutions exist, numerical simulation is often the fastest way to explore parameters, compare assumptions, and generate predictions.
+
+Euler's method approximates
+
+$$
+y(t+h)\approx y(t)+hF(t,y(t)).
+$$
+
+A more accurate common method is the fourth-order Runge-Kutta method, often called RK4.  It estimates several slopes inside each time step and combines them.  For $y'=F(t,y)$ with step size $h$, define
+
+$$
+\begin{aligned}
+k_1 &= F(t_n,y_n),\\
+k_2 &= F\left(t_n+\frac{h}{2},y_n+\frac{h}{2}k_1\right),\\
+k_3 &= F\left(t_n+\frac{h}{2},y_n+\frac{h}{2}k_2\right),\\
+k_4 &= F(t_n+h,y_n+hk_3).
+\end{aligned}
+$$
+
+Then
+
+$$
+y_{n+1}=y_n+\frac{h}{6}(k_1+2k_2+2k_3+k_4).
+$$
+
+You do not need to memorize RK4 in a first calculus course, but you should understand its purpose: it uses more local slope information to produce a better global trajectory.
+
+```{python}
+#| label: fig-ch21-euler-rk4
+#| fig-cap: "Euler and RK4 compared on a logistic growth model."
+#| fig-width: 6.5
+#| fig-height: 4
+
+def euler_model(F, y0, t_grid):
+    y = np.zeros_like(t_grid, dtype=float)
+    y[0] = y0
+    for i in range(len(t_grid) - 1):
+        h_step = t_grid[i + 1] - t_grid[i]
+        y[i + 1] = y[i] + h_step * F(t_grid[i], y[i])
+    return y
+
+
+def rk4_model(F, y0, t_grid):
+    y = np.zeros_like(t_grid, dtype=float)
+    y[0] = y0
+    for i in range(len(t_grid) - 1):
+        h_step = t_grid[i + 1] - t_grid[i]
+        ti = t_grid[i]
+        yi = y[i]
+        k1 = F(ti, yi)
+        k2 = F(ti + h_step / 2, yi + h_step * k1 / 2)
+        k3 = F(ti + h_step / 2, yi + h_step * k2 / 2)
+        k4 = F(ti + h_step, yi + h_step * k3)
+        y[i + 1] = yi + h_step * (k1 + 2 * k2 + 2 * k3 + k4) / 6
+    return y
+
+r = 0.8
+K = 100.0
+P0 = 5.0
+F = lambda time, P: r * P * (1 - P / K)
+
+coarse_t = np.linspace(0, 10, 21)
+fine_t = np.linspace(0, 10, 400)
+A_const = (K - P0) / P0
+exact = K / (1 + A_const * np.exp(-r * fine_t))
+P_euler = euler_model(F, P0, coarse_t)
+P_rk4 = rk4_model(F, P0, coarse_t)
+
+plt.plot(fine_t, exact, label="exact")
+plt.plot(coarse_t, P_euler, marker="o", label="Euler")
+plt.plot(coarse_t, P_rk4, marker="s", label="RK4")
+plt.xlabel("time")
+plt.ylabel("population")
+plt.title("Numerical simulation methods")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+### Residual thinking
+
+When data are available, the question is not only whether a model can be solved.  The question is whether the model is a reasonable explanation of the data.  If $y_{\text{obs}}(t_i)$ are observations and $y_{\text{model}}(t_i)$ are model predictions, the residuals are
+
+$$
+r_i=y_{\text{obs}}(t_i)-y_{\text{model}}(t_i).
+$$
+
+Residuals should be examined for systematic patterns.  A model may have a small average error but still fail because errors are consistently positive early and negative later.
+
+## 21.12 Sensitivity and nondimensional thinking
+
+A model prediction depends on parameters.  Sensitivity asks: how much does the prediction change when a parameter changes?
+
+For exponential decay
+
+$$
+y(t)=y_0e^{-kt},
+$$
+
+the derivative with respect to $k$ is
+
+$$
+\frac{\partial y}{\partial k}=-ty_0e^{-kt}.
+$$
+
+Although this derivative uses a partial derivative notation from multivariable calculus, the idea is simple: $k$ is another variable in the formula.  The magnitude of sensitivity increases with time at first because uncertainty in the decay rate accumulates.
+
+```{python}
+#| label: fig-ch21-sensitivity
+#| fig-cap: "Sensitivity of exponential decay to the rate parameter."
+#| fig-width: 6.5
+#| fig-height: 4
+
+y0 = 100.0
+k = 0.2
+t = np.linspace(0, 25, 400)
+y = y0 * np.exp(-k * t)
+sens = -t * y0 * np.exp(-k * t)
+
+plt.plot(t, y, label="y(t)")
+plt.xlabel("time")
+plt.ylabel("state")
+plt.title("Exponential decay")
+plt.grid(True)
+plt.legend()
+plt.show()
+
+plt.plot(t, sens)
+plt.xlabel("time")
+plt.ylabel("dy/dk")
+plt.title("Sensitivity to k")
+plt.grid(True)
+plt.show()
+```
+
+### Nondimensional variables
+
+Nondimensionalization rewrites a model using scaled variables without units.  For the cooling model
+
+$$
+T(t)=A+(T_0-A)e^{-kt},
+$$
+
+define
+
+$$
+u=\frac{T-A}{T_0-A}, \qquad \tau=kt.
+$$
+
+Then
+
+$$
+\frac{du}{d\tau}=-u,
+$$
+
+and
+
+$$
+u=e^{-\tau}.
+$$
+
+All cooling curves with constant ambient temperature have the same nondimensional shape.  Parameters determine how the universal curve is scaled back into physical units.
+
+::: {.callout-note}
+## Why nondimensionalization matters
+Nondimensional variables reveal which parameters truly control behavior.  They also improve numerical stability and make models easier to compare across different units, systems, and data sets.
+:::
+
+## 21.13 Differential equations in the age of AI
+
+Modern AI systems are full of rates and flows.  Gradient descent updates parameters by moving opposite the derivative of a loss.  In small step-size limits, discrete optimization can resemble a differential equation called a gradient flow.  Diffusion models use stochastic differential equations and related reverse-time dynamics.  Neural ordinary differential equations represent continuous-depth transformations.  Epidemic and information-spread models describe networks and social systems.  Continuous-time reinforcement learning uses differential equations to model value changes and controlled dynamics.
+
+A first calculus course cannot cover all of these topics rigorously.  But it can teach the core language:
+
+- **state:** what quantity evolves;
+- **rate law:** how local change is determined;
+- **equilibrium:** what steady behavior is possible;
+- **stability:** whether perturbations shrink or grow;
+- **parameter:** what controls time scale and strength;
+- **simulation:** how a computer approximates the trajectory;
+- **validation:** how predictions are compared with observations.
+
+The equations in this chapter are simple, but the modeling discipline is modern.
+
+## Chapter summary
+
+A differential-equation model translates a statement about rates into a prediction about behavior.  Newton cooling, mixing, compounding, repayment, population growth, harvesting, adoption, learning curves, drug concentration, and parameter estimation all follow from the same principle: local change determines global behavior.  A good model requires more than algebra.  It requires clear variables, units, assumptions, parameter interpretation, numerical exploration, and comparison with data.  In modern applied mathematics and AI, this modeling viewpoint is as important as the exact solution formulas.
+
+## Exercises
+
+### Conceptual exercises
+
+1. Explain the difference between solving a differential equation and building a differential-equation model.
+2. What is a state variable?  Give three examples from different application areas.
+3. What is a parameter?  How is a parameter different from a state variable?
+4. Why should units be checked before solving a model?
+5. In the model $y'=a-by$, what units must $a$ and $b$ have if $y$ is measured in kilograms and $t$ in days?
+6. Explain why $y'=ky$ can describe both growth and decay.
+7. What is an equilibrium solution?  What does it mean for an equilibrium to be stable?
+8. Why does the model $T'=k(A-T)$ cool an object when $T>A$?
+9. Why is the time constant $1/k$ useful in exponential approach models?
+10. In a mixing problem, why is the outflow concentration usually $y/V$?
+11. What assumption is represented by the phrase "well mixed"?
+12. Explain why a debt model $B'=rB-p$ has a threshold equilibrium.
+13. Why can a logistic model with constant harvesting predict collapse?
+14. What is the difference between constant harvesting and proportional harvesting?
+15. Why does an adoption model often grow slowly at first and slowly again near saturation?
+16. What is an irreducible error floor in a learning curve?
+17. Why is a one-compartment drug model usually an approximation?
+18. What is an inverse modeling problem?
+19. Why can logarithms help estimate exponential decay rates?
+20. Why should residuals be plotted after fitting a model?
+21. What is sensitivity analysis?
+22. What is nondimensionalization?
+23. Why might nondimensionalization improve model interpretation?
+24. Explain how Euler's method reflects the definition of a differential equation.
+25. Why can a numerically simulated model produce impossible values such as negative population?
+
+### Hand-calculation exercises
+
+26. Solve $y'=6-2y$ with $y(0)=1$.  Find the equilibrium and determine whether the solution increases or decreases initially.
+27. Solve $y'=3-y/4$ with $y(0)=20$.  Interpret the equilibrium.
+28. A coffee cup has temperature $85^\circ$C in a room at $20^\circ$C.  The cooling constant is $k=0.04$ per minute.  Find $T(t)$.
+29. For the coffee in Exercise 28, find the time when the temperature reaches $50^\circ$C.
+30. A metal object warms in a room at $25^\circ$C.  Its initial temperature is $5^\circ$C and $k=0.1$ per minute.  Find the temperature after 15 minutes.
+31. A tank contains $200$ liters of water.  Brine with concentration $0.5$ grams per liter enters at $4$ liters per minute and leaves at the same rate.  Write the differential equation for salt amount.
+32. Solve the mixing model in Exercise 31 if the initial salt amount is $0$.
+33. Find the equilibrium salt amount in Exercise 31 and interpret it.
+34. An account earns continuous interest at rate $5\%$ and receives continuous deposits of $2000$ dollars per year.  Write and solve the differential equation for $B(t)$ with $B(0)=10000$.
+35. A debt balance satisfies $B'=0.07B-7000$.  Find the threshold balance.
+36. For Exercise 35, determine whether a starting debt of $80000$ increases or decreases initially.
+37. A population satisfies $P'=0.2P(1-P/500)$.  Find the equilibria and determine their stability.
+38. A population satisfies $P'=0.2P(1-P/500)-20$.  Find the equilibrium equation.
+39. In Exercise 38, determine whether two, one, or no positive equilibria exist.
+40. For $I'=0.0001I(1000-I)$ with $I(0)=10$, find the exact logistic solution.
+41. For $E'= -0.4(E-0.05)$ and $E(0)=0.4$, find $E(t)$.
+42. In Exercise 41, find the time when $E(t)=0.1$.
+43. A drug amount satisfies $A'=-0.25A$ with $A(0)=100$.  Find the half-life.
+44. A drug amount satisfies $A'=10-0.2A$ with $A(0)=0$.  Find the steady-state amount.
+45. For $y=80e^{-0.3t}$, compute $dy/dk$ when $k=0.3$ and $t=5$ treating $k$ as the parameter.
+
+### Modeling exercises
+
+46. A cup of tea cools from $92^\circ$C to $70^\circ$C in 8 minutes in a room at $22^\circ$C.  Estimate the cooling constant.
+47. Using the model in Exercise 46, predict the temperature after 20 minutes.
+48. A forensic investigator measures a body temperature of $30^\circ$C in a room at $18^\circ$C.  Assume normal body temperature is $37^\circ$C and $k=0.12$ per hour.  Estimate time since death using Newton cooling.
+49. A tank initially contains $50$ liters and $10$ grams of salt.  Pure water enters at $2$ liters per minute and leaves at $2$ liters per minute.  Model and solve for the salt amount.
+50. A lake contains pollutant amount $P(t)$.  Pollution enters at constant rate $a$ and is removed at rate proportional to $P$.  Write the model, find the equilibrium, and interpret the time constant.
+51. A reservoir receives pollutant for the first 10 days and then the inflow stops.  Describe how to model this with two differential equations on two time intervals.
+52. A savings account begins with $5000$ dollars, earns $4\%$ continuous interest, and receives continuous deposits.  Find the deposit rate needed to reach $20000$ dollars in 10 years.
+53. A loan balance begins at $120000$ dollars with continuous interest rate $6\%$.  Find the continuous payment rate needed to pay the loan down to $0$ in 20 years.
+54. A population follows logistic growth with $r=0.3$ and $K=1000$.  What constant harvest rate produces the critical threshold between survival and collapse?
+55. Explain why constant harvesting is more dangerous at low population levels than proportional harvesting.
+56. Write a model for a population with logistic growth and constant immigration.
+57. Write a model for a population with logistic growth and proportional harvesting.
+58. A rumor spreads through a group of $500$ people.  Let $I(t)$ be the number who have heard the rumor.  Write a contact-based model.
+59. Modify the rumor model in Exercise 58 to include forgetting at rate proportional to $I$.
+60. A product adoption curve is S-shaped.  Explain why a logistic-type differential equation is plausible.
+61. A student learns a skill with score $S(t)$ approaching a maximum score $M$.  Write a differential equation assuming improvement is proportional to remaining possible improvement.
+62. A machine learning validation error approaches a nonzero floor.  Write a differential-equation model for the error.
+63. A medication is infused at constant rate and eliminated proportionally.  Write the amount equation and concentration equation.
+64. A patient takes a single dose of medication.  If the half-life is 6 hours, find the elimination constant.
+65. A model predicts negative concentration after numerical simulation.  List three possible causes.
+
+### Data and interpretation exercises
+
+66. Temperature data are collected from a cooling object.  Describe how to estimate $k$ if the ambient temperature is known.
+67. Explain why estimating ambient temperature and cooling rate simultaneously is harder than estimating only $k$.
+68. Suppose $y(t)=Ce^{-kt}$ and observations have multiplicative noise.  Why might fitting $\ln y$ be appropriate?
+69. Suppose observations have additive noise in $y$.  Why might fitting $\ln y$ be inappropriate?
+70. A residual plot shows errors increasing over time.  What might this suggest about the model?
+71. A residual plot shows periodic oscillation.  What kind of missing mechanism might this indicate?
+72. Two models fit early data equally well but have very different long-term predictions.  How should a modeler respond?
+73. Why is extrapolation beyond the observed time range risky for differential-equation models?
+74. Explain how parameter uncertainty can grow into prediction uncertainty.
+75. Give an example where qualitative behavior is more important than exact numerical prediction.
+
+### Python exercises
+
+76. Write Python code to plot solutions of $y'=a-by$ for several initial values.
+77. Simulate Newton cooling using Euler's method and compare with the exact solution.
+78. Generate noisy cooling data and estimate the cooling constant by linear regression after logarithmic transformation.
+79. Simulate a mixing tank with constant volume and plot amount and concentration.
+80. Simulate a variable-volume mixing tank using Euler's method.
+81. Plot the debt model $B'=rB-p$ for initial balances below and above the threshold.
+82. Simulate logistic growth with harvesting for several harvest rates.
+83. Numerically estimate the collapse threshold for a logistic harvesting model.
+84. Plot an adoption curve $I'=\beta I(N-I)$ for several values of $\beta$.
+85. Simulate the infected-only model $I'=\beta I(N-I)-\gamma I$ and compare different $\gamma$ values.
+86. Plot learning curves for several values of the convergence rate $k$.
+87. Simulate a drug infusion model and estimate the time to reach $90\%$ of steady state.
+88. Generate noisy exponential decay data and estimate half-life.
+89. Implement Euler's method and RK4 for the same model and compare errors.
+90. Plot residuals for a fitted exponential model.
+91. Create a sensitivity plot showing how a model prediction changes as a parameter varies.
+92. Use a loop to compute the final population in a harvesting model for many harvest rates.
+93. Use bisection to estimate the harvest rate that separates survival from collapse.
+94. Build a model comparison table containing parameter values, final state, equilibrium, and qualitative behavior.
+95. Write code that checks whether a numerical solution has left its meaningful domain, such as becoming negative.
+
+### Challenge exercises
+
+96. Derive the solution of $y'=a-by$ using an integrating factor and interpret every constant in the solution.
+97. For the harvesting model $P'=rP(1-P/K)-h$, derive the two positive equilibria when $0<h<rK/4$.
+98. Determine the stability of the equilibria in Exercise 97 using a sign diagram.
+99. A model has the form $y'=a(t)-by$, where $a(t)$ is a known seasonal input.  Explain why numerical simulation may be preferable to an exact formula.
+100. Construct a model for a reservoir where pollutant enters periodically, leaves proportionally, and has a legal concentration threshold.  Describe how you would use simulation to estimate threshold violations.
+101. A learning curve appears to have two phases: rapid early improvement and slow later improvement.  Propose a differential-equation model more flexible than a single exponential decay.
+102. A population is managed by harvesting only when it exceeds a threshold.  Write a piecewise differential equation for this policy.
+103. Discuss how a one-variable model could be expanded into a system of equations for a more realistic epidemic model.
+104. Explain the connection between gradient descent and a continuous-time differential equation in one dimension.
+105. Choose one real process from science, finance, or AI and write a complete modeling plan: variables, assumptions, equation, parameters, data needed, numerical method, and validation strategy.
+
+## Python lab
+
+**Lab file:** [calculus-single-chapter-21-lab.ipynb](../labs/calculus-single-chapter-21-lab.ipynb)
+
+Lab theme: Simulate model trajectories, estimate parameters, compare differential-equation assumptions, and interpret model residuals.
+
+## Interactive HTML page
+
+**Interactive page:** [calculus-single-chapter-21-interactive.html](../htmls/calculus-single-chapter-21-interactive.html)
+
+The interactive page allows you to vary parameters in cooling, mixing, population, adoption, learning-curve, and drug-concentration models and observe how solution curves change.

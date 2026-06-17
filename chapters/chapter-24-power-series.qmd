@@ -1,0 +1,1631 @@
+---
+title: "Chapter 24: Power Series"
+---
+
+# Chapter 24: Power Series {#sec-power-series}
+
+::: {.callout-note}
+## Chapter theme
+A power series is an infinite polynomial. It stores a function as a sequence of coefficients and turns questions about functions into questions about series. This idea is central to approximation, numerical computation, probability generating functions, signal processing, differential equations, and modern machine learning models that use polynomial and kernel features.
+:::
+
+## Learning goals
+
+By the end of this chapter, students should be able to:
+
+- define a power series centered at a point and interpret its coefficients;
+- determine the radius and interval of convergence of a power series;
+- analyze endpoint convergence separately from interior convergence;
+- represent basic functions using power series built from the geometric series;
+- add, multiply, differentiate, and integrate power series term by term inside their intervals of convergence;
+- use power series to approximate functions and estimate approximation error;
+- understand why a power series behaves like a function inside its radius of convergence and may fail at the boundary;
+- use Python to visualize convergence, truncation error, coefficient growth, and endpoint behavior;
+- connect power series to numerical approximation, generating functions, probability, and AI-era computation.
+
+## 24.1 From infinite sums to infinite polynomials
+
+In Chapter 23, we studied numerical series such as
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{n^2}.
+$$
+
+A power series is similar, except that the terms also contain powers of a variable. Instead of adding numbers only, we add functions:
+
+$$
+\sum_{n=0}^{\infty} a_n x^n
+= a_0+a_1x+a_2x^2+a_3x^3+\cdots.
+$$
+
+For each fixed value of $x$, this becomes an ordinary numerical series. For some values of $x$, the series converges. For other values, it diverges. Therefore a power series has two lives at once:
+
+1. For each individual input $x$, it is a numerical series.
+2. On the set of all inputs where it converges, it defines a function.
+
+This is the first major idea of the chapter.
+
+::: {.callout-definition}
+## Power series centered at zero
+A power series centered at $0$ is a series of the form
+
+$$
+\sum_{n=0}^{\infty} a_n x^n,
+$$
+
+where $a_0,a_1,a_2,\ldots$ are constants called coefficients. The $N$th partial sum is the polynomial
+
+$$
+p_N(x)=\sum_{n=0}^{N} a_n x^n.
+$$
+
+Where the sequence of polynomials $p_N(x)$ converges as $N\to\infty$, the power series defines a function.
+:::
+
+More generally, a power series may be centered at a point $c$.
+
+::: {.callout-definition}
+## Power series centered at $c$
+A power series centered at $c$ is a series of the form
+
+$$
+\sum_{n=0}^{\infty} a_n (x-c)^n.
+$$
+
+The number $c$ is the center, and the coefficients $a_n$ describe the behavior of the series in powers of the displacement $x-c$.
+:::
+
+A polynomial is a finite coefficient list. A power series is an infinite coefficient list. In computation, however, we can only use a finite number of coefficients. Thus every practical use of a power series involves truncation:
+
+$$
+\sum_{n=0}^{\infty} a_n(x-c)^n
+\approx
+\sum_{n=0}^{N} a_n(x-c)^n.
+$$
+
+The central questions are therefore:
+
+- For which $x$ does the infinite series converge?
+- How fast do the partial sums converge?
+- How many terms are needed for a desired accuracy?
+- What operations can be performed on the series without changing the function it represents?
+
+## 24.2 The geometric series as the model example
+
+The geometric series is the starting point for almost every power-series calculation in a first calculus course.
+
+::: {.callout-theorem}
+## Geometric power series
+For $|x|<1$,
+
+$$
+\frac{1}{1-x}=\sum_{n=0}^{\infty}x^n
+=1+x+x^2+x^3+\cdots.
+$$
+
+The series diverges when $x=1$ and also diverges when $x=-1$. Therefore its interval of convergence is
+
+$$
+(-1,1).
+$$
+:::
+
+### Proof sketch
+
+For $x\ne 1$, the finite geometric sum is
+
+$$
+1+x+x^2+\cdots+x^N=\frac{1-x^{N+1}}{1-x}.
+$$
+
+If $|x|<1$, then $x^{N+1}\to 0$, so the partial sums approach
+
+$$
+\frac{1}{1-x}.
+$$
+
+If $x=1$, the partial sums are $N+1$, which diverge to infinity. If $x=-1$, the partial sums alternate between $1$ and $0$, so they do not approach a limit.
+
+This theorem is simple but powerful. It converts a rational function into an infinite polynomial. By replacing $x$ with another expression, differentiating, integrating, or multiplying, we can generate many other power series.
+
+### Example 24.1: A shifted geometric series
+
+Find a power series for
+
+$$
+\frac{1}{1+x^2}.
+$$
+
+Since
+
+$$
+\frac{1}{1+x^2}=\frac{1}{1-(-x^2)},
+$$
+
+we substitute $-x^2$ into the geometric series:
+
+$$
+\frac{1}{1+x^2}
+=\sum_{n=0}^{\infty}(-x^2)^n
+=\sum_{n=0}^{\infty}(-1)^n x^{2n}.
+$$
+
+The geometric series requires
+
+$$
+|-x^2|<1,
+$$
+
+so $x^2<1$, hence $-1<x<1$.
+
+### Example 24.2: A series centered away from zero
+
+Find a power series centered at $2$ for
+
+$$
+\frac{1}{3-x}.
+$$
+
+Write the denominator in terms of $x-2$:
+
+$$
+3-x=1-(x-2).
+$$
+
+Therefore
+
+$$
+\frac{1}{3-x}=\frac{1}{1-(x-2)}
+=\sum_{n=0}^{\infty}(x-2)^n,
+$$
+
+provided
+
+$$
+|x-2|<1.
+$$
+
+The interval of convergence is
+
+$$
+1<x<3.
+$$
+
+The same function can have different power series around different centers. The center determines where the approximation is most naturally built.
+
+```{python}
+#| label: fig-ch24-geometric-partial-sums
+#| fig-cap: "Partial sums of the geometric series approximate 1/(1-x) well inside the convergence interval."
+#| fig-width: 7
+#| fig-height: 4.5
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-0.95, 0.95, 500)
+true = 1 / (1 - x)
+
+plt.figure()
+plt.plot(x, true, label="1/(1-x)")
+for N in [1, 2, 4, 8, 16]:
+    partial = sum(x**n for n in range(N + 1))
+    plt.plot(x, partial, label=f"N={N}")
+plt.axvline(-1, linestyle="--", linewidth=1)
+plt.axvline(1, linestyle="--", linewidth=1)
+plt.xlabel("x")
+plt.ylabel("value")
+plt.title("Geometric partial sums")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+The graph shows an important practical fact: convergence is not equally fast everywhere. The approximation is excellent near $x=0$, but becomes slower near the endpoints $x=-1$ and $x=1$.
+
+## 24.3 Radius and interval of convergence
+
+A power series usually converges near its center and diverges far away from its center. The boundary between these regions is measured by the radius of convergence.
+
+::: {.callout-theorem}
+## Radius of convergence
+For every power series
+
+$$
+\sum_{n=0}^{\infty} a_n(x-c)^n,
+$$
+
+there is a number $R$ with $0\le R\le \infty$ such that:
+
+- the series converges absolutely when $|x-c|<R$;
+- the series diverges when $|x-c|>R$;
+- the endpoints $x=c-R$ and $x=c+R$, when finite, must be checked separately.
+
+The number $R$ is called the radius of convergence.
+:::
+
+The interval of convergence is the full set of real numbers $x$ for which the power series converges. It always has one of the following forms:
+
+$$
+(c-R,c+R), \qquad [c-R,c+R), \qquad (c-R,c+R], \qquad [c-R,c+R],
+$$
+
+with appropriate modifications when $R=0$ or $R=\infty$.
+
+The radius controls the interior. Endpoint behavior is a separate problem.
+
+### Why an interval appears
+
+The term $(x-c)^n$ becomes smaller as $n$ increases when $|x-c|<1$, and larger when $|x-c|>1$. More generally, the coefficients $a_n$ may shrink or grow, but the distance $|x-c|$ still acts as a multiplier. The power series balances coefficient size against powers of distance from the center.
+
+## 24.4 Finding the radius with the ratio test
+
+The ratio test is the most common tool for finding the radius of convergence.
+
+Consider
+
+$$
+\sum_{n=0}^{\infty} a_n(x-c)^n.
+$$
+
+Apply the ratio test to the terms
+
+$$
+u_n=a_n(x-c)^n.
+$$
+
+If
+
+$$
+\lim_{n\to\infty}\left|\frac{u_{n+1}}{u_n}\right|<1,
+$$
+
+then the series converges absolutely. But
+
+$$
+\left|\frac{u_{n+1}}{u_n}\right|
+=
+\left|\frac{a_{n+1}}{a_n}\right| |x-c|.
+$$
+
+Thus the ratio test often produces an inequality involving $|x-c|$.
+
+### Example 24.3: Factorial coefficients
+
+Find the interval of convergence of
+
+$$
+\sum_{n=0}^{\infty}\frac{x^n}{n!}.
+$$
+
+Let
+
+$$
+u_n=\frac{x^n}{n!}.
+$$
+
+Then
+
+$$
+\left|\frac{u_{n+1}}{u_n}\right|
+=
+\left|\frac{x^{n+1}}{(n+1)!}\cdot \frac{n!}{x^n}\right|
+=\frac{|x|}{n+1}.
+$$
+
+For every fixed $x$,
+
+$$
+\lim_{n\to\infty}\frac{|x|}{n+1}=0<1.
+$$
+
+Therefore the series converges for every real $x$. Its radius of convergence is $R=\infty$, and its interval of convergence is
+
+$$
+(-\infty,\infty).
+$$
+
+### Example 24.4: A finite radius
+
+Find the interval of convergence of
+
+$$
+\sum_{n=1}^{\infty}\frac{(x-4)^n}{n2^n}.
+$$
+
+Let
+
+$$
+u_n=\frac{(x-4)^n}{n2^n}.
+$$
+
+Then
+
+$$
+\left|\frac{u_{n+1}}{u_n}\right|
+=
+\left|\frac{(x-4)^{n+1}}{(n+1)2^{n+1}}\cdot \frac{n2^n}{(x-4)^n}\right|
+=
+\frac{|x-4|}{2}\cdot \frac{n}{n+1}.
+$$
+
+Taking the limit gives
+
+$$
+\lim_{n\to\infty}\left|\frac{u_{n+1}}{u_n}\right|
+=
+\frac{|x-4|}{2}.
+$$
+
+The ratio test gives absolute convergence when
+
+$$
+\frac{|x-4|}{2}<1,
+$$
+
+or
+
+$$
+|x-4|<2.
+$$
+
+Thus the radius is $R=2$, and the possible interval is
+
+$$
+2<x<6.
+$$
+
+Now check endpoints.
+
+At $x=2$,
+
+$$
+\sum_{n=1}^{\infty}\frac{(2-4)^n}{n2^n}
+=
+\sum_{n=1}^{\infty}\frac{(-2)^n}{n2^n}
+=
+\sum_{n=1}^{\infty}\frac{(-1)^n}{n},
+$$
+
+which converges by the alternating series test.
+
+At $x=6$,
+
+$$
+\sum_{n=1}^{\infty}\frac{(6-4)^n}{n2^n}
+=
+\sum_{n=1}^{\infty}\frac{1}{n},
+$$
+
+which diverges.
+
+Therefore the interval of convergence is
+
+$$
+[2,6).
+$$
+
+::: {.callout-warning}
+## Endpoints are not optional
+The ratio test often gives $|x-c|<R$. It says nothing at $|x-c|=R$. Always substitute each endpoint back into the original series and test it as an ordinary numerical series.
+:::
+
+```{python}
+#| label: fig-ch24-endpoint-behavior
+#| fig-cap: "Partial sums for a power series can behave differently at the two endpoints."
+#| fig-width: 7
+#| fig-height: 4.5
+import numpy as np
+import matplotlib.pyplot as plt
+
+N = np.arange(1, 200)
+left_partial = np.cumsum((-1)**N / N)
+right_partial = np.cumsum(1 / N)
+
+plt.figure()
+plt.plot(N, left_partial, label="left endpoint: alternating harmonic")
+plt.plot(N, right_partial, label="right endpoint: harmonic")
+plt.xlabel("number of terms")
+plt.ylabel("partial sum")
+plt.title("Different endpoint behavior")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 24.5 The root test and coefficient growth
+
+The root test gives another way to see the radius of convergence. For
+
+$$
+\sum_{n=0}^{\infty}a_n(x-c)^n,
+$$
+
+we examine
+
+$$
+\sqrt[n]{|a_n(x-c)^n|}
+=
+\sqrt[n]{|a_n|}|x-c|.
+$$
+
+If
+
+$$
+L=\lim_{n\to\infty}\sqrt[n]{|a_n|},
+$$
+
+then the root test gives convergence when
+
+$$
+L|x-c|<1.
+$$
+
+If $L>0$, the radius is
+
+$$
+R=\frac{1}{L}.
+$$
+
+If $L=0$, then $R=\infty$. If $L=\infty$, then $R=0$.
+
+This formula gives a useful interpretation: the faster the coefficients grow, the smaller the radius of convergence. The faster the coefficients shrink, the larger the radius.
+
+### Example 24.5: Coefficients with exponential growth
+
+Find the radius of convergence of
+
+$$
+\sum_{n=0}^{\infty}3^n x^n.
+$$
+
+Here $a_n=3^n$, so
+
+$$
+\sqrt[n]{|a_n|}=3.
+$$
+
+Thus
+
+$$
+R=\frac{1}{3}.
+$$
+
+This agrees with the geometric form
+
+$$
+\sum_{n=0}^{\infty}(3x)^n,
+$$
+
+which converges when $|3x|<1$.
+
+### Example 24.6: Coefficients with factorial decay
+
+For
+
+$$
+\sum_{n=0}^{\infty}\frac{x^n}{n!},
+$$
+
+the coefficients are $a_n=1/n!$. These decay faster than any geometric sequence. The radius of convergence is infinite.
+
+```{python}
+#| label: fig-ch24-coefficient-growth
+#| fig-cap: "Coefficient growth controls the radius of convergence."
+#| fig-width: 7
+#| fig-height: 4.5
+import numpy as np
+import matplotlib.pyplot as plt
+import math
+
+n = np.arange(1, 25)
+coeff_geo = 3.0**n
+coeff_decay = np.array([1 / math.factorial(int(k)) for k in n])
+coeff_poly = 1 / n**2
+
+plt.figure()
+plt.semilogy(n, coeff_geo, marker="o", label="3^n")
+plt.semilogy(n, coeff_poly, marker="o", label="1/n^2")
+plt.semilogy(n, coeff_decay, marker="o", label="1/n!")
+plt.xlabel("n")
+plt.ylabel("absolute coefficient")
+plt.title("Three coefficient patterns")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+The plot uses a logarithmic vertical scale. Exponential growth, polynomial decay, and factorial decay lead to very different convergence behavior.
+
+## 24.6 Power series define functions inside the radius
+
+Inside the interval of convergence, a power series behaves much like a polynomial. This is one reason power series are useful: they allow us to approximate complicated functions by simpler polynomial pieces.
+
+Let
+
+$$
+f(x)=\sum_{n=0}^{\infty}a_n(x-c)^n
+$$
+
+for $|x-c|<R$. The partial sums
+
+$$
+p_N(x)=\sum_{n=0}^{N}a_n(x-c)^n
+$$
+
+are polynomials. If $N$ is large, $p_N(x)$ may approximate $f(x)$ very well.
+
+However, there is an important warning: approximation quality depends on the distance from the center. Near $c$, the powers $(x-c)^n$ are small. Near the boundary $|x-c|=R$, the powers are less small, and convergence may be slow.
+
+### Example 24.7: Approximating a rational function
+
+Use
+
+$$
+\frac{1}{1+x}=1-x+x^2-x^3+\cdots
+$$
+
+for $|x|<1$.
+
+At $x=0.2$, only a few terms give high accuracy. At $x=0.9$, convergence is much slower.
+
+```{python}
+#| label: fig-ch24-error-near-boundary
+#| fig-cap: "Convergence is usually slower near the boundary of the interval of convergence."
+#| fig-width: 7
+#| fig-height: 4.5
+import numpy as np
+import matplotlib.pyplot as plt
+
+Ns = np.arange(1, 80)
+points = [0.2, 0.6, 0.9]
+
+plt.figure()
+for x0 in points:
+    true = 1 / (1 + x0)
+    errors = []
+    for N in Ns:
+        partial = sum((-x0)**n for n in range(N + 1))
+        errors.append(abs(partial - true))
+    plt.semilogy(Ns, errors, label=f"x={x0}")
+plt.xlabel("N")
+plt.ylabel("absolute error")
+plt.title("Error for partial sums of 1/(1+x)")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+This phenomenon is not a failure of the series. It is a reminder that power series are local representations. They are strongest near their centers.
+
+## 24.7 Term-by-term differentiation
+
+Polynomials can be differentiated term by term. Power series can also be differentiated term by term inside their radius of convergence.
+
+::: {.callout-theorem}
+## Differentiating a power series
+Suppose
+
+$$
+f(x)=\sum_{n=0}^{\infty}a_n(x-c)^n
+$$
+
+has radius of convergence $R>0$. Then $f$ is differentiable for $|x-c|<R$, and
+
+$$
+f'(x)=\sum_{n=1}^{\infty}n a_n(x-c)^{n-1}.
+$$
+
+The differentiated series has the same radius of convergence $R$.
+:::
+
+The endpoints may change after differentiation. The radius stays the same, but endpoint convergence can be lost or gained depending on the new numerical series.
+
+### Example 24.8: Differentiating the geometric series
+
+Start with
+
+$$
+\frac{1}{1-x}=\sum_{n=0}^{\infty}x^n,
+\qquad |x|<1.
+$$
+
+Differentiate both sides:
+
+$$
+\frac{1}{(1-x)^2}
+=
+\sum_{n=1}^{\infty}n x^{n-1},
+\qquad |x|<1.
+$$
+
+Multiplying by $x$ gives
+
+$$
+\frac{x}{(1-x)^2}
+=
+\sum_{n=1}^{\infty}n x^n,
+\qquad |x|<1.
+$$
+
+This is a powerful way to find sums involving coefficients such as $n$, $n^2$, and higher powers of $n$.
+
+### Example 24.9: A numerical sum
+
+Find
+
+$$
+\sum_{n=1}^{\infty}\frac{n}{2^n}.
+$$
+
+Use the identity
+
+$$
+\sum_{n=1}^{\infty}n x^n=\frac{x}{(1-x)^2},
+\qquad |x|<1.
+$$
+
+Set $x=1/2$:
+
+$$
+\sum_{n=1}^{\infty}\frac{n}{2^n}
+=
+\frac{1/2}{(1-1/2)^2}=2.
+$$
+
+This example converts an infinite numerical series into a function evaluation.
+
+```{python}
+#| label: fig-ch24-differentiated-geometric
+#| fig-cap: "Differentiating the geometric series gives a new power series for 1/(1-x)^2."
+#| fig-width: 7
+#| fig-height: 4.5
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-0.8, 0.8, 400)
+true = 1 / (1 - x)**2
+
+plt.figure()
+plt.plot(x, true, label="1/(1-x)^2")
+for N in [2, 4, 8, 16]:
+    partial = sum(n * x**(n - 1) for n in range(1, N + 1))
+    plt.plot(x, partial, label=f"N={N}")
+plt.xlabel("x")
+plt.ylabel("value")
+plt.title("Term-by-term differentiation")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 24.8 Term-by-term integration
+
+Power series can also be integrated term by term inside their radius of convergence.
+
+::: {.callout-theorem}
+## Integrating a power series
+Suppose
+
+$$
+f(x)=\sum_{n=0}^{\infty}a_n(x-c)^n
+$$
+
+has radius of convergence $R>0$. Then, for $|x-c|<R$,
+
+$$
+\int f(x)\,dx
+= C+\sum_{n=0}^{\infty}a_n\frac{(x-c)^{n+1}}{n+1}.
+$$
+
+The integrated series has the same radius of convergence $R$.
+:::
+
+As with differentiation, the radius is unchanged, but endpoints must be checked separately.
+
+### Example 24.10: A series for the logarithm
+
+Start with
+
+$$
+\frac{1}{1+x}=\sum_{n=0}^{\infty}(-1)^n x^n,
+\qquad |x|<1.
+$$
+
+Integrate from $0$ to $x$:
+
+$$
+\int_0^x \frac{1}{1+t}\,dt
+=
+\sum_{n=0}^{\infty}(-1)^n\int_0^x t^n\,dt.
+$$
+
+The left side is $\ln(1+x)$, so
+
+$$
+\ln(1+x)=\sum_{n=0}^{\infty}(-1)^n\frac{x^{n+1}}{n+1}.
+$$
+
+Equivalently,
+
+$$
+\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots.
+$$
+
+The radius is $1$. At $x=1$, the series becomes the alternating harmonic series and converges to $\ln 2$. At $x=-1$, it becomes the negative harmonic series and diverges. Therefore the interval of convergence is
+
+$$
+(-1,1].
+$$
+
+### Example 24.11: A series for arctangent
+
+Start with
+
+$$
+\frac{1}{1+x^2}=\sum_{n=0}^{\infty}(-1)^n x^{2n},
+\qquad |x|<1.
+$$
+
+Integrate from $0$ to $x$:
+
+$$
+\arctan x=\sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+1}}{2n+1}.
+$$
+
+At $x=1$, this gives
+
+$$
+\frac{\pi}{4}=1-\frac{1}{3}+\frac{1}{5}-\frac{1}{7}+\cdots.
+$$
+
+This famous formula is beautiful but not efficient for computing $\pi$, because convergence at $x=1$ is slow.
+
+```{python}
+#| label: fig-ch24-log-series
+#| fig-cap: "The logarithm series converges inside its interval and includes the right endpoint."
+#| fig-width: 7
+#| fig-height: 4.5
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-0.9, 1.0, 500)
+true = np.log1p(x)
+
+plt.figure()
+plt.plot(x, true, label="log(1+x)")
+for N in [2, 4, 8, 20]:
+    partial = sum(((-1)**n) * x**(n + 1) / (n + 1) for n in range(N + 1))
+    plt.plot(x, partial, label=f"N={N}")
+plt.xlabel("x")
+plt.ylabel("value")
+plt.title("Power series for log(1+x)")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 24.9 Building new series from old ones
+
+A small number of known power series can generate many others. The most important operations are substitution, multiplication by a polynomial, differentiation, and integration.
+
+### Substitution
+
+If
+
+$$
+\frac{1}{1-x}=\sum_{n=0}^{\infty}x^n,
+$$
+
+then replacing $x$ with $g(x)$ gives
+
+$$
+\frac{1}{1-g(x)}=\sum_{n=0}^{\infty}g(x)^n,
+$$
+
+where $|g(x)|<1$.
+
+For example,
+
+$$
+\frac{1}{1-4x^2}=\sum_{n=0}^{\infty}(4x^2)^n
+=\sum_{n=0}^{\infty}4^n x^{2n},
+$$
+
+with convergence condition $|4x^2|<1$, or $|x|<1/2$.
+
+### Multiplication by a polynomial
+
+From
+
+$$
+\frac{1}{1-x}=\sum_{n=0}^{\infty}x^n,
+$$
+
+we get
+
+$$
+\frac{x^3}{1-x}=\sum_{n=0}^{\infty}x^{n+3}.
+$$
+
+This only shifts powers. The radius of convergence remains $1$.
+
+### Addition and subtraction
+
+If two power series have positive radii of convergence, they can be added or subtracted where both converge. The resulting radius is at least the smaller of the two radii, though cancellations may sometimes increase it.
+
+### Multiplication and the Cauchy product
+
+Suppose
+
+$$
+A(x)=\sum_{n=0}^{\infty}a_nx^n,
+\qquad
+B(x)=\sum_{n=0}^{\infty}b_nx^n.
+$$
+
+Their product has coefficients obtained by collecting all terms whose powers add to the same total:
+
+$$
+A(x)B(x)=\sum_{n=0}^{\infty}c_nx^n,
+\qquad
+c_n=\sum_{k=0}^{n}a_k b_{n-k}.
+$$
+
+This coefficient formula is called a convolution. It appears throughout applied mathematics, signal processing, probability, and machine learning.
+
+### Example 24.12: Multiplying two geometric series
+
+Since
+
+$$
+\frac{1}{1-x}=1+x+x^2+x^3+\cdots,
+$$
+
+we have
+
+$$
+\frac{1}{(1-x)^2}
+=(1+x+x^2+\cdots)^2.
+$$
+
+The coefficient of $x^n$ counts the number of pairs of nonnegative integers $(k,n-k)$, which is $n+1$. Therefore
+
+$$
+\frac{1}{(1-x)^2}=\sum_{n=0}^{\infty}(n+1)x^n.
+$$
+
+This agrees with the derivative formula from earlier.
+
+```{python}
+#| label: fig-ch24-convolution-coefficients
+#| fig-cap: "Multiplying power series corresponds to convolution of coefficient sequences."
+#| fig-width: 7
+#| fig-height: 4.5
+import numpy as np
+import matplotlib.pyplot as plt
+
+N = 20
+a = np.ones(N + 1)
+b = np.ones(N + 1)
+c = np.convolve(a, b)[:N + 1]
+
+plt.figure()
+plt.stem(np.arange(N + 1), c)
+plt.xlabel("n")
+plt.ylabel("coefficient of x^n")
+plt.title("Coefficients of 1/(1-x)^2")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 24.10 Endpoint convergence after operations
+
+Differentiation and integration preserve the radius of convergence, but they do not necessarily preserve endpoint behavior.
+
+Consider
+
+$$
+\sum_{n=1}^{\infty}\frac{x^n}{n^2}.
+$$
+
+The ratio test gives $R=1$. At $x=1$, the series becomes
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{n^2},
+$$
+
+which converges. At $x=-1$, it becomes
+
+$$
+\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2},
+$$
+
+which converges absolutely. Thus the interval of convergence is $[-1,1]$.
+
+Differentiate term by term:
+
+$$
+\sum_{n=1}^{\infty}\frac{d}{dx}\left(\frac{x^n}{n^2}\right)
+=
+\sum_{n=1}^{\infty}\frac{x^{n-1}}{n}.
+$$
+
+The radius is still $1$, but endpoint behavior changes. At $x=1$, we get the harmonic series, which diverges. At $x=-1$, we get
+
+$$
+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n},
+$$
+
+which converges. The differentiated series has interval of convergence $[-1,1)$.
+
+Integrating instead gives
+
+$$
+C+\sum_{n=1}^{\infty}\frac{x^{n+1}}{n^2(n+1)}.
+$$
+
+The endpoints become more favorable because the denominator is larger.
+
+::: {.callout-important}
+## Radius versus endpoints
+Term-by-term differentiation and integration preserve the radius of convergence. They do not automatically preserve the interval of convergence. After an operation, endpoints must be tested again.
+:::
+
+## 24.11 Power series and approximation error
+
+In computation, we use partial sums. If
+
+$$
+f(x)=\sum_{n=0}^{\infty}a_n(x-c)^n,
+$$
+
+then the degree-$N$ approximation is
+
+$$
+p_N(x)=\sum_{n=0}^{N}a_n(x-c)^n.
+$$
+
+The truncation error is
+
+$$
+E_N(x)=f(x)-p_N(x).
+$$
+
+For some special series, error estimates are easy.
+
+### Geometric error
+
+For $|x|<1$,
+
+$$
+\frac{1}{1-x}=\sum_{n=0}^{N}x^n+\frac{x^{N+1}}{1-x}.
+$$
+
+Therefore the error after degree $N$ is
+
+$$
+E_N(x)=\frac{x^{N+1}}{1-x}.
+$$
+
+The absolute error is
+
+$$
+|E_N(x)|=\frac{|x|^{N+1}}{|1-x|}.
+$$
+
+This formula shows two sources of difficulty near $x=1$: the numerator decays slowly because $|x|$ is close to $1$, and the denominator is small.
+
+### Alternating series error
+
+For alternating series with decreasing terms, the error after stopping is no larger than the first omitted term. For example,
+
+$$
+\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots
+$$
+
+for $0\le x\le 1$. If we stop after the term involving $x^{N+1}$, then the error is at most the magnitude of the next term.
+
+### Computational meaning
+
+Power-series approximation is useful when:
+
+- the input is close to the center;
+- the coefficients are easy to compute;
+- the convergence is fast enough for the desired accuracy;
+- the finite polynomial is cheaper to evaluate than the original function.
+
+It is dangerous when:
+
+- the input is near or outside the convergence interval;
+- many terms are required and roundoff error accumulates;
+- a function has singularities near the center;
+- the endpoint behavior is misunderstood.
+
+```{python}
+#| label: fig-ch24-geometric-error-map
+#| fig-cap: "The same number of terms gives much larger error near the boundary."
+#| fig-width: 7
+#| fig-height: 4.5
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-0.95, 0.95, 500)
+N_values = [3, 6, 12, 24]
+
+plt.figure()
+for N in N_values:
+    err = np.abs(x**(N + 1) / (1 - x))
+    plt.semilogy(x, err, label=f"N={N}")
+plt.xlabel("x")
+plt.ylabel("absolute error")
+plt.title("Exact error for the geometric series")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 24.12 Generating functions
+
+A power series can be used not only to represent a function, but also to store a sequence. Given a sequence $a_0,a_1,a_2,\ldots$, the power series
+
+$$
+G(x)=\sum_{n=0}^{\infty}a_nx^n
+$$
+
+is called a generating function for the sequence.
+
+The function $G$ acts like a compressed representation of all coefficients. Algebraic operations on $G$ can reveal patterns in the sequence.
+
+### Example 24.13: A simple counting sequence
+
+The sequence
+
+$$
+1,1,1,1,\ldots
+$$
+
+has generating function
+
+$$
+1+x+x^2+x^3+\cdots=\frac{1}{1-x}.
+$$
+
+The sequence
+
+$$
+1,2,3,4,\ldots
+$$
+
+has generating function
+
+$$
+1+2x+3x^2+4x^3+\cdots=\frac{1}{(1-x)^2}.
+$$
+
+Thus the rational function $1/(1-x)^2$ stores the entire sequence of positive integers.
+
+### Example 24.14: A probability generating function
+
+Suppose a discrete random variable $X$ takes values $0,1,2,\ldots$ with probabilities
+
+$$
+P(X=n)=p_n.
+$$
+
+The probability generating function is
+
+$$
+G(x)=\sum_{n=0}^{\infty}p_nx^n.
+$$
+
+Since probabilities sum to $1$, we have
+
+$$
+G(1)=1,
+$$
+
+provided the series converges at $x=1$.
+
+Differentiation reveals moments. Formally,
+
+$$
+G'(x)=\sum_{n=1}^{\infty}n p_n x^{n-1},
+$$
+
+so
+
+$$
+G'(1)=\sum_{n=1}^{\infty}n p_n=E[X],
+$$
+
+when the expected value exists.
+
+This is one of the most important bridges between power series and probability.
+
+```{python}
+#| label: fig-ch24-probability-generating-function
+#| fig-cap: "A probability generating function stores an entire probability mass function."
+#| fig-width: 7
+#| fig-height: 4.5
+import numpy as np
+import matplotlib.pyplot as plt
+import math
+
+lam = 3.0
+n = np.arange(0, 18)
+pmf = np.array([np.exp(-lam) * lam**int(k) / math.factorial(int(k)) for k in n])
+
+x = np.linspace(0, 1.25, 300)
+G = np.exp(lam * (x - 1))
+G_partial = sum(pmf[k] * x**k for k in range(len(pmf)))
+
+plt.figure()
+plt.plot(x, G, label="exact generating function")
+plt.plot(x, G_partial, linestyle="--", label="truncated coefficient series")
+plt.xlabel("x")
+plt.ylabel("G(x)")
+plt.title("Generating function for a Poisson distribution")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 24.13 Power series as features in data science
+
+In data science and machine learning, a common modeling strategy is to transform an input $x$ into a vector of features. Polynomial features use
+
+$$
+1,x,x^2,x^3,\ldots,x^N.
+$$
+
+A linear model in these features has the form
+
+$$
+\hat y=b_0+b_1x+b_2x^2+\cdots+b_Nx^N.
+$$
+
+This is a finite power series. It is still linear in the coefficients $b_0,b_1,\ldots,b_N$, even though it may be nonlinear in $x$.
+
+Power series therefore provide a conceptual bridge between calculus and modern approximation methods:
+
+- Polynomial regression uses finite power-series features.
+- Kernel methods can implicitly compare infinite feature vectors.
+- Neural networks often approximate nonlinear functions by combining many simple nonlinear pieces.
+- Numerical libraries evaluate special functions using carefully designed series, rational approximations, and recurrence methods.
+
+The calculus idea is not that every function should be approximated by a huge polynomial everywhere. The lesson is that local approximation and coefficient-based representation are fundamental tools.
+
+```{python}
+#| label: fig-ch24-polynomial-features-fit
+#| fig-cap: "Polynomial features create finite power-series models for data."
+#| fig-width: 7
+#| fig-height: 4.5
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(24)
+x_data = np.linspace(-1, 1, 25)
+y_true = 1 / (1 + 4 * x_data**2)
+y_data = y_true + rng.normal(0, 0.03, size=x_data.size)
+
+x_grid = np.linspace(-1, 1, 400)
+plt.figure()
+plt.scatter(x_data, y_data, label="data")
+for deg in [2, 4, 8, 14]:
+    coeff = np.polyfit(x_data, y_data, deg)
+    y_fit = np.polyval(coeff, x_grid)
+    plt.plot(x_grid, y_fit, label=f"degree {deg}")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Finite power-series style models")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+Higher degree does not automatically mean better modeling. A high-degree polynomial may fit the training data closely but oscillate or generalize poorly. This connects power series to the broader statistical issue of model complexity.
+
+## 24.14 Numerical evaluation and stability
+
+A power series is often evaluated by adding terms:
+
+$$
+a_0+a_1x+a_2x^2+\cdots+a_Nx^N.
+$$
+
+Naively computing every power separately can be inefficient. A more stable and efficient method for polynomial evaluation is Horner's method.
+
+For a polynomial
+
+$$
+p(x)=a_0+a_1x+a_2x^2+\cdots+a_Nx^N,
+$$
+
+Horner's method rewrites it as
+
+$$
+p(x)=a_0+x(a_1+x(a_2+\cdots+x a_N)\cdots).
+$$
+
+This reduces the number of multiplications and often improves numerical behavior.
+
+### Example 24.15: Evaluating a truncated series
+
+Suppose we approximate $e^x$ by
+
+$$
+p_N(x)=\sum_{n=0}^{N}\frac{x^n}{n!}.
+$$
+
+Although the function $e^x$ is usually discussed as a Taylor series, we can already view this as a power series with coefficients $1/n!$. Since the radius is infinite, the series converges for all $x$. But convergence may require more terms when $|x|$ is large.
+
+```{python}
+#| label: fig-ch24-exp-convergence
+#| fig-cap: "Even a globally convergent power series may require more terms for larger inputs."
+#| fig-width: 7
+#| fig-height: 4.5
+import numpy as np
+import matplotlib.pyplot as plt
+import math
+
+Ns = np.arange(1, 40)
+x_values = [1, 3, 8]
+
+plt.figure()
+for x0 in x_values:
+    true = np.exp(x0)
+    errors = []
+    for N in Ns:
+        partial = sum(x0**n / math.factorial(n) for n in range(N + 1))
+        errors.append(abs(partial - true) / true)
+    plt.semilogy(Ns, errors, label=f"x={x0}")
+plt.xlabel("N")
+plt.ylabel("relative error")
+plt.title("Convergence of truncated exponential series")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+This graph emphasizes a practical point: infinite radius of convergence does not mean instant convergence. It means convergence eventually for every fixed input.
+
+## 24.15 A strategy for power-series problems
+
+Power-series problems can look different, but many follow the same workflow.
+
+::: {.callout-tip}
+## Power-series workflow
+When given a power series
+
+$$
+\sum_{n=0}^{\infty}a_n(x-c)^n,
+$$
+
+use the following strategy.
+
+1. Identify the center $c$.
+2. Use the ratio test or root test to find the radius $R$.
+3. Write the open interval $c-R<x<c+R$.
+4. Test endpoints separately.
+5. State the interval of convergence clearly.
+6. For function representation problems, start from a known series and use algebraic operations.
+7. For approximation problems, choose a partial sum and estimate the truncation error.
+:::
+
+### Example 24.16: Full interval of convergence
+
+Find the interval of convergence of
+
+$$
+\sum_{n=1}^{\infty}\frac{n(x+1)^n}{5^n}.
+$$
+
+The center is $c=-1$. Use the ratio test:
+
+$$
+\left|\frac{u_{n+1}}{u_n}\right|
+=
+\left|\frac{(n+1)(x+1)^{n+1}}{5^{n+1}}\cdot \frac{5^n}{n(x+1)^n}\right|
+=
+\frac{|x+1|}{5}\cdot \frac{n+1}{n}.
+$$
+
+The limit is
+
+$$
+\frac{|x+1|}{5}.
+$$
+
+Thus the series converges absolutely when
+
+$$
+|x+1|<5,
+$$
+
+or
+
+$$
+-6<x<4.
+$$
+
+At $x=-6$,
+
+$$
+\sum_{n=1}^{\infty}\frac{n(-5)^n}{5^n}
+=
+\sum_{n=1}^{\infty}n(-1)^n,
+$$
+
+whose terms do not approach $0$. It diverges.
+
+At $x=4$,
+
+$$
+\sum_{n=1}^{\infty}\frac{n5^n}{5^n}
+=
+\sum_{n=1}^{\infty}n,
+$$
+
+which diverges.
+
+Therefore the interval of convergence is
+
+$$
+(-6,4).
+$$
+
+### Example 24.17: A representation problem
+
+Find a power series for
+
+$$
+\frac{x}{2+x}
+$$
+
+centered at $0$.
+
+First rewrite:
+
+$$
+\frac{x}{2+x}=\frac{x}{2}\cdot \frac{1}{1+x/2}.
+$$
+
+Use
+
+$$
+\frac{1}{1+u}=\sum_{n=0}^{\infty}(-1)^n u^n,
+\qquad |u|<1.
+$$
+
+With $u=x/2$,
+
+$$
+\frac{x}{2+x}
+=
+\frac{x}{2}\sum_{n=0}^{\infty}(-1)^n\left(\frac{x}{2}\right)^n
+=
+\sum_{n=0}^{\infty}(-1)^n\frac{x^{n+1}}{2^{n+1}}.
+$$
+
+The condition is
+
+$$
+\left|\frac{x}{2}\right|<1,
+$$
+
+so $|x|<2$.
+
+## 24.16 Common power series from this chapter
+
+The following formulas should become familiar. They will be used again in the next chapter.
+
+::: {.callout-note}
+## Core power-series identities
+For $|x|<1$,
+
+$$
+\frac{1}{1-x}=\sum_{n=0}^{\infty}x^n.
+$$
+
+For $|x|<1$,
+
+$$
+\frac{1}{1+x}=\sum_{n=0}^{\infty}(-1)^n x^n.
+$$
+
+For $-1<x\le 1$,
+
+$$
+\ln(1+x)=\sum_{n=0}^{\infty}(-1)^n\frac{x^{n+1}}{n+1}.
+$$
+
+For $-1\le x\le 1$,
+
+$$
+\arctan x=\sum_{n=0}^{\infty}(-1)^n\frac{x^{2n+1}}{2n+1}.
+$$
+
+For all real $x$,
+
+$$
+\sum_{n=0}^{\infty}\frac{x^n}{n!}
+$$
+
+converges. In the next chapter, we identify this series with $e^x$ through Taylor's theorem.
+:::
+
+The formulas for logarithm and arctangent came from integration. The formula involving $1/(1-x)^2$ came from differentiation. These operations will become systematic in the next chapter, where we build Taylor series from derivatives.
+
+## 24.17 Summary
+
+A power series is an infinite polynomial of the form
+
+$$
+\sum_{n=0}^{\infty}a_n(x-c)^n.
+$$
+
+It converges near its center and may diverge far away. The radius of convergence $R$ describes the guaranteed interior region $|x-c|<R$. The interval of convergence requires endpoint testing.
+
+The geometric series
+
+$$
+\frac{1}{1-x}=\sum_{n=0}^{\infty}x^n
+$$
+
+is the foundational model. Through substitution, differentiation, integration, and multiplication, it generates many other series. Inside the radius of convergence, power series can be differentiated and integrated term by term, and the resulting series have the same radius. Endpoint behavior, however, must be checked again.
+
+Power series are not only theoretical objects. They are computational tools. They approximate functions, store coefficient sequences, encode probability distributions, and provide finite polynomial feature models for data. The main limitation is local behavior: power series are strongest near their center, and convergence can be slow near the boundary of the interval of convergence.
+
+## 24.18 Exercises
+
+### Conceptual exercises
+
+1. Explain the difference between a numerical series and a power series.
+2. What does it mean for a power series to define a function?
+3. Why does the interval of convergence always center around the center $c$?
+4. Explain why endpoints must be checked separately.
+5. Give an example of a power series with radius $1$ and interval $(-1,1)$.
+6. Give an example of a power series with radius $1$ and interval $[-1,1)$.
+7. Give an example of a power series with radius $1$ and interval $[-1,1]$.
+8. Why does term-by-term differentiation preserve the radius but not necessarily the endpoints?
+9. Why is the geometric series the model for many power-series calculations?
+10. Explain why a power series often approximates best near its center.
+11. What is a generating function?
+12. Explain how a finite polynomial model is related to a truncated power series.
+13. Why does high degree not automatically imply a better data model?
+14. What is the difference between convergence and fast convergence?
+15. Why can a series with infinite radius still require many terms for large $x$?
+
+### Radius and interval of convergence
+
+Find the radius and interval of convergence.
+
+16. $\displaystyle \sum_{n=0}^{\infty}x^n$
+17. $\displaystyle \sum_{n=0}^{\infty}2^n x^n$
+18. $\displaystyle \sum_{n=0}^{\infty}\frac{x^n}{3^n}$
+19. $\displaystyle \sum_{n=1}^{\infty}\frac{x^n}{n}$
+20. $\displaystyle \sum_{n=1}^{\infty}\frac{x^n}{n^2}$
+21. $\displaystyle \sum_{n=1}^{\infty}n x^n$
+22. $\displaystyle \sum_{n=1}^{\infty}\frac{(x-2)^n}{n}$
+23. $\displaystyle \sum_{n=1}^{\infty}\frac{(x+3)^n}{n^2}$
+24. $\displaystyle \sum_{n=0}^{\infty}\frac{(x-1)^n}{4^n}$
+25. $\displaystyle \sum_{n=1}^{\infty}\frac{n(x+2)^n}{5^n}$
+26. $\displaystyle \sum_{n=1}^{\infty}\frac{(x-4)^n}{n3^n}$
+27. $\displaystyle \sum_{n=1}^{\infty}\frac{(-1)^n(x-1)^n}{n}$
+28. $\displaystyle \sum_{n=0}^{\infty}\frac{x^n}{n!}$
+29. $\displaystyle \sum_{n=1}^{\infty}\frac{n!x^n}{10^n}$
+30. $\displaystyle \sum_{n=1}^{\infty}\frac{(2x-1)^n}{n}$
+31. $\displaystyle \sum_{n=1}^{\infty}\frac{(3x+2)^n}{n^2}$
+32. $\displaystyle \sum_{n=0}^{\infty}\frac{x^{2n}}{4^n}$
+33. $\displaystyle \sum_{n=0}^{\infty}\frac{(x-5)^{2n}}{9^n}$
+34. $\displaystyle \sum_{n=1}^{\infty}\frac{n^2(x+1)^n}{2^n}$
+35. $\displaystyle \sum_{n=1}^{\infty}\frac{(x-2)^n}{\sqrt{n}}$
+
+### Representation problems
+
+Find a power series centered at $0$ and state where it converges.
+
+36. $\displaystyle \frac{1}{1+x}$
+37. $\displaystyle \frac{1}{1-2x}$
+38. $\displaystyle \frac{1}{3-x}$
+39. $\displaystyle \frac{1}{2+x}$
+40. $\displaystyle \frac{x}{1-x}$
+41. $\displaystyle \frac{x^2}{1+x}$
+42. $\displaystyle \frac{1}{1+x^2}$
+43. $\displaystyle \frac{x}{1+x^2}$
+44. $\displaystyle \frac{1}{1-4x^2}$
+45. $\displaystyle \frac{x^3}{2-x}$
+
+Find a power series centered at the indicated point.
+
+46. $\displaystyle \frac{1}{5-x}$ centered at $2$.
+47. $\displaystyle \frac{1}{x}$ centered at $1$.
+48. $\displaystyle \frac{1}{2+x}$ centered at $-1$.
+49. $\displaystyle \frac{1}{4+x}$ centered at $0$ and at $1$; compare the radii.
+50. $\displaystyle \frac{1}{x+3}$ centered at $-2$.
+
+### Differentiation and integration
+
+51. Differentiate $\displaystyle \sum_{n=0}^{\infty}x^n$ term by term and identify the resulting function.
+52. Differentiate $\displaystyle \sum_{n=1}^{\infty}\frac{x^n}{n}$ term by term.
+53. Integrate $\displaystyle \sum_{n=0}^{\infty}x^n$ term by term from $0$ to $x$.
+54. Integrate $\displaystyle \sum_{n=0}^{\infty}(-1)^n x^{2n}$ term by term from $0$ to $x$.
+55. Use a differentiated geometric series to find $\displaystyle \sum_{n=1}^{\infty}\frac{n}{3^n}$.
+56. Use a differentiated geometric series to find $\displaystyle \sum_{n=1}^{\infty}n\left(\frac{1}{4}\right)^n$.
+57. Use term-by-term integration to find a power series for $\displaystyle \ln(1-x)$.
+58. Use term-by-term integration to find a power series for $\displaystyle \ln\left(\frac{1}{1-x}\right)$.
+59. Find a power series for $\displaystyle \frac{1}{(1-x)^3}$ by differentiating twice.
+60. Find a power series for $\displaystyle \frac{x^2}{(1-x)^2}$.
+61. Starting from $\displaystyle \frac{1}{1+x^2}$, derive the arctangent series.
+62. Determine the interval of convergence of the differentiated series from Exercise 52.
+63. Determine the interval of convergence of the integrated series from Exercise 53.
+64. Explain why integrating often improves endpoint convergence.
+65. Give an example where differentiating changes endpoint convergence.
+
+### Approximation and error
+
+66. Approximate $\displaystyle \frac{1}{1-0.2}$ using the first four terms of the geometric series.
+67. Approximate $\displaystyle \frac{1}{1+0.3}$ using the first five terms.
+68. Approximate $\ln(1.5)$ using the logarithm series with four nonzero terms.
+69. Use the alternating series error bound to estimate the error in Exercise 68.
+70. Approximate $\arctan(0.5)$ using the first four nonzero terms.
+71. Use the geometric error formula to determine how many terms are needed to approximate $1/(1-x)$ at $x=0.5$ within $10^{-6}$.
+72. Repeat Exercise 71 for $x=0.9$.
+73. Explain why the answer to Exercise 72 is much larger.
+74. Approximate $\sum_{n=1}^{\infty} n/2^n$ using partial sums and compare with the exact value.
+75. Approximate $\pi/4$ using the arctangent series at $x=1$ and discuss why convergence is slow.
+
+### Modeling and applications
+
+76. A probability distribution has $P(X=n)=C(1/2)^n$ for $n=0,1,2,\ldots$. Use a geometric series to find $C$.
+77. For the distribution in Exercise 76, use a differentiated geometric series to compute $E[X]$.
+78. A sequence has generating function $G(x)=1/(1-2x)$. Find the coefficient of $x^n$.
+79. A sequence has generating function $G(x)=1/(1-x)^2$. Find the coefficient of $x^n$.
+80. Explain how polynomial regression uses finite power-series features.
+81. Suppose a model uses features $1,x,x^2,x^3$. Write the model as a truncated power series.
+82. Discuss why high-degree polynomial features may overfit noisy data.
+83. In numerical computation, why might a rational approximation be preferred to a power series near a singularity?
+84. Explain how a power series can store all probabilities of a discrete distribution.
+85. Describe one connection between power series and kernels in machine learning.
+
+### Python exercises
+
+86. Write a Python function that computes the $N$th partial sum of the geometric series.
+87. Plot partial sums of $\sum x^n$ for $N=1,2,5,10$ on $[-0.9,0.9]$.
+88. Numerically estimate the error in approximating $1/(1-x)$ by its $N$th partial sum at $x=0.8$.
+89. Write a function that estimates the smallest $N$ needed for a given geometric-series error tolerance.
+90. Plot partial sums for $\ln(1+x)$ on $[-0.9,1]$.
+91. Plot partial sums for $\arctan x$ on $[-1,1]$.
+92. Use Python to compare convergence of the exponential series at $x=1$, $x=5$, and $x=10$.
+93. Use NumPy convolution to multiply the coefficient lists for $1+x+x^2+\cdots$ by itself and verify the coefficients $1,2,3,\ldots$.
+94. Generate noisy data from $1/(1+4x^2)$ and fit polynomial models of degrees $2$, $5$, and $12$.
+95. Plot training error versus polynomial degree for the data in Exercise 94.
+96. Create a coefficient sequence $a_n=1/n^2$ and investigate numerical convergence at $x=1$ and $x=-1$.
+97. Create a coefficient sequence $a_n=n$ and investigate convergence at $x=0.5$, $x=0.9$, and $x=1$.
+98. Implement Horner's method for evaluating a polynomial and compare it with direct evaluation.
+99. For a Poisson distribution with parameter $\lambda=2$, compute partial sums of its probability generating function.
+100. Use finite differences to estimate the derivative at $x=1$ of the probability generating function in Exercise 99 and compare it with $E[X]$.
+
+### Challenge exercises
+
+101. Prove that if $\sum a_nx^n$ has radius $R$, then $\sum n a_n x^{n-1}$ has the same radius.
+102. Prove the Cauchy product formula for finite polynomials and explain how it extends to power series under convergence assumptions.
+103. Show that $\sum_{n=1}^{\infty}x^n/n$ converges at $x=-1$ but not at $x=1$.
+104. Find a power series for $\displaystyle \frac{1}{(1+x)^2}$ and state its interval of convergence.
+105. Find a power series for $\displaystyle \frac{x}{(1+x)^2}$ and state its interval of convergence.
+106. Use a generating function to derive the formula for the sum $1+2+\cdots+n$.
+107. Suppose $a_n$ grows like $5^n$. Predict the radius of convergence of $\sum a_nx^n$.
+108. Suppose $a_n$ decays like $1/7^n$. Predict the radius of convergence of $\sum a_nx^n$.
+109. Give an example of a power series with radius $0$ and justify your answer.
+110. Give an example of a power series with infinite radius and justify your answer.
+
+## 24.19 Python lab
+
+**Lab file:** [calculus-single-chapter-24-lab.ipynb](../labs/calculus-single-chapter-24-lab.ipynb)
+
+Lab theme: approximate functions with power series, test convergence numerically, explore endpoint behavior, and connect finite polynomial features to data modeling.
+
+## 24.20 Interactive HTML page
+
+**Interactive page:** [calculus-single-chapter-24-interactive.html](../htmls/calculus-single-chapter-24-interactive.html)
+
+The interactive page lets students change coefficients, centers, radii, and truncation degrees to see how power series behave as functions.

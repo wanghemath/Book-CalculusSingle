@@ -1,0 +1,171 @@
+# {.unnumbered}
+
+---
+title: "Single Variable Calculus in the Age of AI"
+subtitle: "Differential, Integral, and Series Methods with Python"
+---
+
+# Single Variable Calculus in the Age of AI {.unnumbered}
+
+**Single Variable Calculus in the Age of AI** is a modern first course in calculus designed for students who want both the classical theory and the computational habits needed for applied mathematics, statistics, data science, machine learning, engineering, and quantitative modeling.
+
+Calculus studies how quantities change, accumulate, approximate, and evolve. In this book, the derivative is not only a slope; it is also a local model, a sensitivity measure, an optimization signal, and the mathematical ancestor of gradient-based learning. The integral is not only area; it is also accumulation, averaging, probability, mass, work, expectation, and numerical aggregation. Infinite series are not only convergence tests; they are algorithms for approximation, computation, and model building.
+
+::: {.callout-note title="Main idea"}
+This book treats calculus as a language for modern quantitative thinking: **local change**, **global accumulation**, **approximation**, **iteration**, and **modeling**.
+:::
+
+## Who this book is for {.unnumbered}
+
+This text is intended for students who have a solid background in algebra, functions, graphing, and trigonometry and who want a calculus course that connects theory with computation. It is especially suitable for students preparing for further study in multivariable calculus, linear algebra, probability, statistics, optimization, machine learning, data science, applied mathematics, and scientific computing.
+
+The book can be used as a full single-variable calculus text, as a review text before multivariable calculus, or as a bridge course for students entering quantitative graduate programs.
+
+## What makes this book different {.unnumbered}
+
+Many calculus books present formulas first and computation later. This book develops four languages side by side.
+
+1. **Conceptual language:** What does the idea mean?
+2. **Geometric language:** What does the picture show?
+3. **Algebraic language:** What formulas, theorems, and proof ideas govern the idea?
+4. **Computational language:** How can Python help us explore, approximate, simulate, and test the idea?
+
+Each chapter emphasizes careful mathematical reasoning while also showing how the same idea appears in data, algorithms, numerical methods, and models.
+
+## How to use this book {.unnumbered}
+
+A good weekly workflow is:
+
+1. Read the chapter narrative and examples.
+2. Work through the hand-calculation exercises.
+3. Run the chapter Python lab.
+4. Explore the interactive HTML page.
+5. Return to the theorem statements and proof sketches after seeing the computations.
+
+The goal is not to replace algebraic fluency with code. The goal is to make the algebraic, geometric, and computational views reinforce one another.
+
+## Core themes {.unnumbered}
+
+::: {.columns}
+::: {.column width="50%"}
+### Differential calculus
+
+- functions as models
+- limits and continuity
+- derivatives as local change
+- differentiation rules
+- transcendental functions
+- linear approximation and error
+- implicit and inverse differentiation
+- optimization and Newton's method
+- derivatives in data and learning
+:::
+
+::: {.column width="50%"}
+### Integral calculus, equations, and series
+
+- antiderivatives and definite integrals
+- Riemann sums and accumulation
+- the Fundamental Theorem of Calculus
+- numerical integration
+- applications of integration
+- probability densities and expected value
+- differential equations and modeling
+- sequences, series, power series, and Taylor methods
+:::
+:::
+
+## Chapter roadmap {.unnumbered}
+
+### Part I. Differential calculus and local modeling {.unnumbered}
+
+| Chapter | Topic | Main question |
+|---:|---|---|
+| 1 | [Functions as Models](chapters/chapter-01-functions-as-models.qmd) | How do functions describe relationships in formulas, data, and models? |
+| 2 | [Limits and Continuity](chapters/chapter-02-limits-and-continuity.qmd) | What does it mean for a function to approach a value? |
+| 3 | [The Derivative as Local Change](chapters/chapter-03-derivative-as-local-change.qmd) | How do we measure instantaneous change? |
+| 4 | [Differentiation Rules](chapters/chapter-04-differentiation-rules.qmd) | How do we compute derivatives efficiently and reliably? |
+| 5 | [Transcendental Functions](chapters/chapter-05-transcendental-functions.qmd) | How do exponential, logarithmic, and trigonometric functions change? |
+| 6 | [Linear Approximation and Error](chapters/chapter-06-linear-approximation-error.qmd) | How do derivatives produce local linear models and error estimates? |
+| 7 | [Higher Derivatives, Shape, and Convexity](chapters/chapter-07-higher-derivatives-shape-convexity.qmd) | How do derivatives reveal shape, curvature, and stability? |
+| 8 | [Implicit, Inverse, and Related Rates](chapters/chapter-08-implicit-inverse-related-rates.qmd) | How do we differentiate relationships that are not solved explicitly? |
+| 9 | [Optimization in One Variable](chapters/chapter-09-optimization-one-variable.qmd) | How do derivatives locate best choices? |
+| 10 | [Newton's Method and Root-Finding](chapters/chapter-10-newtons-method-root-finding.qmd) | How do tangent lines become algorithms? |
+| 11 | [Differential Calculus for Data and Learning](chapters/chapter-11-calculus-for-data-learning.qmd) | How do derivatives drive fitting, loss minimization, and learning? |
+
+### Part II. Integral calculus and accumulation {.unnumbered}
+
+| Chapter | Topic | Main question |
+|---:|---|---|
+| 12 | [Antiderivatives and Indefinite Integrals](chapters/chapter-12-antiderivatives-indefinite-integrals.qmd) | How do we recover a quantity from its rate of change? |
+| 13 | [Riemann Sums and the Definite Integral](chapters/chapter-13-riemann-sums-definite-integral.qmd) | How do small pieces combine into total accumulation? |
+| 14 | [The Fundamental Theorem of Calculus](chapters/chapter-14-fundamental-theorem-calculus.qmd) | Why are derivatives and definite integrals inverse ideas? |
+| 15 | [Numerical Integration](chapters/chapter-15-numerical-integration.qmd) | How do computers approximate integrals from functions or data? |
+| 16 | [Applications of Integration](chapters/chapter-16-applications-of-integration.qmd) | How do integrals measure area, volume, work, mass, and averages? |
+| 17 | [Probability Densities and Expected Value](chapters/chapter-17-probability-densities-expected-value.qmd) | How do integrals describe continuous probability and risk? |
+| 18 | [Techniques of Integration](chapters/chapter-18-techniques-of-integration.qmd) | How do we choose an effective antiderivative strategy? |
+| 19 | [Improper Integrals and Tail Behavior](chapters/chapter-19-improper-integrals-tail-behavior.qmd) | How do integrals behave over infinite intervals or near singularities? |
+
+### Part III. Differential equations, iteration, and infinite processes {.unnumbered}
+
+| Chapter | Topic | Main question |
+|---:|---|---|
+| 20 | [First-Order Differential Equations](chapters/chapter-20-first-order-differential-equations.qmd) | How do rates of change define evolving systems? |
+| 21 | [Modeling with Differential Equations](chapters/chapter-21-modeling-with-differential-equations.qmd) | How do differential equations become real-world models? |
+| 22 | [Sequences and Recursion](chapters/chapter-22-sequences-and-recursion.qmd) | How do iterative processes converge, diverge, or stabilize? |
+| 23 | [Infinite Series](chapters/chapter-23-infinite-series.qmd) | When does an infinite sum have a finite value? |
+| 24 | [Power Series](chapters/chapter-24-power-series.qmd) | How do functions become infinite polynomials? |
+| 25 | [Taylor Polynomials and Taylor Series](chapters/chapter-25-taylor-polynomials-series.qmd) | How does local derivative information approximate a function? |
+| 26 | [Series Methods for Computation and AI](chapters/chapter-26-series-methods-computation-ai.qmd) | How do series become practical algorithms? |
+| 27 | [Parametric and Polar Curves](chapters/chapter-27-parametric-and-polar-curves.qmd) | How do we describe motion, geometry, and curves beyond $y=f(x)$? |
+| 28 | [From One Variable to Many Variables](chapters/chapter-28-from-one-variable-to-many.qmd) | How does single-variable calculus extend to multivariable thinking? |
+
+## Computational companion materials {.unnumbered}
+
+The book includes two companion collections.
+
+- [Python Labs](labs-summary.qmd) provide computational notebooks for experimentation, visualization, simulation, and numerical approximation.
+- [Interactive HTML Pages](htmls-summary.qmd) provide browser-based explorations for core concepts and visual intuition.
+
+The Python labs use standard scientific Python tools such as NumPy, pandas, Matplotlib, and SymPy when symbolic computation is useful. The activities are designed so that students can run code, change parameters, and connect the output to the mathematics in the chapter.
+
+## Mathematical habits developed in this book {.unnumbered}
+
+By the end of the book, students should be able to:
+
+- translate a verbal, geometric, or data-based situation into a function model;
+- use limits to reason about local behavior and continuity;
+- interpret derivatives as slopes, rates, sensitivities, linear approximations, and optimization signals;
+- use integrals to describe accumulation, averaging, probability, and physical quantities;
+- approximate derivatives, integrals, roots, and solutions numerically;
+- analyze convergence of sequences, series, and iterative algorithms;
+- use Taylor ideas to approximate functions and understand local models;
+- move naturally from single-variable calculus toward multivariable calculus, optimization, statistics, and machine learning.
+
+## Appendices {.unnumbered}
+
+The appendices provide supporting reference material.
+
+- [Formula Sheet](appendices/formula-sheet.qmd)
+- [Python Reference](appendices/python-reference.qmd)
+- [Proof Techniques](appendices/proof-techniques.qmd)
+- [Projects](appendices/projects.qmd)
+- [References](references.qmd)
+
+## Repository and local rendering {.unnumbered}
+
+Source repository: <https://github.com/wanghemath/Book-CalculusSingle>
+
+To preview the book locally, run:
+
+```bash
+quarto preview
+```
+
+To render the full site, run:
+
+```bash
+quarto render
+```
+
+This project is organized as a Quarto book, with chapter files in `chapters/`, Python notebooks in `labs/`, interactive pages in `htmls/`, and shared styling in `assets/`.

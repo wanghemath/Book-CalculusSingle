@@ -1,0 +1,1217 @@
+
+% Chapter 6 LaTeX source generated from chapter-06-linear-approximation-error.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{booktabs,array,tabularx,multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 6: Linear Approximation and Error}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinny/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\D}{\dfrac{d}{dx}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\kappaC}{\kappa}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.45in}
+{\Huge\bfseries Linear Approximation\\[0.1em] and Error\par}
+\vspace{0.18in}
+{\Large Chapter 6\par}
+\vspace{0.35in}
+
+\begin{tikzpicture}[scale=1.0]
+  \node[process, minimum width=3.05cm, font=\small] (local) at (-5.05,0.6) {Local model\\$L(x)=f(a)+f'(a)(x-a)$};
+  \node[process, minimum width=3.05cm, font=\small] (diff) at (0,0.6) {Differentials\\$dy=f'(x)\,dx$};
+  \node[process, minimum width=3.05cm, font=\small] (error) at (5.05,0.6) {Error control\\$|E|\le \frac{M}{2}|x-a|^2$};
+  \node[goodnode, minimum width=3.05cm, font=\small] (estimate) at (-5.05,-1.15) {Estimate values};
+  \node[goodnode, minimum width=3.05cm, font=\small] (prop) at (0,-1.15) {Propagate error};
+  \node[goodnode, minimum width=3.05cm, font=\small] (trust) at (5.05,-1.15) {Trust the estimate};
+  \draw[arrow] (local) -- (estimate);
+  \draw[arrow] (diff) -- (prop);
+  \draw[arrow] (error) -- (trust);
+  \draw[arrow, chapterpurple] (local) -- (diff);
+  \draw[arrow, chapterpurple] (diff) -- (error);
+\end{tikzpicture}
+\vspace{0.35in}
+
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.2cm,height=6.0cm,
+    axis lines=middle,
+    xmin=2.4,xmax=6.2,ymin=1.45,ymax=2.65,
+    xlabel={$x$}, ylabel={$y$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick, chapterblue, domain=2.5:6.0, samples=200] {sqrt(x)};
+    \addlegendentry{$f(x)=\sqrt{x}$}
+    \addplot[very thick, dashed, chapterorange, domain=2.5:6.0, samples=2] {2 + 0.25*(x-4)};
+    \addlegendentry{$L(x)=2+\frac14(x-4)$}
+    \addplot[only marks, mark=*, mark size=2.4pt, chapterred] coordinates {(4,2)};
+    \node[anchor=south west, text=chapterred, font=\small] at (axis cs:4.05,2.03) {base point $(4,2)$};
+    \draw[chapterpurple, very thick, -Latex] (axis cs:4,2) -- (axis cs:5.2,2.3) node[right, font=\small] {slope $f'(4)$};
+  \end{axis}
+\end{tikzpicture}
+
+\vfill
+{\large A first-order model for estimation, sensitivity, and numerical thinking\par}
+\end{titlepage}
+
+\tableofcontents
+
+\mainmatter
+\setcounter{chapter}{5}
+\chapter{Linear Approximation and Error}
+
+In the previous chapters we learned how derivatives measure local change. We now use that idea in one of its most important forms: replacing a complicated function by a simple linear function near a point.
+
+This is not merely a trick for hand calculation. It is a central idea in applied mathematics, statistics, machine learning, numerical analysis, and scientific computing. When a nonlinear model is too complicated to understand globally, we study it locally. When a sensor measurement has uncertainty, we ask how that uncertainty propagates through a formula. When an optimization algorithm updates a parameter, it uses a local linear model of a loss function.
+
+\begin{chaptertheme}
+A differentiable function is locally linear. Near a point $a$, the nonlinear function $f(x)$ is well approximated by its tangent line
+\[
+  f(x) \approx f(a)+f'(a)(x-a).
+\]
+The derivative tells us the slope of the best local linear model, and error analysis tells us how much trust to place in the approximation.
+\end{chaptertheme}
+
+\section*{Learning goals}
+\addcontentsline{toc}{section}{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{enumerate}
+  \item explain why differentiability means local linearity;
+  \item construct the tangent-line approximation to a function at a point;
+  \item use linear approximation to estimate function values without a calculator;
+  \item use differentials to estimate changes in dependent variables;
+  \item distinguish exact change $\Delta y$ from approximate change $dy$;
+  \item compute absolute error, relative error, and percent error;
+  \item estimate how input error affects output error;
+  \item use second-derivative information to bound linearization error;
+  \item explain sensitivity and condition numbers in one-variable models;
+  \item connect local linearization to numerical methods, gradient-based learning, and model interpretation.
+\end{enumerate}
+
+\section{From tangent lines to local models}
+Suppose $y=f(x)$ is differentiable at $x=a$. The derivative $f'(a)$ is the slope of the tangent line to the graph at the point $(a,f(a))$. The equation of that tangent line is
+\[
+  L(x)=f(a)+f'(a)(x-a).
+\]
+This function $L$ is called the \textbf{linearization} of $f$ at $a$.
+
+\begin{definitionbox}{Linearization}
+Let $f$ be differentiable at $a$. The \textbf{linearization} of $f$ at $a$ is
+\[
+  L(x)=f(a)+f'(a)(x-a).
+\]
+For $x$ close to $a$, we use the approximation
+\[
+  f(x)\approx L(x)=f(a)+f'(a)(x-a).
+\]
+\end{definitionbox}
+
+The formula has a natural interpretation:
+\[
+  \text{new value}\approx \text{old value}+\text{slope}\times\text{horizontal change}.
+\]
+Starting from the known value $f(a)$, moving horizontally by $x-a$ changes the output by approximately $f'(a)(x-a)$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.4cm,
+  axis lines=middle,
+  xmin=2.5,xmax=6.05,ymin=1.45,ymax=2.6,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+  clip=false
+]
+\addplot[very thick, chapterblue, domain=2.55:6, samples=200, name path=f] {sqrt(x)};
+\addlegendentry{$f(x)=\sqrt{x}$}
+\addplot[very thick, dashed, chapterorange, domain=2.55:6, samples=2, name path=L] {2 + 0.25*(x-4)};
+\addlegendentry{linearization at $a=4$}
+\addplot[only marks, mark=*, chapterred, mark size=2.3pt] coordinates {(4,2) (4.08,2.02)};
+\draw[densely dotted, thick, chapterdark] (axis cs:4,0) -- (axis cs:4,2);
+\draw[densely dotted, thick, chapterdark] (axis cs:4.08,0) -- (axis cs:4.08,2.02);
+\draw[chapterpurple, thick, <->] (axis cs:4,1.63) -- node[below, font=\small] {$\Delta x=0.08$} (axis cs:4.08,1.63);
+\draw[chaptergreen, thick, <->] (axis cs:4.08,2) -- node[right, font=\small] {$dy=0.02$} (axis cs:4.08,2.02);
+\node[anchor=south east, text=chapterred, font=\small] at (axis cs:4,2) {$(a,f(a))$};
+\end{axis}
+\end{tikzpicture}
+\caption{The tangent line is the local linear model of a nonlinear function.}
+\end{figure}
+
+\begin{examplebox}{Approximating a square root}
+Estimate $\sqrt{4.08}$ using linear approximation.
+
+Let $f(x)=\sqrt{x}$ and choose $a=4$. Then
+\[
+  f(4)=2, \qquad f'(x)=\frac{1}{2\sqrt{x}}, \qquad f'(4)=\frac14.
+\]
+The linearization at $a=4$ is
+\[
+  L(x)=2+\frac14(x-4).
+\]
+Therefore
+\[
+  \sqrt{4.08}=f(4.08)\approx L(4.08)=2+\frac14(0.08)=2.02.
+\]
+This estimate is accurate because $4.08$ is close to $4$ and $\sqrt{x}$ is smooth near $4$.
+\end{examplebox}
+
+\begin{examplebox}{Approximating a logarithm}
+Estimate $\ln(1.03)$.
+
+Let $f(x)=\ln x$ and choose $a=1$. Then
+\[
+  f(1)=0,\qquad f'(x)=\frac1x,\qquad f'(1)=1.
+\]
+The linearization is $L(x)=x-1$, so
+\[
+  \ln(1.03)\approx 0.03.
+\]
+This is one of the most important small-change approximations:
+\[
+  \ln(1+r)\approx r \qquad \text{when } |r| \text{ is small}.
+\]
+It explains why log returns in finance are close to ordinary percent returns when the percent change is small.
+\end{examplebox}
+
+\begin{tipbox}{Small-change approximations}
+The following approximations are tangent-line approximations near convenient points:
+\[
+  \sqrt{a+h}\approx \sqrt a+\frac{h}{2\sqrt a},\qquad
+  \ln(1+h)\approx h,
+\]
+\[
+  \e^h\approx 1+h,
+  \qquad \sin h\approx h,
+  \qquad \cos h\approx 1.
+\]
+They are accurate when $h$ is small and the function is smooth near the base point.
+\end{tipbox}
+
+\section{Why differentiability means local linearity}
+The derivative at $a$ is defined by
+\[
+  f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}.
+\]
+Thus, when $x$ is close to $a$, the difference quotient is close to $f'(a)$. Multiplying by $x-a$ gives
+\[
+  f(x)-f(a)\approx f'(a)(x-a),
+\]
+or
+\[
+  f(x)\approx f(a)+f'(a)(x-a).
+\]
+Linear approximation is therefore not a separate trick; it is a direct consequence of the meaning of the derivative.
+
+\begin{theorembox}{Differentiability implies local linearity}
+If $f$ is differentiable at $a$, then
+\[
+  f(a+h)=f(a)+f'(a)h+r(h),
+\]
+where the remainder $r(h)$ satisfies
+\[
+  \lim_{h\to 0}\frac{r(h)}{h}=0.
+\]
+Equivalently, the error in the tangent-line approximation is small compared with $|h|$ as $h\to 0$.
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.15cm},
+  width=6.0cm,height=5.0cm,
+  axis lines=middle,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray},
+  clip=false
+]
+\nextgroupplot[xmin=-2,xmax=2,ymin=-1.4,ymax=3.2,title={large window}]
+  \addplot[very thick, chapterblue, domain=-2:2, samples=200] {0.35*x^3+0.45*x^2+0.65*x+0.8};
+  \addplot[very thick, dashed, chapterorange, domain=-2:2, samples=2] {0.65*x+0.8};
+  \addplot[only marks, mark=*, chapterred] coordinates {(0,0.8)};
+\nextgroupplot[xmin=-0.4,xmax=0.4,ymin=0.5,ymax=1.1,title={zoom near $a$}]
+  \addplot[very thick, chapterblue, domain=-0.4:0.4, samples=200] {0.35*x^3+0.45*x^2+0.65*x+0.8};
+  \addplot[very thick, dashed, chapterorange, domain=-0.4:0.4, samples=2] {0.65*x+0.8};
+  \addplot[only marks, mark=*, chapterred] coordinates {(0,0.8)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{A differentiable curve looks more linear when viewed very close to the base point.}
+\end{figure}
+
+The condition $r(h)/h\to 0$ says that the error is of smaller order than the horizontal change. Informally, for sufficiently small changes, the linear part dominates the error. This principle becomes central in multivariable calculus, where differentiability means that a function is approximated locally by an affine linear map.
+
+\section{Visualizing a linear approximation}
+The tangent line is usually not identical to the curve. It is a \textbf{local} approximation, not a global replacement for the function.
+
+\begin{warningbox}{Common mistake}
+The approximation
+\[
+  f(x)\approx f(a)+f'(a)(x-a)
+\]
+is usually good only when $x$ is close to $a$. A tangent line may be a poor approximation far away from the point of tangency.
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.2cm,
+  axis lines=middle,
+  xmin=0,xmax=8,ymin=-1,ymax=10,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+  clip=false
+]
+\addplot[very thick, chapterblue, domain=0:8, samples=200] {0.12*(x-3)^3 + 0.5*(x-3)^2 + 2};
+\addlegendentry{nonlinear function}
+\addplot[very thick, dashed, chapterorange, domain=0:8, samples=2] {2};
+\addlegendentry{linearization at $a=3$}
+\addplot[only marks, mark=*, chapterred] coordinates {(3,2)};
+\draw[chaptergreen, thick, decorate, decoration={brace, amplitude=5pt}] (axis cs:2.45,1.2) -- node[below=4pt, font=\small] {excellent locally} (axis cs:3.55,1.2);
+\draw[chapterred, thick, decorate, decoration={brace, amplitude=5pt}] (axis cs:5.7,5.5) -- node[right=3pt, font=\small, align=left] {poor far\ away} (axis cs:7.5,9.4);
+\end{axis}
+\end{tikzpicture}
+\caption{A tangent-line approximation is reliable near the base point and may deteriorate far away.}
+\end{figure}
+
+\section{Exact change and approximate change}
+Let $y=f(x)$. Suppose the input changes from $x=a$ to $x=a+\Delta x$. The exact change in the output is
+\[
+  \Delta y=f(a+\Delta x)-f(a).
+\]
+The linear approximation predicts
+\[
+  \Delta y\approx f'(a)\Delta x.
+\]
+This approximate change is called the \textbf{differential}.
+
+\begin{definitionbox}{Differential}
+Let $y=f(x)$ and suppose $f$ is differentiable at $x$. The differential of $y$ is
+\[
+  dy=f'(x)\,dx.
+\]
+Here $dx$ represents a small change in the input, and $dy$ represents the corresponding linear approximation to the change in the output.
+\end{definitionbox}
+
+In applications, it is common to set $dx=\Delta x$. Then
+\[
+  dy=f'(x)\Delta x
+\]
+approximates
+\[
+  \Delta y=f(x+\Delta x)-f(x).
+\]
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{0.92\textwidth}{>{\bfseries}c X X}
+\toprule
+Quantity & Meaning & Formula \\
+\midrule
+$\Delta x$ & exact input change & new input minus old input \\
+$\Delta y$ & exact output change & $f(x+\Delta x)-f(x)$ \\
+$dx$ & differential input & chosen small input change \\
+$dy$ & linearized output change & $f'(x)dx$ \\
+\bottomrule
+\end{tabularx}
+\caption{Usually $dx=\Delta x$, but $dy$ is only an approximation to $\Delta y$.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.4cm,
+  axis lines=middle,
+  xmin=0.4,xmax=3.1,ymin=0.3,ymax=4.0,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  clip=false
+]
+\addplot[very thick, chapterblue, domain=0.45:3.0, samples=200] {0.45*x^2 + 0.7};
+\addplot[very thick, dashed, chapterorange, domain=0.45:3.0, samples=2] {1.15 + 0.9*(x-1)};
+\addplot[only marks, mark=*, chapterred] coordinates {(1,1.15) (2.3,3.0805)};
+\draw[densely dotted, thick] (axis cs:1,0) -- (axis cs:1,1.15);
+\draw[densely dotted, thick] (axis cs:2.3,0) -- (axis cs:2.3,3.0805);
+\draw[chapterpurple, very thick, <->] (axis cs:1,0.55) -- node[below, font=\small] {$dx=\Delta x$} (axis cs:2.3,0.55);
+\draw[chaptergreen, very thick, <->] (axis cs:2.3,1.15) -- node[right, font=\small] {$dy$} (axis cs:2.3,2.32);
+\draw[chapterred, very thick, <->] (axis cs:2.45,1.15) -- node[right, font=\small] {$\Delta y$} (axis cs:2.45,3.0805);
+\draw[chapterdark, thick, <->] (axis cs:2.62,2.32) -- node[right, font=\small] {linearization error} (axis cs:2.62,3.0805);
+\node[font=\small, text=chapterblue] at (axis cs:1.65,2.3) {curve};
+\node[font=\small, text=chapterorange] at (axis cs:2.25,2.05) {tangent line};
+\end{axis}
+\end{tikzpicture}
+\caption{The exact change $\Delta y$ comes from the curve; the differential $dy$ comes from the tangent line.}
+\end{figure}
+
+\begin{examplebox}{Change in volume of a sphere}
+The volume of a sphere of radius $r$ is
+\[
+  V=\frac43\pi r^3.
+\]
+Estimate the change in volume when the radius increases from $10$ cm to $10.1$ cm.
+
+The exact input change is $\Delta r=0.1$. The differential is
+\[
+  dV=V'(r)dr=4\pi r^2\,dr.
+\]
+At $r=10$ and $dr=0.1$,
+\[
+  dV=4\pi(10)^2(0.1)=40\pi\approx 125.66.
+\]
+Thus the volume increases by approximately $125.66$ cubic centimeters. The exact change is
+\[
+  \Delta V=\frac43\pi(10.1)^3-\frac43\pi(10)^3.
+\]
+The differential approximation is much easier to compute by hand and is accurate because the radius changed by only $1\%$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1]
+  \shade[ball color=chapterblue!20, opacity=0.75] (0,0) circle (1.8);
+  \draw[very thick, chapterblue] (0,0) circle (1.8);
+  \draw[very thick, chapterorange] (0,0) circle (2.05);
+  \draw[thick, chapterdark] (0,0) -- node[above, font=\small] {$r$} (1.8,0);
+  \draw[thick, chapterorange, <->] (1.8,0.35) -- node[above, font=\small] {$dr$} (2.05,0.35);
+  \node[callnode, right=2.25cm of current bounding box.east, anchor=west] (shell) {Thin shell idea\\$dV\approx$ surface area $\times$ thickness\\$dV=4\pi r^2\,dr$};
+  \draw[arrow, chapterorange] (2.05,0.75) -- (shell.west);
+\end{tikzpicture}
+\caption{For a sphere, a small radius increase creates a thin shell of volume approximately $4\pi r^2dr$.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle, caption={Computing the exact and differential volume changes in Python.}]
+import numpy as np
+
+r = 10.0
+dr = 0.1
+exact = (4/3) * np.pi * (r + dr)**3 - (4/3) * np.pi * r**3
+approx = 4 * np.pi * r**2 * dr
+error = exact - approx
+relative_error = abs(error) / abs(exact)
+
+print(exact, approx, error, relative_error)
+\end{lstlisting}
+
+\section{Absolute, relative, and percent error}
+Approximations are useful only when we understand their error. Suppose $A$ is the actual value and $\widehat A$ is an approximation.
+
+\begin{definitionbox}{Errors}
+The \textbf{absolute error} is
+\[
+  |A-\widehat A|.
+\]
+The \textbf{relative error} is
+\[
+  \frac{|A-\widehat A|}{|A|}, \qquad A\ne 0.
+\]
+The \textbf{percent error} is
+\[
+  100\cdot \frac{|A-\widehat A|}{|A|}\%.
+\]
+\end{definitionbox}
+
+Absolute error is measured in the units of the quantity. Relative error is unitless. Percent error is relative error written as a percentage.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[process, minimum width=2.9cm] (actual) at (0,0) {actual value\\$A$};
+  \node[process, minimum width=2.9cm] (approx) at (4.4,0) {approximation\\$\widehat A$};
+  \draw[arrow] (actual) -- node[above,smalllabel] {compare} (approx);
+  \node[goodnode, minimum width=3.3cm] (abs) at (-2.6,-2.0) {absolute error\\$|A-\widehat A|$};
+  \node[goodnode, minimum width=3.4cm] (rel) at (2.2,-2.0) {relative error\\$|A-\widehat A|/|A|$};
+  \node[goodnode, minimum width=3.4cm] (pct) at (6.9,-2.0) {percent error\\$100\times$ relative};
+  \draw[thinny, chaptergreen] (actual.south) -- (abs.north);
+  \draw[thinny, chapterteal] (actual.south) -- (rel.north);
+  \draw[thinny, chapterorange] (rel.east) -- (pct.west);
+\end{tikzpicture}
+\caption{Absolute error measures raw size; relative and percent error measure size compared with the actual quantity.}
+\end{figure}
+
+\begin{examplebox}{Two approximations with different meanings}
+Suppose two measurements have the same absolute error of $0.1$ kg:
+\begin{itemize}
+  \item a $2$ kg object measured with error $0.1$ kg;
+  \item a $200$ kg object measured with error $0.1$ kg.
+\end{itemize}
+The absolute error is the same, but the relative errors are
+\[
+  \frac{0.1}{2}=0.05, \qquad \frac{0.1}{200}=0.0005.
+\]
+The first measurement has $5\%$ error, while the second has $0.05\%$ error. In many modeling problems, relative error is more meaningful than absolute error.
+\end{examplebox}
+
+\begin{tipbox}{Interpretation principle}
+Use absolute error when the unit-scale difference matters. Use relative or percent error when the size of the error should be judged relative to the size of the quantity being measured.
+\end{tipbox}
+
+\section{First-order error propagation}
+Suppose an input $x$ is measured with possible error $\Delta x$, and we compute an output $y=f(x)$. The exact output error is
+\[
+  \Delta y=f(x+\Delta x)-f(x).
+\]
+For small $\Delta x$,
+\[
+  \Delta y\approx f'(x)\Delta x.
+\]
+Taking absolute values gives the first-order estimate
+\[
+  |\Delta y|\approx |f'(x)|\,|\Delta x|.
+\]
+
+\begin{theorembox}{First-order error propagation}
+If $y=f(x)$ and the input error is small, then
+\[
+  \Delta y\approx f'(x)\Delta x,
+\]
+and therefore
+\[
+  |\Delta y|\approx |f'(x)|\,|\Delta x|.
+\]
+The derivative acts as a local error amplifier.
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.0cm]
+  \node[process, minimum width=2.7cm] (input) {measured input\\$x\pm |\Delta x|$};
+  \node[process, right=1.25cm of input, minimum width=2.7cm] (model) {model\\$y=f(x)$};
+  \node[process, right=1.25cm of model, minimum width=2.8cm] (output) {output\\$y\pm |\Delta y|$};
+  \node[goodnode, below=1.05cm of model, minimum width=4.1cm] (slope) {local amplification factor\\$|f'(x)|$};
+  \draw[arrow] (input) -- node[above,smalllabel] {$\Delta x$} (model);
+  \draw[arrow] (model) -- node[above,smalllabel] {$\Delta y$} (output);
+  \draw[arrow, chapterteal] (slope) -- (model);
+  \node[warnnode, below=1.0cm of output, minimum width=3.6cm] {$|\Delta y|\approx |f'(x)|\,|\Delta x|$};
+\end{tikzpicture}
+\caption{A derivative translates input uncertainty into output uncertainty.}
+\end{figure}
+
+\begin{examplebox}{Area error from radius error}
+The area of a circle is $A=\pi r^2$. Suppose $r=5$ cm is measured with possible error $|\Delta r|\le 0.02$ cm. Estimate the possible error in the area.
+
+Since $A'(r)=2\pi r$,
+\[
+  |\Delta A|\approx |A'(5)|\,|\Delta r|=10\pi(0.02)=0.2\pi.
+\]
+Thus the area error is approximately at most
+\[
+  0.2\pi\approx 0.628 \text{ square centimeters}.
+\]
+The relative error estimate is
+\[
+  \frac{|\Delta A|}{A}\approx \frac{2\pi r|\Delta r|}{\pi r^2}=2\frac{|\Delta r|}{r}.
+\]
+For the area of a circle, the relative error in area is approximately twice the relative error in radius.
+\end{examplebox}
+
+More generally, if $y=x^p$, then
+\[
+  \frac{dy}{y}=p\frac{dx}{x}.
+\]
+Thus a $1\%$ relative error in $x$ produces approximately a $p\%$ relative error in $y=x^p$.
+
+\section{Sensitivity and condition numbers}
+A model is \textbf{sensitive} at an input if small changes in the input can cause large changes in the output. Derivatives measure absolute sensitivity:
+\[
+  \text{absolute sensitivity at }x=|f'(x)|.
+\]
+But in many applications, relative sensitivity is more meaningful. Suppose $x$ changes by a small relative amount $dx/x$. The corresponding relative change in $y=f(x)$ is approximately
+\[
+  \frac{dy}{y}=\frac{f'(x)dx}{f(x)} = \frac{x f'(x)}{f(x)}\frac{dx}{x}.
+\]
+
+\begin{definitionbox}{Relative condition number}
+For $y=f(x)$ with $x\ne 0$ and $f(x)\ne 0$, the relative condition number is
+\[
+  \kappa_f(x)=\left|\frac{x f'(x)}{f(x)}\right|.
+\]
+It estimates relative output error from relative input error:
+\[
+  \left|\frac{dy}{y}\right|\approx \kappa_f(x)\left|\frac{dx}{x}\right|.
+\]
+\end{definitionbox}
+
+A large condition number means the problem is sensitive or ill-conditioned at that input. A small condition number means the problem is relatively stable.
+
+\begin{examplebox}{Powers and reciprocal behavior}
+If $f(x)=x^p$ for $x>0$, then $f'(x)=p x^{p-1}$ and
+\[
+  \kappa_f(x)=\left|\frac{x p x^{p-1}}{x^p}\right|=|p|.
+\]
+Squaring doubles relative error, cubing triples relative error, and taking a square root halves relative error.
+
+For $f(x)=1/x$, the absolute sensitivity is
+\[
+  |f'(x)|=\frac1{x^2},
+\]
+which becomes very large as $x\to 0$. But the relative condition number is
+\[
+  \kappa_f(x)=\left|\frac{x(-1/x^2)}{1/x}\right|=1.
+\]
+This distinction shows why both absolute and relative perspectives matter.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.2cm,
+  axis lines=middle,
+  xmin=0,xmax=3.05,ymin=0,ymax=105,
+  xlabel={$x$},ylabel={$|f'(x)|$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.98,0.97)}, anchor=north east},
+  clip=false
+]
+\addplot[very thick, chapterblue, domain=0.1:3, samples=300] {1/(x^2)};
+\addlegendentry{$|f'(x)|=1/x^2$}
+\draw[chapterred, thick, -Latex] (axis cs:0.55,55) -- (axis cs:0.22,95) node[above right, font=\small] {large near zero};
+\draw[chaptergreen, thick, -Latex] (axis cs:2.2,8) -- (axis cs:2.2,0.21) node[right, font=\small] {small for large $x$};
+\end{axis}
+\end{tikzpicture}
+\caption{Absolute sensitivity of the reciprocal function increases rapidly near zero.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=5.7cm,
+  ybar,
+  ymin=0,ymax=8,
+  xtick={1,2,3,4,5},
+  xticklabels={$\sqrt{x}$,$x$,$x^2$,$x^3$,$x^7$},
+  ylabel={relative condition number},
+  xlabel={model},
+  nodes near coords,
+  every node near coord/.append style={font=\small},
+  bar width=18pt,
+  grid=major, major grid style={draw=chaptergray},
+]
+\addplot[fill=softblue, draw=chapterblue, thick] coordinates {(1,0.5) (2,1) (3,2) (4,3) (5,7)};
+\end{axis}
+\end{tikzpicture}
+\caption{For $f(x)=x^p$, the relative condition number is $|p|$.}
+\end{figure}
+
+\section{Bounding the error in a linear approximation}
+Linear approximations are estimates. To use them responsibly, we need to know when they are accurate.
+
+The error in the linear approximation at $a$ is
+\[
+  E(x)=f(x)-L(x), \qquad L(x)=f(a)+f'(a)(x-a).
+\]
+If $f$ has a second derivative near $a$, then the size of $f''$ controls the error. The second derivative measures how quickly the slope changes.
+
+\begin{theorembox}{Linearization error bound}
+Suppose $f''$ exists on an interval containing $a$ and $x$. If
+\[
+  |f''(t)|\le M
+\]
+for all $t$ between $a$ and $x$, then the linearization error satisfies
+\[
+  |f(x)-L(x)|\le \frac{M}{2}|x-a|^2.
+\]
+\end{theorembox}
+
+This theorem is a preview of Taylor's theorem. The key idea is that the linearization error is at most proportional to the square of the distance from the base point. If $|x-a|$ is cut in half, the error is often reduced by about a factor of four.
+
+\begin{examplebox}{Error bound for $\sqrt{x}$}
+Estimate an upper bound for the error when approximating $\sqrt{4.08}$ using the linearization of $f(x)=\sqrt{x}$ at $a=4$.
+
+We have
+\[
+  f'(x)=\frac{1}{2\sqrt{x}},\qquad f''(x)=-\frac{1}{4x^{3/2}}.
+\]
+On the interval from $4$ to $4.08$,
+\[
+  |f''(x)|=\frac{1}{4x^{3/2}}
+\]
+is largest at $x=4$. Therefore we may take
+\[
+  M=\frac{1}{4(4)^{3/2}}=\frac{1}{32}.
+\]
+Since $|x-a|=0.08$,
+\[
+  |f(4.08)-L(4.08)|\le \frac12\cdot\frac1{32}\cdot(0.08)^2=0.0001.
+\]
+So the approximation $\sqrt{4.08}\approx 2.02$ is guaranteed to be accurate within about $0.0001$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.2cm,
+  axis lines=middle,
+  xmin=3.45,xmax=4.55,ymin=0,ymax=0.0018,
+  xlabel={$x$},ylabel={absolute error},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  scaled y ticks=false,
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=4},
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+  clip=false
+]
+\addplot[very thick, chapterblue, domain=3.5:4.5, samples=300] {abs(sqrt(x) - (2 + 0.25*(x-4)))};
+\addlegendentry{actual error}
+\addplot[very thick, dashed, chapterorange, domain=3.5:4.5, samples=200] {(1/64)*(x-4)^2};
+\addlegendentry{quadratic bound shape}
+\addplot[only marks, mark=*, chapterred] coordinates {(4.08,0.000099)};
+\node[anchor=south west, font=\small, text=chapterred] at (axis cs:4.08,0.00010) {$x=4.08$};
+\end{axis}
+\end{tikzpicture}
+\caption{Linearization error grows roughly quadratically near the base point.}
+\end{figure}
+
+\section{When linear approximation fails}
+Linear approximation requires differentiability at the base point. If $f$ is not differentiable at $a$, there may be no tangent-line approximation.
+
+\begin{examplebox}{The absolute value function}
+Let $f(x)=|x|$. At $a=0$, the graph has a corner. The left-hand slope is $-1$, and the right-hand slope is $1$. Since the two one-sided derivatives are not equal, $f'(0)$ does not exist. Therefore there is no single tangent-line approximation at $0$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.1cm,
+  axis lines=middle,
+  xmin=-2.2,xmax=2.2,ymin=-0.35,ymax=2.3,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+  clip=false
+]
+\addplot[very thick, chapterblue, domain=-2:0, samples=2] {-x};
+\addplot[very thick, chapterblue, domain=0:2, samples=2] {x};
+\addlegendentry{$|x|$}
+\addplot[very thick, dashed, chapterorange, domain=-2:0, samples=2] {-x};
+\addlegendentry{left slope $-1$}
+\addplot[very thick, dashed, chaptergreen, domain=0:2, samples=2] {x};
+\addlegendentry{right slope $1$}
+\addplot[only marks, mark=*, chapterred] coordinates {(0,0)};
+\node[warnnode, anchor=west] at (axis cs:0.25,1.65) {no single tangent\\line at the corner};
+\draw[arrow, chapterred] (axis cs:0.25,1.48) -- (axis cs:0.02,0.05);
+\end{axis}
+\end{tikzpicture}
+\caption{Continuity alone does not guarantee a linearization; differentiability is the key condition.}
+\end{figure}
+
+\begin{warningbox}{Continuity is not enough}
+A continuous function can have corners, cusps, vertical tangents, or severe oscillations. Linear approximation requires differentiability, not merely continuity.
+\end{warningbox}
+
+\section{Linear approximation and numerical computation}
+In numerical computation, linear approximations are everywhere. Suppose we want to solve
+\[
+  f(x)=0.
+\]
+Newton's method is based on replacing $f$ near the current guess by its tangent line and solving the linear equation instead. This gives the update
+\[
+  x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.1cm,
+  axis lines=middle,
+  xmin=0.4,xmax=3.1,ymin=-2.0,ymax=4.1,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  clip=false
+]
+\addplot[very thick, chapterblue, domain=0.5:3, samples=250] {x^2-2};
+\addplot[very thick, dashed, chapterorange, domain=0.5:3, samples=2] {2*(1.5)*(x-1.5) + 0.25};
+\addplot[only marks, mark=*, chapterred] coordinates {(1.5,0.25) (1.4167,0)};
+\draw[densely dotted, thick] (axis cs:1.5,0) -- (axis cs:1.5,0.25);
+\node[font=\small, text=chapterred, anchor=south west] at (axis cs:1.5,0.25) {$(x_n,f(x_n))$};
+\node[font=\small, text=chapterpurple, anchor=north] at (axis cs:1.4167,-0.1) {$x_{n+1}$};
+\node[goodnode, anchor=west] at (axis cs:1.95,2.8) {Newton step:\\solve tangent line $=0$};
+\draw[arrow, chapterteal] (axis cs:1.93,2.55) -- (axis cs:1.43,0.08);
+\end{axis}
+\end{tikzpicture}
+\caption{Newton's method uses a tangent line as a local linear replacement for a nonlinear equation.}
+\end{figure}
+
+The same philosophy appears in optimization. If $J(\theta)$ is a loss function depending on a parameter $\theta$, then near a current parameter value $\theta_0$,
+\[
+  J(\theta)\approx J(\theta_0)+J'(\theta_0)(\theta-\theta_0).
+\]
+Gradient descent chooses a small change in the direction that decreases this local linear model:
+\[
+  \theta_{\mathrm{new}}=\theta_{\mathrm{old}}-\eta J'(\theta_{\mathrm{old}}),\qquad \eta>0.
+\]
+This is one reason derivatives are central in machine learning: training a model often means repeatedly building local approximations to a loss function and using them to update parameters.
+
+\section{Local explanations in data science and AI}
+Many models used in data science and AI are nonlinear. A neural network, a logistic regression model with nonlinear features, or a complex forecasting model may be difficult to interpret globally. But near a specific input, derivatives provide local explanations.
+
+Suppose a model predicts $\widehat y=f(x)$. At a point $x=a$, the linearization is
+\[
+  \widehat y\approx f(a)+f'(a)(x-a).
+\]
+The derivative $f'(a)$ explains how the prediction changes for small changes in the input. If $f'(a)>0$, increasing $x$ slightly increases the prediction. If $f'(a)<0$, increasing $x$ slightly decreases the prediction. If $|f'(a)|$ is large, the prediction is sensitive to the input.
+
+\begin{aibox}{From one variable to many variables}
+In many variables, the derivative is replaced by the gradient vector, and local linear approximation becomes
+\[
+  f(\mathbf{x})\approx f(\mathbf{a})+\nabla f(\mathbf{a})\cdot(\mathbf{x}-\mathbf{a}).
+\]
+The present chapter is the one-variable foundation for this central multivariable formula.
+\end{aibox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.2cm,
+  axis lines=middle,
+  xmin=-4.2,xmax=4.2,ymin=-0.2,ymax=1.25,
+  xlabel={$x$},ylabel={prediction},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+  clip=false
+]
+\addplot[very thick, chapterblue, domain=-4:4, samples=300] {1/(1+exp(-x))};
+\addlegendentry{nonlinear model}
+\addplot[very thick, dashed, chapterorange, domain=-4:4, samples=2] {1/(1+exp(-1)) + (1/(1+exp(-1)))*(1-1/(1+exp(-1)))*(x-1)};
+\addlegendentry{local linear explanation at $x=1$}
+\addplot[only marks, mark=*, chapterred] coordinates {(1,0.7311)};
+\node[font=\small, text=chapterred, anchor=south west] at (axis cs:1,0.7311) {explain locally};
+\end{axis}
+\end{tikzpicture}
+\caption{A nonlinear prediction model can be approximated locally by a line.}
+\end{figure}
+
+\section{A systematic workflow for linear approximation}
+When solving a linear approximation problem, use the following steps.
+
+\begin{principlebox}{Linear approximation workflow}
+\begin{enumerate}
+  \item Identify the function $f$.
+  \item Choose a base point $a$ where $f(a)$ and $f'(a)$ are easy to compute.
+  \item Compute $f(a)$ and $f'(a)$.
+  \item Write the linearization
+  \[
+    L(x)=f(a)+f'(a)(x-a).
+  \]
+  \item Substitute the target value of $x$ into $L(x)$.
+  \item State whether the approximation should be reasonable, based on how close $x$ is to $a$ and how curved the function is near $a$.
+\end{enumerate}
+\end{principlebox}
+
+\begin{examplebox}{Estimating a cube root}
+Estimate $\sqrt[3]{7.9}$.
+
+Let $f(x)=x^{1/3}$. Choose $a=8$ because $\sqrt[3]{8}=2$. Then
+\[
+  f'(x)=\frac13 x^{-2/3}, \qquad f'(8)=\frac13\cdot 8^{-2/3}=\frac{1}{12}.
+\]
+The linearization is
+\[
+  L(x)=2+\frac{1}{12}(x-8).
+\]
+Therefore
+\[
+  \sqrt[3]{7.9}\approx 2+\frac{1}{12}(-0.1)=1.991666\ldots.
+\]
+Because $7.9$ is close to $8$, this is a good approximation.
+\end{examplebox}
+
+\section{Linear approximation versus a linear function}
+A linearization is a linear function, but it depends on a base point. The same nonlinear function has different linearizations at different points. For $f(x)=x^2$:
+\[
+  L_1(x)=1+2(x-1)=2x-1,
+\]
+while at $a=3$,
+\[
+  L_3(x)=9+6(x-3)=6x-9.
+\]
+Both are correct, but they approximate $x^2$ near different points.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.3cm,
+  axis lines=middle,
+  xmin=-0.5,xmax=4.5,ymin=-2,ymax=18,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+  clip=false
+]
+\addplot[very thick, chapterblue, domain=-0.4:4.4, samples=200] {x^2};
+\addlegendentry{$f(x)=x^2$}
+\addplot[very thick, dashed, chapterorange, domain=-0.4:4.4, samples=2] {2*x-1};
+\addlegendentry{$L_1(x)=2x-1$}
+\addplot[very thick, dashed, chaptergreen, domain=-0.4:4.4, samples=2] {6*x-9};
+\addlegendentry{$L_3(x)=6x-9$}
+\addplot[only marks, mark=*, mark size=2.4pt, chapterred] coordinates {(1,1) (3,9)};
+\node[font=\small, text=chapterred, anchor=south east] at (axis cs:1,1) {$a=1$};
+\node[font=\small, text=chapterred, anchor=south east] at (axis cs:3,9) {$a=3$};
+\end{axis}
+\end{tikzpicture}
+\caption{The same nonlinear function has different linearizations at different base points.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle, caption={Plotting a function and its local linear approximation.}]
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: np.sqrt(x)
+a = 4.0
+fp_a = 1 / (2 * np.sqrt(a))
+L = lambda x: np.sqrt(a) + fp_a * (x - a)
+
+x = np.linspace(2.5, 6.0, 400)
+plt.plot(x, f(x), label="f(x) = sqrt(x)")
+plt.plot(x, L(x), "--", label="linearization at a = 4")
+plt.scatter([a], [f(a)], zorder=3)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+\end{lstlisting}
+
+\section{Summary}
+The central formula of this chapter is
+\[
+  f(x)\approx f(a)+f'(a)(x-a).
+\]
+Equivalently, with $x=a+\Delta x$,
+\[
+  f(a+\Delta x)\approx f(a)+f'(a)\Delta x.
+\]
+The differential formula is
+\[
+  dy=f'(x)dx.
+\]
+The exact change is
+\[
+  \Delta y=f(x+\Delta x)-f(x),
+\]
+while the approximate change is
+\[
+  dy=f'(x)\Delta x.
+\]
+The error in a linear approximation is controlled by curvature. If $|f''(t)|\le M$ between $a$ and $x$, then
+\[
+  |f(x)-L(x)|\le \frac{M}{2}|x-a|^2.
+\]
+In applications, linear approximation helps us estimate values, propagate measurement errors, interpret model sensitivity, and understand the first step of many numerical and learning algorithms.
+
+\section*{Python lab and interactive page}
+\addcontentsline{toc}{section}{Python lab and interactive page}
+\begin{itemize}
+  \item \textbf{Lab file:} \texttt{calculus-single-chapter-06-lab.ipynb}
+  \item \textbf{Interactive page:} \texttt{calculus-single-chapter-06-interactive.html}
+\end{itemize}
+
+\section{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}[label=\arabic*.]
+\item Explain in words what it means to say that a differentiable function is locally linear.
+\item What information do you need in order to construct the linearization of $f$ at $a$?
+\item Why is the tangent line usually a better approximation near the point of tangency than far away from it?
+\item Explain the difference between $\Delta y$ and $dy$.
+\item Is it possible for $dy=\Delta y$ exactly? Give an example.
+\item Why does continuity alone not guarantee a linear approximation?
+\item What does the derivative $f'(a)$ measure in the formula $f(a+h)\approx f(a)+f'(a)h$?
+\item Why is relative error often more meaningful than absolute error?
+\item Explain why a large derivative can amplify measurement error.
+\item What does a condition number measure?
+\item Give an example of a function with large absolute sensitivity near some point.
+\item Give an example of a function where a tangent line is a poor approximation far away from the base point.
+\end{enumerate}
+
+\subsection*{Linearization calculations}
+\begin{enumerate}[resume,label=\arabic*.]
+\item Find the linearization of $f(x)=x^2$ at $a=3$.
+\item Find the linearization of $f(x)=\sqrt{x}$ at $a=9$.
+\item Find the linearization of $f(x)=1/x$ at $a=2$.
+\item Find the linearization of $f(x)=\ln x$ at $a=1$.
+\item Find the linearization of $f(x)=\e^x$ at $a=0$.
+\item Find the linearization of $f(x)=\sin x$ at $a=0$.
+\item Find the linearization of $f(x)=\cos x$ at $a=0$.
+\item Find the linearization of $f(x)=\tan x$ at $a=0$.
+\item Find the linearization of $f(x)=x^{1/3}$ at $a=8$.
+\item Find the linearization of $f(x)=x^{-2}$ at $a=1$.
+\item Find the linearization of $f(x)=\ln(1+x)$ at $a=0$.
+\item Find the linearization of $f(x)=\sqrt{1+x}$ at $a=0$.
+\end{enumerate}
+
+\subsection*{Approximation exercises}
+\begin{enumerate}[resume,label=\arabic*.]
+\item Use linear approximation to estimate $\sqrt{9.2}$.
+\item Use linear approximation to estimate $\sqrt{15.8}$.
+\item Use linear approximation to estimate $\sqrt[3]{8.12}$.
+\item Use linear approximation to estimate $\ln(1.04)$.
+\item Use linear approximation to estimate $\e^{0.03}$.
+\item Use linear approximation to estimate $\sin(0.05)$.
+\item Use linear approximation to estimate $\cos(0.04)$.
+\item Use linear approximation to estimate $1/1.02$.
+\item Use linear approximation to estimate $(1.01)^5$ by treating $f(x)=x^5$ near $x=1$.
+\item Use linear approximation to estimate $\sqrt{99}$.
+\item Use linear approximation to estimate $\ln(0.98)$.
+\item Use linear approximation to estimate $\sqrt[4]{16.3}$.
+\end{enumerate}
+
+\subsection*{Differentials and error propagation}
+\begin{enumerate}[resume,label=\arabic*.]
+\item The radius of a circle is measured as $10$ cm with possible error $0.05$ cm. Estimate the possible error in the area.
+\item The side length of a square is measured as $8$ m with possible error $0.02$ m. Estimate the possible error in the area.
+\item The radius of a sphere is measured as $6$ cm with possible error $0.03$ cm. Estimate the possible error in the volume.
+\item The volume of a cube is $V=s^3$. If $s=5$ and $ds=0.01$, estimate $dV$.
+\item The resistance of a wire is modeled by $R=k/L$, where $L$ is length and $k$ is constant. Estimate the relative error in $R$ in terms of the relative error in $L$.
+\item The period of a pendulum is modeled by $T=2\pi\sqrt{L/g}$. Estimate the relative error in $T$ in terms of the relative error in $L$.
+\item A quantity is computed by $y=x^7$. Estimate the percent error in $y$ if $x$ has percent error $0.2\%$.
+\item A quantity is computed by $y=\sqrt{x}$. Estimate the percent error in $y$ if $x$ has percent error $1\%$.
+\item A sensor records $x=100$ with possible error $0.5$. If $y=\ln x$, estimate the possible error in $y$.
+\item A sensor records $x=0.2$ with possible error $0.001$. If $y=1/x$, estimate the possible absolute error in $y$.
+\end{enumerate}
+
+\subsection*{Error bounds}
+\begin{enumerate}[resume,label=\arabic*.]
+\item For $f(x)=\e^x$, use the bound $|f''(t)|\le \e^{0.1}$ on $[0,0.1]$ to bound the error in approximating $\e^{0.1}$ by $1.1$.
+\item For $f(x)=\ln x$, bound the error in approximating $\ln(1.05)$ by $0.05$.
+\item For $f(x)=\sqrt{x}$, bound the error in approximating $\sqrt{9.1}$ using the linearization at $9$.
+\item For $f(x)=\sin x$, bound the error in approximating $\sin(0.1)$ by $0.1$.
+\item For $f(x)=\cos x$, explain why the linear approximation at $0$ is not very informative for detecting the change in $\cos h$ when $h$ is small.
+\item Find a value of $M$ that can be used to bound the linearization error for $f(x)=1/x$ on $[1,1.1]$ using $a=1$.
+\end{enumerate}
+
+\subsection*{Sensitivity and conditioning}
+\begin{enumerate}[resume,label=\arabic*.]
+\item Compute the relative condition number of $f(x)=x^3$.
+\item Compute the relative condition number of $f(x)=\sqrt{x}$ for $x>0$.
+\item Compute the relative condition number of $f(x)=1/x^2$.
+\item Compute the relative condition number of $f(x)=\e^x$.
+\item Compute the relative condition number of $f(x)=\ln x$ for $x>0$ and $x\ne 1$.
+\item For which positive values of $x$ is $\ln x$ highly sensitive in the relative sense?
+\item Explain why subtracting nearly equal numbers can create numerical instability. Use $f(x)=x-a$ near $x=a$ as a model.
+\item Suppose $f'(a)=0$. Does that mean $f$ is constant near $a$? Explain.
+\end{enumerate}
+
+\subsection*{Python exercises}
+\begin{enumerate}[resume,label=\arabic*.]
+\item Write Python code to plot $f(x)=\sqrt{x}$ and its linearization at $a=9$ on the interval $[6,12]$.
+\item Write Python code to compute the exact error when using the linearization of $\e^x$ at $0$ to approximate $\e^h$ for $h=0.1,0.01,0.001$.
+\item Write Python code to plot the linearization error for $f(x)=\ln x$ at $a=1$ on $[0.5,1.5]$.
+\item Write Python code to compare $\Delta y$ and $dy$ for $f(x)=x^3$, $x=2$, and several values of $dx$.
+\item Write Python code to estimate the condition number of $f(x)=\ln x$ numerically and compare it with the exact formula.
+\item Generate random input errors $\Delta x$ near $x=5$ and compare the exact output errors for $f(x)=x^2$ with the differential approximation.
+\item Use Python to show that the linearization error for $\sqrt{x}$ near $x=4$ behaves like a constant times $(x-4)^2$.
+\item Use SymPy to compute the linearization of $f(x)=\sin(x)\e^x$ at $a=0$.
+\item Use Python to create an interactive-style plot with several tangent-line approximations to $f(x)=\cos x$ at different base points.
+\item Use Python to simulate measurement error in the radius of a sphere and compare the actual distribution of volume errors with the differential approximation.
+\end{enumerate}
+
+\subsection*{Challenge problems}
+\begin{enumerate}[resume,label=\arabic*.]
+\item Prove that if $f$ is differentiable at $a$, then $f(a+h)=f(a)+f'(a)h+r(h)$ with $r(h)/h\to 0$.
+\item Suppose $f''$ is continuous near $a$ and $f''(a)\ne 0$. Explain why the linearization error is typically proportional to $(x-a)^2$ for $x$ close to $a$.
+\item Let $f(x)=x^p$ for $x>0$. Derive the approximation $(1+h)^p\approx 1+ph$ for small $h$.
+\item Use linear approximation to derive the approximation $\ln(1+h)\approx h$.
+\item Use linear approximation to derive the approximation $\e^h\approx 1+h$.
+\item Use linear approximation to explain why $\sin h\approx h$ and $\tan h\approx h$ for small $h$.
+\item Find a function for which the tangent line at $a$ lies above the graph near $a$, and explain this using concavity.
+\item Find a function for which the tangent line at $a$ lies below the graph near $a$, and explain this using concavity.
+\item Suppose $f$ is convex on an interval. What can you say about the tangent line compared with the graph of $f$?
+\item In gradient descent for a one-variable loss $J(\theta)$, explain why the update $\theta_{\mathrm{new}}=\theta-\eta J'(\theta)$ is motivated by local linear approximation but still needs a finite step size rule.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,117 @@
+---
+title: "References"
+nocite: |
+  @*
+---
+
+# References and Further Reading {.unnumbered}
+
+This page collects the main references that support the mathematical, computational, and applied point of view of this book. The list is intentionally broader than a traditional single-variable calculus bibliography: the book treats calculus as a language for modeling, computation, probability, data, and preparation for multivariable calculus.
+
+## Availability note
+
+All references on this page have been checked against at least one durable access point: a publisher page, an official author-maintained page, an official documentation page, a DOI landing page, an open textbook repository, or a stable bibliographic/library record. Commercial textbooks are not necessarily free online; for those entries, "available" means that the title has a traceable publisher or bibliographic record and can usually be obtained through a library, bookstore, or institutional access. Open educational resources and official documentation are marked where appropriate in the bibliography metadata.
+
+## How to use these references
+
+The **core calculus texts** are useful for additional examples, exercises, and alternate explanations of limits, derivatives, integrals, sequences, and series. The books by Stewart, Massey, Apostol, and Spivak represent different levels of emphasis: computational skill, open educational access, theoretical structure, and proof-centered development.
+
+The **real analysis references** explain the rigorous foundations behind limits, continuity, differentiability, integration, and convergence. They are most useful for readers who want to understand why the main theorems are true and how calculus connects to advanced mathematics.
+
+The **differential equations and modeling references** support the chapters on first-order equations, modeling, stability, and applications. They show how derivative-based laws become dynamic models in physics, biology, finance, and learning systems.
+
+The **numerical analysis and scientific computing references** support the Python-based parts of the book: numerical differentiation, root-finding, numerical integration, approximation error, floating-point stability, and computational experiments.
+
+The **probability, statistics, and machine learning references** connect calculus to densities, expected values, loss functions, gradient descent, regularization, and data-driven modeling. These references are especially useful for students preparing for statistics, data science, AI, and applied mathematics.
+
+The **Python ecosystem references** provide documentation and background for the computational tools used throughout the labs and interactive pages.
+
+## Open, official, or author-maintained online resources
+
+These entries are especially useful because they have official online versions, open textbook pages, author-maintained pages, or current official documentation.
+
+- @massey2009differential
+- @massey2014integral
+- @trench2013analysis
+- @grinstead1997introduction
+- @hastie2009elements
+- @james2023islp
+- @goodfellow2016deep
+- @murphy2022probabilistic
+- @vanderplas2016python
+- @pythonDocs
+- @numpyDocs
+- @scipyDocs
+- @matplotlibDocs
+- @pandasDocs
+- @sympyDocs
+- @jupyterDocs
+- @quartoDocs
+
+## Core calculus and analysis
+
+- @stewart2012single
+- @massey2009differential
+- @massey2014integral
+- @apostol1967calculus
+- @spivak2008calculus
+- @simmons1996calculus
+- @hugheshallett2017calculus
+- @abbott2015understanding
+- @rudin1976principles
+- @bartle2011introduction
+- @trench2013analysis
+
+## Modeling, differential equations, and dynamics
+
+- @boyce2017elementary
+- @strogatz2015nonlinear
+- @braun1993differential
+- @edelstein2005mathematical
+
+## Numerical analysis and scientific computing
+
+- @burden2016numerical
+- @quarteroni2007numerical
+- @higham2002accuracy
+- @trefethen1997numerical
+- @sauer2017numerical
+- @press2007numerical
+
+## Probability, statistics, and learning
+
+- @ross2019first
+- @blitzstein2019introduction
+- @wasserman2004all
+- @casella2002statistical
+- @degroot2012probability
+- @grinstead1997introduction
+- @hastie2009elements
+- @james2023islp
+- @bishop2006pattern
+- @goodfellow2016deep
+- @murphy2022probabilistic
+- @brunton2022data
+
+## Python, visualization, and reproducible computing
+
+- @pythonDocs
+- @numpyDocs
+- @harris2020array
+- @scipyDocs
+- @virtanen2020scipy
+- @matplotlibDocs
+- @hunter2007matplotlib
+- @pandasDocs
+- @mckinney2010data
+- @sympyDocs
+- @meurer2017sympy
+- @jupyterDocs
+- @kluyver2016jupyter
+- @quartoDocs
+- @vanderplas2016python
+
+# Full bibliography {.unnumbered}
+
+::: {#refs}
+:::

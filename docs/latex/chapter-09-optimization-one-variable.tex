@@ -1,0 +1,1413 @@
+% Chapter 9 LaTeX source generated from chapter-09-optimization-one-variable.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 9: Optimization in One Variable}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinny/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\D}{\dfrac{d}{dx}}
+\newcommand{\Dt}{\dfrac{d}{dt}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\diff}{\,\mathrm d}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.2in}
+{\Huge\bfseries Optimization in One Variable\par}
+\vspace{0.15in}
+{\Large Chapter 9\par}
+\vspace{0.25in}
+
+\begin{tikzpicture}[scale=1.0]
+  \node[process, minimum width=2.9cm] (model) at (-5.6,1.0) {Model\\ objective $f(x)$};
+  \node[process, minimum width=2.9cm] (domain) at (-1.9,1.0) {Feasible set\\ $D$};
+  \node[process, minimum width=2.9cm] (candidates) at (1.9,1.0) {Candidates\\ critical points};
+  \node[process, minimum width=2.9cm] (compare) at (5.6,1.0) {Compare\\ values};
+  \node[goodnode, minimum width=2.9cm] (answer) at (0,-1.2) {Optimal choice\\ $x^*$ and value $f(x^*)$};
+  \draw[arrow] (model) -- (domain);
+  \draw[arrow] (domain) -- (candidates);
+  \draw[arrow] (candidates) -- (compare);
+  \draw[arrow] (compare.south) |- (answer.east);
+  \draw[arrow, chapterpurple] (answer.west) -| node[pos=0.25, above, font=\scriptsize, fill=white, inner sep=1pt] {interpret} (model.south);
+\end{tikzpicture}
+
+\vspace{0.15in}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.0cm,height=6.0cm,
+    axis lines=middle,
+    xmin=-0.5,xmax=40.5,ymin=-900,ymax=13000,
+    xlabel={$p$}, ylabel={$R(p)$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    clip=false,
+    legend style={draw=none, fill=white, at={(0.02,0.95)}, anchor=north west}
+  ]
+    \addplot[very thick, chapterblue, domain=0:40, samples=200] {1200*x - 30*x^2};
+    \addlegendentry{$R(p)=1200p-30p^2$}
+    \addplot[only marks, mark=*, mark size=3pt, chapterred] coordinates {(20,12000)};
+    \draw[dashed, chapterred, thick] (axis cs:20,0) -- (axis cs:20,12000);
+    \node[anchor=south, text=chapterred, font=\small] at (axis cs:20,12000) {maximum at $p=20$};
+    \draw[very thick, chaptergreen] (axis cs:0,-450) -- (axis cs:40,-450);
+    \node[anchor=north, text=chaptergreen, font=\small] at (axis cs:20,-450) {feasible interval $0\le p\le 40$};
+  \end{axis}
+\end{tikzpicture}
+
+\vfill
+{\large Modeling choices, finding candidates, and comparing values\par}
+\end{titlepage}
+
+\tableofcontents
+
+\mainmatter
+\setcounter{chapter}{8}
+\chapter{Optimization in One Variable}
+
+Optimization is the problem of choosing the best input. A farmer wants the largest possible enclosed area for a fixed amount of fencing. A company wants the lowest cost. A statistician wants the parameter value that makes the observed data most plausible. A machine-learning algorithm wants model parameters that make prediction error small. In each case, a quantity depends on a choice, and the goal is to make that quantity as large or as small as possible.
+
+Single-variable optimization is the simplest setting in which this language becomes precise. We study a function
+\[
+  f:D\to \R,
+\]
+where $D$ is a set of allowed inputs. A \textbf{maximum problem} asks for an input where $f$ is largest. A \textbf{minimum problem} asks for an input where $f$ is smallest. The function $f$ is often called an \textbf{objective function}. The set $D$ is the \textbf{feasible set} or \textbf{domain of feasible choices}.
+
+The derivative gives a powerful way to search for optimal points. If a differentiable function reaches a local maximum or minimum at an interior point, then the tangent line must be horizontal. This simple geometric fact leads to critical points, derivative tests, and the closed-interval method. Calculus also teaches caution: endpoints, corners, discontinuities, and nonconvex functions can all produce surprises.
+
+This chapter develops optimization as both a classical calculus topic and a modern computational habit. The same ideas appear later in multivariable calculus, numerical optimization, statistics, machine learning, artificial intelligence, and scientific computing.
+
+\begin{chaptertheme}
+Optimization is not only the act of taking a derivative and setting it equal to zero. It is the full process of defining a quantity to optimize, determining the feasible set, finding candidates, and comparing values.
+\end{chaptertheme}
+
+\section*{Learning goals}
+\addcontentsline{toc}{section}{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{enumerate}
+  \item distinguish local and global maxima and minima;
+  \item identify interior points, endpoints, and feasible domains;
+  \item state and use the Extreme Value Theorem;
+  \item state and use Fermat's theorem for interior extrema;
+  \item find critical points of differentiable and nondifferentiable functions;
+  \item apply the closed-interval method;
+  \item use first derivative sign charts to classify critical points;
+  \item use the second derivative test when it applies;
+  \item translate word problems into one-variable optimization problems;
+  \item recognize the role of endpoints and constraints;
+  \item explain why convex functions have especially nice optimization behavior;
+  \item use Python to search, plot, and verify one-variable optima;
+  \item connect one-variable optimization to loss functions and parameter fitting.
+\end{enumerate}
+
+\section{Optimization as a modeling problem}
+
+An optimization problem has three main ingredients.
+
+\begin{definitionbox}{One-variable optimization problem}
+A \textbf{one-variable optimization problem} consists of:
+\begin{enumerate}
+  \item an input variable $x$;
+  \item a feasible set $D$ of allowed values of $x$;
+  \item an objective function $f(x)$ to maximize or minimize.
+\end{enumerate}
+A solution is an input $x^*\in D$ such that $f(x^*)$ is largest or smallest among all feasible values.
+\end{definitionbox}
+
+The notation $x^*$ is often read as ``$x$ star.'' It means an optimal choice, not multiplication.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.05cm]
+  \node[process, text width=2.7cm] (quantity) {Quantity to optimize};
+  \node[process, text width=2.7cm, right=1.05cm of quantity] (variable) {Choose variable};
+  \node[process, text width=2.7cm, right=1.05cm of variable] (objective) {Build objective};
+  \node[process, text width=2.7cm, right=1.05cm of objective] (domain) {Find feasible domain};
+  \node[goodnode, text width=2.7cm, below=1.05cm of variable] (calc) {Use calculus};
+  \node[goodnode, text width=2.7cm, below=1.05cm of objective] (compare2) {Compare values};
+  \node[goodnode, text width=2.7cm, below=1.05cm of domain] (interpret) {Interpret answer};
+  \draw[arrow] (quantity) -- (variable);
+  \draw[arrow] (variable) -- (objective);
+  \draw[arrow] (objective) -- (domain);
+  \draw[arrow] (domain) -- (interpret);
+  \draw[arrow] (objective) -- (compare2);
+  \draw[arrow] (domain) |- (calc);
+  \draw[arrow] (calc) -- (compare2);
+  \draw[arrow] (compare2) -- (interpret);
+\end{tikzpicture}
+\caption{Optimization is a modeling workflow, not only a derivative computation.}
+\end{figure}
+
+\begin{examplebox}{Choosing a price}
+Suppose a simple demand model says that if a product is sold at price $p$, then the number sold is approximately
+\[
+  q(p)=1200-30p,
+\]
+where $0\le p\le 40$. The revenue is price times quantity:
+\[
+  R(p)=p q(p)=p(1200-30p)=1200p-30p^2.
+\]
+The optimization problem is
+\[
+  \text{maximize } R(p)=1200p-30p^2 \quad \text{for } 0\le p\le 40.
+\]
+The derivative is
+\[
+  R'(p)=1200-60p.
+\]
+Setting $R'(p)=0$ gives $p=20$. Since
+\[
+  R(0)=0,\qquad R(20)=12000,\qquad R(40)=0,
+\]
+the revenue is maximized at $p=20$.
+\end{examplebox}
+
+\begin{warningbox}{Common mistake}
+Do not optimize a formula before identifying its domain. The domain contains the constraints of the problem. In applications, the best algebraic critical point may be impossible, meaningless, or outside the feasible set.
+\end{warningbox}
+
+\section{Local and global extrema}
+
+Optimization requires careful language. A function may be largest compared with nearby points but not largest overall.
+
+\begin{definitionbox}{Local and global extrema}
+Let $f$ be defined on a domain $D$, and let $c\in D$.
+\begin{itemize}
+  \item $f$ has a \textbf{global maximum} at $c$ if $f(c)\ge f(x)$ for every $x\in D$.
+  \item $f$ has a \textbf{global minimum} at $c$ if $f(c)\le f(x)$ for every $x\in D$.
+  \item $f$ has a \textbf{local maximum} at $c$ if $f(c)\ge f(x)$ for all $x\in D$ sufficiently close to $c$.
+  \item $f$ has a \textbf{local minimum} at $c$ if $f(c)\le f(x)$ for all $x\in D$ sufficiently close to $c$.
+\end{itemize}
+A local maximum or local minimum is called a \textbf{local extremum}. A global maximum or global minimum is called an \textbf{absolute extremum} or \textbf{global extremum}.
+\end{definitionbox}
+
+A global extremum compares one point with every feasible point. A local extremum compares one point only with nearby feasible points.
+
+\begin{examplebox}{Local extrema need not be global}
+Consider
+\[
+  f(x)=x^4-4x^2+x.
+\]
+This function has several turning points. Some are local maxima or local minima. Among them, the lowest local minimum is the global minimum if the domain is all real numbers. The function has no global maximum on $\R$, because $f(x)\to \infty$ as $x\to \pm\infty$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.4cm,
+  axis lines=middle,
+  xmin=-2.6,xmax=2.6,ymin=-5.5,ymax=6.2,
+  xlabel={$x$},ylabel={$f(x)$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  clip=false,
+  legend style={draw=none, fill=white, at={(0.02,0.96)}, anchor=north west}
+]
+  \addplot[very thick, chapterblue, domain=-2.45:2.45, samples=300] {x^4-4*x^2+x};
+  \addlegendentry{$x^4-4x^2+x$}
+  \addplot[only marks, mark=*, mark size=2.6pt, chapterred] coordinates {(-1.47,-4.85) (1.35,-2.37)};
+  \addplot[only marks, mark=*, mark size=2.6pt, chapterorange] coordinates {(0.13,0.063)};
+  \node[font=\small, text=chapterred, anchor=north] at (axis cs:-1.47,-4.85) {global min};
+  \node[font=\small, text=chapterred, anchor=south west] at (axis cs:1.35,-2.37) {local min};
+  \node[font=\small, text=chapterorange, anchor=south] at (axis cs:0.13,0.063) {local max};
+  \draw[chapterpurple, thick, -Latex] (axis cs:2.35,4.8) -- (axis cs:2.48,5.8);
+  \node[font=\small, text=chapterpurple, anchor=west] at (axis cs:1.5,5.2) {no global maximum on $\R$};
+\end{axis}
+\end{tikzpicture}
+\caption{A function can have local extrema without having a global maximum.}
+\end{figure}
+
+\section{Existence of global extrema}
+
+Before searching for the largest or smallest value, we should ask whether such a value must exist.
+
+\begin{theorembox}{Extreme Value Theorem}
+If $f$ is continuous on a closed interval $[a,b]$, then $f$ attains both a global maximum and a global minimum on $[a,b]$.
+
+That is, there exist points $c,d\in [a,b]$ such that
+\[
+  f(c)\le f(x)\le f(d)
+\]
+for every $x\in [a,b]$.
+\end{theorembox}
+
+The assumptions are important. The interval must be closed and bounded, and the function must be continuous.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.0cm,height=4.0cm, axis lines=middle, xmin=-0.1,xmax=1.15,ymin=-0.1,ymax=1.25, xtick={0,1}, ytick={0,1}, xlabel={$x$}, ylabel={$f(x)$}, grid=both, major grid style={draw=chaptergray}, clip=false]
+  \addplot[very thick, chapterblue, domain=0:1, samples=120] {0.2 + 0.8*x + 0.25*sin(6.283*x)};
+  \addplot[only marks, mark=*, mark size=2pt, chapterred] coordinates {(0,0.2) (0.767,1.045)};
+  \node[font=\scriptsize, text=chapterred] at (axis cs:0.45,1.15) {max/min attained};
+\end{axis}
+\end{tikzpicture}
+\caption{closed + continuous}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.0cm,height=4.0cm, axis lines=middle, xmin=-0.1,xmax=1.15,ymin=-0.1,ymax=1.2, xtick={0,1}, ytick={0,1}, xlabel={$x$}, ylabel={$f(x)$}, grid=both, major grid style={draw=chaptergray}, clip=false]
+  \addplot[very thick, chapterblue, domain=0.02:0.98, samples=2] {x};
+  \addplot[only marks, mark=o, mark size=2.6pt, chapterred, thick] coordinates {(0,0) (1,1)};
+  \node[font=\scriptsize, text=chapterred, align=center] at (axis cs:0.56,0.25) {open interval: no endpoints};
+\end{axis}
+\end{tikzpicture}
+\caption{not closed}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.0cm,height=4.0cm, axis lines=middle, xmin=-0.1,xmax=1.15,ymin=-0.1,ymax=1.2, xtick={0,1}, ytick={0,1}, xlabel={$x$}, ylabel={$f(x)$}, grid=both, major grid style={draw=chaptergray}, clip=false]
+  \addplot[very thick, chapterblue, domain=0:0.98, samples=2] {x};
+  \addplot[only marks, mark=o, mark size=2.6pt, chapterred, thick] coordinates {(1,1)};
+  \addplot[only marks, mark=*, mark size=2.4pt, chapterred] coordinates {(1,0)};
+  \node[font=\scriptsize, text=chapterred, align=center] at (axis cs:0.55,0.85) {closed but discontinuous};
+\end{axis}
+\end{tikzpicture}
+\caption{not continuous}
+\end{subfigure}
+\caption{The Extreme Value Theorem needs both a closed interval and continuity.}
+\end{figure}
+
+\begin{examplebox}{Why closed intervals matter}
+The function $f(x)=x$ on the open interval $(0,1)$ has no global maximum and no global minimum. The values get close to $0$ and close to $1$, but neither endpoint is included. On the closed interval $[0,1]$, the same function has a global minimum at $x=0$ and a global maximum at $x=1$.
+\end{examplebox}
+
+\begin{examplebox}{Why continuity matters}
+Define
+\[
+  f(x)=\begin{cases}
+  x, & 0\le x<1,\\
+  0, & x=1.
+  \end{cases}
+\]
+The domain $[0,1]$ is closed and bounded, but $f$ is not continuous at $x=1$. The function has no global maximum. Its values approach $1$ from below, but no point actually has value $1$.
+\end{examplebox}
+
+\begin{tipbox}{Practical interpretation}
+The Extreme Value Theorem is an existence theorem. It does not tell us where the maximum or minimum occurs. It tells us that, under the right assumptions, it is meaningful to search for one.
+\end{tipbox}
+
+\section{Fermat's theorem and critical points}
+
+The derivative gives a necessary condition for an interior optimum.
+
+\begin{theorembox}{Fermat's theorem}
+Suppose $f$ has a local maximum or local minimum at an interior point $c$ of its domain. If $f'(c)$ exists, then
+\[
+  f'(c)=0.
+\]
+\end{theorembox}
+
+Geometrically, an interior differentiable local maximum or minimum has a horizontal tangent line. If the tangent line tilted upward or downward, the function would increase on one side and decrease on the other in a way incompatible with a smooth local extremum.
+
+Fermat's theorem is a necessary condition, not a sufficient condition. If $f'(c)=0$, then $c$ might be a local maximum, a local minimum, or neither.
+
+\begin{definitionbox}{Critical point}
+A point $c$ in the domain of $f$ is a \textbf{critical point} if either
+\[
+  f'(c)=0
+\]
+or $f'(c)$ does not exist. Critical points are candidates for local extrema. Endpoints of a domain are also candidates for global extrema on closed intervals.
+\end{definitionbox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7cm,height=5cm, axis lines=middle, xmin=-2,xmax=2,ymin=-2.5,ymax=2.5, xlabel={$x$},ylabel={$y$}, grid=both, major grid style={draw=chaptergray}, clip=false]
+  \addplot[very thick, chapterblue, domain=-1.35:1.35, samples=200] {x^3};
+  \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(0,0)};
+  \addplot[very thick, chapterorange, domain=-1.2:1.2, samples=2] {0};
+  \node[font=\small, text=chapterred, anchor=south west] at (axis cs:0,0) {$f'(0)=0$ but no extremum};
+\end{axis}
+\end{tikzpicture}
+\caption{$f(x)=x^3$}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7cm,height=5cm, axis lines=middle, xmin=-3,xmax=3,ymin=-0.4,ymax=3.4, xlabel={$x$},ylabel={$y$}, grid=both, major grid style={draw=chaptergray}, clip=false]
+  \addplot[very thick, chapterblue, domain=-3:3, samples=200] {abs(x)};
+  \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(0,0)};
+  \node[font=\small, text=chapterred, anchor=south west] at (axis cs:0,0) {corner: derivative DNE};
+\end{axis}
+\end{tikzpicture}
+\caption{$f(x)=|x|$}
+\end{subfigure}
+\caption{Critical points include horizontal tangents and nondifferentiable points.}
+\end{figure}
+
+\begin{examplebox}{A horizontal tangent with no extremum}
+Let $f(x)=x^3$. Then $f'(x)=3x^2$, so $f'(0)=0$. But $x=0$ is neither a local maximum nor a local minimum. The function increases through the origin.
+\end{examplebox}
+
+\begin{examplebox}{A nondifferentiable minimum}
+The function $f(x)=|x|$ has a global minimum at $x=0$. But $f'(0)$ does not exist. This is why the definition of critical point includes points where the derivative fails to exist.
+\end{examplebox}
+
+\section{The closed-interval method}
+
+For a continuous function on a closed interval, the Extreme Value Theorem guarantees a global maximum and a global minimum. Fermat's theorem tells us where interior smooth extrema can occur. Combining these ideas gives a reliable algorithm.
+
+\begin{methodbox}{Closed-interval optimization}
+To find the global maximum and global minimum of a continuous function $f$ on $[a,b]$:
+\begin{enumerate}
+  \item Find all critical points of $f$ in $(a,b)$.
+  \item Evaluate $f$ at each critical point.
+  \item Evaluate $f(a)$ and $f(b)$.
+  \item Compare all values.
+\end{enumerate}
+The largest value is the global maximum value. The smallest value is the global minimum value.
+\end{methodbox}
+
+\begin{examplebox}{Closed interval with two critical points}
+Find the global maximum and minimum of
+\[
+  f(x)=x^3-3x+1
+\]
+on $[-2,3]$. First compute
+\[
+  f'(x)=3x^2-3=3(x-1)(x+1).
+\]
+The critical points in $(-2,3)$ are $x=-1$ and $x=1$. Now compare values:
+\[
+  f(-2)=-1,\qquad f(-1)=3,\qquad f(1)=-1,\qquad f(3)=19.
+\]
+Therefore, the global minimum value is $-1$, attained at $x=-2$ and $x=1$. The global maximum value is $19$, attained at $x=3$. Notice that the global maximum occurs at an endpoint, not at a critical point.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.4cm,
+  axis lines=middle,
+  xmin=-2.5,xmax=3.4,ymin=-3,ymax=21,
+  xlabel={$x$}, ylabel={$f(x)$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=-2:3, samples=220] {x^3-3*x+1};
+  \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(-2,-1) (-1,3) (1,-1) (3,19)};
+  \draw[dashed, chapterred] (axis cs:-2,0) -- (axis cs:-2,-1);
+  \draw[dashed, chapterred] (axis cs:-1,0) -- (axis cs:-1,3);
+  \draw[dashed, chapterred] (axis cs:1,0) -- (axis cs:1,-1);
+  \draw[dashed, chapterred] (axis cs:3,0) -- (axis cs:3,19);
+  \node[font=\small, text=chapterred, anchor=east] at (axis cs:-2,-1) {$f(-2)=-1$};
+  \node[font=\small, text=chapterred, anchor=south] at (axis cs:-1,3) {$f(-1)=3$};
+  \node[font=\small, text=chapterred, anchor=north] at (axis cs:1,-1) {$f(1)=-1$};
+  \node[font=\small, text=chapterred, anchor=west] at (axis cs:3,19) {$f(3)=19$};
+\end{axis}
+\end{tikzpicture}
+\caption{Closed-interval optimization compares endpoints and critical points.}
+\end{figure}
+
+\begin{examplebox}{A cost function with a natural domain}
+Suppose a model for the cost, in thousands of dollars, of producing $x$ units is
+\[
+  C(x)=0.01x^2-2\ln(x)+20,
+\]
+where $1\le x\le 50$. The derivative is
+\[
+  C'(x)=0.02x-\frac{2}{x}.
+\]
+Set $C'(x)=0$:
+\[
+  0.02x-\frac{2}{x}=0.
+\]
+Multiplying by $x>0$ gives $0.02x^2-2=0$, so $x^2=100$ and $x=10$ is the critical point in the domain. Compare:
+\[
+  C(1)=20.01,\qquad C(10)=1-2\ln(10)+20\approx 16.3948,
+\]
+\[
+  C(50)=25-2\ln(50)+20\approx 37.1760.
+\]
+The minimum occurs at $x=10$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.4cm,
+  axis lines=middle,
+  xmin=0,xmax=53,ymin=15,ymax=39,
+  xlabel={$x$}, ylabel={$C(x)$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=1:50, samples=300] {0.01*x^2-2*ln(x)+20};
+  \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(1,20.01) (10,16.39483) (50,37.1760)};
+  \draw[dashed, chapterred] (axis cs:10,15) -- (axis cs:10,16.39483);
+  \node[font=\small, text=chapterred, anchor=south] at (axis cs:10,16.39483) {minimum at $x=10$};
+  \node[font=\small, text=chapterorange, anchor=west] at (axis cs:39,35) {endpoint values matter};
+\end{axis}
+\end{tikzpicture}
+\caption{The cost function is minimized at an interior critical point after checking endpoints.}
+\end{figure}
+
+\section{The first derivative test}
+
+A derivative sign chart tells us where a function is increasing or decreasing. This gives a reliable way to classify critical points.
+
+\begin{theorembox}{First derivative test}
+Suppose $c$ is a critical point of $f$ and $f$ is continuous near $c$.
+\begin{itemize}
+  \item If $f'$ changes from positive to negative at $c$, then $f$ has a local maximum at $c$.
+  \item If $f'$ changes from negative to positive at $c$, then $f$ has a local minimum at $c$.
+  \item If $f'$ does not change sign at $c$, then $f$ has no local extremum at $c$.
+\end{itemize}
+\end{theorembox}
+
+The first derivative test is often the most informative classification method because it describes behavior on both sides of a critical point.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[thick] (-5,0) -- (5,0);
+  \foreach \x/\lab in {-3/{$c_1$},2/{$c_2$}}{
+    \draw[thick] (\x,-0.15)--(\x,0.15);
+    \node[below=5pt] at (\x,0) {\lab};
+  }
+  \node[above=7pt, text=chaptergreen] at (-4,0) {$f'>0$};
+  \node[above=7pt, text=chapterred] at (-0.5,0) {$f'<0$};
+  \node[above=7pt, text=chaptergreen] at (3.5,0) {$f'>0$};
+  \node[below=22pt, text=chapterorange, align=center] at (-3,0) {positive to negative\\ local maximum};
+  \node[below=22pt, text=chapterteal, align=center] at (2,0) {negative to positive\\ local minimum};
+  \draw[chaptergreen, very thick, -Latex] (-4.8,0.45)--(-3.5,0.8);
+  \draw[chapterred, very thick, -Latex] (-2.5,0.8)--(-1.2,0.45);
+  \draw[chapterred, very thick, -Latex] (0.2,-0.45)--(1.4,-0.8);
+  \draw[chaptergreen, very thick, -Latex] (2.6,-0.8)--(4.0,-0.45);
+\end{tikzpicture}
+\caption{A derivative sign chart classifies critical points by sign changes.}
+\end{figure}
+
+\begin{examplebox}{Classifying critical points}
+Let
+\[
+  f(x)=x^3-3x^2-9x+4.
+\]
+Then
+\[
+  f'(x)=3x^2-6x-9=3(x-3)(x+1).
+\]
+The critical points are $x=-1$ and $x=3$. For $x<-1$, $f'(x)>0$; for $-1<x<3$, $f'(x)<0$; for $x>3$, $f'(x)>0$. Thus $f$ changes from increasing to decreasing at $x=-1$, so $x=-1$ is a local maximum. It changes from decreasing to increasing at $x=3$, so $x=3$ is a local minimum.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.4cm,
+  axis lines=middle,
+  xmin=-3.2,xmax=5.2,ymin=-25,ymax=25,
+  xlabel={$x$}, ylabel={value},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.02,0.96)}, anchor=north west},
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=-3.1:5.1, samples=300] {x^3-3*x^2-9*x+4};
+  \addlegendentry{$f(x)$}
+  \addplot[very thick, chapterorange, dashed, domain=-3.1:5.1, samples=200] {3*x^2-6*x-9};
+  \addlegendentry{$f'(x)$}
+  \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(-1,9) (3,-23)};
+  \draw[dotted, thick, chapterpurple] (axis cs:-1,-25) -- (axis cs:-1,25);
+  \draw[dotted, thick, chapterpurple] (axis cs:3,-25) -- (axis cs:3,25);
+  \node[font=\small, text=chapterred, anchor=south] at (axis cs:-1,9) {local max};
+  \node[font=\small, text=chapterred, anchor=north] at (axis cs:3,-23) {local min};
+\end{axis}
+\end{tikzpicture}
+\caption{The sign of $f'$ determines where $f$ rises and falls.}
+\end{figure}
+
+\begin{tipbox}{Reading the derivative}
+Where $f'(x)>0$, the graph of $f$ rises as $x$ increases. Where $f'(x)<0$, the graph of $f$ falls as $x$ increases. Critical points occur where this pattern can change.
+\end{tipbox}
+
+\section{The second derivative test}
+
+The second derivative describes concavity. At a critical point, concavity can identify whether the graph bends upward or downward.
+
+\begin{theorembox}{Second derivative test}
+Suppose $f'(c)=0$ and $f''(c)$ exists.
+\begin{itemize}
+  \item If $f''(c)>0$, then $f$ has a local minimum at $c$.
+  \item If $f''(c)<0$, then $f$ has a local maximum at $c$.
+  \item If $f''(c)=0$, the test is inconclusive.
+\end{itemize}
+\end{theorembox}
+
+Why does this make sense? If $f'(c)=0$ and $f''(c)>0$, then the graph is concave up at $c$. A horizontal tangent with concave-up shape is like the bottom of a bowl. If $f''(c)<0$, the graph is concave down, like the top of a hill.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.0cm,height=4.0cm, axis lines=middle, xmin=-2,xmax=2,ymin=-0.5,ymax=4.2, xtick={0}, ytick={0}, xlabel={$x$}, ylabel={$y$}, grid=both, major grid style={draw=chaptergray}, clip=false]
+  \addplot[very thick, chapterblue, domain=-1.8:1.8, samples=120] {x^2};
+  \addplot[only marks, mark=*, mark size=2.3pt, chapterred] coordinates {(0,0)};
+  \node[font=\scriptsize, text=chapterred] at (axis cs:0.6,0.7) {$f''>0$};
+\end{axis}
+\end{tikzpicture}
+\caption{local min}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.0cm,height=4.0cm, axis lines=middle, xmin=-2,xmax=2,ymin=-4.2,ymax=0.8, xtick={0}, ytick={0}, xlabel={$x$}, ylabel={$y$}, grid=both, major grid style={draw=chaptergray}, clip=false]
+  \addplot[very thick, chapterblue, domain=-1.8:1.8, samples=120] {-x^2};
+  \addplot[only marks, mark=*, mark size=2.3pt, chapterred] coordinates {(0,0)};
+  \node[font=\scriptsize, text=chapterred] at (axis cs:0.65,-0.8) {$f''<0$};
+\end{axis}
+\end{tikzpicture}
+\caption{local max}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.0cm,height=4.0cm, axis lines=middle, xmin=-2,xmax=2,ymin=-1.4,ymax=1.4, xtick={0}, ytick={0}, xlabel={$x$}, ylabel={$y$}, grid=both, major grid style={draw=chaptergray}, clip=false]
+  \addplot[very thick, chapterblue, domain=-1.2:1.2, samples=160] {x^3};
+  \addplot[only marks, mark=*, mark size=2.3pt, chapterred] coordinates {(0,0)};
+  \node[font=\scriptsize, text=chapterred, align=center] at (axis cs:0.75,-0.75) {$f''=0$: inconclusive};
+\end{axis}
+\end{tikzpicture}
+\caption{inconclusive}
+\end{subfigure}
+\caption{The second derivative test recognizes bowls and hills, but not all critical points.}
+\end{figure}
+
+\begin{examplebox}{Using the second derivative test}
+Let
+\[
+  f(x)=x^4-8x^2+3.
+\]
+Then
+\[
+  f'(x)=4x^3-16x=4x(x-2)(x+2).
+\]
+The critical points are $x=-2,0,2$. The second derivative is $f''(x)=12x^2-16$. Hence
+\[
+  f''(-2)=32>0,\qquad f''(0)=-16<0,\qquad f''(2)=32>0.
+\]
+Therefore $x=-2$ and $x=2$ are local minima, while $x=0$ is a local maximum.
+\end{examplebox}
+
+\begin{examplebox}{Inconclusive second derivative test}
+For $f(x)=x^4$, we have $f'(0)=0$ and $f''(0)=0$, but $x=0$ is a local and global minimum. For $g(x)=x^3$, we also have $g'(0)=0$ and $g''(0)=0$, but $x=0$ is not a local extremum. For $h(x)=-x^4$, the same condition gives a local and global maximum. Therefore $f''(c)=0$ tells us only that the second derivative test gives no conclusion.
+\end{examplebox}
+
+\section{Endpoint extrema and one-sided behavior}
+
+Endpoints require special attention. Fermat's theorem applies to interior points, not endpoints. A function can have a global maximum or minimum at an endpoint even when the derivative there is not zero.
+
+\begin{examplebox}{Endpoint maximum}
+On $[0,2]$, the function $g(x)=4-x$ has a global maximum at $x=0$, but
+\[
+  g'(0)=-1.
+\]
+The derivative need not vanish at an endpoint maximum because there is no feasible interval to the left of $0$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.5cm,height=5.7cm,
+  axis lines=middle,
+  xmin=-0.3,xmax=2.4,ymin=1.5,ymax=4.5,
+  xlabel={$x$}, ylabel={$g(x)$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=0:2, samples=2] {4-x};
+  \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(0,4) (2,2)};
+  \draw[very thick, chaptergreen] (axis cs:0,1.65) -- (axis cs:2,1.65);
+  \node[font=\small, text=chaptergreen, anchor=north] at (axis cs:1,1.65) {feasible set $[0,2]$};
+  \node[font=\small, text=chapterred, anchor=south west] at (axis cs:0,4) {endpoint max, $g'(0)=-1$};
+  \node[font=\small, text=chapterred, anchor=north west] at (axis cs:2,2) {endpoint min};
+\end{axis}
+\end{tikzpicture}
+\caption{The derivative does not have to vanish at an endpoint extremum.}
+\end{figure}
+
+\begin{warningbox}{Endpoint warning}
+When optimizing on $[a,b]$, always evaluate $f(a)$ and $f(b)$. The derivative test alone can miss global extrema at the boundary.
+\end{warningbox}
+
+\section{Translating word problems into optimization problems}
+
+Many optimization problems are difficult not because the calculus is hard, but because the model must be built carefully.
+
+\begin{methodbox}{Modeling an optimization problem}
+\begin{enumerate}
+  \item Identify the quantity to maximize or minimize.
+  \item Draw a picture if the problem is geometric.
+  \item Choose a variable.
+  \item Write the objective function in terms of that variable.
+  \item Use constraints to eliminate all other variables.
+  \item Determine the feasible domain.
+  \item Optimize using derivatives and endpoint checks.
+  \item Interpret the answer in the original context.
+\end{enumerate}
+\end{methodbox}
+
+\begin{examplebox}{Maximum area with fixed perimeter}
+A rectangle has perimeter $100$. What dimensions maximize its area?
+
+Let $x$ be the width and $y$ be the height. The perimeter constraint is
+\[
+  2x+2y=100,
+\]
+so $y=50-x$. The area is
+\[
+  A=xy=x(50-x)=50x-x^2.
+\]
+The feasible domain is $0\le x\le 50$. Differentiate:
+\[
+  A'(x)=50-2x.
+\]
+Setting $A'(x)=0$ gives $x=25$. Then $y=25$. The maximum area occurs for a square $25\times 25$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \draw[very thick, chapterblue, fill=softblue] (0,0) rectangle (4,2.5);
+  \draw[<->, thick] (0,-0.35) -- node[below] {$x$} (4,-0.35);
+  \draw[<->, thick] (4.35,0) -- node[right] {$y=50-x$} (4.35,2.5);
+  \node[font=\small] at (2,1.25) {$A=xy$};
+  \node[font=\small, text=chaptergreen] at (2,3.0) {$2x+2y=100$};
+\end{tikzpicture}
+\caption{constraint picture}
+\end{subfigure}\hfill
+\begin{subfigure}{0.54\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.8cm,height=5.0cm, axis lines=middle, xmin=0,xmax=50,ymin=0,ymax=700, xlabel={$x$}, ylabel={$A(x)$}, grid=both, major grid style={draw=chaptergray}, clip=false]
+  \addplot[very thick, chapterblue, domain=0:50, samples=200] {50*x-x^2};
+  \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(25,625)};
+  \node[font=\small, text=chapterred, anchor=south] at (axis cs:25,625) {$x=25$};
+\end{axis}
+\end{tikzpicture}
+\caption{area as a function of $x$}
+\end{subfigure}
+\caption{A fixed-perimeter rectangle has maximum area when it is a square.}
+\end{figure}
+
+\begin{examplebox}{Minimizing material for a cylindrical can}
+Suppose a closed cylindrical can must have volume $V=500$ cubic centimeters. Let $r$ be the radius and $h$ be the height. The volume constraint is
+\[
+  \pi r^2 h=500,
+\]
+so
+\[
+  h=\frac{500}{\pi r^2}.
+\]
+The surface area of a closed cylinder is
+\[
+  S=2\pi r^2+2\pi r h.
+\]
+Substitute the constraint:
+\[
+  S(r)=2\pi r^2+2\pi r\left(\frac{500}{\pi r^2}\right)=2\pi r^2+\frac{1000}{r},\qquad r>0.
+\]
+Differentiate:
+\[
+  S'(r)=4\pi r-\frac{1000}{r^2}.
+\]
+Setting $S'(r)=0$ gives $4\pi r^3=1000$, hence
+\[
+  r=\left(\frac{250}{\pi}\right)^{1/3}.
+\]
+The corresponding height is $h=500/(\pi r^2)=2r$. The optimal closed cylinder has height equal to diameter.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.40\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[very thick, chapterblue, fill=softblue] (-1.6,0) -- (-1.6,3.2) arc[start angle=180,end angle=360,x radius=1.6,y radius=0.38] -- (1.6,0) arc[start angle=0,end angle=-180,x radius=1.6,y radius=0.38];
+  \draw[very thick, chapterblue] (0,3.2) ellipse (1.6 and 0.38);
+  \draw[dashed, chapterblue] (-1.6,0) arc[start angle=180,end angle=0,x radius=1.6,y radius=0.38];
+  \draw[very thick, chapterblue] (-1.6,0) arc[start angle=180,end angle=360,x radius=1.6,y radius=0.38];
+  \draw[<->, thick] (1.95,0) -- node[right] {$h$} (1.95,3.2);
+  \draw[<->, thick] (0,3.65) -- node[above] {$2r$} (1.6,3.65);
+  \node[font=\small, text=chaptergreen] at (0,-0.75) {$\pi r^2h=500$};
+\end{tikzpicture}
+\caption{closed cylinder}
+\end{subfigure}\hfill
+\begin{subfigure}{0.56\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.2cm,height=5.2cm, axis lines=middle, xmin=0.5,xmax=10,ymin=325,ymax=2050, xlabel={$r$}, ylabel={$S(r)$}, grid=both, major grid style={draw=chaptergray}, minor tick num=1, clip=false]
+  \addplot[very thick, chapterblue, domain=0.5:10, samples=300] {2*3.14159*x^2 + 1000/x};
+  \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(4.30127,348.730)};
+  \node[font=\small, text=chapterred, anchor=south] at (axis cs:4.30127,348.730) {$r^*=(250/\pi)^{1/3}$};
+\end{axis}
+\end{tikzpicture}
+\caption{surface area curve}
+\end{subfigure}
+\caption{The best closed cylinder satisfies $h=2r$.}
+\end{figure}
+
+\section{Optimization and convexity}
+
+Convexity is one of the most important ideas in modern optimization. A convex function has no false local minima. This is why convex optimization is central in applied mathematics, statistics, machine learning, signal processing, and economics.
+
+\begin{definitionbox}{Convex function}
+A function $f$ defined on an interval is \textbf{convex} if for any two points $x_1$ and $x_2$ in the interval and any $0\le t\le 1$,
+\[
+  f(tx_1+(1-t)x_2)\le t f(x_1)+(1-t)f(x_2).
+\]
+Geometrically, the graph of a convex function lies below or on every secant line connecting two points on the graph.
+\end{definitionbox}
+
+\begin{theorembox}{Second derivative test for convexity}
+If $f''(x)\ge 0$ for every $x$ in an interval, then $f$ is convex on that interval. If $f''(x)>0$ for every $x$ in an interval, then $f$ is strictly convex on that interval.
+\end{theorembox}
+
+A strictly convex function can have at most one global minimizer.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11cm,height=6.0cm,
+  axis lines=middle,
+  xmin=-2.3,xmax=3.3,ymin=-0.3,ymax=5.3,
+  xlabel={$x$}, ylabel={$f(x)$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=-2:3, samples=240] {0.35*(x-0.5)^2 + 0.5};
+  \addplot[very thick, chapterorange, domain=-1.5:2.6, samples=2] {1.435 + 0.385*(x+1.5)};
+  \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(-1.5,1.435) (2.6,3.0135)};
+  \node[font=\small, text=chapterorange, anchor=south] at (axis cs:0.45,2.2) {secant line};
+  \node[font=\small, text=chapterblue, anchor=south] at (axis cs:1.1,0.7) {convex graph lies below secants};
+\end{axis}
+\end{tikzpicture}
+\caption{A convex graph lies below the line segment joining any two points on the graph.}
+\end{figure}
+
+\begin{examplebox}{A convex loss function}
+Consider the one-parameter least-squares loss
+\[
+  L(m)=\sum_{i=1}^n (mx_i-y_i)^2.
+\]
+Here $m$ is a slope parameter, and the data points are $(x_i,y_i)$. Expanding and differentiating gives
+\[
+  L'(m)=2\sum_{i=1}^n x_i(mx_i-y_i),
+\]
+and
+\[
+  L''(m)=2\sum_{i=1}^n x_i^2.
+\]
+If at least one $x_i$ is nonzero, then $L''(m)>0$. Therefore $L$ is strictly convex, and any critical point is the unique global minimum. Solving $L'(m)=0$ gives
+\[
+  m^*=\frac{\sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2}.
+\]
+This is one of the simplest examples of training a model by minimizing a loss function.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.1cm,height=5.0cm, axis lines=middle, xmin=0,xmax=5.5,ymin=0,ymax=5.8, xlabel={$x$}, ylabel={$y$}, grid=both, major grid style={draw=chaptergray}, clip=false]
+  \addplot[only marks, mark=*, mark size=2.3pt, chapterblue] coordinates {(1,1.2) (2,1.9) (3,3.2) (4,3.8) (5,5.1)};
+  \addplot[very thick, chapterred, domain=0:5.4, samples=2] {1.012727*x};
+  \node[font=\small, text=chapterred, anchor=west] at (axis cs:2.3,2.9) {$\hat y=m^*x$};
+\end{axis}
+\end{tikzpicture}
+\caption{one-parameter fit}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.1cm,height=5.0cm, axis lines=middle, xmin=0,xmax=2,ymin=0,ymax=35, xlabel={$m$}, ylabel={$L(m)$}, grid=both, major grid style={draw=chaptergray}, clip=false]
+  \addplot[very thick, chapterblue, domain=0:2, samples=250] {55*x^2 - 111.4*x + 57.74};
+  \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(1.012727,1.33327)};
+  \node[font=\small, text=chapterred, anchor=south] at (axis cs:1.012727,1.33327) {$m^*$};
+\end{axis}
+\end{tikzpicture}
+\caption{convex loss}
+\end{subfigure}
+\caption{Least-squares fitting turns data into a convex optimization problem.}
+\end{figure}
+
+\begin{aibox}{AI-age connection}
+Training many machine-learning models means minimizing a loss function. In one dimension, this chapter gives the complete calculus picture: critical points, boundary checks, convexity, nonsmooth points, and numerical search. In many dimensions, the same ideas become gradients, Hessians, and optimization algorithms.
+\end{aibox}
+
+\section{Nonconvexity and false local minima}
+
+A nonconvex function may have multiple local minima. Some local minima may not be global. This is a major challenge in optimization.
+
+\begin{examplebox}{A nonconvex objective}
+Consider
+\[
+  f(x)=x^4-6x^2+4x+5.
+\]
+The derivative is
+\[
+  f'(x)=4x^3-12x+4.
+\]
+This cubic derivative can have several zeros. Each zero is a critical point. Some may be local minima, and one may be lower than the others.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.4cm,
+  axis lines=middle,
+  xmin=-3,xmax=3,ymin=-7,ymax=15,
+  xlabel={$x$}, ylabel={objective value},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.02,0.96)}, anchor=north west},
+  clip=false
+]
+  \addplot[very thick, chaptergreen, domain=-3:3, samples=240] {(x-0.5)^2+1};
+  \addlegendentry{convex}
+  \addplot[very thick, chapterblue, domain=-3:3, samples=320] {x^4-6*x^2+4*x+5};
+  \addlegendentry{nonconvex}
+  \addplot[only marks, mark=*, mark size=2.4pt, chapterred] coordinates {(-1.879,-5.63) (1.532,-1.31)};
+  \node[font=\small, text=chapterred, anchor=north] at (axis cs:-1.879,-5.63) {lower local min};
+  \node[font=\small, text=chapterred, anchor=south] at (axis cs:1.532,-1.31) {false local min};
+\end{axis}
+\end{tikzpicture}
+\caption{Convex and nonconvex objectives have different optimization behavior.}
+\end{figure}
+
+In applied work, a graph may not be available. Algorithms may find a local minimum, but additional analysis is needed to determine whether it is global.
+
+\section{Nonsmooth optimization}
+
+Not all important objective functions are differentiable everywhere. Absolute value loss, hinge loss, median estimation, and many regularization penalties contain corners.
+
+\begin{examplebox}{Absolute deviation loss}
+Suppose data values are $1,2,10$. Consider the absolute deviation loss
+\[
+  L(a)=|a-1|+|a-2|+|a-10|.
+\]
+This function is not differentiable at $a=1$, $a=2$, and $a=10$. Nevertheless, it has a global minimum at the median $a=2$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.4cm,
+  axis lines=middle,
+  xmin=-1,xmax=12,ymin=7,ymax=24,
+  xlabel={$a$}, ylabel={$L(a)$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=-1:1, samples=2] {13-3*x};
+  \addplot[very thick, chapterblue, domain=1:2, samples=2] {11-x};
+  \addplot[very thick, chapterblue, domain=2:10, samples=2] {7+x};
+  \addplot[very thick, chapterblue, domain=10:12, samples=2] {3*x-13};
+  \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(2,9)};
+  \addplot[only marks, mark=*, mark size=2.0pt, chapterorange] coordinates {(1,10) (10,17)};
+  \node[font=\small, text=chapterred, anchor=south] at (axis cs:2,9) {median minimizes};
+  \node[font=\small, text=chapterorange, anchor=south] at (axis cs:10,17) {nondifferentiable data point};
+\end{axis}
+\end{tikzpicture}
+\caption{Absolute deviation loss is convex but not differentiable at data points.}
+\end{figure}
+
+This example teaches an important lesson: derivatives are powerful, but optimization is broader than differentiability. At nonsmooth points, one-sided derivatives or subgradient ideas are needed. In this book we only use elementary methods, but the idea becomes important in modern optimization.
+
+\section{Numerical optimization in one variable}
+
+Symbolic calculus is not always enough. The derivative may be complicated, unavailable, noisy, or expensive to compute. In such cases, numerical search is useful.
+
+A simple method is \textbf{grid search}: evaluate the objective function at many points and choose the best value found. Grid search is easy to understand but can be inefficient or inaccurate unless the grid is fine.
+
+\begin{examplebox}{Grid search}
+Minimize
+\[
+  f(x)=\e^{0.2x}+0.1(x-3)^2
+\]
+on $[-5,5]$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.4cm,
+  axis lines=middle,
+  xmin=-5.4,xmax=5.4,ymin=0.7,ymax=8.5,
+  xlabel={$x$}, ylabel={$f(x)$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=-5:5, samples=300] {exp(0.2*x)+0.1*(x-3)^2};
+  \addplot[only marks, mark=*, mark size=1.6pt, chapterorange] coordinates {(-5,6.768) (-4,5.849) (-3,5.049) (-2,4.420) (-1,3.919) (0,3.500) (1,3.221) (2,3.092) (3,1.822) (4,2.726) (5,4.718)};
+  \addplot[only marks, mark=*, mark size=2.8pt, chapterred] coordinates {(2.01,1.690)};
+  \node[font=\small, text=chapterred, anchor=south] at (axis cs:2.01,1.690) {best grid point};
+\end{axis}
+\end{tikzpicture}
+\caption{Grid search approximates a minimizer by checking many feasible points.}
+\end{figure}
+
+Grid search does not replace calculus. It complements calculus. A graph or numerical search can suggest where an optimum lies, while derivatives can explain why.
+
+\subsection*{Gradient descent in one dimension}
+\addcontentsline{toc}{subsection}{Gradient descent in one dimension}
+
+For differentiable functions, a basic minimization method is
+\[
+  x_{k+1}=x_k-\alpha f'(x_k),
+\]
+where $\alpha>0$ is a step size, often called a learning rate.
+
+If $f'(x_k)>0$, then the function increases as $x$ increases, so we move left. If $f'(x_k)<0$, then the function decreases as $x$ increases, so we move right. The formula moves opposite the derivative.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.4cm,
+  axis lines=middle,
+  xmin=-5,xmax=5,ymin=0,ymax=40,
+  xlabel={$x$}, ylabel={$f(x)$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=-5:5, samples=260] {(x-2)^2+1};
+  \addplot[very thick, chapterorange, dashed, mark=*, mark size=1.8pt] coordinates {(-4,37) (-1,10) (0.5,3.25) (1.25,1.5625) (1.625,1.140625) (1.8125,1.035156) (1.90625,1.008789) (1.953125,1.002197) (1.9765625,1.000549)};
+  \addplot[only marks, mark=*, mark size=2.6pt, chapterred] coordinates {(2,1)};
+  \node[font=\small, text=chapterorange, anchor=south east] at (axis cs:-1,10) {iterates};
+  \node[font=\small, text=chapterred, anchor=south west] at (axis cs:2,1) {minimum};
+\end{axis}
+\end{tikzpicture}
+\caption{Gradient descent moves opposite the derivative to reduce the objective.}
+\end{figure}
+
+Gradient descent is simple, but the step size matters. If $\alpha$ is too small, the method may be slow. If $\alpha$ is too large, the method may oscillate or diverge. This idea returns later when we study Newton's method, differential equations, and machine learning.
+
+\begin{lstlisting}[style=pythonstyle,caption={Grid search and gradient descent in one variable.}]
+import numpy as np
+
+# Grid search
+x_grid = np.linspace(-5, 5, 1001)
+f_grid = np.exp(0.2*x_grid) + 0.1*(x_grid - 3)**2
+idx = np.argmin(f_grid)
+print(x_grid[idx], f_grid[idx])
+
+# Gradient descent for f(x)=(x-2)^2+1
+alpha = 0.25
+x = -4.0
+path = [x]
+for k in range(12):
+    x = x - alpha*2*(x - 2)
+    path.append(x)
+print(path)
+\end{lstlisting}
+
+\section{Strategy summary}
+
+One-variable optimization problems can be solved by a combination of modeling, calculus, and comparison.
+
+\begin{tipbox}{Optimization checklist}
+For a symbolic problem:
+\begin{enumerate}
+  \item Determine the domain.
+  \item Identify whether the domain is closed, open, bounded, or unbounded.
+  \item Find critical points where $f'(x)=0$ or $f'(x)$ does not exist.
+  \item Include endpoints when they belong to the domain.
+  \item Use the first derivative test, second derivative test, or value comparison.
+  \item Interpret the result in context.
+\end{enumerate}
+For a computational problem:
+\begin{enumerate}
+  \item Plot the objective if possible.
+  \item Evaluate the objective on a grid.
+  \item Use derivative information when available.
+  \item Check sensitivity to starting points and step sizes.
+  \item Remember that numerical evidence is not the same as proof.
+\end{enumerate}
+\end{tipbox}
+
+\section{Chapter summary}
+
+Optimization asks for the best feasible input. The key ideas are:
+\begin{itemize}
+  \item Global extrema compare all feasible points.
+  \item Local extrema compare nearby feasible points.
+  \item A continuous function on a closed interval attains global maximum and minimum values.
+  \item Interior differentiable local extrema must occur where $f'(x)=0$.
+  \item Critical points include points where $f'(x)=0$ and points where $f'(x)$ does not exist.
+  \item On closed intervals, endpoints must be checked.
+  \item The first derivative test classifies extrema by sign changes in $f'$.
+  \item The second derivative test classifies some critical points using concavity.
+  \item Word problems require careful construction of an objective function and domain.
+  \item Convex functions have especially reliable minimization behavior.
+  \item Numerical methods such as grid search and gradient descent complement analytic calculus.
+\end{itemize}
+
+In the next chapter, we study Newton's method and root-finding. Optimization and root-finding are closely related because many optimization problems lead to equations of the form
+\[
+  f'(x)=0.
+\]
+Solving this equation efficiently is one of the central tasks of computational calculus.
+
+\section{Exercises}
+
+\subsection*{Conceptual exercises}
+\addcontentsline{toc}{subsection}{Conceptual exercises}
+\begin{enumerate}
+  \item Explain the difference between a local maximum and a global maximum.
+  \item Explain why a function can have a local minimum that is not a global minimum.
+  \item State the Extreme Value Theorem in your own words.
+  \item Give an example of a function on an open interval that has no global maximum.
+  \item Give an example of a function on a closed interval that has no global maximum because the function is not continuous.
+  \item Explain why endpoints must be checked in closed-interval optimization.
+  \item State Fermat's theorem. Is the converse true?
+  \item Explain why $f'(c)=0$ does not guarantee a local extremum at $c$.
+  \item Give an example of a function with a local minimum at a point where the derivative does not exist.
+  \item Explain the difference between a critical point and an endpoint.
+  \item Describe the first derivative test in words.
+  \item Describe the second derivative test in words.
+  \item Explain why the second derivative test is inconclusive when $f''(c)=0$.
+  \item Explain why convexity is useful in minimization problems.
+  \item What is an objective function?
+  \item What is a feasible set?
+  \item Why is domain analysis important in applied optimization?
+  \item Explain why numerical optimization does not automatically provide a proof.
+  \item Explain why a graph can be useful but misleading.
+  \item Give a real-world example of a quantity that should be maximized and another that should be minimized.
+\end{enumerate}
+
+\subsection*{Critical points and closed intervals}
+\addcontentsline{toc}{subsection}{Critical points and closed intervals}
+Find all critical points of the functions in Exercises 21--30.
+\begin{multicols}{2}
+\begin{enumerate}[start=21]
+  \item $f(x)=x^2-6x+5$.
+  \item $f(x)=x^3-3x^2+2$.
+  \item $f(x)=x^4-8x^2+1$.
+  \item $f(x)=x+\dfrac{4}{x}$, with domain $x>0$.
+  \item $f(x)=\sqrt{x}(4-x)$, with domain $x\ge 0$.
+  \item $f(x)=|x-3|+2$.
+  \item $f(x)=x^{2/3}$.
+  \item $f(x)=\e^x-x$.
+  \item $f(x)=\ln x - x$, with domain $x>0$.
+  \item $f(x)=x^2 \e^{-x}$.
+\end{enumerate}
+\end{multicols}
+
+Use the closed-interval method in Exercises 31--40.
+\begin{multicols}{2}
+\begin{enumerate}[start=31]
+  \item Find the global maximum and minimum of $f(x)=x^2-4x+1$ on $[0,5]$.
+  \item Find the global maximum and minimum of $f(x)=x^3-3x$ on $[-2,3]$.
+  \item Find the global maximum and minimum of $f(x)=x^4-4x^2$ on $[-3,3]$.
+  \item Find the global maximum and minimum of $f(x)=\sqrt{x}(6-x)$ on $[0,6]$.
+  \item Find the global maximum and minimum of $f(x)=\ln x - x$ on $[1,5]$.
+  \item Find the global maximum and minimum of $f(x)=x+1/x$ on $[1,4]$.
+  \item Find the global maximum and minimum of $f(x)=\e^{-x^2}$ on $[-2,2]$.
+  \item Find the global maximum and minimum of $f(x)=x^2 \e^{-x}$ on $[0,5]$.
+  \item Find the global maximum and minimum of $f(x)=\sin x$ on $[0,2\pi]$.
+  \item Find the global maximum and minimum of $f(x)=x\sqrt{9-x^2}$ on $[-3,3]$.
+\end{enumerate}
+\end{multicols}
+
+\subsection*{First derivative and second derivative tests}
+\addcontentsline{toc}{subsection}{First derivative and second derivative tests}
+Use the first derivative test to classify the critical points in Exercises 41--48.
+\begin{multicols}{2}
+\begin{enumerate}[start=41]
+  \item $f(x)=x^3-6x^2+9x$.
+  \item $f(x)=x^4-2x^2$.
+  \item $f(x)=x^3+3x^2-9x$.
+  \item $f(x)=x+\dfrac{9}{x}$, $x>0$.
+  \item $f(x)=x^2 \e^{-x}$.
+  \item $f(x)=\dfrac{x}{x^2+1}$.
+  \item $f(x)=|x^2-4|$.
+  \item $f(x)=x^{1/3}(x-4)$.
+\end{enumerate}
+\end{multicols}
+
+Use the second derivative test when possible in Exercises 49--56. If it is inconclusive, use another method.
+\begin{multicols}{2}
+\begin{enumerate}[start=49]
+  \item $f(x)=x^2+4x+7$.
+  \item $f(x)=-x^2+6x-1$.
+  \item $f(x)=x^4-4x^2$.
+  \item $f(x)=x^3$.
+  \item $f(x)=x^4$.
+  \item $f(x)=\e^x+x^2$.
+  \item $f(x)=\ln x + 1/x$, $x>0$.
+  \item $f(x)=x^2\ln x$, $x>0$.
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Modeling problems}
+\addcontentsline{toc}{subsection}{Modeling problems}
+\begin{enumerate}[start=57]
+  \item A rectangle has perimeter $80$. Find the dimensions that maximize its area.
+  \item A rectangle has area $100$. Find the dimensions that minimize its perimeter.
+  \item A farmer has $300$ meters of fencing and wants to enclose a rectangular field along a straight river. No fencing is needed along the river. Find the maximum possible area.
+  \item A box with square base and open top must have volume $500$ cubic centimeters. Find dimensions that minimize surface area.
+  \item A closed box with square base must have volume $1000$ cubic centimeters. Find dimensions that minimize surface area.
+  \item A right triangle has hypotenuse $10$. Find the dimensions that maximize its area.
+  \item Find the point on the parabola $y=x^2$ closest to the point $(0,3)$.
+  \item Find the point on the line $y=2x+1$ closest to the origin.
+  \item A poster must have total area $500$ square centimeters and margins of $2$ centimeters on the left and right and $3$ centimeters on the top and bottom. Find dimensions that maximize printed area.
+  \item A cylindrical can with closed top and bottom must have volume $1000$ cubic centimeters. Find the ratio of height to radius that minimizes surface area.
+  \item A company models revenue by $R(p)=p(1000-20p)$ for $0\le p\le 50$. Find the price that maximizes revenue.
+  \item A cost model is $C(x)=0.05x^2+20x+500$ and revenue is $R(x)=100x$. Find the production level that maximizes profit on $0\le x\le 1000$.
+  \item A drug concentration model is $C(t)=t\e^{-0.2t}$ for $t\ge 0$. Find the time at which concentration is maximized.
+  \item A learning curve is modeled by $A(t)=1-\e^{-kt}$ with $k>0$. On a finite interval $[0,T]$, where is $A(t)$ maximized? Where is its rate of improvement maximized?
+\end{enumerate}
+
+\subsection*{Convexity and loss functions}
+\addcontentsline{toc}{subsection}{Convexity and loss functions}
+\begin{enumerate}[start=71]
+  \item Show that $f(x)=x^2+3x+5$ is convex on $\R$.
+  \item Show that $f(x)=\e^x$ is convex on $\R$.
+  \item Determine where $f(x)=x^4-6x^2$ is convex and where it is concave.
+  \item Let $L(a)=\sum_{i=1}^n (a-y_i)^2$. Show that $L$ is minimized when $a$ is the mean of the data values $y_i$.
+  \item Let $L(a)=|a-1|+|a-4|$. Find all minimizers of $L$.
+  \item Let $L(a)=|a-1|+|a-2|+|a-10|$. Show that $a=2$ is a minimizer.
+  \item For data $(x_i,y_i)$, derive the one-parameter least-squares slope $m^*=\dfrac{\sum x_i y_i}{\sum x_i^2}$ for the model $\hat y=mx$.
+  \item Explain why a strictly convex differentiable function has at most one critical point.
+  \item Give an example of a convex function with no critical point and no global minimum on $\R$.
+  \item Give an example of a nonconvex function with two local minima.
+\end{enumerate}
+
+\subsection*{Python exercises}
+\addcontentsline{toc}{subsection}{Python exercises}
+\begin{enumerate}[start=81]
+  \item Use Python to plot $f(x)=x^4-6x^2+4x+5$ on $[-3,3]$. Estimate all local minima and maxima from the graph.
+  \item Use Python to compute and plot the derivative of $f(x)=x^3-3x^2-9x+4$. Verify the first derivative test visually.
+  \item Write a Python function that performs grid search for a minimum on $[a,b]$ using $N$ equally spaced points.
+  \item Use grid search to approximate the minimum of $f(x)=\e^{0.2x}+0.1(x-3)^2$ on $[-5,5]$.
+  \item Implement gradient descent for $f(x)=(x-2)^2+1$. Try several learning rates and compare convergence.
+  \item Implement gradient descent for $f(x)=x^4-6x^2+4x+5$. Try several initial points. Do all runs converge to the same local minimum?
+  \item Generate noisy data from $y=2x+\epsilon$. Compute the one-parameter least-squares slope using the formula in this chapter.
+  \item Plot the absolute deviation loss for the data $1,2,10$. Verify that it is minimized at the median.
+  \item For the closed-cylinder problem with volume $V$, write Python code that plots surface area as a function of radius for several values of $V$.
+  \item Use numerical differentiation to approximate critical points of a function chosen from Exercises 31--40.
+\end{enumerate}
+
+\subsection*{Challenge exercises}
+\addcontentsline{toc}{subsection}{Challenge exercises}
+\begin{enumerate}[start=91]
+  \item Prove Fermat's theorem using the definition of the derivative.
+  \item Prove that if $f$ is differentiable and increasing on an interval, then $f'(x)\ge 0$ need not hold at every point unless additional assumptions are included. Investigate examples and formulate a correct statement.
+  \item Suppose $f$ is differentiable on $(a,b)$ and has exactly one critical point $c$. If $f'$ changes from negative to positive at $c$, prove that $c$ is the global minimizer on $(a,b)$.
+  \item Suppose $f''(x)>0$ on an interval. Prove that $f'$ is increasing on that interval.
+  \item Suppose $f$ is twice differentiable and $f''(x)>0$ for all $x$. Prove that any critical point is a global minimum.
+  \item Find the dimensions of the rectangle of largest area that can be inscribed under the curve $y=9-x^2$ and above the $x$-axis.
+  \item Find the point on the graph of $y=\sqrt{x}$ closest to $(4,0)$.
+  \item A cone is formed by cutting a sector from a circle and joining the edges. Formulate an optimization problem for maximizing the volume of the cone.
+  \item For $f(x)=x^4+ax^2+b$, determine how the number of local extrema depends on $a$.
+  \item Consider $f(x)=x^4+ax^3+bx^2+cx+d$. Explain why derivative analysis reduces extrema of quartic functions to solving a cubic equation.
+\end{enumerate}
+
+\end{document}

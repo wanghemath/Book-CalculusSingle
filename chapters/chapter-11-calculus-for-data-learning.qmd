@@ -1,0 +1,1145 @@
+---
+title: "Chapter 11: Differential Calculus for Data and Learning"
+---
+
+# Differential Calculus for Data and Learning {#sec-calculus-data-learning}
+
+Calculus was created to understand motion, change, accumulation, and approximation. In modern applied mathematics, statistics, data science, machine learning, and artificial intelligence, the same ideas appear in a new language. A model makes predictions. The predictions make errors. A loss function measures the size of those errors. Learning means changing the model parameters so that the loss decreases.
+
+This chapter is the point where the differential calculus developed in Chapters 1--10 becomes a tool for data and learning. We stay in one variable, but we adopt the language of modern computation. A parameter is represented by a number $\theta$. A loss function is represented by a function $L(\theta)$. The derivative $L'(\theta)$ tells us how the loss changes when the parameter changes. A critical point $L'(\theta)=0$ is a candidate for a best parameter. Gradient descent repeatedly moves the parameter in the direction that decreases the loss.
+
+::: {.callout-note}
+## Chapter theme
+A learning problem becomes a calculus problem when the quality of a model is measured by a function of a parameter. The derivative of the loss function tells us how to improve the parameter.
+:::
+
+The chapter has two purposes. The first is mathematical: to show how derivatives, tangent-line approximation, convexity, and optimization organize common data-fitting problems. The second is computational: to show how the same ideas become algorithms that can be implemented in Python.
+
+The important message is not that one-variable calculus is enough for machine learning. Real machine learning uses vectors, matrices, gradients, probability, optimization, and high-dimensional geometry. The message is that the conceptual core is already visible in one dimension. Once you understand a one-parameter loss function, gradient descent, curvature, and learning rate, the multivariable version becomes a natural extension.
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. describe data fitting as the minimization of a loss function;
+2. distinguish data, model, prediction, residual, loss, and empirical risk;
+3. compute and interpret derivatives of one-parameter loss functions;
+4. derive the least-squares estimator for a one-parameter linear model;
+5. explain why the mean minimizes squared error and why the median minimizes absolute error;
+6. use first and second derivatives to analyze convex loss functions;
+7. derive and implement gradient descent in one dimension;
+8. explain the role of learning rate in convergence and divergence;
+9. use Taylor approximation to justify descent directions;
+10. analyze how feature scaling affects curvature and gradient descent;
+11. work with one-parameter nonlinear models using the chain rule;
+12. connect logistic loss to binary classification;
+13. explain the role of regularization in stabilizing model fitting;
+14. use Python to visualize loss functions and optimization paths.
+
+## 11.1 From data to models
+
+A data set consists of observations. In a simple supervised learning problem, each observation has an input $x_i$ and an output $y_i$:
+
+$$
+(x_1,y_1), (x_2,y_2), \ldots, (x_n,y_n).
+$$
+
+The goal is to build a model that predicts $y$ from $x$. A one-parameter model has the form
+
+$$
+\widehat y = m_\theta(x),
+$$
+
+where $\theta$ is the parameter and $\widehat y$ is the model prediction. Different choices of $\theta$ give different models.
+
+::: {.callout-important}
+## Definition: prediction and residual
+For data point $(x_i,y_i)$ and model $\widehat y=m_\theta(x)$, the prediction at $x_i$ is
+
+$$
+\widehat y_i=m_\theta(x_i).
+$$
+
+The residual is
+
+$$
+r_i(\theta)=\widehat y_i-y_i=m_\theta(x_i)-y_i.
+$$
+:::
+
+A residual measures signed error. A positive residual means the model predicts too high. A negative residual means the model predicts too low. A residual near zero means the prediction is close to the observed value.
+
+A model is useful only after we choose a rule for measuring error. One common rule is squared error:
+
+$$
+\ell_i(\theta)=\left(m_\theta(x_i)-y_i\right)^2.
+$$
+
+Another common rule is absolute error:
+
+$$
+\ell_i(\theta)=\left|m_\theta(x_i)-y_i\right|.
+$$
+
+The symbol $\ell$ is often used for the loss at one observation. The total loss over the data set is obtained by adding or averaging the individual losses.
+
+::: {.callout-important}
+## Definition: empirical loss
+Given data $(x_i,y_i)$ and a one-parameter model $m_\theta$, the empirical loss is a function of $\theta$ of the form
+
+$$
+L(\theta)=\frac1n\sum_{i=1}^n \ell\left(m_\theta(x_i),y_i\right).
+$$
+
+Fitting the model means finding a value of $\theta$ that makes $L(\theta)$ small.
+:::
+
+The factor $1/n$ is not essential for finding the minimizing parameter. It makes the loss an average error rather than a total error, which allows losses from different sample sizes to be compared more naturally.
+
+### Example 11.1: a one-parameter model
+
+Suppose the data are approximately linear through the origin. A natural one-parameter model is
+
+$$
+\widehat y=\theta x.
+$$
+
+For a data point $(x_i,y_i)$, the residual is
+
+$$
+r_i(\theta)=\theta x_i-y_i.
+$$
+
+The mean squared loss is
+
+$$
+L(\theta)=\frac1n\sum_{i=1}^n (\theta x_i-y_i)^2.
+$$
+
+This is a function of the single variable $\theta$. The input values $x_i$ and observed outputs $y_i$ are constants after the data set has been collected. Therefore, ordinary single-variable calculus applies.
+
+```{python}
+#| label: fig-ch11-data-model-family
+#| fig-cap: 'A family of one-parameter linear models fitted to the same data.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.array([0.5, 1.0, 1.5, 2.0, 2.5, 3.0])
+y = np.array([0.9, 1.8, 2.2, 3.9, 4.1, 5.8])
+
+theta_values = [1.2, 1.6, 1.9, 2.2]
+xx = np.linspace(0, 3.2, 200)
+
+plt.figure(figsize=(6.5, 4.2))
+plt.scatter(x, y, label="data", zorder=3)
+for theta in theta_values:
+    plt.plot(xx, theta * xx, label=f"theta = {theta}")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Different parameter values give different predictions")
+plt.legend()
+plt.show()
+```
+
+The picture shows the central question: which line is best? The answer depends on the chosen loss function.
+
+## 11.2 Loss functions as mathematical objects
+
+A loss function is not just a formula used by a computer. It is a mathematical object with shape. It may be smooth or nonsmooth, convex or nonconvex, steep or flat, stable or unstable. These properties determine how easy it is to optimize.
+
+For a one-parameter model, the loss is a real-valued function
+
+$$
+L:\mathbb R\to \mathbb R.
+$$
+
+The parameter axis is the horizontal axis. The loss value is the vertical axis. Learning means moving horizontally to find a low point.
+
+A good loss function usually has the following properties:
+
+1. $L(\theta)\ge 0$ for all $\theta$;
+2. smaller values of $L$ correspond to better predictions;
+3. $L$ is usually continuous;
+4. $L$ is often differentiable, or differentiable except at a few points;
+5. if $L$ is convex, local minima are global minima.
+
+### Squared loss
+
+The squared loss for one residual $r$ is
+
+$$
+\ell(r)=r^2.
+$$
+
+It is smooth, convex, and differentiable everywhere. Its derivative is
+
+$$
+\ell'(r)=2r.
+$$
+
+Large residuals are penalized strongly. This makes squared loss sensitive to outliers.
+
+### Absolute loss
+
+The absolute loss for one residual $r$ is
+
+$$
+\ell(r)=|r|.
+$$
+
+It is continuous and convex, but it is not differentiable at $r=0$. Absolute loss penalizes errors linearly and is less sensitive to large outliers than squared loss.
+
+### Logistic loss
+
+For binary classification, the output $y$ is often either $0$ or $1$. A model predicts a probability $p$ that $y=1$. The logistic loss is
+
+$$
+\ell(p,y)=-y\ln p-(1-y)\ln(1-p),
+$$
+
+where $0<p<1$. This loss is small when the model assigns high probability to the correct class, and large when it is confidently wrong.
+
+::: {.callout-warning}
+## Warning: the loss defines what best means
+There is no model that is simply best without a criterion. Squared loss, absolute loss, and logistic loss answer different questions. Changing the loss function can change the fitted parameter.
+:::
+
+```{python}
+#| label: fig-ch11-loss-shapes
+#| fig-cap: 'Squared loss is smooth; absolute loss is convex but nonsmooth at zero.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+r = np.linspace(-3, 3, 400)
+
+plt.figure(figsize=(6.5, 4.2))
+plt.plot(r, r**2, label="squared loss r^2")
+plt.plot(r, np.abs(r), label="absolute loss |r|")
+plt.axvline(0, linewidth=1)
+plt.xlabel("residual r")
+plt.ylabel("loss")
+plt.title("Two common ways to measure error")
+plt.legend()
+plt.show()
+```
+
+## 11.3 Least squares for a one-parameter linear model
+
+We now solve one of the most important optimization problems in applied mathematics: one-parameter least squares.
+
+Suppose the model is
+
+$$
+\widehat y=\theta x
+$$
+
+and the loss is mean squared error:
+
+$$
+L(\theta)=\frac1n\sum_{i=1}^n (\theta x_i-y_i)^2.
+$$
+
+This is a polynomial in $\theta$. To minimize it, differentiate with respect to $\theta$.
+
+For one term,
+
+$$
+\frac{d}{d\theta}(\theta x_i-y_i)^2=2(\theta x_i-y_i)x_i.
+$$
+
+Therefore,
+
+$$
+L'(\theta)=\frac2n\sum_{i=1}^n x_i(\theta x_i-y_i).
+$$
+
+Distribute the sum:
+
+$$
+L'(\theta)=\frac2n\left(\theta\sum_{i=1}^n x_i^2-\sum_{i=1}^n x_i y_i\right).
+$$
+
+A critical point satisfies $L'(\theta)=0$, so
+
+$$
+\theta\sum_{i=1}^n x_i^2=\sum_{i=1}^n x_i y_i.
+$$
+
+If at least one $x_i$ is nonzero, then $\sum x_i^2>0$, and the minimizing parameter is
+
+$$
+\theta^*=\frac{\sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2}.
+$$
+
+::: {.callout-important}
+## Theorem: one-parameter least squares through the origin
+Suppose not all $x_i$ are zero. For the model $\widehat y=\theta x$, the mean squared error
+
+$$
+L(\theta)=\frac1n\sum_{i=1}^n (\theta x_i-y_i)^2
+$$
+
+is minimized at
+
+$$
+\theta^*=\frac{\sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2}.
+$$
+:::
+
+The second derivative confirms that this critical point is a global minimum:
+
+$$
+L''(\theta)=\frac2n\sum_{i=1}^n x_i^2>0.
+$$
+
+Thus $L$ is a strictly convex quadratic function of $\theta$.
+
+### Example 11.2: fitting a slope through the origin
+
+Using the data from Example 11.1, compute
+
+$$
+\theta^*=\frac{\sum x_i y_i}{\sum x_i^2}.
+$$
+
+```{python}
+#| label: fig-ch11-least-squares-slope
+#| fig-cap: 'The least-squares slope through the origin minimizes the mean squared loss.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+theta_star = np.sum(x * y) / np.sum(x**2)
+print(theta_star)
+
+theta_grid = np.linspace(0.5, 3.0, 400)
+loss_grid = np.array([np.mean((theta * x - y)**2) for theta in theta_grid])
+
+plt.figure(figsize=(6.5, 4.2))
+plt.plot(theta_grid, loss_grid)
+plt.axvline(theta_star, linestyle="--", label=f"theta* = {theta_star:.3f}")
+plt.xlabel("theta")
+plt.ylabel("mean squared loss")
+plt.title("Loss as a function of the slope parameter")
+plt.legend()
+plt.show()
+```
+
+The graph of $L(\theta)$ is a parabola. The lowest point occurs at the least-squares value $\theta^*$. In this example the best slope is approximately $1.84$.
+
+The model is not perfect. No single line through the origin hits all data points exactly. Least squares chooses the slope that balances the squared residuals.
+
+## 11.4 The mean and median as minimizers
+
+Some familiar statistics are solutions to optimization problems. This point is important for statistics and machine learning: estimators are often defined as minimizers of loss functions.
+
+### The mean minimizes squared error
+
+Suppose the model predicts a constant $c$ for every observation:
+
+$$
+\widehat y=c.
+$$
+
+For data $y_1,\ldots,y_n$, the mean squared loss is
+
+$$
+L(c)=\frac1n\sum_{i=1}^n (c-y_i)^2.
+$$
+
+Differentiate:
+
+$$
+L'(c)=\frac2n\sum_{i=1}^n(c-y_i).
+$$
+
+Set the derivative equal to zero:
+
+$$
+\sum_{i=1}^n(c-y_i)=0.
+$$
+
+This gives
+
+$$
+nc=\sum_{i=1}^n y_i,
+$$
+
+so
+
+$$
+c=\frac1n\sum_{i=1}^n y_i=\bar y.
+$$
+
+::: {.callout-important}
+## The mean as a least-squares solution
+The number that minimizes
+
+$$
+\sum_{i=1}^n(c-y_i)^2
+$$
+
+is the sample mean
+
+$$
+\bar y=\frac1n\sum_{i=1}^n y_i.
+$$
+:::
+
+The second derivative is $L''(c)=2$, so the critical point is a global minimum.
+
+### The median minimizes absolute error
+
+Now use mean absolute loss:
+
+$$
+A(c)=\sum_{i=1}^n |c-y_i|.
+$$
+
+This function is not differentiable when $c$ equals one of the data values. However, its graph is piecewise linear and convex. Its slope changes by $2$ each time $c$ passes a data point. The minimum occurs at a median.
+
+::: {.callout-note}
+## Median principle
+A median minimizes the sum of absolute deviations
+
+$$
+\sum_{i=1}^n |c-y_i|.
+$$
+
+This is why median-based methods are often more robust to outliers than mean-based methods.
+:::
+
+```{python}
+#| label: fig-ch11-mean-median-loss
+#| fig-cap: 'The mean minimizes squared loss; the median minimizes absolute loss.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+data = np.array([1.0, 2.0, 2.5, 3.0, 12.0])
+c_grid = np.linspace(-1, 14, 500)
+squared_loss = np.array([np.mean((c - data)**2) for c in c_grid])
+absolute_loss = np.array([np.mean(np.abs(c - data)) for c in c_grid])
+
+mean_value = np.mean(data)
+median_value = np.median(data)
+
+plt.figure(figsize=(6.5, 4.2))
+plt.plot(c_grid, squared_loss, label="mean squared loss")
+plt.plot(c_grid, absolute_loss, label="mean absolute loss")
+plt.axvline(mean_value, linestyle="--", label=f"mean = {mean_value:.2f}")
+plt.axvline(median_value, linestyle=":", label=f"median = {median_value:.2f}")
+plt.xlabel("constant prediction c")
+plt.ylabel("loss")
+plt.title("The outlier pulls the mean more than the median")
+plt.legend()
+plt.show()
+```
+
+The data contain an outlier at $12$. The mean moves toward the outlier more strongly than the median. This simple example explains why squared loss is efficient for well-behaved noise but sensitive to extreme observations.
+
+## 11.5 The derivative as a direction for learning
+
+Suppose $L(\theta)$ is differentiable. If $L'(\theta)>0$, then increasing $\theta$ slightly tends to increase the loss, so we should move left. If $L'(\theta)<0$, then increasing $\theta$ slightly tends to decrease the loss, so we should move right.
+
+This suggests the update rule
+
+$$
+\theta_{k+1}=\theta_k-\alpha L'(\theta_k),
+$$
+
+where $\alpha>0$ is the learning rate.
+
+::: {.callout-important}
+## Definition: gradient descent in one variable
+Given a differentiable loss function $L$ and an initial value $\theta_0$, gradient descent generates a sequence
+
+$$
+\theta_{k+1}=\theta_k-\alpha L'(\theta_k),
+$$
+
+where $\alpha>0$ is the learning rate.
+:::
+
+In one variable, the word gradient simply means derivative. In many variables, the gradient is the vector of partial derivatives. The update has the same conceptual meaning: move opposite the direction of steepest increase.
+
+### Why the negative derivative?
+
+Use linear approximation:
+
+$$
+L(\theta+h)\approx L(\theta)+L'(\theta)h.
+$$
+
+Choose
+
+$$
+h=-\alpha L'(\theta).
+$$
+
+Then
+
+$$
+L(\theta+h)\approx L(\theta)-\alpha\left(L'(\theta)\right)^2.
+$$
+
+If $L'(\theta)\ne 0$ and $\alpha$ is small enough, the approximation predicts a decrease in loss. This is the calculus reason behind gradient descent.
+
+::: {.callout-warning}
+## Warning: descent is local
+The formula $\theta_{k+1}=\theta_k-\alpha L'(\theta_k)$ uses local information. If the learning rate is too large, the next point may jump past the region where the tangent-line approximation is reliable.
+:::
+
+```{python}
+#| label: fig-ch11-gradient-descent-quadratic
+#| fig-cap: 'Gradient descent moves downhill on the loss curve.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+L = lambda t: (t - 2.0)**2 + 0.5
+Lp = lambda t: 2 * (t - 2.0)
+
+alpha = 0.25
+theta_path = [5.5]
+for k in range(8):
+    theta_path.append(theta_path[-1] - alpha * Lp(theta_path[-1]))
+
+theta_path = np.array(theta_path)
+theta_plot = np.linspace(-0.5, 6, 500)
+
+plt.figure(figsize=(6.5, 4.2))
+plt.plot(theta_plot, L(theta_plot), label="L(theta)")
+plt.scatter(theta_path, L(theta_path), zorder=3, label="gradient descent iterates")
+for a, b in zip(theta_path[:-1], theta_path[1:]):
+    plt.annotate("", xy=(b, L(b)), xytext=(a, L(a)), arrowprops=dict(arrowstyle="->"))
+plt.xlabel("theta")
+plt.ylabel("loss")
+plt.title("Gradient descent on a convex quadratic")
+plt.legend()
+plt.show()
+```
+
+The iterates move toward the minimum at $\theta=2$. The movement gets smaller as the derivative approaches zero.
+
+## 11.6 Learning rate and convergence
+
+The learning rate $\alpha$ controls step size. A small learning rate may converge slowly. A large learning rate may oscillate or diverge.
+
+The effect can be seen exactly for a quadratic loss. Suppose
+
+$$
+L(\theta)=a(\theta-\theta^*)^2+C,
+$$
+
+where $a>0$. Then
+
+$$
+L'(\theta)=2a(\theta-\theta^*).
+$$
+
+Gradient descent gives
+
+$$
+\theta_{k+1}=\theta_k-2\alpha a(\theta_k-\theta^*).
+$$
+
+Subtract $\theta^*$ from both sides:
+
+$$
+\theta_{k+1}-\theta^*=(1-2\alpha a)(\theta_k-\theta^*).
+$$
+
+Thus the error is multiplied by $1-2\alpha a$ at each step. Convergence occurs exactly when
+
+$$
+|1-2\alpha a|<1.
+$$
+
+Equivalently,
+
+$$
+0<\alpha<\frac1a.
+$$
+
+::: {.callout-important}
+## Learning-rate condition for a quadratic
+For $L(\theta)=a(\theta-\theta^*)^2+C$ with $a>0$, gradient descent converges to $\theta^*$ precisely when
+
+$$
+0<\alpha<\frac1a.
+$$
+
+If $\alpha$ is too small, convergence is slow. If $\alpha$ is too large, the iteration diverges.
+:::
+
+```{python}
+#| label: fig-ch11-learning-rates
+#| fig-cap: 'Different learning rates can converge slowly, converge quickly, oscillate, or diverge.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+def gd_path(alpha, theta0=5.5, steps=12):
+    path = [theta0]
+    for _ in range(steps):
+        path.append(path[-1] - alpha * Lp(path[-1]))
+    return np.array(path)
+
+alphas = [0.05, 0.25, 0.75, 1.05]
+
+plt.figure(figsize=(6.5, 4.2))
+for alpha in alphas:
+    path = gd_path(alpha)
+    plt.plot(range(len(path)), path, marker="o", label=f"alpha = {alpha}")
+plt.axhline(2.0, linestyle="--", label="minimizer")
+plt.xlabel("iteration k")
+plt.ylabel("theta_k")
+plt.title("Learning rate controls the behavior of gradient descent")
+plt.legend()
+plt.show()
+```
+
+For this example, $L(\theta)=(\theta-2)^2+0.5$, so $a=1$ and convergence requires $0<\alpha<1$. The value $\alpha=1.05$ diverges. The value $\alpha=0.75$ converges but oscillates around the minimizer because the factor $1-2\alpha$ is negative.
+
+## 11.7 Gradient descent for least squares
+
+Return to the one-parameter least-squares loss
+
+$$
+L(\theta)=\frac1n\sum_{i=1}^n(\theta x_i-y_i)^2.
+$$
+
+The derivative is
+
+$$
+L'(\theta)=\frac2n\sum_{i=1}^n x_i(\theta x_i-y_i).
+$$
+
+Therefore gradient descent becomes
+
+$$
+\theta_{k+1}=\theta_k-\alpha\frac2n\sum_{i=1}^n x_i(\theta_k x_i-y_i).
+$$
+
+This is the simplest version of training a model by gradient descent. Each step computes predictions, residuals, a derivative of the loss, and then updates the parameter.
+
+```{python}
+#| label: fig-ch11-gd-least-squares
+#| fig-cap: 'Gradient descent applied to one-parameter least squares.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+def mse(theta):
+    return np.mean((theta * x - y)**2)
+
+def mse_grad(theta):
+    return 2 * np.mean(x * (theta * x - y))
+
+alpha = 0.05
+theta = 0.0
+path = [theta]
+for _ in range(25):
+    theta = theta - alpha * mse_grad(theta)
+    path.append(theta)
+path = np.array(path)
+
+plt.figure(figsize=(6.5, 4.2))
+plt.plot(theta_grid, loss_grid, label="loss curve")
+plt.scatter(path, [mse(t) for t in path], zorder=3, label="gradient descent")
+plt.axvline(theta_star, linestyle="--", label="closed-form solution")
+plt.xlabel("theta")
+plt.ylabel("mean squared loss")
+plt.title("Gradient descent approaches the least-squares slope")
+plt.legend()
+plt.show()
+
+print("final theta:", path[-1])
+print("closed-form theta:", theta_star)
+```
+
+The gradient descent estimate approaches the closed-form least-squares solution. In higher-dimensional problems, closed-form formulas may be expensive or unavailable, but the same update idea remains useful.
+
+## 11.8 Scaling and curvature
+
+The curvature of a loss function affects the safe learning rate. In least squares,
+
+$$
+L''(\theta)=\frac2n\sum_{i=1}^n x_i^2.
+$$
+
+If the input values $x_i$ are large, then $L''(\theta)$ is large. The loss curve becomes steep and narrow. A learning rate that worked for small inputs may fail for large inputs.
+
+Suppose we replace each input by $\widetilde x_i=cx_i$. Then
+
+$$
+\widetilde L''(\theta)=\frac2n\sum_{i=1}^n \widetilde x_i^2
+=\frac2n\sum_{i=1}^n c^2x_i^2
+=c^2L''(\theta).
+$$
+
+Scaling inputs by $c$ scales curvature by $c^2$. This is one reason feature scaling is important in machine learning.
+
+::: {.callout-note}
+## Scaling principle
+Gradient descent is sensitive to the scale of the variables. Large feature values can create large derivatives and large curvature, forcing smaller learning rates.
+:::
+
+```{python}
+#| label: fig-ch11-scaling-curvature
+#| fig-cap: 'Scaling the input changes the curvature of the least-squares loss.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+x_small = x
+x_large = 10 * x
+
+# Use the same y values only to compare loss shapes as functions of theta.
+loss_small = np.array([np.mean((theta * x_small - y)**2) for theta in theta_grid])
+loss_large = np.array([np.mean((theta * x_large - y)**2) for theta in theta_grid])
+
+plt.figure(figsize=(6.5, 4.2))
+plt.plot(theta_grid, loss_small, label="original x")
+plt.plot(theta_grid, loss_large, label="scaled x = 10x")
+plt.ylim(0, 60)
+plt.xlabel("theta")
+plt.ylabel("mean squared loss")
+plt.title("Feature scaling changes the shape of the loss")
+plt.legend()
+plt.show()
+```
+
+The scaled loss rises much more sharply. In large models, poor scaling can make optimization slow or unstable.
+
+## 11.9 Nonlinear one-parameter models
+
+Many models are nonlinear in the parameter. For example,
+
+$$
+\widehat y=e^{\theta x}
+$$
+
+or
+
+$$
+\widehat y=\frac1{1+e^{-\theta x}}.
+$$
+
+The least-squares loss may still be written as
+
+$$
+L(\theta)=\frac1n\sum_{i=1}^n\left(m_\theta(x_i)-y_i\right)^2,
+$$
+
+but the derivative requires the chain rule:
+
+$$
+L'(\theta)=\frac2n\sum_{i=1}^n\left(m_\theta(x_i)-y_i\right)\frac{\partial}{\partial\theta}m_\theta(x_i).
+$$
+
+In a one-variable calculus course, the notation $\partial/\partial\theta$ may look multivariable. Here it simply means: differentiate the model with respect to the parameter $\theta$ while treating the data value $x_i$ as constant.
+
+### Example 11.3: exponential model
+
+Let
+
+$$
+m_\theta(x)=e^{\theta x}.
+$$
+
+Then
+
+$$
+\frac{\partial}{\partial\theta}m_\theta(x)=xe^{\theta x}.
+$$
+
+For squared loss,
+
+$$
+L'(\theta)=\frac2n\sum_{i=1}^n\left(e^{\theta x_i}-y_i\right)x_ie^{\theta x_i}.
+$$
+
+There is usually no simple algebraic formula for the minimizer. Gradient descent or Newton-type methods become natural.
+
+```{python}
+#| label: fig-ch11-nonlinear-model
+#| fig-cap: 'A nonlinear one-parameter exponential model can be fitted by gradient descent.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+x_exp = np.array([0.0, 0.4, 0.8, 1.2, 1.6, 2.0])
+y_exp = np.array([1.0, 1.3, 1.8, 2.4, 3.7, 5.0])
+
+def exp_loss(theta):
+    return np.mean((np.exp(theta * x_exp) - y_exp)**2)
+
+def exp_grad(theta):
+    pred = np.exp(theta * x_exp)
+    return 2 * np.mean((pred - y_exp) * x_exp * pred)
+
+theta = 0.1
+alpha = 0.03
+exp_path = [theta]
+for _ in range(80):
+    theta = theta - alpha * exp_grad(theta)
+    exp_path.append(theta)
+
+theta_hat = exp_path[-1]
+xx = np.linspace(0, 2.1, 300)
+
+plt.figure(figsize=(6.5, 4.2))
+plt.scatter(x_exp, y_exp, label="data", zorder=3)
+plt.plot(xx, np.exp(theta_hat * xx), label=f"fit: theta = {theta_hat:.3f}")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Fitting an exponential model")
+plt.legend()
+plt.show()
+```
+
+The model is nonlinear in $x$ and nonlinear in $\theta$. The derivative still gives the learning direction.
+
+## 11.10 Logistic loss and binary classification
+
+In binary classification, each label is $0$ or $1$. A common one-parameter model is
+
+$$
+p_\theta(x)=\sigma(\theta x),
+$$
+
+where
+
+$$
+\sigma(z)=\frac1{1+e^{-z}}
+$$
+
+is the sigmoid function. The output $p_\theta(x)$ is interpreted as the predicted probability that $y=1$.
+
+The logistic loss for one observation is
+
+$$
+\ell_i(\theta)=-y_i\ln p_i-(1-y_i)\ln(1-p_i),
+$$
+
+where $p_i=p_\theta(x_i)$.
+
+A remarkable simplification occurs. Since
+
+$$
+\sigma'(z)=\sigma(z)(1-\sigma(z)),
+$$
+
+one can show that
+
+$$
+L'(\theta)=\frac1n\sum_{i=1}^n (p_i-y_i)x_i.
+$$
+
+Also,
+
+$$
+L''(\theta)=\frac1n\sum_{i=1}^n p_i(1-p_i)x_i^2\ge 0.
+$$
+
+Thus the one-parameter logistic loss is convex.
+
+::: {.callout-important}
+## Logistic regression derivative in one parameter
+For $p_i=\sigma(\theta x_i)$ and binary labels $y_i\in\{0,1\}$, the average logistic loss satisfies
+
+$$
+L'(\theta)=\frac1n\sum_{i=1}^n (p_i-y_i)x_i.
+$$
+
+This has the form average prediction error times feature value.
+:::
+
+```{python}
+#| label: fig-ch11-logistic-loss
+#| fig-cap: 'One-parameter logistic loss is convex and can be minimized by gradient descent.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+x_cls = np.array([-3, -2, -1, 0.5, 1.5, 2.5, 3.5])
+y_cls = np.array([0, 0, 0, 1, 1, 1, 1])
+
+def sigmoid(z):
+    return 1 / (1 + np.exp(-z))
+
+def logistic_loss(theta):
+    p = sigmoid(theta * x_cls)
+    eps = 1e-12
+    return -np.mean(y_cls * np.log(p + eps) + (1 - y_cls) * np.log(1 - p + eps))
+
+def logistic_grad(theta):
+    p = sigmoid(theta * x_cls)
+    return np.mean((p - y_cls) * x_cls)
+
+theta_grid2 = np.linspace(-2, 5, 500)
+loss2 = np.array([logistic_loss(t) for t in theta_grid2])
+
+theta = 0.0
+alpha = 0.5
+path = [theta]
+for _ in range(30):
+    theta = theta - alpha * logistic_grad(theta)
+    path.append(theta)
+path = np.array(path)
+
+plt.figure(figsize=(6.5, 4.2))
+plt.plot(theta_grid2, loss2, label="logistic loss")
+plt.scatter(path, [logistic_loss(t) for t in path], zorder=3, label="gradient descent")
+plt.xlabel("theta")
+plt.ylabel("loss")
+plt.title("Training a one-parameter logistic classifier")
+plt.legend()
+plt.show()
+```
+
+Although this is only one parameter, it contains the core structure of logistic regression: probabilities, cross-entropy loss, derivatives, convexity, and iterative training.
+
+## 11.11 Regularization
+
+A model that fits data too aggressively may become unstable. In larger models, this is called overfitting. One way to discourage overly large parameters is to add a penalty term to the loss.
+
+For least squares, a regularized one-parameter loss is
+
+$$
+L_\lambda(\theta)=\frac1n\sum_{i=1}^n(\theta x_i-y_i)^2+\lambda\theta^2,
+$$
+
+where $\lambda\ge 0$ is the regularization strength.
+
+Differentiate:
+
+$$
+L_\lambda'(\theta)=\frac2n\sum_{i=1}^n x_i(\theta x_i-y_i)+2\lambda\theta.
+$$
+
+Set this equal to zero:
+
+$$
+\theta\left(\sum_{i=1}^n x_i^2+n\lambda\right)=\sum_{i=1}^n x_i y_i.
+$$
+
+Therefore,
+
+$$
+\theta_\lambda^*=\frac{\sum_{i=1}^n x_i y_i}{\sum_{i=1}^n x_i^2+n\lambda}.
+$$
+
+The denominator is larger than the unregularized denominator. Therefore the regularized estimate is pulled toward zero.
+
+::: {.callout-note}
+## Regularization principle
+Regularization trades a larger training loss for a simpler or more stable model. In one-parameter least squares, the penalty $\lambda\theta^2$ shrinks the fitted slope toward zero.
+:::
+
+```{python}
+#| label: fig-ch11-regularization
+#| fig-cap: 'Increasing regularization shrinks the fitted parameter toward zero.'
+#| fig-width: 6.5
+#| warning: false
+#| message: false
+
+lambdas = np.linspace(0, 5, 200)
+theta_reg = np.array([np.sum(x * y) / (np.sum(x**2) + len(x) * lam) for lam in lambdas])
+
+plt.figure(figsize=(6.5, 4.2))
+plt.plot(lambdas, theta_reg)
+plt.xlabel("regularization strength lambda")
+plt.ylabel("regularized slope")
+plt.title("Regularization shrinks the parameter")
+plt.show()
+```
+
+Regularization is one of the most important ideas in modern statistics and machine learning. In high-dimensional models it helps control variance, improve generalization, and reduce sensitivity to noise.
+
+## 11.12 Training error, test error, and generalization
+
+A model is usually trained on one data set but used on future data. This creates a distinction between training error and test error.
+
+The training loss measures performance on the data used to fit the model:
+
+$$
+L_{\text{train}}(\theta)=\frac1{n_{\text{train}}}\sum_{i\in \text{train}}\ell_i(\theta).
+$$
+
+The test loss measures performance on held-out data:
+
+$$
+L_{\text{test}}(\theta)=\frac1{n_{\text{test}}}\sum_{i\in \text{test}}\ell_i(\theta).
+$$
+
+In one-parameter models, overfitting is limited, but the principle is still visible. A parameter that minimizes training loss may not minimize test loss, especially when the data are noisy or the training set is small.
+
+::: {.callout-warning}
+## Warning: optimization is not the same as generalization
+A smaller training loss does not automatically imply better future performance. Calculus helps optimize a chosen loss on available data; statistics helps assess uncertainty and generalization.
+:::
+
+This warning is central in the age of AI. Large models can drive training loss extremely low, but the scientific question is whether the model has learned structure that transfers beyond the training examples.
+
+## 11.13 The calculus story of learning
+
+The one-variable story can now be summarized.
+
+1. Choose a model $m_\theta(x)$.
+2. Choose a loss function $L(\theta)$.
+3. Use derivatives to understand how $L$ changes.
+4. Solve $L'(\theta)=0$ when possible.
+5. Use $L''$ to analyze curvature and convexity.
+6. Use gradient descent when exact solutions are unavailable or inconvenient.
+7. Choose learning rates carefully.
+8. Use regularization and validation to improve stability and generalization.
+
+This is the beginning of mathematical machine learning. The multivariable version replaces $\theta$ by a vector of parameters and $L'(\theta)$ by a gradient vector. The same ideas become the foundation of linear regression, logistic regression, neural networks, support vector machines, matrix factorization, and many other models.
+
+::: {.callout-note}
+## AI-age connection
+Training a modern AI model is, at its mathematical core, an optimization problem. The model may have billions of parameters, but each update still depends on the same calculus idea: derivatives tell us how a loss function changes when parameters change.
+:::
+
+## Chapter summary
+
+A data-fitting problem becomes a calculus problem once the model quality is encoded as a loss function. For a one-parameter model, the loss is a function $L(\theta)$, and all the familiar tools of differential calculus apply.
+
+The derivative $L'(\theta)$ identifies increasing and decreasing directions. Critical points solve $L'(\theta)=0$. The second derivative $L''(\theta)$ measures curvature and helps determine whether a critical point is a minimum. Convexity is especially powerful because every local minimum of a convex function is global.
+
+Least squares provides the central example. For the model $\widehat y=\theta x$, the mean squared loss is minimized by
+
+$$
+\theta^*=\frac{\sum x_i y_i}{\sum x_i^2}.
+$$
+
+Gradient descent updates parameters by
+
+$$
+\theta_{k+1}=\theta_k-\alpha L'(\theta_k).
+$$
+
+The learning rate $\alpha$ controls convergence. If it is too small, learning is slow. If it is too large, learning may oscillate or diverge. Feature scaling affects curvature and therefore affects the choice of learning rate.
+
+Finally, the chapter connected calculus to logistic loss, regularization, and generalization. These ideas prepare the transition from single-variable calculus to multivariable calculus, linear algebra, probability, statistics, and machine learning.
+
+## Exercises
+
+### Conceptual exercises
+
+1. Explain the difference between a model parameter and an input variable.
+2. What is a residual? Why can a residual be negative while squared loss cannot be negative?
+3. Explain why choosing a loss function is part of choosing the meaning of best.
+4. Give one reason squared loss is mathematically convenient.
+5. Give one reason absolute loss may be preferable to squared loss for data with outliers.
+6. Explain why a loss function for a one-parameter model is a single-variable function.
+7. What does $L'(\theta)>0$ tell you about how to change $\theta$ if the goal is to decrease $L$?
+8. What does $L'(\theta)<0$ tell you about how to change $\theta$?
+9. Why does gradient descent subtract the derivative instead of adding it?
+10. Explain the role of the learning rate $\alpha$.
+11. Describe what can happen if the learning rate is too small.
+12. Describe what can happen if the learning rate is too large.
+13. Why is convexity useful in optimization?
+14. Explain the difference between training loss and test loss.
+15. Why is minimizing training loss not always the same as learning a good model?
+16. Explain in words what regularization does.
+17. Why does the penalty $\lambda\theta^2$ discourage large values of $\theta$?
+18. In what sense is this chapter a bridge to multivariable calculus?
+
+### Computational and algebraic exercises
+
+19. For data $(1,2),(2,5),(3,7)$ and model $\widehat y=\theta x$, write the mean squared loss $L(\theta)$ explicitly.
+20. For the data in Exercise 19, compute $L'(\theta)$.
+21. For the data in Exercise 19, find the least-squares slope $\theta^*$.
+22. For data $(1,1),(2,2),(3,2)$ and model $\widehat y=\theta x$, compute $\theta^*$.
+23. For data $(2,1),(4,3),(6,5)$ and model $\widehat y=\theta x$, compute $\theta^*$.
+24. Suppose $L(\theta)=3\theta^2-12\theta+7$. Find the minimizer.
+25. Suppose $L(\theta)=\theta^4-4\theta^2+5$. Find all critical points and classify them.
+26. Suppose $L(\theta)=e^\theta-3\theta$. Find the critical point and determine whether it is a minimum.
+27. Suppose $L(\theta)=\ln(1+e^\theta)-2\theta$. Does $L$ have a minimum? Explain.
+28. For $L(\theta)=(\theta-4)^2+3$, perform five steps of gradient descent with $\theta_0=10$ and $\alpha=0.2$.
+29. Repeat Exercise 28 with $\alpha=0.6$. Compare the behavior.
+30. Repeat Exercise 28 with $\alpha=1.1$. What happens?
+31. For $L(\theta)=5(\theta-1)^2+2$, determine all learning rates $\alpha$ for which gradient descent converges.
+32. For $L(\theta)=\frac12\lambda(\theta-\theta^*)^2$, show that gradient descent converges when $0<\alpha<2/\lambda$.
+33. Let $L(c)=\sum_{i=1}^n(c-y_i)^2$. Prove that $L$ is minimized at $c=\bar y$.
+34. Let $A(c)=|c-1|+|c-4|+|c-10|$. Find all minimizers.
+35. Let $A(c)=|c-1|+|c-4|+|c-10|+|c-12|$. Find all minimizers.
+36. For data $y_1,\ldots,y_n$, explain geometrically why the absolute-loss minimizer is a median.
+37. For the model $m_\theta(x)=e^{\theta x}$, compute $\partial m_\theta(x)/\partial\theta$.
+38. For the model $m_\theta(x)=\sin(\theta x)$, compute $\partial m_\theta(x)/\partial\theta$.
+39. For the model $m_\theta(x)=1/(1+e^{-\theta x})$, compute $\partial m_\theta(x)/\partial\theta$.
+40. Let $L(\theta)=\frac1n\sum_{i=1}^n(e^{\theta x_i}-y_i)^2$. Derive $L'(\theta)$.
+41. Let $L(\theta)=\frac1n\sum_{i=1}^n(\sin(\theta x_i)-y_i)^2$. Derive $L'(\theta)$.
+42. Let $L_\lambda(\theta)=\frac1n\sum(\theta x_i-y_i)^2+\lambda\theta^2$. Derive the formula for $\theta_\lambda^*$.
+43. Show that $|\theta_\lambda^*|\le |\theta^*|$ when $\lambda\ge 0$.
+44. For the same data set, compare the unregularized slope with the regularized slope when $\lambda=1$.
+45. Suppose every $x_i$ is multiplied by $10$. What happens to $L''(\theta)$ for least squares?
+46. Suppose every $y_i$ is multiplied by $10$ but the $x_i$ are unchanged. What happens to $\theta^*$?
+47. Suppose every $x_i$ and every $y_i$ is multiplied by $10$. What happens to $\theta^*$?
+48. For logistic regression with $p_i=\sigma(\theta x_i)$, verify that $0<p_i<1$.
+49. Show that $\sigma'(z)=\sigma(z)(1-\sigma(z))$.
+50. Use Exercise 49 to derive the one-parameter logistic-loss derivative.
+
+### Modeling exercises
+
+51. A sensor reading $y$ is believed to be proportional to a true signal $x$. Use the model $\widehat y=\theta x$. Describe how to estimate the calibration constant $\theta$ from data.
+52. A company predicts sales from advertising spending using $\widehat y=\theta x$. What would residuals represent in this context?
+53. A biologist models growth over a short period using $\widehat y=e^{\theta x}$. What does the parameter $\theta$ represent?
+54. In a medical classification problem, a model predicts the probability of disease. Why is logistic loss more appropriate than squared loss for many such problems?
+55. Explain why an outlier can strongly influence a squared-loss fit.
+56. Give a real situation where median-based prediction may be better than mean-based prediction.
+57. Explain why training and testing on the same data can give an overly optimistic impression of performance.
+58. Give an example of a parameter that should be regularized toward zero.
+59. Suppose a model has very low training loss but high test loss. What might be happening?
+60. Suppose gradient descent oscillates between two sides of a minimum. What change would you try first?
+
+### Python exercises
+
+61. Use Python to compute the least-squares slope for data $(1,1),(2,3),(3,3),(4,5)$.
+62. Plot the loss curve for Exercise 61 over $0\le\theta\le 2$.
+63. Implement gradient descent for the data in Exercise 61 and compare the final value with the closed-form slope.
+64. Repeat Exercise 63 with three different learning rates. Plot the parameter paths.
+65. Generate synthetic data from $y=2x+\epsilon$, where $\epsilon$ is random noise. Fit $\widehat y=\theta x$.
+66. Add one large outlier to the data in Exercise 65. Compare the squared-loss fit before and after the outlier.
+67. For the same data, compare the constant prediction given by the mean and the median.
+68. Write a Python function that returns $L(\theta)$ and $L'(\theta)$ for one-parameter least squares.
+69. Use finite differences to check your formula for $L'(\theta)$ in Exercise 68.
+70. Fit the exponential model $\widehat y=e^{\theta x}$ to synthetic data.
+71. Plot the exponential-model loss as a function of $\theta$.
+72. Implement gradient descent for the exponential model.
+73. Use Python to plot the sigmoid function and its derivative.
+74. Implement logistic loss for a one-parameter classification data set.
+75. Use gradient descent to fit the logistic model in Exercise 74.
+76. Plot the logistic loss curve and the gradient descent iterates.
+77. Study the effect of regularization by plotting $\theta_\lambda^*$ as a function of $\lambda$.
+78. Show numerically that scaling the input values changes the stable learning-rate range.
+79. Simulate a train/test split for one-parameter least squares and compare training and test loss.
+80. Create a short report explaining one gradient descent experiment, including plots and interpretation.
+
+### Challenge exercises
+
+81. Prove that the least-squares loss for $\widehat y=\theta x$ is convex.
+82. Prove that if at least one $x_i\ne 0$, the least-squares loss for $\widehat y=\theta x$ is strictly convex.
+83. Suppose $L$ is differentiable and convex. Prove that if $L'(\theta^*)=0$, then $\theta^*$ is a global minimizer.
+84. Use Taylor's theorem to show that if $L''(\theta)\le M$ on an interval, then
+
+$$
+L(\theta-\alpha L'(\theta))\le L(\theta)-\alpha(1-\alpha M/2)(L'(\theta))^2
+$$
+
+whenever the update stays in the interval.
+85. Use Exercise 84 to explain why $0<\alpha<2/M$ is a natural learning-rate condition.
+86. For $L(\theta)=\theta^4$, analyze the convergence of gradient descent starting from $\theta_0\ne 0$.
+87. For $L(\theta)=\theta^2+\sin(5\theta)$, use a graph to explain why local minima may not be global minima.
+88. Construct a differentiable loss function where gradient descent starting from one initial point converges to a local minimum that is not global.
+89. Show that the regularized least-squares loss is strictly convex when $\lambda>0$, even if all $x_i=0$.
+90. Explain how the ideas in this chapter extend from one parameter $\theta$ to a vector of parameters $\boldsymbol\theta$.

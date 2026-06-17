@@ -1,0 +1,1271 @@
+
+% Chapter 16 LaTeX source generated from chapter-16-applications-of-integration.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol,makecell}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,patterns.meta,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings,3d}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 16: Applications of Integration}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Formula~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinny/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dx}{\,dx}
+\newcommand{\dy}{\,dy}
+\newcommand{\dt}{\,dt}
+\newcommand{\ds}{\,ds}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.08in}
+{\Huge\bfseries Applications of Integration\par}
+\vspace{0.15in}
+{\Large Chapter 16\par}
+\vspace{0.22in}
+
+\begin{tikzpicture}[scale=1.0]
+  \node[process, minimum width=3.0cm] (slice) at (-5.1,2.4) {slice a process\\or object};
+  \node[goodnode, minimum width=3.1cm] (piece) at (0,2.4) {model one small\\contribution $dQ$};
+  \node[ainode, minimum width=3.1cm] (total) at (5.1,2.4) {add continuously\\$\displaystyle Q=\int_a^b q(x)\,dx$};
+  \draw[arrow] (slice) -- (piece) node[midway, above, smalllabel] {local geometry};
+  \draw[arrow] (piece) -- (total) node[midway, above, smalllabel] {limit of sums};
+  \begin{axis}[
+      at={(-9.4,-8.8)}, anchor=south west,
+      width=10.8cm, height=5.3cm,
+      axis lines=middle,
+      xlabel={$x$}, ylabel={$q(x)$},
+      xmin=0, xmax=6.1, ymin=0, ymax=5.7,
+      xtick=\empty, ytick=\empty,
+      samples=200,
+      clip=false,
+      xlabel style={below right}, ylabel style={above left}
+    ]
+    \path[name path=curve, domain=0.3:5.7, samples=200] plot (\x,{1.1+0.45*\x+0.9*sin(deg(1.15*\x))});
+    \path[name path=axis, domain=0.3:5.7] plot (\x,0);
+    \addplot[chapterblue, very thick, domain=0.3:5.7] {1.1+0.45*x+0.9*sin(deg(1.15*x))};
+    \addplot[softblue] fill between[of=curve and axis];
+    \foreach \x in {1.0,1.7,2.4,3.1,3.8,4.5,5.2}{
+      \addplot[draw=chapterorange!65, fill=chapterorange!20, ybar interval, samples=2, domain=\x:\x+0.45] {1.1+0.45*\x+0.9*sin(deg(1.15*\x))};
+    }
+    \node[chapterblue] at (axis cs:4.8,4.9) {$\displaystyle \int_a^b q(x)\,dx$};
+    \node[chapterorange!80!black] at (axis cs:2.1,1.2) {thin slices};
+  \end{axis}
+\end{tikzpicture}
+
+\vfill
+{\large A modeling chapter on area, volume, arc length, work, density, force, data, and continuous summaries.\par}
+\end{titlepage}
+
+\tableofcontents
+\mainmatter
+\setcounter{chapter}{15}
+\chapter{Applications of Integration}
+
+The definite integral was introduced as a continuous sum.  In earlier chapters, we built it from Riemann sums, connected it to antiderivatives through the Fundamental Theorem of Calculus, and learned how to approximate it numerically.  We now use the integral as a modeling machine.
+
+Many quantities in science, engineering, statistics, economics, and data science are obtained by adding many small contributions.  Area is obtained by adding thin strips.  Volume is obtained by adding thin slices.  Work is obtained by adding small amounts of force times distance.  Mass is obtained by adding density times length, area, or volume.  Expected value is obtained by adding value times probability density.  The unifying idea is not merely a formula, but a way of thinking.
+
+\begin{chaptertheme}
+If a quantity can be broken into small pieces, and if each small piece is approximately
+\[
+\text{contribution} \approx \text{density or rate}\cdot \text{small change},
+\]
+then the total quantity is often an integral.
+\end{chaptertheme}
+
+This chapter keeps the classical core of applications of integration--area, volume, arc length, work, average value, mass, centers of mass, and hydrostatic force--but presents the material in a modern modeling style: set up the quantity from first principles, interpret units, and then compute either exactly or numerically.
+
+\section*{Learning goals}
+\addcontentsline{toc}{section}{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{enumerate}
+  \item translate a continuous accumulation problem into a definite integral;
+  \item compute areas between curves using vertical and horizontal slices;
+  \item compute volumes by cross-sections, disks, washers, and cylindrical shells;
+  \item compute arc length and surface area of revolution;
+  \item compute displacement, total distance, average value, work, mass, and center of mass;
+  \item set up hydrostatic force integrals;
+  \item interpret units in every integral;
+  \item use Python to approximate integrals from formulas or sampled data;
+  \item distinguish exact symbolic calculation from numerical modeling;
+  \item recognize how integration appears in statistics, data science, machine learning, and AI.
+\end{enumerate}
+
+\section{The slice-and-sum method}
+
+Most applications of integration follow the same four-step method.
+
+\begin{methodbox}{The slice-and-sum method}
+To compute a total quantity $Q$:
+\begin{enumerate}
+  \item Choose a variable such as $x$, $t$, $r$, or $y$.
+  \item Slice the object or process into small pieces of thickness $\Delta x$.
+  \item Approximate one small contribution in the form
+  \[
+  \Delta Q \approx q(x)\Delta x.
+  \]
+  \item Pass to the limit:
+  \[
+  Q=\int_a^b q(x)\dx.
+  \]
+\end{enumerate}
+\end{methodbox}
+
+The function $q(x)$ is often called a density, rate, cross-sectional area, or contribution function.  The name depends on the application, but the role is the same: it tells us how much quantity is contributed per unit change in the variable.
+
+\begin{examplebox}{A rate creates a total}
+Suppose water flows into a tank at rate
+\[
+r(t)=4+0.3t^2
+\]
+liters per minute, for $0\leq t\leq 10$.  The total volume entering the tank is not $r(10)$ and is not the average of the endpoint rates.  It is the continuous sum of rate contributions:
+\[
+V=\int_0^{10} (4+0.3t^2)\dt.
+\]
+The units confirm the setup:
+\[
+\frac{\text{liters}}{\text{minute}}\cdot \text{minute}=\text{liters}.
+\]
+Computing,
+\[
+V=\left[4t+0.1t^3\right]_0^{10}=40+100=140.
+\]
+So $140$ liters enter the tank.
+\end{examplebox}
+
+\begin{tipbox}{Unit check}
+A good setup should pass a unit check before any calculation is done.  If $q(x)$ has units of quantity per unit $x$, then $q(x)\,dx$ has units of quantity.
+\end{tipbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=6.2cm,
+  axis lines=left,
+  xlabel={time $t$ (minutes)}, ylabel={rate $r(t)$ (liters/minute)},
+  xmin=0, xmax=10, ymin=0, ymax=36,
+  samples=200, grid=major,
+  grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+]
+\path[name path=rate, domain=0:10] plot (\x,{4+0.3*\x^2});
+\path[name path=zero, domain=0:10] plot (\x,0);
+\addplot[softblue] fill between[of=rate and zero];
+\addplot[chapterblue, very thick, domain=0:10] {4+0.3*x^2};
+\addlegendentry{$r(t)=4+0.3t^2$}
+\node[chapterblue, fill=white, inner sep=2pt] at (axis cs:6.6,15.5) {$\displaystyle V=\int_0^{10}r(t)\,dt$};
+\end{axis}
+\end{tikzpicture}
+\caption{A total volume is the accumulated area under a rate curve.}
+\label{fig:ch16-rate-total}
+\end{figure}
+
+\section{Area between curves}
+
+The area under a nonnegative curve $y=f(x)$ from $x=a$ to $x=b$ is
+\[
+A=\int_a^b f(x)\dx.
+\]
+More generally, the area between two curves is found by subtracting lower height from upper height.
+
+\begin{theorembox}{Area between curves using vertical slices}
+If $f(x)\geq g(x)$ on $[a,b]$, then the area between $y=f(x)$ and $y=g(x)$ is
+\[
+A=\int_a^b [f(x)-g(x)]\dx.
+\]
+\end{theorembox}
+
+The expression $f(x)-g(x)$ is a vertical height. Multiplying by $dx$ gives the approximate area of a thin rectangle.
+
+\begin{examplebox}{Area between a parabola and a line}
+Find the area between
+\[
+y=2x+3 \qquad \text{and} \qquad y=x^2
+\]
+on the interval $0\leq x\leq 3$.
+
+On $[0,3]$, the difference is
+\[
+(2x+3)-x^2=-(x-3)(x+1),
+\]
+which is nonnegative.  Therefore,
+\[
+A=\int_0^3(2x+3-x^2)\dx
+=\left[x^2+3x-\frac{x^3}{3}\right]_0^3=9.
+\]
+The area is $9$ square units.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=6.2cm,
+  axis lines=middle,
+  xlabel={$x$}, ylabel={$y$},
+  xmin=-0.25, xmax=3.35, ymin=-0.2, ymax=9.8,
+  samples=200, grid=major,
+  grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.04,0.95)}, anchor=north west}
+]
+\path[name path=line, domain=0:3] plot (\x,{2*\x+3});
+\path[name path=para, domain=0:3] plot (\x,{\x^2});
+\addplot[softorange] fill between[of=line and para];
+\addplot[chapterblue, very thick, domain=0:3] {2*x+3};
+\addlegendentry{$y=2x+3$}
+\addplot[chaptergreen, very thick, domain=0:3] {x^2};
+\addlegendentry{$y=x^2$}
+\draw[chapterred, thick] (axis cs:1.6,2.56) -- (axis cs:1.6,6.2);
+\node[chapterred, fill=white, inner sep=2pt] at (axis cs:1.95,4.4) {$f(x)-g(x)$};
+\end{axis}
+\end{tikzpicture}
+\caption{The area between two curves is obtained by integrating top minus bottom.}
+\label{fig:ch16-area-between-curves}
+\end{figure}
+
+\subsection*{Horizontal slices}
+
+Sometimes vertical slices are inconvenient.  If a region is naturally described by left and right boundaries as functions of $y$, then horizontal slices are better.
+
+\begin{theorembox}{Area using horizontal slices}
+If a region extends from $x=L(y)$ to $x=R(y)$ for $c\leq y\leq d$, then its area is
+\[
+A=\int_c^d [R(y)-L(y)]\dy.
+\]
+\end{theorembox}
+
+\begin{examplebox}{A sideways region}
+Find the area enclosed by $x=y^2$ and $x=2-y^2$.
+
+The curves intersect when $y^2=2-y^2$, so $y=\pm 1$.  For $-1\leq y\leq 1$, the right curve is $x=2-y^2$ and the left curve is $x=y^2$.  Thus
+\[
+A=\int_{-1}^1 [(2-y^2)-y^2]\dy
+=\int_{-1}^1 (2-2y^2)\dy
+=2\int_0^1(2-2y^2)\dy=\frac{8}{3}.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.7\textwidth, height=6.4cm,
+  axis lines=middle,
+  xlabel={$x$}, ylabel={$y$},
+  xmin=-0.15, xmax=2.2, ymin=-1.35, ymax=1.35,
+  samples=200, grid=major,
+  grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.04,0.96)}, anchor=north west}
+]
+\addplot[draw=none, fill=softteal, domain=-1:1, variable=\y] ({\y^2},{\y}) -- plot[domain=1:-1, variable=\y] ({2-\y^2},{\y}) -- cycle;
+\addplot[chapterblue, very thick, domain=-1.18:1.18, variable=\y] ({\y^2},{\y});
+\addlegendentry{$x=y^2$}
+\addplot[chaptergreen, very thick, domain=-1.18:1.18, variable=\y] ({2-\y^2},{\y});
+\addlegendentry{$x=2-y^2$}
+\draw[chapterred, thick] (axis cs:0.36,0.6) -- (axis cs:1.64,0.6);
+\node[chapterred, fill=white, inner sep=2pt] at (axis cs:1.0,0.78) {$R(y)-L(y)$};
+\end{axis}
+\end{tikzpicture}
+\caption{A sideways region is naturally sliced horizontally.}
+\label{fig:ch16-horizontal-slices}
+\end{figure}
+
+\section{Volumes by cross-sections}
+
+A volume can be computed by adding thin slabs.  If the cross-sectional area perpendicular to the $x$-axis is $A(x)$, then a slab of thickness $\Delta x$ has volume approximately $A(x)\Delta x$.  Passing to the limit gives the fundamental volume formula.
+
+\begin{theorembox}{Volume by cross-sections}
+If a solid has cross-sectional area $A(x)$ for $a\leq x\leq b$, then
+\[
+V=\int_a^b A(x)\dx.
+\]
+\end{theorembox}
+
+This formula is one of the most important examples of the slice-and-sum method.  The challenge is not the integral itself; it is identifying the correct cross-sectional area.
+
+\begin{examplebox}{Square cross-sections}
+Suppose the base of a solid is the region under $y=\sqrt{x}$ above the $x$-axis from $x=0$ to $x=4$.  Cross-sections perpendicular to the $x$-axis are squares.  At position $x$, the side length of the square is
+\[
+s(x)=\sqrt{x}.
+\]
+The cross-sectional area is $A(x)=s(x)^2=x$.  Therefore,
+\[
+V=\int_0^4 x\dx=\left[\frac{x^2}{2}\right]_0^4=8.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x={(1cm,0cm)}, y={(0cm,1cm)}, z={(0.55cm,0.35cm)}, scale=0.9]
+  \draw[->, thick] (-0.2,0,0)--(5,0,0) node[right] {$x$};
+  \draw[->, thick] (0,-0.2,0)--(0,2.4,0) node[above] {$y$};
+  \draw[->, thick] (0,0,0)--(0,0,2.4) node[above] {square direction};
+  \draw[chapterblue, very thick, domain=0:4, samples=80] plot (\x,{sqrt(\x)},0);
+  \fill[softblue, opacity=0.7] (0,0,0) -- plot[domain=0:4, samples=80] (\x,{sqrt(\x)},0) -- (4,0,0) -- cycle;
+  \foreach \x/\s in {0.7/0.84,1.4/1.18,2.1/1.45,2.8/1.67,3.5/1.87}{
+    \draw[chapterorange, fill=chapterorange!15, opacity=0.95] (\x,0,0) -- (\x,\s,0) -- (\x,\s,\s) -- (\x,0,\s) -- cycle;
+  }
+  \node[smalllabel, chapterblue] at (2.7,2.25,0) {$y=\sqrt{x}$};
+  \node[smalllabel, chapterorange!80!black] at (4.2,1.55,1.35) {square slice\\area $A(x)=x$};
+\end{tikzpicture}
+\caption{A solid with square cross-sections: each slice contributes $A(x)\,dx$.}
+\label{fig:ch16-square-cross-sections}
+\end{figure}
+
+\subsection*{Disk and washer methods}
+
+If a region is revolved around an axis, circular cross-sections often appear.
+
+\begin{theorembox}{Disk method}
+If rotating a region around an axis creates disks of radius $R(x)$, then
+\[
+V=\pi\int_a^b R(x)^2\dx.
+\]
+\end{theorembox}
+
+\begin{theorembox}{Washer method}
+If rotating a region around an axis creates washers with outer radius $R(x)$ and inner radius $r(x)$, then
+\[
+V=\pi\int_a^b [R(x)^2-r(x)^2]\dx.
+\]
+\end{theorembox}
+
+\begin{examplebox}{Volume by washers}
+Find the volume obtained by rotating the region between $y=\sqrt{x}$ and $y=x/2$ on $0\leq x\leq 4$ about the $x$-axis.
+
+On $[0,4]$, $\sqrt{x}\geq x/2$.  Rotating around the $x$-axis creates washers with
+\[
+R(x)=\sqrt{x},\qquad r(x)=\frac{x}{2}.
+\]
+Thus
+\[
+V=\pi\int_0^4\left[(\sqrt{x})^2-\left(\frac{x}{2}\right)^2\right]\dx
+=\pi\int_0^4\left(x-\frac{x^2}{4}\right)\dx.
+\]
+Therefore,
+\[
+V=\pi\left[\frac{x^2}{2}-\frac{x^3}{12}\right]_0^4
+=\pi\left(8-\frac{16}{3}\right)=\frac{8\pi}{3}.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.58\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth, height=5.6cm,
+  axis lines=middle, xlabel={$x$}, ylabel={$y$},
+  xmin=-0.2, xmax=4.4, ymin=-0.2, ymax=2.25,
+  samples=200, grid=major, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.04,0.95)}, anchor=north west}
+]
+\path[name path=top, domain=0:4] plot (\x,{sqrt(\x)});
+\path[name path=bottom, domain=0:4] plot (\x,{\x/2});
+\addplot[softorange] fill between[of=top and bottom];
+\addplot[chapterblue, very thick, domain=0:4] {sqrt(x)};
+\addlegendentry{$y=\sqrt{x}$}
+\addplot[chaptergreen, very thick, domain=0:4] {x/2};
+\addlegendentry{$y=x/2$}
+\draw[chapterred, thick] (axis cs:2.2,1.1) -- (axis cs:2.2,1.483);
+\node[chapterred, fill=white, inner sep=1pt] at (axis cs:2.75,1.35) {washer gap};
+\end{axis}
+\end{tikzpicture}
+\caption{Region before rotation.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.35\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \fill[chapterblue!12] (0,0) circle (1.6);
+  \fill[white] (0,0) circle (0.75);
+  \draw[chapterblue, very thick] (0,0) circle (1.6);
+  \draw[chaptergreen, very thick] (0,0) circle (0.75);
+  \draw[chapterred, thick] (0,0)--(1.6,0) node[midway, above] {$R$};
+  \draw[chapterred, thick] (0,0)--(0,-0.75) node[midway, left] {$r$};
+  \node[smalllabel] at (0,-2.0) {area $=\pi(R^2-r^2)$};
+\end{tikzpicture}
+\caption{Washer cross-section.}
+\end{subfigure}
+\caption{The washer method subtracts an inner circular hole from an outer disk.}
+\label{fig:ch16-washer-method}
+\end{figure}
+
+\section{Cylindrical shells}
+
+The washer method slices perpendicular to the axis of rotation.  The shell method slices parallel to the axis of rotation.  A thin vertical rectangle rotated around a vertical axis creates a cylindrical shell.
+
+The surface area of a thin cylindrical shell is approximately circumference times height:
+\[
+\Delta V\approx 2\pi(\text{radius})(\text{height})(\text{thickness}).
+\]
+
+\begin{theorembox}{Shell method}
+For vertical shells rotated around a vertical axis,
+\[
+V=2\pi\int_a^b (\text{shell radius})(\text{shell height})\dx.
+\]
+\end{theorembox}
+
+\begin{examplebox}{Shell method around the $y$-axis}
+Find the volume obtained by rotating the region under $y=4-x^2$ above the $x$-axis from $x=0$ to $x=2$ about the $y$-axis.
+
+A vertical slice at $x$ has radius $x$, height $4-x^2$, and thickness $dx$.  Therefore,
+\[
+V=2\pi\int_0^2 x(4-x^2)\dx.
+\]
+Computing,
+\[
+V=2\pi\left[2x^2-\frac{x^4}{4}\right]_0^2=2\pi(8-4)=8\pi.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.96]
+\begin{axis}[
+  width=0.64\textwidth, height=6.1cm,
+  axis lines=middle, xlabel={$x$}, ylabel={$y$},
+  xmin=-2.35, xmax=2.35, ymin=-0.2, ymax=4.55,
+  samples=200, grid=major, grid style={chaptergray},
+  xtick={-2,-1,0,1,2}, ytick={0,1,2,3,4}
+]
+\path[name path=par, domain=0:2] plot (\x,{4-\x^2});
+\path[name path=xaxis, domain=0:2] plot (\x,0);
+\addplot[softgreen] fill between[of=par and xaxis];
+\addplot[chapterblue, very thick, domain=-2:2] {4-x^2};
+\draw[chapterorange, very thick] (axis cs:1.2,0)--(axis cs:1.2,2.56);
+\node[chapterorange!80!black, fill=white, inner sep=2pt] at (axis cs:1.55,1.5) {height};
+\draw[chapterred, thick, -Latex] (axis cs:0,0.45)--(axis cs:1.2,0.45) node[midway, above] {radius};
+\draw[dashed, chapterdark] (axis cs:0,-0.1)--(axis cs:0,4.45);
+\end{axis}
+\begin{scope}[xshift=8.1cm,yshift=2.25cm]
+  \draw[chapterblue, thick] (0,0) ellipse (1.15 and 0.32);
+  \draw[chapterblue, thick] (0,2.45) ellipse (1.15 and 0.32);
+  \draw[chapterblue, thick] (-1.15,0)--(-1.15,2.45);
+  \draw[chapterblue, thick] (1.15,0)--(1.15,2.45);
+  \fill[softblue, opacity=0.45] (-1.15,0) -- (-1.15,2.45) arc[start angle=180,end angle=360,x radius=1.15,y radius=0.32] -- (1.15,0) arc[start angle=0,end angle=180,x radius=1.15,y radius=0.32];
+  \draw[chapterorange, very thick] (1.25,0)--(1.25,2.45) node[midway, right] {height};
+  \draw[chapterred, thick, -Latex] (0,0)--(1.15,0) node[midway, below] {radius};
+  \node[smalllabel] at (0,-0.85) {thin cylindrical shell};
+\end{scope}
+\end{tikzpicture}
+\caption{Vertical slices rotated about the $y$-axis form cylindrical shells.}
+\label{fig:ch16-shell-method}
+\end{figure}
+
+\begin{tipbox}{Choosing washers or shells}
+If the axis of rotation is horizontal, vertical slices often lead to washers and horizontal slices often lead to shells.  If the axis is vertical, vertical slices often lead to shells and horizontal slices often lead to washers.  Choose the method that avoids unnecessary algebra.
+\end{tipbox}
+
+\section{Arc length}
+
+A curve can be approximated by many short line segments.  If $y=f(x)$ is differentiable, then a small change $dx$ produces a vertical change approximately $dy=f'(x)dx$.  The length of the tiny segment is approximately
+\[
+ds\approx \sqrt{dx^2+dy^2}=\sqrt{1+[f'(x)]^2}\dx.
+\]
+Passing to the limit gives the arc length formula.
+
+\begin{theorembox}{Arc length}
+If $f'$ is continuous on $[a,b]$, then the length of the graph $y=f(x)$ from $x=a$ to $x=b$ is
+\[
+L=\int_a^b \sqrt{1+[f'(x)]^2}\dx.
+\]
+\end{theorembox}
+
+\begin{examplebox}{Arc length of a parabola segment}
+Find the length of $y=x^2$ from $x=0$ to $x=1$.  Here $f'(x)=2x$, so
+\[
+L=\int_0^1\sqrt{1+4x^2}\dx.
+\]
+This integral can be evaluated using advanced techniques, but its setup is more important here than its closed form.  Numerically, it is approximately $1.47894$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth, height=6.1cm,
+  axis lines=middle, xlabel={$x$}, ylabel={$y$},
+  xmin=-0.05, xmax=1.08, ymin=-0.05, ymax=1.15,
+  samples=200, grid=major, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.04,0.95)}, anchor=north west}
+]
+\addplot[chapterblue, very thick, domain=0:1] {x^2};
+\addlegendentry{$y=x^2$}
+\addplot[chapterorange, thick, mark=*, mark size=1.4pt] coordinates {(0,0) (0.125,0.015625) (0.25,0.0625) (0.375,0.140625) (0.5,0.25) (0.625,0.390625) (0.75,0.5625) (0.875,0.765625) (1,1)};
+\addlegendentry{polygonal approximation}
+\draw[chapterred, thick] (axis cs:0.55,0.3025)--(axis cs:0.65,0.3025)--(axis cs:0.65,0.4225);
+\node[chapterred, fill=white, inner sep=1pt] at (axis cs:0.73,0.36) {$ds^2\approx dx^2+dy^2$};
+\end{axis}
+\end{tikzpicture}
+\caption{The arc length of a curve is approximated by many short line segments.}
+\label{fig:ch16-arc-length}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle, caption={Numerical arc length using the trapezoidal rule.}]
+import numpy as np
+x = np.linspace(0, 1, 10001)
+integrand = np.sqrt(1 + 4*x**2)
+L = np.trapz(integrand, x)
+print(L)   # 1.47894...
+\end{lstlisting}
+
+\section{Surface area of revolution}
+
+If a curve is revolved around an axis, it sweeps out a surface.  The surface area can be derived by approximating the curve by small line segments.  A small segment of length $ds$ rotated around an axis creates a thin frustum with area approximately
+\[
+dS\approx 2\pi(\text{radius})\,ds.
+\]
+
+For a graph $y=f(x)$ revolved around the $x$-axis, the radius is $f(x)$ and
+\[
+ds=\sqrt{1+[f'(x)]^2}\dx.
+\]
+
+\begin{theorembox}{Surface area around the $x$-axis}
+If $f(x)\geq 0$ and $f'$ is continuous on $[a,b]$, then the surface area obtained by revolving $y=f(x)$ around the $x$-axis is
+\[
+S=2\pi\int_a^b f(x)\sqrt{1+[f'(x)]^2}\dx.
+\]
+\end{theorembox}
+
+For revolution around the $y$-axis, the radius is $x$, so
+\[
+S=2\pi\int_a^b x\sqrt{1+[f'(x)]^2}\dx,
+\]
+assuming $x\geq 0$.
+
+\begin{examplebox}{Surface area of a cone}
+The line
+\[
+y=\frac{R}{h}x
+\]
+from $x=0$ to $x=h$ revolved around the $x$-axis creates a cone of height $h$ and base radius $R$.  Since $f'(x)=R/h$,
+\[
+S=2\pi\int_0^h \frac{R}{h}x\sqrt{1+\left(\frac{R}{h}\right)^2}\dx.
+\]
+Thus
+\[
+S=2\pi\frac{R}{h}\sqrt{1+\frac{R^2}{h^2}}\cdot \frac{h^2}{2}
+=\pi R\sqrt{h^2+R^2}.
+\]
+This is the lateral surface area of a cone.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}[xshift=-4.8cm]
+    \draw[->, thick] (-0.2,0)--(4.3,0) node[right] {$x$};
+    \draw[->, thick] (0,-0.2)--(0,2.7) node[above] {$y$};
+    \draw[chapterblue, very thick] (0,0)--(3.8,2.1) node[pos=0.65, above] {$y=\frac{R}{h}x$};
+    \draw[dashed] (3.8,0)--(3.8,2.1);
+    \draw[<->, chapterred, thick] (0,-0.35)--(3.8,-0.35) node[midway, below] {$h$};
+    \draw[<->, chapterred, thick] (4.1,0)--(4.1,2.1) node[midway, right] {$R$};
+  \end{scope}
+  \begin{scope}[xshift=3.25cm,yshift=0.2cm]
+    \draw[chapterblue, thick, fill=chapterblue!10] (0,0) -- (4,1.4) arc[start angle=90,end angle=-90,x radius=0.25,y radius=1.4] -- cycle;
+    \draw[chapterblue, thick] (4,1.4) arc[start angle=90,end angle=270,x radius=0.25,y radius=1.4];
+    \draw[chapterblue, dashed] (4,1.4) arc[start angle=90,end angle=-90,x radius=0.25,y radius=1.4];
+    \draw[chapterred, thick, <->] (0,-1.65)--(4,-1.65) node[midway, below] {$h$};
+    \draw[chapterred, thick, <->] (4.45,0)--(4.45,1.4) node[midway, right] {$R$};
+    \node[smalllabel] at (2,-2.3) {revolved surface};
+  \end{scope}
+\end{tikzpicture}
+\caption{A line segment revolved around the $x$-axis creates a cone.}
+\label{fig:ch16-cone-surface-area}
+\end{figure}
+
+\section{Work}
+
+In physics, if a constant force $F$ moves an object through distance $d$ in the direction of the force, the work is
+\[
+W=Fd.
+\]
+If the force varies with position, we slice the motion into small intervals.  On a small interval, the force is approximately constant, so
+\[
+\Delta W\approx F(x)\Delta x.
+\]
+
+\begin{theorembox}{Work by a variable force}
+If a force $F(x)$ acts along a line from $x=a$ to $x=b$, then the work is
+\[
+W=\int_a^b F(x)\dx.
+\]
+\end{theorembox}
+
+\begin{examplebox}{Stretching a spring}
+Hooke's law says that the force required to stretch a spring $x$ meters beyond its natural length is
+\[
+F(x)=kx,
+\]
+where $k>0$ is the spring constant.  The work required to stretch the spring from $x=0$ to $x=A$ is
+\[
+W=\int_0^A kx\dx=\frac12 kA^2.
+\]
+This formula is also the potential energy stored in the spring.
+\end{examplebox}
+
+\begin{examplebox}{Lifting a cable}
+A cable of length $L$ meters has linear density $\rho$ kilograms per meter and hangs vertically from a building.  Let $x$ be the distance below the top.  A small piece of cable of length $dx$ has mass $\rho\,dx$, weight $\rho g\,dx$, and must be lifted distance $x$.  The work for that piece is
+\[
+dW=(\rho g\,dx)x.
+\]
+Therefore,
+\[
+W=\int_0^L \rho gx\dx=\frac12\rho gL^2.
+\]
+Different parts of the cable move different distances, so an integral is needed.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth, height=5.2cm,
+  axis lines=left, xlabel={$x$}, ylabel={$F(x)$},
+  xmin=0, xmax=4.2, ymin=0, ymax=4.5,
+  samples=2, grid=major, grid style={chaptergray}
+]
+\path[name path=force, domain=0:4] plot (\x,{\x});
+\path[name path=zero, domain=0:4] plot (\x,0);
+\addplot[softorange] fill between[of=force and zero];
+\addplot[chapterorange, very thick, domain=0:4] {x};
+\node[chapterorange!80!black, fill=white, inner sep=2pt] at (axis cs:2.3,2.8) {$W=\frac12 kA^2$};
+\end{axis}
+\end{tikzpicture}
+\caption{Work is area under force.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \draw[thick] (0,3.2)--(3.8,3.2) node[right] {top};
+  \draw[chapterblue, very thick] (1.6,3.2)--(1.6,0.3);
+  \draw[chapterorange, ultra thick] (1.45,1.45)--(1.75,1.45);
+  \draw[chapterred, thick, <->] (2.2,3.2)--(2.2,1.45) node[midway, right] {$x$};
+  \draw[chaptergreen, thick, <->] (2.8,3.2)--(2.8,0.3) node[midway, right] {$L$};
+  \node[smalllabel] at (0.7,1.45) {$dx$};
+  \node[smalllabel] at (1.6,-0.1) {hanging cable};
+\end{tikzpicture}
+\caption{A cable slice moves distance $x$.}
+\end{subfigure}
+\caption{Variable force and variable distance naturally lead to work integrals.}
+\label{fig:ch16-work}
+\end{figure}
+
+\section{Mass, density, and center of mass}
+
+If a thin rod lies along the interval $[a,b]$ and has linear density $\rho(x)$, then a small piece of length $dx$ has mass approximately $\rho(x)dx$.  Thus the total mass is
+\[
+M=\int_a^b \rho(x)\dx.
+\]
+The center of mass is the balance point.  In one dimension, it is a weighted average of position, with density providing the weights.
+
+\begin{theorembox}{Center of mass of a rod}
+For a rod on $[a,b]$ with density $\rho(x)$, total mass
+\[
+M=\int_a^b \rho(x)\dx,
+\]
+and center of mass
+\[
+\bar{x}=\frac{1}{M}\int_a^b x\rho(x)\dx.
+\]
+\end{theorembox}
+
+The numerator
+\[
+\int_a^b x\rho(x)\dx
+\]
+is the moment about the origin.
+
+\begin{examplebox}{Center of mass of a nonuniform rod}
+A rod occupies $0\leq x\leq 2$ and has density
+\[
+\rho(x)=1+x
+\]
+kilograms per meter.  The mass is
+\[
+M=\int_0^2(1+x)\dx=\left[x+\frac{x^2}{2}\right]_0^2=4.
+\]
+The moment is
+\[
+\int_0^2 x(1+x)\dx=\left[\frac{x^2}{2}+\frac{x^3}{3}\right]_0^2=2+\frac83=\frac{14}{3}.
+\]
+Therefore,
+\[
+\bar{x}=\frac{14/3}{4}=\frac76.
+\]
+Because the density increases to the right, the center of mass is to the right of the midpoint $x=1$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth, height=5.9cm,
+  axis lines=left, xlabel={position $x$}, ylabel={density $\rho(x)$},
+  xmin=0, xmax=2.05, ymin=0.8, ymax=3.2,
+  samples=200, grid=major, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+]
+\addplot[chapterblue, very thick, domain=0:2] {1+x};
+\addlegendentry{$\rho(x)=1+x$}
+\addplot[chapterdark, dashed, very thick] coordinates {(1,0.8) (1,3.2)};
+\addlegendentry{midpoint $x=1$}
+\addplot[chapterred, very thick] coordinates {(1.1667,0.8) (1.1667,3.2)};
+\addlegendentry{center of mass $\bar{x}=7/6$}
+\end{axis}
+\end{tikzpicture}
+\caption{A nonuniform rod with density increasing to the right has center of mass to the right of the midpoint.}
+\label{fig:ch16-center-mass-density}
+\end{figure}
+
+\subsection*{Lamina moments}
+
+For a flat region $R$ in the plane with constant density, the centroid $(\bar{x},\bar{y})$ is the geometric balance point.  If the region lies between $y=f(x)$ and $y=g(x)$ for $a\leq x\leq b$, with $f(x)\geq g(x)$, then its area is
+\[
+A=\int_a^b [f(x)-g(x)]\dx.
+\]
+The centroid formulas are
+\[
+\bar{x}=\frac{1}{A}\int_a^b x[f(x)-g(x)]\dx
+\]
+and
+\[
+\bar{y}=\frac{1}{A}\int_a^b \frac12\left[f(x)^2-g(x)^2\right]\dx.
+\]
+The expression for $\bar{y}$ comes from the centroid of a thin vertical rectangle: its vertical midpoint is approximately $[f(x)+g(x)]/2$, and its area is approximately $[f(x)-g(x)]dx$.
+
+\section{Hydrostatic force}
+
+Pressure in a fluid increases with depth.  If a point is at depth $h$ below the surface of a fluid with weight density $\delta$, then the pressure is
+\[
+P=\delta h.
+\]
+Pressure is force per unit area.  If a thin horizontal strip of area $dA$ is at depth $h$, then the force on that strip is approximately
+\[
+dF=\delta h\,dA.
+\]
+
+\begin{examplebox}{Force on a vertical rectangular plate}
+A rectangular plate is submerged vertically in water.  Its width is $w$, its height is $H$, and its top edge is at the water surface.  Let $y$ measure depth below the surface.  A horizontal strip has area approximately $w\,dy$ and pressure $\delta y$.  Thus
+\[
+dF=\delta y w\,dy.
+\]
+The total force is
+\[
+F=\int_0^H \delta wy\dy=\frac12\delta wH^2.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.98]
+  \draw[fill=softblue, draw=chapterblue!50] (-0.7,3.0) rectangle (7.0,-0.6);
+  \draw[chapterblue, very thick] (-0.7,3.0)--(7.0,3.0) node[right] {water surface};
+  \draw[fill=chaptergray, draw=chapterdark, very thick] (2.0,2.9) rectangle (5.0,0.1);
+  \fill[chapterorange!25] (2.0,1.45) rectangle (5.0,1.65);
+  \draw[chapterorange, very thick] (2.0,1.45) rectangle (5.0,1.65);
+  \draw[chapterred, thick, <->] (5.35,3.0)--(5.35,1.55) node[midway, right] {$y$};
+  \draw[chaptergreen, thick, <->] (2.0,3.25)--(5.0,3.25) node[midway, above] {$w$};
+  \draw[chapterpurple, thick, <->] (1.65,2.9)--(1.65,0.1) node[midway, left] {$H$};
+  \node[smalllabel, chapterorange!80!black] at (3.5,1.25) {strip area $\approx w\,dy$};
+  \node[smalllabel, chapterblue] at (1.8,-0.35) {pressure $P=\delta y$ increases with depth};
+\end{tikzpicture}
+\caption{Hydrostatic force is built from horizontal strips at different depths.}
+\label{fig:ch16-hydrostatic-force}
+\end{figure}
+
+For general shapes, the integral setup is essential because the width of the strip may depend on depth.
+
+\section{Average value and data summaries}
+
+The average value of a continuous function $f$ on $[a,b]$ is
+\[
+f_{\text{avg}}=\frac{1}{b-a}\int_a^b f(x)\dx.
+\]
+This is the continuous analogue of the arithmetic mean
+\[
+\frac{1}{n}\sum_{i=1}^n x_i.
+\]
+Average value appears in temperature records, power consumption, speed, probability, and loss functions.  If $f(t)$ is power in kilowatts and $t$ is measured in hours, then $\int_a^b f(t)dt$ is energy in kilowatt-hours, and the average value is average power.
+
+\begin{examplebox}{Average loss over a parameter interval}
+Suppose a one-parameter model has loss function
+\[
+L(\theta)=(\theta-1)^2+0.2\sin(4\theta)+1
+\]
+on $0\leq \theta\leq 2$.  The average loss over this interval is
+\[
+L_{\text{avg}}=\frac{1}{2}\int_0^2 L(\theta)\,d\theta.
+\]
+This is not usually the quantity minimized in machine learning, but it is a useful way to summarize the landscape over a region of parameter space.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth, height=5.9cm,
+  axis lines=left, xlabel={parameter $\theta$}, ylabel={loss},
+  xmin=0, xmax=2, ymin=0.75, ymax=2.25,
+  samples=300, grid=major, grid style={chaptergray},
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+]
+\addplot[chapterblue, very thick, domain=0:2] {(x-1)^2 + 0.2*sin(4*x) + 1};
+\addlegendentry{$L(\theta)$}
+\addplot[chapterred, dashed, very thick, domain=0:2] {1.3311};
+\addlegendentry{average value}
+\end{axis}
+\end{tikzpicture}
+\caption{Average value summarizes a continuous loss landscape over an interval.}
+\label{fig:ch16-average-loss}
+\end{figure}
+
+\section{Integration from sampled data}
+
+In real applications, a function may be known only through measurements.  If velocity is measured at times $t_0,t_1,\ldots,t_n$, then displacement can be approximated by numerical integration.  If density is measured along a rod, mass can be approximated from the sampled density.  If power usage is recorded every hour, total energy can be estimated by integrating the power curve.
+
+\begin{examplebox}{Total energy from power data}
+Suppose the following data show power consumption, in kilowatts, measured every hour.
+\begin{center}
+\begin{tabular}{c|ccccccc}
+\toprule
+Time $t$ (hours) & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Power $P$ (kW) & 3.2 & 3.8 & 4.5 & 5.0 & 4.6 & 4.1 & 3.5\\
+\bottomrule
+\end{tabular}
+\end{center}
+The total energy used over the six-hour period is approximately
+\[
+E\approx \int_0^6 P(t)\dt.
+\]
+Using the trapezoidal rule gives
+\[
+E\approx 25.35\;\text{kWh}.
+\]
+The units are $\text{kW}\cdot\text{hour}=\text{kWh}$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth, height=5.9cm,
+  axis lines=left, xlabel={time (hours)}, ylabel={power (kW)},
+  xmin=0, xmax=6, ymin=0, ymax=5.6,
+  xtick={0,1,2,3,4,5,6}, grid=major, grid style={chaptergray}
+]
+\addplot[softteal, mark=none] coordinates {(0,0) (0,3.2) (1,3.8) (2,4.5) (3,5.0) (4,4.6) (5,4.1) (6,3.5) (6,0)} -- cycle;
+\addplot[chapterteal, very thick, mark=*, mark size=1.8pt] coordinates {(0,3.2) (1,3.8) (2,4.5) (3,5.0) (4,4.6) (5,4.1) (6,3.5)};
+\node[chapterteal!60!black, fill=white, inner sep=2pt] at (axis cs:3.0,1.3) {$E\approx 25.35\text{ kWh}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Energy is the area under a power curve, even when the curve is represented by sampled data.}
+\label{fig:ch16-power-data-energy}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle, caption={Trapezoidal energy estimate from sampled power data.}]
+import numpy as np
+
+time = np.array([0, 1, 2, 3, 4, 5, 6], dtype=float)
+power = np.array([3.2, 3.8, 4.5, 5.0, 4.6, 4.1, 3.5])
+energy = np.trapz(power, time)
+print(f"Estimated energy: {energy:.2f} kWh")
+\end{lstlisting}
+
+\section{Integration and AI: continuous summaries}
+
+Integration is a bridge from local information to global summaries.  This is why it appears throughout modern applied mathematics.
+
+In statistics, an expectation is a weighted integral:
+\[
+\E[g(X)]=\int g(x)p(x)\dx.
+\]
+In machine learning, expected risk is an integral over possible data:
+\[
+R(\theta)=\E[\ell(f_\theta(X),Y)].
+\]
+In signal processing, the energy of a signal $s(t)$ over time is often modeled by
+\[
+E=\int_a^b |s(t)|^2\dt.
+\]
+In optimization, continuous regularization penalties may involve integrals such as
+\[
+\int_a^b [f'(x)]^2\dx,
+\]
+which penalize roughness.  In numerical methods, a continuous model is often sampled, integrated, and compared to data.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.6cm and 1.7cm]
+  \node[process, minimum width=3.3cm] (local) {local quantity\\$q(x)$};
+  \node[goodnode, right=of local, minimum width=3.1cm] (integral) {integral\\$\int q(x)\,dx$};
+  \node[ainode, above right=of integral, minimum width=3.1cm] (stats) {statistics\\expectation};
+  \node[ainode, right=of integral, minimum width=3.1cm] (ml) {machine learning\\expected risk};
+  \node[ainode, below right=of integral, minimum width=3.1cm] (signal) {signals\\energy};
+  \draw[arrow] (local)--(integral);
+  \draw[arrow] (integral)--(stats);
+  \draw[arrow] (integral)--(ml);
+  \draw[arrow] (integral)--(signal);
+\end{tikzpicture}
+\caption{Integration turns local contributions into global summaries across many fields.}
+\label{fig:ch16-integration-ai}
+\end{figure}
+
+The language of integration is therefore not only geometric.  It is also statistical, physical, computational, and algorithmic.
+
+\section{Modeling checklist}
+
+When setting up an application of integration, ask the following questions.
+
+\begin{principlebox}{Seven questions for modeling with integrals}
+\begin{enumerate}
+  \item What total quantity is being accumulated: area, volume, mass, work, force, energy, probability, or average value?
+  \item What variable should be used? Choose the direction that makes slices simple.
+  \item What are the limits of integration? These should come from the geometry, time interval, or physical domain.
+  \item What is one small contribution? Write $dQ$ before writing the integral.
+  \item Do the units work? This often catches incorrect setups.
+  \item Is the integrand nonnegative or signed? Area, mass, and distance are nonnegative; displacement and some work integrals may be signed.
+  \item Should the integral be evaluated exactly or numerically? In applications, numerical evaluation is often the final step.
+\end{enumerate}
+\end{principlebox}
+
+\begin{warningbox}{Common mistake}
+Do not memorize application formulas without understanding the slice.  For example, both disks and shells compute volumes of revolution, but they use different slices.  The correct method depends on the geometry, not on the topic name.
+\end{warningbox}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+This chapter developed integration as a modeling language.  The main idea is that a definite integral adds continuously many small contributions.  We used this idea to compute areas, volumes, arc lengths, surface areas, work, mass, center of mass, hydrostatic force, and average value.  We also connected integration to sampled data, energy, expected loss, and AI workflows.
+
+The most important skill in this chapter is setup.  Computation matters, but the central question is: what does the small piece contribute?  Once that is clear, the integral usually follows naturally.
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Explain the slice-and-sum method in your own words.
+\item Why is a definite integral often described as a continuous sum?
+\item What is the difference between area under a curve and signed area?
+\item Explain why the area between two curves is computed using top minus bottom.
+\item When should horizontal slices be preferred over vertical slices?
+\item What does the function $A(x)$ represent in the cross-section volume formula $V=\int_a^b A(x)\dx$?
+\item Explain the difference between the disk method and the washer method.
+\item Explain the difference between the washer method and the shell method.
+\item Why does the arc length formula contain $\sqrt{1+[f'(x)]^2}$?
+\item Why does the surface area formula contain $2\pi r$?
+\item What is the physical meaning of work?
+\item Why is work computed by an integral when force varies?
+\item What is a density function in the context of mass?
+\item Explain why the center of mass is a weighted average.
+\item What is hydrostatic pressure, and why does it increase with depth?
+\item Explain the average value formula as a continuous version of the arithmetic mean.
+\item Give an example of a quantity from data science that can be interpreted as an integral.
+\item Why is checking units helpful when setting up integrals?
+\item Give an example where an integral should be evaluated numerically instead of symbolically.
+\item Why is the setup often more important than the final antiderivative?
+\end{enumerate}
+
+\subsection*{Area and average value}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=21]
+\item Find the area between $y=x^2$ and $y=x$ on $0\leq x\leq 1$.
+\item Find the area between $y=4-x^2$ and the $x$-axis.
+\item Find the area enclosed by $y=x^2$ and $y=2x+3$.
+\item Find the area between $y=\sin x$ and the $x$-axis on $0\leq x\leq \pi$.
+\item Find the signed area under $y=\cos x$ on $0\leq x\leq 2\pi$.
+\item Find the total geometric area between $y=\cos x$ and the $x$-axis on $0\leq x\leq 2\pi$.
+\item Find the average value of $f(x)=x^2$ on $[0,3]$.
+\item Find the average value of $f(x)=e^x$ on $[0,1]$.
+\item Find the average value of $f(x)=\sin x$ on $[0,\pi]$.
+\item Suppose $v(t)=3t^2-4t$ meters per second. Find displacement on $0\leq t\leq 3$.
+\item For the same velocity in Exercise 30, find total distance traveled on $0\leq t\leq 3$.
+\item Find the area enclosed by $x=y^2$ and $x=4-y^2$.
+\item Find the area enclosed by $x=1-y^2$ and $x=y^2-1$.
+\item Find the area between $y=\sqrt{x}$ and $y=x^2$.
+\item Find the area between $y=\ln x$ and the $x$-axis on $1\leq x\leq e$.
+\end{enumerate}
+
+\subsection*{Volumes}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=36]
+\item A solid has square cross-sections perpendicular to the $x$-axis with side length $s(x)=x+1$ for $0\leq x\leq 2$. Find its volume.
+\item A solid has circular cross-sections with radius $r(x)=\sqrt{x}$ for $0\leq x\leq 4$. Find its volume.
+\item The base of a solid is the region under $y=\sqrt{x}$ from $0$ to $4$, and cross-sections perpendicular to the $x$-axis are equilateral triangles. Set up the volume integral.
+\item Find the volume obtained by rotating the region under $y=x$ on $0\leq x\leq 2$ about the $x$-axis.
+\item Find the volume obtained by rotating the region under $y=\sqrt{x}$ on $0\leq x\leq 4$ about the $x$-axis.
+\item Find the volume obtained by rotating the region between $y=x$ and $y=x^2$ about the $x$-axis.
+\item Find the volume obtained by rotating the region between $y=x$ and $y=x^2$ about the $y$-axis using shells.
+\item Find the volume obtained by rotating the region under $y=4-x^2$ on $0\leq x\leq 2$ about the $y$-axis.
+\item Set up, but do not evaluate, the washer-method integral for rotating the region between $y=\sqrt{x}$ and $y=x/2$ about the line $y=-1$.
+\item Set up, but do not evaluate, the shell-method integral for rotating the region under $y=e^{-x}$ on $0\leq x\leq 2$ about the $y$-axis.
+\item A region is bounded by $x=0$, $x=1$, $y=0$, and $y=e^{-x^2}$. Set up the volume obtained by rotating it about the $x$-axis.
+\item A region is bounded by $y=0$, $y=1$, $x=0$, and $x=y^2$. Rotate around the $x$-axis. Choose a method and set up the integral.
+\item Explain why two correct volume methods may produce different-looking integrals with the same value.
+\end{enumerate}
+
+\subsection*{Arc length and surface area}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=49]
+\item Set up the arc length integral for $y=x^3$ on $0\leq x\leq 1$.
+\item Compute the arc length of $y=mx+b$ on $a\leq x\leq b$.
+\item Set up the arc length integral for $y=\ln x$ on $1\leq x\leq e$.
+\item Set up the arc length integral for $y=e^x$ on $0\leq x\leq 1$.
+\item Find the arc length of $y=\frac23x^{3/2}$ on $0\leq x\leq 1$.
+\item Set up the surface area integral for rotating $y=x$ on $0\leq x\leq 1$ about the $x$-axis.
+\item Set up the surface area integral for rotating $y=\sqrt{x}$ on $1\leq x\leq 4$ about the $x$-axis.
+\item Set up the surface area integral for rotating $y=x^2$ on $0\leq x\leq 1$ about the $y$-axis.
+\item Derive the lateral surface area of a cone using calculus.
+\item Explain why surface area integrals are often harder to evaluate than volume integrals.
+\end{enumerate}
+
+\subsection*{Work, mass, and force}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=59]
+\item A force $F(x)=5x^2$ newtons moves an object from $x=0$ to $x=3$ meters. Find the work.
+\item A spring has spring constant $k=80$ N/m. Find the work required to stretch it from $0$ to $0.25$ m beyond natural length.
+\item A spring requires 30 J of work to stretch from $0$ to $0.5$ m. Find its spring constant.
+\item A cable of length $20$ m and density $3$ kg/m hangs from a building. Find the work required to lift it to the top. Use $g=9.8$ m/s$^2$.
+\item A rope of length $L$ has density $\rho(x)=1+0.1x$ kg/m, where $x$ is distance below the top. Set up the work required to lift it.
+\item A tank contains water to depth $H$. Set up an integral for the work required to pump water to the top if the tank has cross-sectional area $A(y)$ at height $y$.
+\item A rod on $0\leq x\leq 5$ has density $\rho(x)=2+x$. Find its mass.
+\item For the rod in Exercise 65, find its center of mass.
+\item A rod on $0\leq x\leq 1$ has density $\rho(x)=e^x$. Set up its center of mass.
+\item Find the centroid of the region under $y=x$ on $0\leq x\leq 1$.
+\item Find the centroid of the region under $y=1-x^2$ on $-1\leq x\leq 1$.
+\item A vertical rectangular plate of width $4$ m and height $3$ m has its top edge at the water surface. Set up and evaluate the hydrostatic force integral using weight density $\delta$.
+\item A triangular plate has horizontal width $w(y)=2y$ at depth $y$, for $0\leq y\leq 3$. Set up the hydrostatic force integral.
+\item Explain why the deeper part of a submerged plate contributes more force.
+\end{enumerate}
+
+\subsection*{Data and Python exercises}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=73]
+\item Use Python to approximate the area under $f(x)=e^{-x^2}$ on $[0,2]$ using the trapezoidal rule.
+\item Use Python to compare left, right, midpoint, and trapezoidal approximations for $\int_0^1\sqrt{1+x^2}\dx$.
+\item Use Python to approximate the area between $y=\sin x$ and $y=x/3$ on $0\leq x\leq \pi$.
+\item Use Python to approximate the volume obtained by rotating $y=e^{-x^2}$ on $0\leq x\leq 2$ around the $x$-axis.
+\item Use Python to approximate the arc length of $y=\sin x$ on $0\leq x\leq 2\pi$.
+\item Use Python to approximate the surface area obtained by rotating $y=1+0.2\sin x$ on $0\leq x\leq 2\pi$ around the $x$-axis.
+\item Given time data $t=[0,1,2,3,4]$ and velocity data $v=[0,3,5,4,1]$, estimate displacement using the trapezoidal rule.
+\item For the data in Exercise 79, estimate total distance traveled. Explain what additional assumption you are making.
+\item Given density measurements $\rho=[1.0,1.2,1.5,1.6,1.8]$ at positions $x=[0,1,2,3,4]$, estimate total mass.
+\item For the data in Exercise 81, estimate center of mass.
+\item Generate a synthetic power curve $P(t)=5+2\sin(\pi t/12)$ for $0\leq t\leq 24$ and estimate total daily energy use.
+\item Simulate noisy measurements of $P(t)$ from Exercise 83 and compare the estimated energy to the exact integral.
+\item Use Python to compute the average value of $L(\theta)=(\theta-2)^2+\cos(3\theta)$ on $[0,4]$.
+\end{enumerate}
+
+\subsection*{Challenge problems}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=86]
+\item Derive the washer formula from the cross-section formula.
+\item Derive the shell formula by approximating a thin shell as circumference times height times thickness.
+\item Prove that the average value $f_{\text{avg}}$ satisfies
+\[
+\int_a^b f(x)\dx=f_{\text{avg}}(b-a).
+\]
+Interpret this geometrically.
+\item Suppose $f$ is continuous and nonnegative on $[a,b]$. Show that there exists $c\in[a,b]$ such that
+\[
+\int_a^b f(x)\dx=f(c)(b-a).
+\]
+\item A roughness penalty for a fitted curve is defined by
+\[
+R(f)=\int_0^1 [f'(x)]^2\dx.
+\]
+Compute $R(f)$ for $f(x)=x$, $f(x)=x^2$, and $f(x)=\sin(\pi x)$. Which function is roughest according to this penalty?
+\end{enumerate}
+
+\backmatter
+\end{document}

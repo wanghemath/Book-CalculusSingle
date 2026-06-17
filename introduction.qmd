@@ -1,0 +1,244 @@
+ 
+# Introduction: Calculus as a Language of Change, Accumulation, and Approximation {-}
+
+::: {.callout-note}
+## Guiding idea
+Single variable calculus is not only a collection of rules for differentiating and integrating functions. It is a language for describing how quantities change, how effects accumulate, how models are approximated, and how computational methods make mathematical ideas usable in science, statistics, data science, and artificial intelligence.
+:::
+
+Calculus begins with a simple question: **how does one quantity depend on another?** A temperature depends on time, a cost depends on production level, a probability depends on a threshold, a prediction error depends on a model parameter, and the position of a moving object depends on time. Once a dependence is represented by a function, calculus gives a systematic way to ask deeper questions:
+
+- How fast is the output changing near a given input?
+- What happens when the input is very close to a special value?
+- How much change accumulates over an interval?
+- How can a complicated function be replaced by a simpler local model?
+- How can a model parameter be adjusted to reduce error?
+- How can an infinite process be approximated by a finite computation?
+
+These questions are classical, but they are also modern. The derivative is the one-variable beginning of gradients and learning algorithms. The integral is the one-variable beginning of expected value, cumulative risk, physical work, and continuous aggregation. Taylor series are the one-variable beginning of approximation theory, numerical algorithms, and local modeling. Differential equations are the one-variable beginning of dynamical systems, population models, learning curves, and continuous-time processes.
+
+This book presents single variable calculus as a coherent mathematical story, supported by computation and connected to modern applications.
+
+## The purpose of this book
+
+This book is designed for students who want more than a procedural calculus course. It develops the standard topics of single variable calculus, but it also emphasizes interpretation, modeling, visualization, numerical computation, and the role of calculus in later courses.
+
+The main goals are:
+
+1. **Conceptual understanding.** Students should understand what limits, derivatives, integrals, series, and differential equations mean before memorizing techniques.
+2. **Technical fluency.** Students should be able to compute derivatives, integrals, approximations, and series by hand when the structure of the problem allows it.
+3. **Modeling ability.** Students should be able to translate a real situation into a function, equation, integral, differential equation, or approximation problem.
+4. **Computational confidence.** Students should be able to use Python to graph functions, approximate derivatives and integrals, simulate differential equations, study convergence, and test mathematical predictions.
+5. **Preparation for advanced work.** Students should see how one-variable ideas lead naturally to multivariable calculus, linear algebra, probability, statistics, optimization, numerical analysis, and machine learning.
+
+A student who finishes the book should not merely know a list of formulas. They should be able to read a mathematical model, identify the calculus question inside it, choose an appropriate tool, compute or approximate the answer, and explain what the answer means.
+
+## The central story of the book
+
+The book has five connected parts.
+
+### Part I: Functions, limits, and local change
+
+The first chapters build the language of functions and limits. A function is an input-output rule, but in applications it is also a model of dependence. A limit is the mathematical tool that makes approximation precise.
+
+After functions and limits, the derivative appears as the limit of average rates of change. The derivative measures local change, slope, sensitivity, and linear behavior. The early derivative chapters develop the standard rules, but they also explain why the rules work and how they appear in computation.
+
+A central theme is that a differentiable function is locally almost linear:
+
+$$
+f(x) \approx f(a) + f'(a)(x-a).
+$$
+
+This idea is much more than a tangent-line formula. It is the foundation of error estimation, sensitivity analysis, Newton's method, optimization, and gradient-based learning.
+
+### Part II: Optimization, root-finding, and data
+
+Once derivatives are understood as local change, they become tools for decision-making. Optimization asks where a function is largest, smallest, or locally stable. Root-finding asks where a function equals zero. These problems appear throughout science and data analysis.
+
+This part includes one-variable optimization, Newton's method, and differential calculus for data and learning. Students study how a loss function can be minimized, how a derivative provides a direction of improvement, and why numerical methods can converge quickly or fail dramatically.
+
+For example, one-dimensional gradient descent updates a parameter by
+
+$$
+\theta_{k+1} = \theta_k - \eta L'(\theta_k),
+$$
+
+where $L$ is a loss function and $\eta$ is a learning rate. This formula is simple, but it contains many key ideas of modern optimization: slope, step size, curvature, stability, and iteration.
+
+### Part III: Integration and accumulation
+
+The next part turns from local change to accumulation. Riemann sums approximate total accumulation by adding many small pieces. The definite integral is the limit of this process:
+
+$$
+\int_a^b f(x)\,dx = \lim_{n\to\infty} \sum_{i=1}^n f(x_i^*)\Delta x_i.
+$$
+
+The Fundamental Theorem of Calculus connects the two major branches of calculus: differentiation and integration. It shows that accumulated change can be recovered from rates, and rates can be recovered from accumulated quantities.
+
+Integration is then applied to area, volume, work, mass, density, center of mass, hydrostatic force, probability densities, expected values, and numerical quadrature. These applications share one common structure: a small local contribution is accumulated over a continuum.
+
+### Part IV: Differential equations and modeling
+
+Differential equations describe unknown functions by describing how they change. A model such as
+
+$$
+\frac{dy}{dt} = ky
+$$
+
+says that the rate of change is proportional to the current amount. This simple assumption leads to exponential growth and decay. More complicated assumptions lead to logistic growth, mixing models, cooling models, learning curves, finance models, and compartment models.
+
+This part emphasizes the modeling cycle: identify variables, make assumptions, formulate a differential equation, solve or approximate it, interpret parameters, compare with data, and revise the model.
+
+Students also learn Euler's method, which replaces a differential equation by a recursive approximation. This connects continuous-time models with discrete computation.
+
+### Part V: Sequences, series, and approximation
+
+The final part studies infinite processes. Sequences describe limiting behavior. Series describe infinite sums. Power series and Taylor series represent functions by polynomials.
+
+A Taylor polynomial
+
+$$
+T_n(x) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x-a)^k
+$$
+
+matches the value and derivatives of $f$ at $a$ up to order $n$. This makes Taylor polynomials powerful local approximations. They explain many computational methods, approximation formulas, error estimates, and series representations used in applied mathematics.
+
+The last chapters connect one-variable calculus to parametric curves, polar coordinates, and multivariable calculus. The goal is to show that single variable calculus is not an isolated subject. It is the doorway into higher-dimensional mathematics.
+
+## Why Python appears throughout the book
+
+Python is used as a mathematical laboratory. It is not included to replace algebra, proofs, or hand computation. It is included because many calculus ideas become clearer when students can plot, approximate, simulate, and experiment.
+
+In the book and its accompanying labs, Python is used to:
+
+- visualize functions, tangent lines, areas, slope fields, convergence, and approximation error;
+- compare exact formulas with numerical approximations;
+- approximate derivatives, integrals, roots, and differential equation solutions;
+- simulate random quantities and probability densities;
+- fit simple models to data and study loss functions;
+- investigate the stability and failure modes of algorithms.
+
+A typical computational question is not merely “Can Python find the answer?” A better question is:
+
+::: {.callout-important}
+## Computational thinking question
+What mathematical object is being approximated, what assumptions make the approximation valid, and how can we tell whether the numerical answer is trustworthy?
+:::
+
+This question appears repeatedly. Numerical answers are useful only when we understand the mathematics behind them.
+
+## How to read the book
+
+Each chapter is written to support several modes of learning.
+
+**Definitions** introduce the precise mathematical objects. Read them carefully. A small change in a definition often changes the entire problem.
+
+**Theorems** identify reliable principles. Some theorems are computational tools; others explain why a method works. Proof sketches are included when they clarify the idea behind the result.
+
+**Examples** show how definitions and theorems are used. Students should not only follow the algebra, but also ask why a particular method was chosen.
+
+**Warnings** point out common mistakes. Many calculus errors come from using a correct formula outside its assumptions.
+
+**Python experiments** encourage exploration. Students should run the code, change parameters, and compare the output with hand calculations.
+
+**Exercises** are organized to build fluency. Conceptual questions test meaning, computational questions build technique, modeling questions connect to applications, and Python questions reinforce numerical thinking.
+
+A productive rhythm for each chapter is:
+
+1. Read the motivation and learning goals.
+2. Work through definitions and examples with pencil and paper.
+3. Reproduce selected Python figures or computations.
+4. Attempt exercises without immediately looking for patterns.
+5. Write a short summary of the main ideas in your own words.
+6. Revisit the chapter after completing the lab or interactive page.
+
+## What students should know before starting
+
+The book assumes a working knowledge of algebra, functions, graphs, exponents, logarithms, and trigonometry. Students should be comfortable with expressions such as $x^2$, $e^x$, $\log x$, $\sin x$, and $\cos x$, and should know how to manipulate equations and inequalities.
+
+No previous programming experience is strictly required, but students should be willing to learn basic Python commands. The computational parts use standard scientific Python tools such as NumPy, Matplotlib, pandas, and SymPy. The appendices and labs provide support for these tools.
+
+Students who feel rusty in algebra should pay special attention to the early chapters. Calculus ideas are conceptually rich, but many difficulties in calculus come from algebraic simplification, function notation, and graph interpretation.
+
+## Notation and conventions
+
+This book uses standard calculus notation. The derivative of $f$ may be written as $f'(x)$, $\frac{df}{dx}$, or $\frac{d}{dx}f(x)$ depending on context. The definite integral of $f$ from $a$ to $b$ is written as
+
+$$
+\int_a^b f(x)\,dx.
+$$
+
+The symbol $\Delta x$ denotes a small change in $x$ or the width of a subinterval. The symbol $dx$ appears in derivative and integral notation; it should be interpreted according to the context developed in the relevant chapters.
+
+Python code uses floating-point arithmetic. This means that numerical output is often approximate, not exact. A result such as `0.3333333333` should usually be interpreted as an approximation to $1/3$. The book repeatedly distinguishes exact symbolic statements from numerical approximations.
+
+## The role of proof
+
+This is not a proof-only book, but it treats proof as an essential part of mathematical understanding. Proofs explain why methods are valid, what hypotheses are needed, and where formulas come from.
+
+Students should learn several proof habits:
+
+- Start from definitions, especially for limits, continuity, differentiability, integrability, convergence, and series.
+- Track hypotheses carefully. A theorem about continuous functions cannot automatically be applied to a discontinuous function.
+- Use examples and counterexamples to test statements.
+- Distinguish numerical evidence from proof.
+- Explain not only what is true, but why it is true.
+
+The appendix on proof techniques reviews common patterns used throughout the book.
+
+## Calculus in the age of AI
+
+The phrase “in the age of AI” does not mean that calculus is being replaced by artificial intelligence. It means the opposite: modern computational tools make calculus more important, not less important.
+
+AI systems, optimization algorithms, statistical models, and scientific simulations all depend on ideas that begin in calculus. Derivatives describe sensitivity and guide optimization. Integrals describe averages, probabilities, and accumulated effects. Differential equations describe dynamic systems. Series describe approximation and computation. Numerical methods turn theoretical objects into practical algorithms.
+
+At the same time, AI tools can produce incorrect symbolic manipulations, misleading explanations, or plausible-looking answers without justification. A student who understands calculus can use computational tools more effectively because they can ask better questions, check assumptions, estimate errors, and recognize when an answer does not make sense.
+
+::: {.callout-tip}
+## A guiding habit
+Do not ask only “What is the answer?” Ask also: “What is changing, what is accumulating, what is being approximated, and what assumptions make the method valid?”
+:::
+
+## A bridge to later mathematics
+
+Single variable calculus is the beginning of many later subjects.
+
+- In **multivariable calculus**, derivatives become gradients, tangent planes, Jacobians, and directional derivatives. Integrals become double and triple integrals.
+- In **linear algebra**, local linear approximation becomes a central organizing idea. Matrices represent linear maps, transformations, and data.
+- In **probability and statistics**, integrals define probabilities, expected values, likelihoods, and risk.
+- In **differential equations**, rates of change become models for physical, biological, financial, and computational systems.
+- In **optimization**, derivatives and curvature guide algorithms for minimizing loss functions.
+- In **numerical analysis**, limits, errors, convergence, and approximation become the foundation of reliable computation.
+- In **machine learning**, calculus appears in loss functions, gradient descent, regularization, sensitivity, and model approximation.
+
+The final chapter makes this bridge explicit by introducing functions of several variables and showing how one-variable concepts generalize.
+
+## How the online materials fit together
+
+The Quarto book contains the main textbook chapters. The project also includes two companion resources.
+
+The [Python labs](labs-summary.qmd) are longer computational notebooks. They are designed for active exploration, numerical experiments, and data-based examples.
+
+The [interactive HTML pages](htmls-summary.qmd) are lightweight web-based explorations. They are intended for quick visual intuition and self-study.
+
+Together, the chapters, labs, and interactive pages support three complementary forms of learning: reading mathematics, doing computation, and developing visual intuition.
+
+## For instructors
+
+The chapter sequence follows a standard single variable calculus arc while adding computation and modern modeling connections. Instructors can use the book in several ways:
+
+- as the main text for a calculus course with Python labs;
+- as a supplemental computational calculus resource;
+- as a bridge course for students preparing for multivariable calculus, probability, statistics, data science, or applied mathematics;
+- as a source of examples and projects connecting calculus with modeling and computation.
+
+The Python components can be assigned selectively. A course with limited programming time may use only the interactive pages and selected labs. A computationally focused course may assign the notebooks regularly.
+
+## Final perspective
+
+Calculus is sometimes introduced as a toolbox: limits, derivatives, integrals, differential equations, and series. A toolbox is useful, but it is not the whole story. Calculus is also a way of thinking.
+
+It teaches us to move between exact and approximate, local and global, discrete and continuous, symbolic and numerical, geometric and algebraic. It teaches us to study change by zooming in, accumulation by adding up, and complexity by approximation.
+
+That way of thinking remains one of the most important foundations for modern mathematics, science, engineering, statistics, data science, and artificial intelligence.
+

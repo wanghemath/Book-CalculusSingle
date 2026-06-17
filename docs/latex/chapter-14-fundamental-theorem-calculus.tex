@@ -1,0 +1,1195 @@
+
+% Chapter 14 LaTeX source generated from chapter-14-fundamental-theorem-calculus.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+\usepackage{makecell}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 14: The Fundamental Theorem of Calculus}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinny/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\avg}{\operatorname{avg}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.08in}
+{\Huge\bfseries The Fundamental Theorem of Calculus\par}
+\vspace{0.15in}
+{\Large Chapter 14\par}
+\vspace{0.22in}
+
+\begin{tikzpicture}[scale=1.0]
+  \node[process, minimum width=2.8cm] (rate) at (-5.2,2.3) {local rate\\$f(x)$};
+  \node[goodnode, minimum width=3.1cm] (acc) at (0,2.3) {accumulated total\\$A(x)=\int_a^x f(t)\dd t$};
+  \node[ainode, minimum width=3.1cm] (end) at (5.2,2.3) {endpoint change\\$F(b)-F(a)$};
+  \draw[arrow] (rate) -- (acc) node[midway, above, smalllabel] {integrate};
+  \draw[arrow] (acc) -- (rate) node[midway, below, smalllabel] {differentiate};
+  \draw[arrow] (acc) -- (end) node[midway, above, smalllabel] {evaluate};
+  \node[warnnode, minimum width=10.8cm] at (0,3.65) {Differentiation and integration are inverse descriptions of change.};
+  \begin{axis}[
+      at={(-4.9,-4.1)}, anchor=south west,
+      width=10cm,height=3.3cm,
+      xmin=0,xmax=4.2,ymin=0,ymax=4.4,
+      axis lines=middle, ticks=none,
+      xlabel={$x$}, ylabel={$f(x)$},
+      xlabel style={below}, ylabel style={left}
+    ]
+    \addplot[draw=none,fill=chapterblue!18,domain=0.55:3.0,samples=80] {0.35*x^2+0.55} \closedcycle;
+    \addplot[domain=0:4,samples=160,very thick,chapterblue] {0.35*x^2+0.55};
+    \draw[chapterorange, fill=chapterorange!30, thick] (axis cs:3.0,0) rectangle (axis cs:3.38,{0.35*3.0^2+0.55});
+    \node[smalllabel, chapterblue] at (axis cs:1.8,1.55) {$A(x)$};
+    \node[smalllabel, chapterorange!85!black] at (axis cs:3.48,2.1) {$\approx f(x)h$};
+    \draw[dashed, chapterdark] (axis cs:0.55,0) -- (axis cs:0.55,{0.35*0.55^2+0.55});
+    \draw[dashed, chapterdark] (axis cs:3.0,0) -- (axis cs:3.0,{0.35*3^2+0.55});
+    \node[smalllabel] at (axis cs:0.55,-0.25) {$a$};
+    \node[smalllabel] at (axis cs:3,-0.25) {$x$};
+  \end{axis}
+\end{tikzpicture}
+
+\vfill
+{\large Single Variable Calculus}\par
+\vspace{0.08in}
+{\small Standalone LaTeX chapter with TikZ/PGFPlots figures}\par
+\end{titlepage}
+
+\tableofcontents
+\mainmatter
+\setcounter{chapter}{13}
+\chapter{The Fundamental Theorem of Calculus}
+
+Differential calculus and integral calculus begin with different questions. Differential calculus asks how fast a quantity is changing at an instant. Integral calculus asks how much a quantity accumulates over an interval. The \textbf{Fundamental Theorem of Calculus} says that these two questions are inverse to one another.
+
+If we accumulate a continuous rate and then differentiate the accumulated total, we recover the original rate. If we find an antiderivative of a continuous function, we can compute a definite integral by subtracting endpoint values. This theorem explains why velocity determines position, density determines mass, a probability density determines a cumulative distribution function, and local gradients determine changes in accumulated loss.
+
+\begin{chaptertheme}
+The Fundamental Theorem of Calculus connects local rate and total accumulation:
+\[
+\text{differentiate an accumulation} \longrightarrow \text{rate},
+\qquad
+\text{integrate a rate} \longrightarrow \text{net change}.
+\]
+\end{chaptertheme}
+
+\section*{Learning goals}
+\addcontentsline{toc}{section}{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{multicols}{2}
+\begin{enumerate}
+  \item define an accumulation function;
+  \item state and use both parts of the Fundamental Theorem of Calculus;
+  \item compute definite integrals using antiderivatives;
+  \item interpret integrals as net change;
+  \item distinguish net change from total change;
+  \item differentiate integrals with variable limits;
+  \item use substitution in definite integrals;
+  \item connect accumulation to probability, data, and learning;
+  \item approximate accumulation from sampled data;
+  \item recover an integrand by differentiating an accumulation function.
+\end{enumerate}
+\end{multicols}
+
+\section{Accumulation functions}
+
+Suppose $f(t)$ is a continuous rate. It may represent velocity, marginal cost, population growth rate, electric power, probability density, or the instantaneous rate at which a loss accumulates over inputs. If we fix a starting point $a$, then
+\[
+A(x)=\int_a^x f(t)\dd t
+\]
+defines a new function of the endpoint $x$. As $x$ moves, the accumulated amount changes.
+
+\begin{definitionbox}{Accumulation function}
+Let $f$ be integrable on an interval containing $a$. The function
+\[
+A(x)=\int_a^x f(t)\dd t
+\]
+is called an \textbf{accumulation function} generated by $f$ with base point $a$.
+\end{definitionbox}
+
+The variable $t$ in the integral is a dummy variable. The formulas
+\[
+A(x)=\int_a^x f(t)\dd t,
+\qquad
+A(x)=\int_a^x f(u)\dd u,
+\qquad
+A(x)=\int_a^x f(s)\dd s
+\]
+all define the same function.
+
+\begin{examplebox}{Accumulated velocity}
+Suppose a particle moves along a line with velocity
+\[
+v(t)=3t^2-4t+2.
+\]
+The accumulated signed change in position from time $0$ to time $x$ is
+\[
+A(x)=\int_0^x (3t^2-4t+2)\dd t.
+\]
+Using antiderivatives,
+\[
+A(x)=\left[t^3-2t^2+2t\right]_0^x=x^3-2x^2+2x.
+\]
+If the initial position is $p(0)=p_0$, then
+\[
+p(x)=p_0+A(x)=p_0+x^3-2x^2+2x.
+\]
+Differentiating the accumulated displacement recovers the velocity:
+\[
+A'(x)=3x^2-4x+2=v(x).
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.86\textwidth,height=6.0cm,
+    xmin=0,xmax=4.2,ymin=0,ymax=7.2,
+    axis lines=middle,
+    xlabel={$t$}, ylabel={$f(t)$},
+    xtick={0.5,3,3.35}, xticklabels={$a$,$x$,$x+h$},
+    ytick=\empty,
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white}
+  ]
+  \addplot[draw=none,fill=chapterblue!18,domain=0.5:3.0,samples=100] {0.4*x^2+0.7} \closedcycle;
+  \addlegendentry{$A(x)=\int_a^x f(t)\,dt$}
+  \addplot[domain=0:4,samples=180,very thick,chapterblue] {0.4*x^2+0.7};
+  \addlegendentry{$f(t)$}
+  \draw[fill=chapterorange!35,draw=chapterorange!90!black,thick] (axis cs:3,0) rectangle (axis cs:3.35,{0.4*3^2+0.7});
+  \node[smalllabel, chapterorange!85!black] at (axis cs:3.65,4.2) {new strip\\$\approx f(x)h$};
+  \draw[dashed,chapterdark] (axis cs:0.5,0)--(axis cs:0.5,{0.4*0.5^2+0.7});
+  \draw[dashed,chapterdark] (axis cs:3,0)--(axis cs:3,{0.4*3^2+0.7});
+  \draw[dashed,chapterdark] (axis cs:3.35,0)--(axis cs:3.35,{0.4*3.35^2+0.7});
+\end{axis}
+\end{tikzpicture}
+\caption{Accumulation grows by adding a thin strip of area. The strip has width $h$ and height close to $f(x)$.}
+\end{figure}
+
+For a nonnegative function $f$, $A(x)$ is the area under the graph of $f$ from $a$ to $x$. When $x$ increases to $x+h$, the new area added is approximately $f(x)h$. Therefore,
+\[
+\frac{A(x+h)-A(x)}{h}\approx f(x).
+\]
+As $h\to 0$, this average rate of change becomes the instantaneous rate $A'(x)$.
+
+\section{The Fundamental Theorem of Calculus, Part I}
+
+The first part of the theorem says that accumulation functions have derivatives.
+
+\begin{theorembox}{Fundamental Theorem of Calculus, Part I}
+Let $f$ be continuous on an open interval containing $a$ and $x$. Define
+\[
+A(x)=\int_a^x f(t)\dd t.
+\]
+Then $A$ is differentiable and
+\[
+A'(x)=f(x).
+\]
+\end{theorembox}
+
+\begin{tipbox}{Read the theorem in words}
+The derivative of accumulated $f$ is $f$ itself. If
+\[
+A(x)=\int_a^x f(t)\dd t,
+\]
+then the instantaneous rate of change of $A$ at $x$ equals the current value $f(x)$.
+\end{tipbox}
+
+\subsection*{Proof idea}
+Let $A(x)=\int_a^x f(t)\dd t$. Then
+\[
+A(x+h)-A(x)=\int_x^{x+h} f(t)\dd t.
+\]
+Therefore,
+\[
+\frac{A(x+h)-A(x)}{h}=\frac{1}{h}\int_x^{x+h} f(t)\dd t.
+\]
+The right side is the average value of $f$ on a tiny interval. If $f$ is continuous, that average approaches $f(x)$ as $h\to 0$. Thus $A'(x)=f(x)$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.8cm]
+  \node[process, minimum width=3.1cm] (start) {$f(x)$\\local rate};
+  \node[goodnode, right=of start, minimum width=3.6cm] (acc) {$A(x)=\int_a^x f(t)\dd t$\\accumulated total};
+  \node[process, right=of acc, minimum width=3.1cm] (back) {$A'(x)=f(x)$\\rate recovered};
+  \draw[arrow] (start) -- (acc) node[midway,above,smalllabel] {accumulate};
+  \draw[arrow] (acc) -- (back) node[midway,above,smalllabel] {differentiate};
+  \draw[chapterorange, very thick, -Latex] (back.south) to[out=-110,in=-70] node[midway,below,smalllabel] {inverse relationship} (start.south);
+\end{tikzpicture}
+\caption{Part I says that differentiating an accumulation function returns the integrand.}
+\end{figure}
+
+\begin{examplebox}{Differentiating an accumulation function}
+Let
+\[
+A(x)=\int_2^x \sqrt{1+t^4}\dd t.
+\]
+This integral does not have a simple elementary antiderivative. Nevertheless, the Fundamental Theorem immediately gives
+\[
+A'(x)=\sqrt{1+x^4}.
+\]
+\end{examplebox}
+
+\begin{examplebox}{A nonzero lower limit}
+Let
+\[
+G(x)=\int_5^x \frac{1}{1+t^2}\dd t.
+\]
+Then
+\[
+G'(x)=\frac{1}{1+x^2}.
+\]
+The lower limit $5$ does not affect the derivative. Changing the lower limit changes the accumulation function by a constant, and constants disappear after differentiation.
+\end{examplebox}
+
+\section{Variable limits and the chain rule}
+
+The first part of the Fundamental Theorem becomes more powerful when combined with the chain rule. Suppose
+\[
+H(x)=\int_a^{g(x)} f(t)\dd t.
+\]
+If $A(u)=\int_a^u f(t)\dd t$, then $H(x)=A(g(x))$. By the chain rule,
+\[
+H'(x)=A'(g(x))g'(x)=f(g(x))g'(x).
+\]
+
+\begin{theorembox}{FTC with a variable upper limit}
+If $f$ is continuous and $g$ is differentiable, then
+\[
+\frac{d}{dx}\int_a^{g(x)} f(t)\dd t=f(g(x))g'(x).
+\]
+\end{theorembox}
+
+\begin{examplebox}{Differentiating with a variable upper limit}
+Let
+\[
+H(x)=\int_0^{x^2} \sin(t^3+1)\dd t.
+\]
+Then
+\[
+H'(x)=\sin((x^2)^3+1)\cdot 2x=2x\sin(x^6+1).
+\]
+We do not need an antiderivative of $\sin(t^3+1)$.
+\end{examplebox}
+
+If the variable appears in the lower limit, use
+\[
+\int_{g(x)}^a f(t)\dd t=-\int_a^{g(x)}f(t)\dd t.
+\]
+Hence
+\[
+\frac{d}{dx}\int_{g(x)}^a f(t)\dd t=-f(g(x))g'(x).
+\]
+
+\begin{theorembox}{FTC with two variable limits}
+If $f$ is continuous and $u,v$ are differentiable, then
+\[
+\frac{d}{dx}\int_{u(x)}^{v(x)} f(t)\dd t
+=f(v(x))v'(x)-f(u(x))u'(x).
+\]
+\end{theorembox}
+
+\begin{examplebox}{Both limits variable}
+Let
+\[
+K(x)=\int_x^{x^2} e^{-t^2}\dd t.
+\]
+Then
+\[
+K'(x)=e^{-(x^2)^2}\cdot 2x-e^{-x^2}\cdot 1=2xe^{-x^4}-e^{-x^2}.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \node[process, minimum width=3.4cm] (lower) at (-4,1.2) {lower endpoint\\$u(x)$};
+  \node[process, minimum width=3.4cm] (upper) at (4,1.2) {upper endpoint\\$v(x)$};
+  \node[goodnode, minimum width=3.8cm] (integral) at (0,-0.7) {$K(x)=\int_{u(x)}^{v(x)}f(t)\dd t$};
+  \draw[arrow] (lower) -- (integral) node[midway, left, smalllabel] {subtract\\$f(u)u'$};
+  \draw[arrow] (upper) -- (integral) node[midway, right, smalllabel] {add\\$f(v)v'$};
+  \node[ainode, minimum width=8.5cm] at (0,-2.35) {$K'(x)=f(v(x))v'(x)-f(u(x))u'(x)$};
+  \begin{axis}[
+    at={(-3.4,2.4)}, anchor=south west,
+    width=6.8cm,height=3.2cm,
+    xmin=0,xmax=5,ymin=0,ymax=3.5,
+    axis lines=middle, ticks=none,
+    xlabel={$t$}, ylabel={$f(t)$}, xlabel style={below}
+  ]
+    \addplot[draw=none,fill=chapterpurple!18,domain=1.15:3.75,samples=90] {1.1+0.35*sin(2*x)+0.25*x} \closedcycle;
+    \addplot[domain=0.3:4.7,samples=150,very thick,chapterpurple] {1.1+0.35*sin(2*x)+0.25*x};
+    \draw[dashed] (axis cs:1.15,0)--(axis cs:1.15,1.6485);
+    \draw[dashed] (axis cs:3.75,0)--(axis cs:3.75,2.3658);
+    \node[smalllabel] at (axis cs:1.15,-0.25) {$u(x)$};
+    \node[smalllabel] at (axis cs:3.75,-0.25) {$v(x)$};
+  \end{axis}
+\end{tikzpicture}
+\caption{When both endpoints move, the upper endpoint contributes positively and the lower endpoint contributes negatively.}
+\end{figure}
+
+\section{The Fundamental Theorem of Calculus, Part II}
+
+The first part says that integrals produce antiderivatives. The second part says that antiderivatives compute integrals.
+
+\begin{theorembox}{Fundamental Theorem of Calculus, Part II}
+Let $f$ be continuous on $[a,b]$. If $F$ is any antiderivative of $f$ on $[a,b]$, so that $F'(x)=f(x)$, then
+\[
+\int_a^b f(x)\dd x=F(b)-F(a).
+\]
+This difference is often written as
+\[
+\int_a^b f(x)\dd x=\left[F(x)\right]_a^b.
+\]
+\end{theorembox}
+
+This theorem turns a limiting problem into an endpoint calculation. Instead of computing a limit of Riemann sums, we find an antiderivative and subtract.
+
+\begin{examplebox}{Computing a definite integral}
+Compute
+\[
+\int_1^3 (2x+5)\dd x.
+\]
+An antiderivative of $2x+5$ is $F(x)=x^2+5x$. Therefore,
+\[
+\int_1^3 (2x+5)\dd x=\left[x^2+5x\right]_1^3=(9+15)-(1+5)=18.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Signed area}
+Compute
+\[
+\int_{-2}^{2} x^3\dd x.
+\]
+An antiderivative of $x^3$ is $x^4/4$. Thus
+\[
+\int_{-2}^{2}x^3\dd x=\left[\frac{x^4}{4}\right]_{-2}^{2}=\frac{16}{4}-\frac{16}{4}=0.
+\]
+The positive signed area on $[0,2]$ cancels the negative signed area on $[-2,0]$.
+\end{examplebox}
+
+\begin{warningbox}{Signed area is not always geometric area}
+If $f$ is sometimes negative, then
+\[
+\int_a^b f(x)\dd x
+\]
+is signed accumulation. The geometric area between the graph and the $x$-axis is
+\[
+\int_a^b \abs{f(x)}\dd x.
+\]
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.86\textwidth,height=6cm,
+    xmin=-2.2,xmax=2.2,ymin=-8.5,ymax=8.5,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y=x^3$},
+    xtick={-2,0,2}, ytick=\empty,
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white}
+  ]
+  \addplot[draw=none,fill=chapterred!25,domain=-2:0,samples=100] {x^3} \closedcycle;
+  \addlegendentry{negative signed area}
+  \addplot[draw=none,fill=chaptergreen!25,domain=0:2,samples=100] {x^3} \closedcycle;
+  \addlegendentry{positive signed area}
+  \addplot[domain=-2:2,samples=160,very thick,chapterblue] {x^3};
+\end{axis}
+\end{tikzpicture}
+\caption{The integral of $x^3$ from $-2$ to $2$ is zero because the signed areas cancel.}
+\end{figure}
+
+\subsection*{Proof idea for Part II}
+Let $A(x)=\int_a^x f(t)\dd t$. By Part I, $A'(x)=f(x)$. If $F$ is another antiderivative of $f$, then $(F-A)'(x)=0$, so $F(x)=A(x)+C$. Therefore,
+\[
+F(b)-F(a)=A(b)-A(a)=\int_a^b f(t)\dd t-0.
+\]
+
+\section{Net change theorem}
+
+If $Q(t)$ is a differentiable quantity, then $Q'(t)$ is its rate of change. The Fundamental Theorem gives
+\[
+\int_a^b Q'(t)\dd t=Q(b)-Q(a).
+\]
+
+\begin{theorembox}{Net change theorem}
+The integral of a rate of change equals the net change in the original quantity:
+\[
+\int_a^b Q'(t)\dd t=Q(b)-Q(a).
+\]
+\end{theorembox}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{0.94\textwidth}{>{\bfseries}l X X}
+\toprule
+Rate & Integral & Meaning \\
+\midrule
+Velocity $v(t)$ & $\int_a^b v(t)\dd t$ & displacement \\
+Acceleration $a(t)$ & $\int_a^b a(t)\dd t$ & change in velocity \\
+Marginal cost $C'(q)$ & $\int_{q_1}^{q_2}C'(q)\dd q$ & change in total cost \\
+Density $\rho(x)$ & $\int_a^b \rho(x)\dd x$ & mass \\
+Power $P(t)$ & $\int_a^b P(t)\dd t$ & energy \\
+Probability density $f(x)$ & $\int_a^b f(x)\dd x$ & probability \\
+Loss density $\ell(x)w(x)$ & $\int_a^b \ell(x)w(x)\dd x$ & cumulative loss \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{examplebox}{Velocity and position}
+Suppose a particle has velocity
+\[
+v(t)=t^2-4t+3
+\]
+on $0\le t\le 5$. The displacement from $t=0$ to $t=5$ is
+\[
+\int_0^5 (t^2-4t+3)\dd t
+=\left[\frac{t^3}{3}-2t^2+3t\right]_0^5
+=\frac{20}{3}.
+\]
+Since $v(t)=(t-1)(t-3)$, velocity is positive on $[0,1]$ and $[3,5]$ and negative on $[1,3]$. The total distance traveled is
+\[
+\int_0^5 \abs{v(t)}\dd t
+=\int_0^1 v(t)\dd t-\int_1^3 v(t)\dd t+\int_3^5 v(t)\dd t.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.86\textwidth,height=6cm,
+    xmin=0,xmax=5.1,ymin=-1.6,ymax=3.4,
+    axis lines=middle,
+    xlabel={$t$}, ylabel={$v(t)$},
+    xtick={0,1,3,5}, ytick=\empty,
+    legend style={at={(0.98,0.98)},anchor=north east,draw=none,fill=white}
+  ]
+  \addplot[draw=none,fill=chaptergreen!25,domain=0:1,samples=80] {x^2-4*x+3} \closedcycle;
+  \addlegendentry{positive displacement}
+  \addplot[draw=none,fill=chapterred!25,domain=1:3,samples=80] {x^2-4*x+3} \closedcycle;
+  \addlegendentry{negative displacement}
+  \addplot[draw=none,fill=chaptergreen!25,domain=3:5,samples=80] {x^2-4*x+3} \closedcycle;
+  \addplot[domain=0:5,samples=160,very thick,chapterblue] {x^2-4*x+3};
+  \draw[dashed] (axis cs:1,-1.6)--(axis cs:1,3.4);
+  \draw[dashed] (axis cs:3,-1.6)--(axis cs:3,3.4);
+\end{axis}
+\end{tikzpicture}
+\caption{Net displacement uses signed area. Total distance uses the area after taking absolute value.}
+\end{figure}
+
+\section{Accumulation from data}
+
+In many modern applications, there is no formula for $f$. Instead, we observe sampled values: velocity measurements, power usage measurements, marginal revenue estimates, sensor outputs, or sampled probability densities. The Fundamental Theorem still gives the conceptual relationship
+\[
+\text{accumulated total}=\int \text{rate}.
+\]
+A simple numerical approximation is the trapezoidal rule:
+\[
+\int_a^b f(x)\dd x\approx \sum_{k=1}^{n}\frac{f(x_{k-1})+f(x_k)}{2}\Delta x_k.
+\]
+Building this approximation cumulatively gives a numerical accumulation function.
+
+\begin{methodbox}{Cumulative trapezoidal accumulation}
+Given samples $(x_0,f_0),\ldots,(x_n,f_n)$, define $A_0=0$ and
+\[
+A_k=A_{k-1}+\frac{f_{k-1}+f_k}{2}(x_k-x_{k-1}),\qquad k=1,\ldots,n.
+\]
+Then $A_k$ approximates $\int_{x_0}^{x_k} f(x)\dd x$.
+\end{methodbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.88\textwidth,height=6cm,
+    xmin=0,xmax=8,ymin=0,ymax=5.2,
+    axis lines=middle,
+    xlabel={$t$}, ylabel={velocity},
+    xtick=\empty, ytick=\empty,
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white}
+  ]
+  \addplot[domain=0:8,samples=200,very thick,chapterblue] {2+sin(1.5*x)+0.2*x};
+  \addlegendentry{smooth velocity}
+  \pgfplotsinvokeforeach{0,0.8,1.6,2.4,3.2,4.0,4.8,5.6,6.4,7.2}{
+    \pgfmathsetmacro{\xA}{#1}
+    \pgfmathsetmacro{\xB}{#1+0.8}
+    \pgfmathsetmacro{\yA}{2+sin(1.5*\xA)+0.2*\xA}
+    \pgfmathsetmacro{\yB}{2+sin(1.5*\xB)+0.2*\xB}
+    \draw[fill=chapterorange!18,draw=chapterorange!70!black] (axis cs:\xA,0)--(axis cs:\xA,\yA)--(axis cs:\xB,\yB)--(axis cs:\xB,0)--cycle;
+  }
+  \addplot[only marks,mark=*,mark size=1.8pt,chapterdark] coordinates {
+    (0,2) (0.8,{2+sin(1.5*0.8)+0.2*0.8}) (1.6,{2+sin(1.5*1.6)+0.2*1.6})
+    (2.4,{2+sin(1.5*2.4)+0.2*2.4}) (3.2,{2+sin(1.5*3.2)+0.2*3.2}) (4.0,{2+sin(1.5*4.0)+0.2*4.0})
+    (4.8,{2+sin(1.5*4.8)+0.2*4.8}) (5.6,{2+sin(1.5*5.6)+0.2*5.6}) (6.4,{2+sin(1.5*6.4)+0.2*6.4})
+    (7.2,{2+sin(1.5*7.2)+0.2*7.2}) (8.0,{2+sin(1.5*8.0)+0.2*8.0})};
+  \addlegendentry{samples}
+\end{axis}
+\end{tikzpicture}
+\caption{Cumulative trapezoids approximate position from sampled velocity data.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle,caption={Numerical accumulation and differentiation.}]
+import numpy as np
+
+t = np.linspace(0, 8, 161)
+v = 2 + np.sin(1.5*t) + 0.2*t
+
+# cumulative trapezoidal integration without SciPy
+position = np.zeros_like(t)
+position[1:] = np.cumsum(0.5*(v[:-1] + v[1:]) * np.diff(t))
+
+# numerical derivative of reconstructed position
+v_recovered = np.gradient(position, t)
+\end{lstlisting}
+
+Numerical differentiation is usually more sensitive to noise than numerical integration. Integration tends to smooth fluctuations, while differentiation tends to amplify them.
+
+\section{Average value revisited}
+
+The average value of a continuous function $f$ on $[a,b]$ is
+\[
+f_{\avg}=\frac{1}{b-a}\int_a^b f(x)\dd x.
+\]
+The Fundamental Theorem helps compute this exactly when an antiderivative is available.
+
+\begin{examplebox}{Average value of a quadratic}
+Find the average value of $f(x)=x^2+1$ on $[0,3]$. We compute
+\[
+\int_0^3(x^2+1)\dd x=\left[\frac{x^3}{3}+x\right]_0^3=12.
+\]
+Therefore,
+\[
+f_{\avg}=\frac{1}{3}\cdot 12=4.
+\]
+\end{examplebox}
+
+\begin{theorembox}{Mean Value Theorem for Integrals}
+If $f$ is continuous on $[a,b]$, then there exists $c\in[a,b]$ such that
+\[
+f(c)=\frac{1}{b-a}\int_a^b f(x)\dd x.
+\]
+Equivalently,
+\[
+\int_a^b f(x)\dd x=f(c)(b-a).
+\]
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.86\textwidth,height=6cm,
+    xmin=0,xmax=3.3,ymin=0,ymax=10.8,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$f(x)$},
+    xtick={0,3}, xticklabels={$a$,$b$}, ytick={4}, yticklabels={$f_{\rm avg}$},
+    legend style={at={(0.03,0.97)},anchor=north west,draw=none,fill=white}
+  ]
+  \draw[fill=chapterteal!18,draw=chapterteal!70!black,thick] (axis cs:0,0) rectangle (axis cs:3,4);
+  \addplot[draw=none,fill=chapterblue!16,domain=0:3,samples=100] {x^2+1} \closedcycle;
+  \addplot[domain=0:3,samples=160,very thick,chapterblue] {x^2+1};
+  \addlegendentry{$f(x)=x^2+1$}
+  \addplot[domain=0:3,very thick,chapterteal,dashed] {4};
+  \addlegendentry{average height}
+  \node[smalllabel, chapterteal!80!black] at (axis cs:1.5,4.55) {same area rectangle};
+\end{axis}
+\end{tikzpicture}
+\caption{The average value is the height of a rectangle with the same signed area.}
+\end{figure}
+
+\section{Substitution and definite integrals}
+
+The substitution rule for indefinite integrals becomes especially useful for definite integrals. Suppose $u=g(x)$, so $du=g'(x)\dd x$. If $x=a$, then $u=g(a)$; if $x=b$, then $u=g(b)$.
+
+\begin{theorembox}{Substitution rule for definite integrals}
+If $u=g(x)$ and $du=g'(x)\dd x$, then
+\[
+\int_a^b f(g(x))g'(x)\dd x=\int_{g(a)}^{g(b)} f(u)\dd u.
+\]
+\end{theorembox}
+
+\begin{examplebox}{Changing limits}
+Compute
+\[
+\int_0^2 2x\cos(x^2)\dd x.
+\]
+Let $u=x^2$. Then $du=2x\dd x$. When $x=0$, $u=0$; when $x=2$, $u=4$. Hence
+\[
+\int_0^2 2x\cos(x^2)\dd x
+=\int_0^4 \cos u\dd u
+=\left[\sin u\right]_0^4=\sin 4.
+\]
+\end{examplebox}
+
+\begin{warningbox}{Common mistake}
+When using substitution in a definite integral, do not mix old variables and new limits. Either change the limits and finish in the new variable, or find an antiderivative in the old variable and use the original limits. Do not use $u$-limits with an $x$-formula.
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.4cm]
+  \node[process, minimum width=2.6cm] (xa) {$x=a$};
+  \node[process, right=of xa, minimum width=2.6cm] (xb) {$x=b$};
+  \node[goodnode, below=of xa, minimum width=2.6cm] (uga) {$u=g(a)$};
+  \node[goodnode, below=of xb, minimum width=2.6cm] (ugb) {$u=g(b)$};
+  \node[ainode, right=2.0cm of xb, minimum width=4.2cm] (formula) {$\displaystyle\int_a^b f(g(x))g'(x)\dd x=\int_{g(a)}^{g(b)}f(u)\dd u$};
+  \draw[arrow] (xa) -- (uga) node[midway,left,smalllabel] {$u=g(x)$};
+  \draw[arrow] (xb) -- (ugb) node[midway,right,smalllabel] {$u=g(x)$};
+  \draw[arrow] (xb) -- (formula);
+  \draw[arrow] (ugb) -- (formula);
+  \node[warnnode, below=2.2cm of formula, minimum width=6.4cm] {After changing limits, stay in the new variable.};
+\end{tikzpicture}
+\caption{Definite substitution changes both the integrand and the endpoints.}
+\end{figure}
+
+\section{Probability, CDFs, and densities}
+
+The Fundamental Theorem is central to continuous probability. A probability density function $f(x)$ describes how probability is distributed. The probability that a random variable $X$ lies between $a$ and $b$ is
+\[
+P(a\le X\le b)=\int_a^b f(x)\dd x.
+\]
+The cumulative distribution function is
+\[
+F(x)=P(X\le x)=\int_{-\infty}^{x} f(t)\dd t.
+\]
+If $f$ is continuous, then the Fundamental Theorem gives $F'(x)=f(x)$.
+
+\begin{tipbox}{Probability interpretation}
+A density is the derivative of a cumulative distribution function:
+\[
+f(x)=F'(x).
+\]
+A cumulative distribution function is the accumulation of a density:
+\[
+F(x)=\int_{-\infty}^x f(t)\dd t.
+\]
+\end{tipbox}
+
+\begin{examplebox}{Exponential distribution}
+Let
+\[
+f(x)=\lambda e^{-\lambda x},\qquad x\ge 0,
+\]
+where $\lambda>0$. The cumulative distribution function is
+\[
+F(x)=\int_0^x \lambda e^{-\lambda t}\dd t=\left[-e^{-\lambda t}\right]_0^x=1-e^{-\lambda x}.
+\]
+Differentiating gives $F'(x)=\lambda e^{-\lambda x}=f(x)$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.86\textwidth,height=6cm,
+    xmin=0,xmax=5,ymin=0,ymax=1.45,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={value},
+    ytick=\empty,
+    legend style={at={(0.98,0.98)},anchor=north east,draw=none,fill=white}
+  ]
+  \addplot[domain=0:5,samples=180,very thick,chapterblue] {1.3*exp(-1.3*x)};
+  \addlegendentry{density $f(x)$}
+  \addplot[domain=0:5,samples=180,very thick,chapterorange] {1-exp(-1.3*x)};
+  \addlegendentry{CDF $F(x)$}
+\end{axis}
+\end{tikzpicture}
+\caption{A probability density accumulates into a cumulative distribution function.}
+\end{figure}
+
+\section{Cumulative loss and gradients}
+
+In machine learning, a loss function measures error. Sometimes loss is written as a finite sum over data points,
+\[
+L(\theta)=\sum_{i=1}^n \ell(\theta;x_i,y_i),
+\]
+and sometimes as an integral over a continuum of inputs,
+\[
+L(\theta)=\int_a^b \ell(\theta,x)w(x)\dd x.
+\]
+If
+\[
+C(z)=\int_a^z \ell(\theta,x)w(x)\dd x,
+\]
+then
+\[
+C'(z)=\ell(\theta,z)w(z).
+\]
+The derivative of cumulative loss with respect to the endpoint is the local loss density at that endpoint.
+
+\begin{examplebox}{Cumulative squared error}
+Suppose a model predicts $m(x)=\theta x$ and the target function is $y(x)=\sin x$. Define
+\[
+E(z)=\int_0^z (\theta x-\sin x)^2\dd x.
+\]
+Then
+\[
+E'(z)=(\theta z-\sin z)^2.
+\]
+The cumulative error increases fastest where the local squared error is largest.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.86\textwidth,height=6cm,
+    xmin=0,xmax=6,ymin=0,ymax=4.2,
+    axis lines=middle,
+    xlabel={$z$}, ylabel={value},
+    ytick=\empty,
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white}
+  ]
+  \addplot[domain=0:6,samples=250,very thick,chapterpurple] {(0.5*x-sin(x))^2};
+  \addlegendentry{local loss density}
+  \addplot[domain=0:6,samples=250,very thick,chapterteal] {0.083333*x^3 + 0.25*x + 0.5*sin(x)*cos(x) - 0.5*x*sin(x) - 0.5*cos(x) + 0.5};
+  \addlegendentry{cumulative loss}
+\end{axis}
+\end{tikzpicture}
+\caption{The derivative of cumulative loss is the local loss density.}
+\end{figure}
+
+\subsection*{Differentiating parameterized integrals: a preview}
+A common modern problem is that an integral depends on a parameter. For example,
+\[
+L(\theta)=\int_a^b (\theta x-y(x))^2\dd x.
+\]
+The variable of integration is $x$, but the parameter to optimize is $\theta$. In many cases, one can differentiate with respect to $\theta$ by differentiating the integrand:
+\[
+L'(\theta)=\int_a^b 2(\theta x-y(x))x\dd x.
+\]
+This is called \textbf{differentiation under the integral sign}. A full treatment belongs to more advanced calculus and analysis, but the intuition is useful: when a total loss is built by accumulation, its sensitivity to a parameter is the accumulated local sensitivity.
+
+\begin{examplebox}{Best constant approximation}
+Find the constant $c$ that best approximates $f(x)=x^2$ on $[0,1]$ in squared-error sense. We minimize
+\[
+L(c)=\int_0^1 (x^2-c)^2\dd x.
+\]
+Differentiating with respect to $c$ gives
+\[
+L'(c)=\int_0^1 2(x^2-c)(-1)\dd x.
+\]
+Setting $L'(c)=0$ yields
+\[
+\int_0^1 (x^2-c)\dd x=0,
+\qquad
+\int_0^1 x^2\dd x=\int_0^1 c\dd x.
+\]
+Thus $1/3=c$. The best constant approximation is the average value of $x^2$ on $[0,1]$.
+\end{examplebox}
+
+\section{What the theorem does and does not say}
+
+The Fundamental Theorem is powerful, but it has hypotheses.
+
+\subsection*{Continuity matters}
+The clean statement $A'(x)=f(x)$ assumes that $f$ is continuous at $x$. If $f$ has a jump discontinuity, the accumulation function may still be continuous, but it may fail to be differentiable at the jump.
+
+For example, let
+\[
+f(t)=\begin{cases}
+0, & t<0,\\
+1, & t\ge 0.
+\end{cases}
+\]
+Then $A(x)=\int_{-1}^{x}f(t)\dd t$ is constant on $[-1,0]$ and grows linearly for $x>0$. The function $A$ has a corner at $x=0$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.86\textwidth,height=6cm,
+    xmin=-1.1,xmax=1.1,ymin=-0.15,ymax=1.2,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={value},
+    xtick={-1,0,1}, ytick={0,1},
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white}
+  ]
+  \addplot[very thick,chapterred,domain=-1:0,samples=2] {0};
+  \addplot[very thick,chapterred,domain=0:1,samples=2] {1};
+  \addlegendentry{integrand $f$}
+  \addplot[very thick,chapterblue,domain=-1:0,samples=2] {0};
+  \addplot[very thick,chapterblue,domain=0:1,samples=2] {x};
+  \addlegendentry{accumulation $A$}
+  \addplot[only marks,mark=o,chapterred] coordinates {(0,0)};
+  \addplot[only marks,mark=*,chapterred] coordinates {(0,1)};
+\end{axis}
+\end{tikzpicture}
+\caption{A jump in the integrand can create a corner in the accumulation function.}
+\end{figure}
+
+\subsection*{Not every antiderivative is elementary}
+The theorem guarantees that if $f$ is continuous, then
+\[
+A(x)=\int_a^x f(t)\dd t
+\]
+is an antiderivative of $f$. It does not guarantee that $A(x)$ can be written using elementary functions. Important examples include
+\[
+e^{-x^2},\qquad \sin(x^2),\qquad \frac{\sin x}{x}.
+\]
+
+\begin{principlebox}{Two modes of modern calculus}
+\begin{enumerate}
+\item \textbf{Symbolic mode:} use antiderivatives and exact formulas when available.
+\item \textbf{Numerical mode:} approximate integrals and accumulation functions when exact formulas are unavailable or unnecessary.
+\end{enumerate}
+Both modes are essential in applied mathematics, statistics, data science, and AI.
+\end{principlebox}
+
+\section{Summary of the chapter}
+
+\begin{principlebox}{Core formulas}
+If
+\[
+A(x)=\int_a^x f(t)\dd t
+\]
+and $f$ is continuous, then
+\[
+A'(x)=f(x).
+\]
+If $F'(x)=f(x)$, then
+\[
+\int_a^b f(x)\dd x=F(b)-F(a).
+\]
+If $Q'(t)$ is a rate of change, then
+\[
+\int_a^b Q'(t)\dd t=Q(b)-Q(a).
+\]
+\end{principlebox}
+
+Conceptually, the theorem says that accumulation functions are antiderivatives, antiderivatives compute definite integrals, the integral of a rate gives net change, and local and global descriptions of change are two sides of the same structure.
+
+\section*{Python lab and interactive page}
+\addcontentsline{toc}{section}{Python lab and interactive page}
+\begin{aibox}{Computational companion}
+Lab theme: build accumulation functions numerically and recover the integrand by differentiation.
+\begin{itemize}
+  \item Python lab: \texttt{calculus-single-chapter-14-lab.ipynb}
+  \item Interactive page: \texttt{calculus-single-chapter-14-interactive.html}
+\end{itemize}
+\end{aibox}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Explain in your own words why $A(x)=\int_a^x f(t)\dd t$ should have derivative $f(x)$ when $f$ is continuous.
+\item What is the difference between an antiderivative and an accumulation function?
+\item Why does changing the lower limit in $\int_a^x f(t)\dd t$ change the accumulation function by a constant?
+\item Explain the difference between signed area and geometric area.
+\item Give a physical interpretation of $\int_0^{10} v(t)\dd t$ when $v$ is velocity.
+\item Give a physical interpretation of $\int_0^{10} \abs{v(t)}\dd t$ when $v$ is velocity.
+\item Explain why $\int_a^b Q'(t)\dd t=Q(b)-Q(a)$ is called the net change theorem.
+\item Suppose $f$ is positive and increasing. Describe the qualitative behavior of $A(x)=\int_a^x f(t)\dd t$.
+\item Suppose $f$ is negative and increasing. Describe the qualitative behavior of $A(x)=\int_a^x f(t)\dd t$.
+\item If $A'(x)=f(x)$, what does $A''(x)$ represent?
+\item Explain why a probability density is the derivative of a cumulative distribution function.
+\item Explain why numerical differentiation is often more sensitive to noise than numerical integration.
+\item If $f$ has a jump discontinuity, what may happen to $A(x)=\int_a^x f(t)\dd t$ at the jump?
+\item Why does the Fundamental Theorem not guarantee that every integral has an elementary closed form?
+\item Describe one example from data science or machine learning where accumulation is useful.
+\end{enumerate}
+
+\subsection*{Basic computation}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Compute $\int_0^4 (3x+1)\dd x$.
+\item Compute $\int_1^2 x^3\dd x$.
+\item Compute $\int_{-1}^{1} x^2\dd x$.
+\item Compute $\int_{-2}^{2} x^5\dd x$.
+\item Compute $\int_0^{\pi} \sin x\dd x$.
+\item Compute $\int_0^{\pi/2} \cos x\dd x$.
+\item Compute $\int_1^e \frac{1}{x}\dd x$.
+\item Compute $\int_0^1 e^{2x}\dd x$.
+\item Compute $\int_0^1 (x^2+2x+1)\dd x$.
+\item Compute $\int_2^5 \frac{1}{x-1}\dd x$.
+\item Compute $\int_0^3 \abs{x-1}\dd x$.
+\item Compute $\int_{-2}^{3} \abs{x}\dd x$.
+\item Compute $\int_0^4 \abs{x^2-4x+3}\dd x$.
+\item Compute the average value of $f(x)=x$ on $[0,10]$.
+\item Compute the average value of $f(x)=x^2$ on $[0,3]$.
+\item Compute the average value of $f(x)=\sin x$ on $[0,\pi]$.
+\item Compute the average value of $f(x)=e^x$ on $[0,1]$.
+\item Find $c$ satisfying the Mean Value Theorem for Integrals for $f(x)=x^2$ on $[0,3]$.
+\item Find $c$ satisfying the Mean Value Theorem for Integrals for $f(x)=\sin x$ on $[0,\pi]$.
+\item Find $c$ satisfying the Mean Value Theorem for Integrals for $f(x)=e^x$ on $[0,1]$.
+\end{enumerate}
+
+\subsection*{Differentiating accumulation functions}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item If $A(x)=\int_0^x (t^2+1)\dd t$, find $A'(x)$.
+\item If $A(x)=\int_3^x \sqrt{1+t^2}\dd t$, find $A'(x)$.
+\item If $A(x)=\int_{-1}^x e^{-t^2}\dd t$, find $A'(x)$.
+\item If $A(x)=\int_0^x \cos(t^4)\dd t$, find $A'(x)$.
+\item If $H(x)=\int_0^{x^2} (1+t^3)\dd t$, find $H'(x)$.
+\item If $H(x)=\int_1^{\sqrt{x}} \sin(t^2)\dd t$, find $H'(x)$.
+\item If $H(x)=\int_0^{e^x} \ln(1+t^2)\dd t$, find $H'(x)$.
+\item If $H(x)=\int_0^{\sin x} \sqrt{1+t^4}\dd t$, find $H'(x)$.
+\item If $K(x)=\int_x^4 \frac{1}{1+t^2}\dd t$, find $K'(x)$.
+\item If $K(x)=\int_{x^2}^{3} e^t\dd t$, find $K'(x)$.
+\item If $K(x)=\int_x^{x^3} \cos(t^2)\dd t$, find $K'(x)$.
+\item If $K(x)=\int_{\sin x}^{\cos x} e^{-t^2}\dd t$, find $K'(x)$.
+\item If $K(x)=\int_{x^2+1}^{e^x} \sqrt{1+t^2}\dd t$, find $K'(x)$.
+\item Let $A(x)=\int_0^x f(t)\dd t$. If $f(2)=7$, what is $A'(2)$?
+\item Let $A(x)=\int_1^{x^2} f(t)\dd t$. If $f(4)=5$, what is $A'(2)$?
+\end{enumerate}
+
+\subsection*{Net change and modeling}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item A particle has velocity $v(t)=4t-3$ meters per second. Find its displacement from $t=0$ to $t=5$.
+\item For the particle in the previous exercise, find the total distance traveled from $t=0$ to $t=5$.
+\item A particle has velocity $v(t)=t^2-5t+6$. Find its displacement from $t=0$ to $t=4$.
+\item For the particle in the previous exercise, find the total distance traveled from $t=0$ to $t=4$.
+\item A particle has acceleration $a(t)=6t-4$. If $v(0)=10$, find $v(3)$.
+\item A particle has acceleration $a(t)=\sin t$. If $v(0)=2$, find $v(\pi)$.
+\item Marginal cost is $C'(q)=0.02q+5$ dollars per unit. Find the increase in cost when production increases from $q=100$ to $q=300$.
+\item Marginal revenue is $R'(q)=20-0.05q$. Find the change in revenue from $q=0$ to $q=200$.
+\item A wire has density $\rho(x)=2+x^2$ grams per centimeter on $0\le x\le 3$. Find its mass.
+\item A device uses power $P(t)=100+20\sin t$ watts. Find the energy used from $t=0$ to $t=\pi$.
+\item A population grows at rate $P'(t)=100e^{0.03t}$ people per year. Find the population increase from $t=0$ to $t=10$.
+\item A reservoir loses water at rate $r(t)=50+2t$ gallons per hour. How much water is lost in the first 12 hours?
+\item A learning curve improves at rate $L'(t)=10e^{-0.2t}$. Find the total improvement from $t=0$ to $t=20$.
+\item A model's cumulative error satisfies $E'(z)=(0.5z-\sin z)^2$. Write an integral expression for $E(6)-E(0)$.
+\item A probability density is $f(x)=2x$ on $0\le x\le 1$. Find $P(0.25\le X\le 0.75)$.
+\end{enumerate}
+
+\subsection*{Definite substitution}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Compute $\int_0^1 2x e^{x^2}\dd x$.
+\item Compute $\int_0^2 x\sqrt{1+x^2}\dd x$.
+\item Compute $\int_0^1 \frac{2x}{1+x^2}\dd x$.
+\item Compute $\int_0^{\pi/2} \sin x\cos x\dd x$.
+\item Compute $\int_0^{\pi/4} \tan x\dd x$.
+\item Compute $\int_1^e \frac{\ln x}{x}\dd x$.
+\item Compute $\int_0^1 x e^{-x^2}\dd x$.
+\item Compute $\int_0^2 \frac{x}{x^2+4}\dd x$.
+\item Compute $\int_0^1 \frac{e^x}{1+e^x}\dd x$.
+\item Compute $\int_0^1 \cos(\pi x)\dd x$.
+\end{enumerate}
+
+\subsection*{Proof and reasoning exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Prove that if $A(x)=\int_a^x f(t)\dd t$ and $B(x)=\int_b^x f(t)\dd t$, then $A(x)-B(x)$ is constant.
+\item Prove the net change theorem using the Fundamental Theorem of Calculus, Part II.
+\item Suppose $f$ is continuous and nonnegative. Prove that $A(x)=\int_a^x f(t)\dd t$ is increasing.
+\item Suppose $f$ is continuous and positive. Prove that $A(x)=\int_a^x f(t)\dd t$ is strictly increasing.
+\item Suppose $f$ is continuous and $A(x)=\int_a^x f(t)\dd t$. Prove that if $f$ is increasing, then $A$ is convex.
+\item Prove the formula $\frac{d}{dx}\int_{u(x)}^{v(x)} f(t)\dd t=f(v(x))v'(x)-f(u(x))u'(x)$.
+\item Use the Mean Value Theorem for Integrals to prove that if $f$ is continuous, then $\int_a^b f(x)\dd x=f(c)(b-a)$ for some $c\in[a,b]$.
+\item If $f$ is odd, prove that $\int_{-a}^{a} f(x)\dd x=0$.
+\item If $f$ is even, prove that $\int_{-a}^{a} f(x)\dd x=2\int_0^a f(x)\dd x$.
+\item Suppose $F'(x)=G'(x)$ on an interval. Prove that $F-G$ is constant on that interval.
+\end{enumerate}
+
+\subsection*{Python exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Write a Python function that approximates $A(x)=\int_0^x \sin(t^2)\dd t$ using the trapezoidal rule.
+\item Plot $A(x)=\int_0^x \sin(t^2)\dd t$ for $0\le x\le 5$. Then plot a numerical derivative of $A$ and compare it with $\sin(x^2)$.
+\item Use Python to approximate $\int_0^1 e^{-x^2}\dd x$. Compare trapezoidal approximations using $n=10,100,1000$ subintervals.
+\item Generate noisy samples of $v(t)=2+\sin t$ on $[0,10]$. Use cumulative trapezoidal integration to estimate position.
+\item Numerically differentiate the estimated position from the previous exercise and compare with the noisy velocity data.
+\item Use Python to compute and plot the CDF corresponding to $f(x)=3x^2$ on $0\le x\le 1$.
+\item Simulate $10,000$ samples from an exponential distribution and compare the empirical CDF with $F(x)=1-e^{-\lambda x}$.
+\item Use Python to find the average value of $f(x)=\cos(x^2)$ on $[0,2]$ numerically.
+\item Use Python to visualize the difference between net displacement and total distance for $v(t)=\sin t$ on $[0,4\pi]$.
+\item Use Python to approximate the value of $c$ in the Mean Value Theorem for Integrals for $f(x)=e^{-x^2}$ on $[0,2]$.
+\end{enumerate}
+
+\subsection*{Challenge problems}
+\begin{enumerate}[label=\textbf{\arabic*.},resume]
+\item Let $A(x)=\int_0^x e^{-t^2}\dd t$. Show that $A$ is increasing and concave down for $x>0$.
+\item Let $A(x)=\int_0^x \sin(t^2)\dd t$. Find intervals where $A$ is increasing and decreasing on $[0,\sqrt{4\pi}]$.
+\item Let $F(x)=\int_0^x f(t)\dd t$, where $f$ is continuous. If $F(x)=0$ for all $x$, prove that $f(x)=0$ for all $x$.
+\item Let $L(c)=\int_0^1 (x-c)^2\dd x$. Find the value of $c$ that minimizes $L(c)$ and interpret it as an average value.
+\item Let $L(c)=\int_a^b (f(x)-c)^2\dd x$, where $f$ is continuous. Prove that the minimizing constant is the average value of $f$ on $[a,b]$.
+\end{enumerate}
+
+\end{document}

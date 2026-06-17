@@ -1,0 +1,1534 @@
+
+% Chapter 22 LaTeX source generated from chapter-22-sequences-and-recursion.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol,makecell}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,patterns.meta,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings,matrix,shapes.misc}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 22: Sequences and Recursion}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinarrow/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\dd}{\,d}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\phigolden}{\varphi}
+\newcommand{\limn}{\lim_{n\to\infty}}
+\newcommand{\seq}[1]{\left(#1\right)_{n=1}^{\infty}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.05in}
+{\Huge\bfseries Sequences and Recursion\par}
+\vspace{0.15in}
+{\Large Chapter 22\par}
+\vspace{0.25in}
+
+\begin{tikzpicture}[scale=1]
+  \node[process, minimum width=2.8cm] (rule) at (0,2.2) {rule\\$a_n$ or $x_{n+1}=g(x_n)$};
+  \node[process, minimum width=2.8cm] (terms) at (4.1,2.2) {terms\\$a_1,a_2,a_3,\ldots$};
+  \node[goodnode, minimum width=2.8cm] (limit) at (8.2,2.2) {eventual behavior\\converge? diverge?};
+  \draw[arrow] (rule) -- (terms);
+  \draw[arrow] (terms) -- (limit);
+
+  \begin{scope}[shift={(0,-1.25)}]
+    \draw[->,thick] (-0.2,0) -- (8.5,0) node[right] {$n$};
+    \draw[->,thick] (0,-1.15) -- (0,1.65) node[above] {$a_n$};
+    \draw[chapterblue, thick, dashed] (0,0.9) -- (8.2,0.9) node[right] {$L$};
+    \foreach \n/\y in {1/1.45,2/1.20,3/1.07,4/1.00,5/0.96,6/0.94,7/0.925,8/0.915}
+      \fill[chapterorange] (\n,\y) circle (2pt);
+    \foreach \n/\y in {1/-0.9,2/0.7,3/-0.55,4/0.42,5/-0.32,6/0.24,7/-0.18,8/0.13}
+      \fill[chapterpurple] (\n+0.15,\y) circle (2pt);
+    \node[smalllabel, chapterorange!80!black] at (2.3,1.45) {settling};
+    \node[smalllabel, chapterpurple] at (6.8,-0.85) {shrinking oscillation};
+  \end{scope}
+\end{tikzpicture}
+
+\vfill
+{\large A calculus chapter on discrete limits, fixed points, stability, and iterative computation.\par}
+\end{titlepage}
+
+\tableofcontents
+\mainmatter
+\setcounter{chapter}{21}
+\chapter{Sequences and Recursion}
+
+Calculus is often introduced as the mathematics of continuously varying quantities, but many modern computations happen step by step. A learning algorithm updates its parameters after seeing data. A numerical method improves an approximation one iteration at a time. A simulation advances from time $t_n$ to time $t_{n+1}$. A discretized differential equation becomes a recurrence.
+
+A \emph{sequence} is the mathematical language for this step-by-step world. Instead of asking how a function behaves as a continuous input $x$ changes, we ask how a list
+\[
+  a_1,a_2,a_3,\ldots
+\]
+behaves as the integer index $n$ becomes large. The central question is convergence: do the terms settle toward a limiting value, grow without bound, oscillate forever, or behave chaotically?
+
+Sequences connect several earlier chapters. Limits reappear in discrete form. Newton's method is a recursive sequence. Euler's method is a recurrence approximation to a differential equation. Numerical integration and numerical optimization both use sequences of approximations. Infinite series, studied in the next chapter, are built from sequences of partial sums.
+
+\begin{chaptertheme}
+A sequence is a function whose inputs are integers. Recursion is a rule for producing the next term from previous terms. The central question is:
+\[
+  \textit{What happens after many steps?}
+\]
+\end{chaptertheme}
+
+\section*{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{multicols}{2}
+\begin{enumerate}
+  \item define sequences explicitly and recursively;
+  \item compute and interpret limits of sequences;
+  \item distinguish convergence, divergence, oscillation, and unbounded growth;
+  \item use limit laws, squeeze arguments, and growth comparisons;
+  \item identify monotone and bounded sequences;
+  \item apply the Monotone Convergence Theorem;
+  \item analyze first-order linear recurrences;
+  \item understand recursive iteration and fixed points;
+  \item use derivative information to test local stability;
+  \item connect recursion to Newton's method, Euler's method, and gradient descent;
+  \item use Python to explore convergence and instability;
+  \item explain why sequences are fundamental to numerical computation and AI.
+\end{enumerate}
+\end{multicols}
+
+\section{What Is a Sequence?}
+
+A sequence is an ordered infinite list of numbers. More formally, it is a function whose domain is the positive integers, the nonnegative integers, or some tail of the integers.
+
+\begin{definitionbox}{sequence}
+A \textbf{sequence} is a function
+\[
+  a:\N\to\R,
+\]
+usually written as $a_n=a(n)$. The number $a_n$ is called the \textbf{$n$th term} of the sequence.
+\end{definitionbox}
+
+Some sequences are given by explicit formulas:
+\[
+  a_n=\frac{1}{n},\qquad b_n=\frac{n}{n+1},\qquad c_n=(-1)^n.
+\]
+Other sequences are given recursively:
+\[
+  x_{n+1}=\frac12\left(x_n+\frac{2}{x_n}\right),\qquad x_0>0.
+\]
+The recursive formula does not give $x_n$ directly. It tells us how to compute the next term from the current term. Recursion is the language of iterative algorithms.
+
+\begin{examplebox}{explicit and recursive descriptions}
+The sequence
+\[
+  a_n=2+\frac{3}{n}
+\]
+starts as
+\[
+  5,\ \frac72,\ 3,\ \frac{11}{4},\ \frac{13}{5},\ldots.
+\]
+It approaches $2$ as $n$ becomes large.
+
+The sequence defined by
+\[
+  x_0=10,\qquad x_{n+1}=\frac{x_n+2}{2}
+\]
+starts as
+\[
+  10,\ 6,\ 4,\ 3,\ 2.5,\ldots.
+\]
+It also approaches $2$. The limiting value appears as a fixed point of the recursive rule:
+\[
+  L=\frac{L+2}{2},
+\]
+so $L=2$.
+\end{examplebox}
+
+\begin{warningbox}{Indexing convention}
+Some sequences start at $n=1$, while many computational sequences start at $n=0$. Both are acceptable. What matters is consistency. In algorithms, $x_0$ often means the initial guess, and $x_n$ means the value after $n$ updates.
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth,height=0.42\textwidth,
+  xmin=0,xmax=21,ymin=-1.25,ymax=1.15,
+  axis lines=left,
+  xlabel={$n$}, ylabel={sequence value},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.98,0.05)},anchor=south east,fill=white,draw=chapterdark!20},
+  title={Three basic sequence behaviors}
+]
+\addplot+[only marks, mark=*, mark size=1.7pt, chapterblue] coordinates {(1,1) (2,0.5) (3,0.333333) (4,0.25) (5,0.2) (6,0.166667) (7,0.142857) (8,0.125) (9,0.111111) (10,0.1) (11,0.0909091) (12,0.0833333) (13,0.0769231) (14,0.0714286) (15,0.0666667) (16,0.0625) (17,0.0588235) (18,0.0555556) (19,0.0526316) (20,0.05)};
+\addlegendentry{$1/n$}
+\addplot+[only marks, mark=square*, mark size=1.7pt, chaptergreen] coordinates {(1,0.5) (2,0.666667) (3,0.75) (4,0.8) (5,0.833333) (6,0.857143) (7,0.875) (8,0.888889) (9,0.9) (10,0.909091) (11,0.916667) (12,0.923077) (13,0.928571) (14,0.933333) (15,0.9375) (16,0.941176) (17,0.944444) (18,0.947368) (19,0.95) (20,0.952381)};
+\addlegendentry{$n/(n+1)$}
+\addplot+[only marks, mark=triangle*, mark size=1.9pt, chapterpurple] coordinates {(1,-1) (2,1) (3,-1) (4,1) (5,-1) (6,1) (7,-1) (8,1) (9,-1) (10,1) (11,-1) (12,1) (13,-1) (14,1) (15,-1) (16,1) (17,-1) (18,1) (19,-1) (20,1)};
+\addlegendentry{$(-1)^n$}
+\addplot[chapterblue,dashed,domain=0:21] {0};
+\addplot[chaptergreen,dashed,domain=0:21] {1};
+\end{axis}
+\end{tikzpicture}
+\caption{Convergent, approach-from-below, and oscillatory sequence behavior.}
+\end{figure}
+
+\section{Limits of Sequences}
+
+The main question about a sequence is what happens eventually. We say that $a_n$ converges to $L$ if the terms become arbitrarily close to $L$ and stay close.
+
+\begin{definitionbox}{convergence of a sequence}
+A sequence $a_n$ \textbf{converges} to $L$ if for every $\eps>0$, there exists an integer $N$ such that
+\[
+  \abs{a_n-L}<\eps\qquad\text{whenever } n\ge N.
+\]
+In this case we write
+\[
+  \limn a_n=L.
+\]
+If no finite number $L$ satisfies this condition, the sequence \textbf{diverges}.
+\end{definitionbox}
+
+This definition is the sequence version of the limit definition for functions. The difference is that $n$ is restricted to integers and tends to infinity.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\textwidth,height=0.36\textwidth,
+  xmin=0,xmax=25,ymin=1.65,ymax=2.9,
+  axis lines=left, xlabel={$n$}, ylabel={$a_n$},
+  grid=both, grid style={chaptergray},
+  title={The epsilon tube idea for sequences}
+]
+\addplot[chapterblue,very thick,domain=0:25] {2};
+\addplot[chapterblue!45,dashed,domain=0:25] {2.2};
+\addplot[chapterblue!45,dashed,domain=0:25] {1.8};
+\addplot+[only marks,mark=*,chapterorange,mark size=1.6pt] coordinates {(1,2.8) (2,2.45) (3,2.3) (4,2.22) (5,2.17) (6,2.14) (7,2.11) (8,2.095) (9,2.08) (10,2.07) (11,2.061) (12,2.055) (13,2.05) (14,2.045) (15,2.041) (16,2.038) (17,2.035) (18,2.033) (19,2.031) (20,2.030) (21,2.028) (22,2.027) (23,2.026) (24,2.025)};
+\node[anchor=west,chapterblue] at (axis cs:19,2.03) {$L$};
+\node[anchor=west,chapterblue!70!black] at (axis cs:19,2.21) {$L+\eps$};
+\node[anchor=west,chapterblue!70!black] at (axis cs:19,1.79) {$L-\eps$};
+\draw[chapterred,very thick,dashed] (axis cs:5,1.65) -- (axis cs:5,2.9);
+\node[anchor=south east,chapterred] at (axis cs:5,2.87) {$N$};
+\end{axis}
+\end{tikzpicture}
+\caption{After some index $N$, all terms remain inside the band $L-\eps<a_n<L+\eps$.}
+\end{figure}
+
+\begin{examplebox}{proving $1/n\to 0$}
+We claim that
+\[
+  \limn \frac1n=0.
+\]
+Let $\eps>0$. We need $\abs{1/n-0}<\eps$, which means $1/n<\eps$. This is true when $n>1/\eps$. Choose an integer $N>1/\eps$. Then for all $n\ge N$,
+\[
+  \abs{\frac1n-0}=\frac1n\le \frac1N<\eps.
+\]
+Therefore $1/n\to 0$.
+\end{examplebox}
+
+\begin{examplebox}{bounded but divergent; monotone but divergent}
+The sequence $a_n=(-1)^n$ is bounded between $-1$ and $1$, but it does not converge. Its terms jump forever between $-1$ and $1$. Being bounded is not enough for convergence.
+
+The sequence $a_n=n$ is increasing, but it does not converge to a finite number. It diverges to infinity. Being monotone is not enough for convergence.
+\end{examplebox}
+
+\section{Limit Laws for Sequences}
+
+Most basic sequence limits can be computed using algebraic limit laws.
+
+\begin{theorembox}{algebraic limit laws}
+Suppose $a_n\to A$ and $b_n\to B$. Then
+\[
+\limn(a_n+b_n)=A+B,\qquad \limn(a_nb_n)=AB,
+\]
+and if $B\ne0$,
+\[
+\limn\frac{a_n}{b_n}=\frac{A}{B}.
+\]
+If $f$ is continuous at $A$, then
+\[
+  \limn f(a_n)=f(A).
+\]
+\end{theorembox}
+
+\begin{examplebox}{rational functions of $n$}
+Find
+\[
+  \limn\frac{3n^2-5n+7}{2n^2+n-4}.
+\]
+Divide numerator and denominator by $n^2$:
+\[
+\frac{3n^2-5n+7}{2n^2+n-4}
+=
+\frac{3-5/n+7/n^2}{2+1/n-4/n^2}.
+\]
+Since $1/n\to0$ and $1/n^2\to0$,
+\[
+  \limn\frac{3n^2-5n+7}{2n^2+n-4}=\frac32.
+\]
+\end{examplebox}
+
+\begin{principlebox}{Exponential growth beats polynomial growth}
+For any fixed power $p>0$ and any fixed $r>1$,
+\[
+  \frac{n^p}{r^n}\to0.
+\]
+This expresses the idea that exponential growth eventually dominates polynomial growth. In algorithmic language, a polynomial-time method is eventually much smaller than an exponential-time method, even when the exponential method seems harmless for small inputs.
+\end{principlebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth,height=0.78\textwidth,
+  ymode=log, xmin=1,xmax=80,
+  xlabel={$n$}, ylabel={value},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.05,0.95)},anchor=north west,draw=chapterdark!20,fill=white},
+  title={$n^5$ versus $2^n$}
+]
+\addplot[chapterblue,very thick,domain=1:80,samples=160] {x^5};
+\addlegendentry{$n^5$}
+\addplot[chapterorange,very thick,domain=1:80,samples=160] {2^x};
+\addlegendentry{$2^n$}
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth,height=0.78\textwidth,
+  xmin=1,xmax=80,ymin=0,ymax=12,
+  xlabel={$n$}, ylabel={$n^5/2^n$},
+  grid=both, grid style={chaptergray},
+  title={The ratio eventually falls}
+]
+\addplot[chapterpurple,very thick,domain=1:80,samples=300] {x^5/(2^x)};
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\caption{Exponential growth eventually dominates polynomial growth.}
+\end{figure}
+
+\section{Squeeze Arguments and Indeterminate Forms}
+
+The Squeeze Theorem has a sequence version.
+
+\begin{theorembox}{Squeeze Theorem for sequences}
+If
+\[
+  b_n\le a_n\le c_n
+\]
+for all sufficiently large $n$, and if
+\[
+  \limn b_n=\limn c_n=L,
+\]
+then
+\[
+  \limn a_n=L.
+\]
+\end{theorembox}
+
+\begin{examplebox}{oscillation with shrinking amplitude}
+Find
+\[
+  \limn \frac{\sin n}{n}.
+\]
+Since $-1\le\sin n\le 1$, we have
+\[
+  -\frac1n\le \frac{\sin n}{n}\le \frac1n.
+\]
+Both endpoints tend to $0$, so
+\[
+  \frac{\sin n}{n}\to0.
+\]
+The terms oscillate, but the amplitude shrinks to zero.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth,height=0.40\textwidth,
+  xmin=1,xmax=40,ymin=-1.05,ymax=1.05,
+  axis lines=left,
+  xlabel={$n$}, ylabel={value},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.98,0.98)},anchor=north east,fill=white,draw=chapterdark!20},
+  title={Squeezing $\sin(n)/n$}
+]
+\addplot[chapterblue,dashed,domain=1:40,samples=160] {1/x};
+\addlegendentry{$1/n$}
+\addplot[chapterblue,dashed,domain=1:40,samples=160] {-1/x};
+\addlegendentry{$-1/n$}
+\addplot+[only marks,mark=*,chapterorange,mark size=1.4pt] coordinates { (1,0.841471) (2,0.454649) (3,0.04704) (4,-0.189201) (5,-0.191785) (6,-0.0465692) (7,0.0938552) (8,0.12367) (9,0.0457909) (10,-0.0544021) (11,-0.0909082) (12,-0.0447144) (13,0.0323235) (14,0.0707557) (15,0.0433525) (16,-0.0179925) (17,-0.0565062) (18,-0.0417041) (19,0.00788449) (20,0.0456473) (21,0.0398441) (22,-0.000402324) (23,-0.0367978) (24,-0.0377549) (25,-0.00529407) (26,0.0293659) (27,0.0354369) (28,0.00966933) (29,-0.0228337) (30,-0.0329348) (31,-0.0130402) (32,0.017136) (33,0.0304121) (34,0.0155647) (35,-0.0122324) (36,-0.0275235) (37,-0.0173923) (38,0.00781537) (39,0.024731) (40,0.0186278) };
+\addlegendentry{$\sin(n)/n$}
+\end{axis}
+\end{tikzpicture}
+\caption{Persistent oscillation can still converge when the amplitude tends to zero.}
+\end{figure}
+
+\begin{examplebox}{a misleading expression}
+The sequence
+\[
+  a_n=\left(1+\frac1n\right)^n
+\]
+has the indeterminate form $1^\infty$. It does not converge to $1$. Instead,
+\[
+  \limn\left(1+\frac1n\right)^n=\e.
+\]
+Similarly,
+\[
+  \limn\left(1+\frac{x}{n}\right)^n=\e^x.
+\]
+This limit is one bridge between sequences, exponential functions, compound interest, and numerical computation.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth,height=0.38\textwidth,
+  xmin=0,xmax=105,ymin=1.8,ymax=2.75,
+  axis lines=left, xlabel={$n$}, ylabel={value},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.98,0.05)},anchor=south east,fill=white,draw=chapterdark!20},
+  title={The sequence $(1+1/n)^n$ approaches $e$}
+]
+\addplot+[only marks,mark=*,chapterorange,mark size=2.1pt] coordinates {(1,2) (2,2.25) (3,2.3703704) (4,2.4414062) (5,2.48832) (10,2.5937425) (20,2.6532977) (50,2.691588) (100,2.7048138)};
+\addlegendentry{$(1+1/n)^n$}
+\addplot[chapterblue,dashed,domain=0:105] {2.718281828};
+\addlegendentry{$e$}
+\end{axis}
+\end{tikzpicture}
+\caption{A sequence definition of Euler's number.}
+\end{figure}
+
+\section{Monotone and Bounded Sequences}
+
+A sequence can approach its limit from one side. This gives a powerful convergence criterion.
+
+\begin{definitionbox}{monotone sequence}
+A sequence $a_n$ is \textbf{increasing} if
+\[
+  a_{n+1}\ge a_n
+\]
+for all $n$. It is \textbf{decreasing} if
+\[
+  a_{n+1}\le a_n
+\]
+for all $n$. A sequence is \textbf{monotone} if it is increasing or decreasing.
+\end{definitionbox}
+
+\begin{definitionbox}{bounded sequence}
+A sequence $a_n$ is \textbf{bounded above} if there exists $M$ such that $a_n\le M$ for all $n$. It is \textbf{bounded below} if there exists $m$ such that $m\le a_n$ for all $n$. It is \textbf{bounded} if it is both bounded above and bounded below.
+\end{definitionbox}
+
+\begin{theorembox}{Monotone Convergence Theorem}
+Every increasing sequence that is bounded above converges. Every decreasing sequence that is bounded below converges.
+\end{theorembox}
+
+This theorem is an existence theorem. It tells us that a limit exists even when we may not yet know its value.
+
+\begin{examplebox}{a monotone bounded recursive sequence}
+Let
+\[
+  a_1=1,\qquad a_{n+1}=\sqrt{2+a_n}.
+\]
+If $a_n\le2$, then
+\[
+  a_{n+1}=\sqrt{2+a_n}\le\sqrt4=2.
+\]
+Thus the sequence is bounded above by $2$. Also, for nonnegative $a_n$,
+\[
+  a_{n+1}\ge a_n
+  \quad\Longleftrightarrow\quad
+  2+a_n\ge a_n^2
+  \quad\Longleftrightarrow\quad
+  (a_n-2)(a_n+1)\le0.
+\]
+This holds when $0\le a_n\le2$. Therefore the sequence is increasing and bounded above, so it converges. Let the limit be $L$. Passing to the limit gives
+\[
+  L=\sqrt{2+L},
+\]
+so $L^2=2+L$. Hence $L=2$ or $L=-1$. Since all terms are positive, the limit is $2$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth,height=0.38\textwidth,
+  xmin=0,xmax=13,ymin=0.9,ymax=2.05,
+  axis lines=left, xlabel={$n$}, ylabel={$a_n$},
+  grid=both, grid style={chaptergray},
+  title={$a_{n+1}=\sqrt{2+a_n}$ is increasing and bounded above}
+]
+\addplot+[only marks,mark=*,chapterorange,mark size=1.9pt] coordinates {(0,1) (1,1.73205) (2,1.93185) (3,1.98289) (4,1.99572) (5,1.99893) (6,1.99973) (7,1.99993) (8,1.99998) (9,2) (10,2) (11,2) (12,2)};
+\addplot[chapterblue,dashed,domain=0:13] {2};
+\node[anchor=south east,chapterblue] at (axis cs:12.8,2) {$2$};
+\end{axis}
+\end{tikzpicture}
+\caption{A monotone bounded recursive sequence converging to a fixed point.}
+\end{figure}
+
+\section{Subsequences and Detecting Divergence}
+
+A \textbf{subsequence} is a sequence formed by selecting terms from another sequence while preserving their order. For example, the even-indexed terms $a_{2n}$ and odd-indexed terms $a_{2n-1}$ are subsequences of $a_n$.
+
+\begin{theorembox}{subsequences of a convergent sequence}
+If $a_n\to L$, then every subsequence of $a_n$ also converges to $L$.
+\end{theorembox}
+
+This gives a practical way to show divergence. If two subsequences approach different limits, then the original sequence cannot converge.
+
+\begin{examplebox}{$(-1)^n$ diverges}
+Let $a_n=(-1)^n$. The even subsequence is
+\[
+  a_{2n}=1,
+\]
+while the odd subsequence is
+\[
+  a_{2n-1}=-1.
+\]
+These subsequences have different limits. Therefore $a_n$ diverges.
+\end{examplebox}
+
+\begin{examplebox}{oscillation does not always prevent convergence}
+The sequence
+\[
+  a_n=\frac{(-1)^n}{n}
+\]
+oscillates in sign, but it converges to $0$ because
+\[
+  \abs{\frac{(-1)^n}{n}}=\frac1n\to0.
+\]
+The amplitude matters. Persistent oscillation prevents convergence; shrinking oscillation may still converge.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\textwidth,height=0.32\textwidth,
+  xmin=0,xmax=21,ymin=-1.3,ymax=1.3,
+  axis lines=left, xlabel={$n$}, ylabel={$(-1)^n$},
+  ytick={-1,0,1}, grid=both, grid style={chaptergray},
+  legend style={at={(0.98,0.05)},anchor=south east,fill=white,draw=chapterdark!20},
+  title={Two subsequences with different limits}
+]
+\addplot+[only marks, mark=*, mark size=2pt, chapterblue] coordinates {(2,1) (4,1) (6,1) (8,1) (10,1) (12,1) (14,1) (16,1) (18,1) (20,1)};
+\addlegendentry{even terms $a_{2n}=1$}
+\addplot+[only marks, mark=square*, mark size=2pt, chapterred] coordinates {(1,-1) (3,-1) (5,-1) (7,-1) (9,-1) (11,-1) (13,-1) (15,-1) (17,-1) (19,-1)};
+\addlegendentry{odd terms $a_{2n-1}=-1$}
+\end{axis}
+\end{tikzpicture}
+\caption{Different subsequential limits imply divergence.}
+\end{figure}
+
+\section{First-Order Linear Recurrences}
+
+A common recursive model has the form
+\[
+  x_{n+1}=a x_n+b.
+\]
+This is the discrete analogue of a first-order linear differential equation. It appears in finance, population models, numerical methods, and iterative learning.
+
+\begin{theorembox}{solution of a first-order linear recurrence}
+If
+\[
+  x_{n+1}=a x_n+b,
+\]
+with $a\ne1$, then the fixed point is
+\[
+  x^*=\frac{b}{1-a},
+\]
+and the solution is
+\[
+  x_n=x^*+a^n(x_0-x^*).
+\]
+If $\abs a<1$, then $x_n\to x^*$. If $\abs a>1$ and $x_0\ne x^*$, then $x_n$ diverges in magnitude. If $a=-1$, the sequence usually oscillates and does not converge.
+\end{theorembox}
+
+\begin{examplebox}{adjustment toward equilibrium}
+Suppose a sensor estimate $x_n$ is updated by blending the old estimate with a target value $T$:
+\[
+  x_{n+1}=(1-\alpha)x_n+\alpha T,\qquad 0<\alpha<1.
+\]
+Then
+\[
+  x_n=T+(1-\alpha)^n(x_0-T),
+\]
+so $x_n\to T$. The parameter $\alpha$ controls the speed of adaptation. Large $\alpha$ reacts quickly but may be noisy; small $\alpha$ smooths more heavily.
+\end{examplebox}
+
+\begin{examplebox}{savings with monthly deposits}
+If an account earns monthly interest rate $r$, and a deposit $d$ is made at the end of each month, the balance satisfies
+\[
+  B_{n+1}=(1+r)B_n+d.
+\]
+Solving gives the familiar future-value formula
+\[
+  B_n=(1+r)^nB_0+d\frac{(1+r)^n-1}{r}.
+\]
+Here the multiplier $1+r$ is greater than $1$, so balances grow rather than converge to a finite equilibrium.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth,height=0.42\textwidth,
+  xmin=0,xmax=18,ymin=-8,ymax=55,
+  axis lines=left, xlabel={$n$}, ylabel={$x_n$},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.02,0.98)},anchor=north west,fill=white,draw=chapterdark!20},
+  title={Behavior of $x_{n+1}=a x_n+1$}
+]
+\addplot+[mark=*,mark size=1.5pt,chapterblue,very thick] coordinates {(0,8) (1,6.6) (2,5.62) (3,4.934) (4,4.4538) (5,4.11766) (6,3.88236) (7,3.71765) (8,3.60236) (9,3.52165) (10,3.46516) (11,3.42561) (12,3.39793) (13,3.37855) (14,3.36498) (15,3.35549) (16,3.34884) (17,3.34419) (18,3.34093)};
+\addlegendentry{$a=0.7$: convergent}
+\addplot+[mark=square*,mark size=1.5pt,chaptergreen,very thick] coordinates {(0,8) (1,-4.6) (2,4.22) (3,-1.954) (4,2.3678) (5,-0.65746) (6,1.46022) (7,-0.0221554) (8,1.01551) (9,0.289144) (10,0.797599) (11,0.44168) (12,0.690824) (13,0.516423) (14,0.638504) (15,0.553047) (16,0.612867) (17,0.570993) (18,0.600305)};
+\addlegendentry{$a=-0.7$: alternating convergence}
+\addplot+[mark=triangle*,mark size=1.7pt,chapterred,very thick] coordinates {(0,8) (1,9.8) (2,11.78) (3,13.958) (4,16.3538) (5,18.9892) (6,21.8881) (7,25.0769) (8,28.5846) (9,32.4431) (10,36.6874) (11,41.3561) (12,46.4917) (13,52.1409) (14,58.355) (15,65.1905) (16,72.7095) (17,80.9805) (18,90.0785)};
+\addlegendentry{$a=1.1$: divergent}
+\end{axis}
+\end{tikzpicture}
+\caption{First-order linear recurrences can converge, oscillate, or diverge depending on the multiplier.}
+\end{figure}
+
+\section{Fixed Points and Recursive Iteration}
+
+Many recurrences have the form
+\[
+  x_{n+1}=g(x_n).
+\]
+A number $x^*$ is a \textbf{fixed point} if
+\[
+  g(x^*)=x^*.
+\]
+A fixed point is an equilibrium of the recursion. If the sequence converges to $L$ and if $g$ is continuous, then $L=g(L)$, so the limit must be a fixed point.
+
+\begin{definitionbox}{fixed point}
+A number $x^*$ is a \textbf{fixed point} of $g$ if
+\[
+  g(x^*)=x^*.
+\]
+The iteration
+\[
+  x_{n+1}=g(x_n)
+\]
+is called \textbf{fixed-point iteration}.
+\end{definitionbox}
+
+\subsection*{Local stability from the derivative}
+Suppose $g$ is differentiable and $x^*$ is a fixed point. For $x_n$ close to $x^*$, linear approximation gives
+\[
+  g(x_n)-g(x^*)\approx g'(x^*)(x_n-x^*).
+\]
+Since $g(x^*)=x^*$, this becomes
+\[
+  x_{n+1}-x^*\approx g'(x^*)(x_n-x^*).
+\]
+Therefore:
+\begin{itemize}
+  \item if $\abs{g'(x^*)}<1$, errors shrink locally and the fixed point is attracting;
+  \item if $\abs{g'(x^*)}>1$, errors grow locally and the fixed point is repelling;
+  \item if $g'(x^*)<0$, errors alternate sign, producing oscillation around the fixed point;
+  \item if $\abs{g'(x^*)}=1$, the linear test is inconclusive.
+\end{itemize}
+
+\begin{theorembox}{fixed-point stability test}
+For the iteration $x_{n+1}=g(x_n)$, a fixed point $x^*$ is locally attracting if
+\[
+  \abs{g'(x^*)}<1.
+\]
+It is locally repelling if
+\[
+  \abs{g'(x^*)}>1.
+\]
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth,height=0.75\textwidth,
+  xmin=0,xmax=3,ymin=0,ymax=3,
+  axis lines=left, xlabel={$x$}, ylabel={$y$},
+  title={Attracting fixed point}, grid=both, grid style={chaptergray}
+]
+\addplot[chapterdark,dashed,domain=0:3] {x};
+\addplot[chapterblue,very thick,domain=0:3] {1.2+0.45*(x-1.2)};
+\fill[chapterorange] (axis cs:1.2,1.2) circle (2pt);
+\node[anchor=north west] at (axis cs:1.25,1.2) {$x^*$};
+\draw[chaptergreen,thick,-Latex] (axis cs:2.6,2.6) -- (axis cs:2.6,1.83) -- (axis cs:1.83,1.83);
+\draw[chaptergreen,thick,-Latex] (axis cs:1.83,1.83) -- (axis cs:1.83,1.48) -- (axis cs:1.48,1.48);
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth,height=0.75\textwidth,
+  xmin=0,xmax=3,ymin=0,ymax=3,
+  axis lines=left, xlabel={$x$}, ylabel={$y$},
+  title={Repelling fixed point}, grid=both, grid style={chaptergray}
+]
+\addplot[chapterdark,dashed,domain=0:3] {x};
+\addplot[chapterred,very thick,domain=0:3] {1.2+1.35*(x-1.2)};
+\fill[chapterorange] (axis cs:1.2,1.2) circle (2pt);
+\node[anchor=north west] at (axis cs:1.25,1.2) {$x^*$};
+\draw[chapterred,thick,-Latex] (axis cs:1.5,1.5) -- (axis cs:1.5,1.605) -- (axis cs:1.605,1.605);
+\draw[chapterred,thick,-Latex] (axis cs:1.605,1.605) -- (axis cs:1.605,1.747) -- (axis cs:1.747,1.747);
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\caption{The slope of $g$ at a fixed point predicts local attraction or repulsion.}
+\end{figure}
+
+\begin{examplebox}{square-root iteration}
+Consider
+\[
+  x_{n+1}=\frac12\left(x_n+\frac{2}{x_n}\right).
+\]
+A fixed point satisfies
+\[
+  x=\frac12\left(x+\frac2x\right),
+\]
+so $x^2=2$. For positive initial guesses, the relevant fixed point is $\sqrt2$. This recurrence is Newton's method for solving $x^2-2=0$, and it converges rapidly when started with a positive value.
+\end{examplebox}
+
+\section{Cobweb Diagrams}
+
+A cobweb diagram visualizes a recurrence $x_{n+1}=g(x_n)$. The graph of $y=g(x)$ is drawn together with the line $y=x$. Starting at $x_0$, move vertically to the graph, then horizontally to the line $y=x$, then repeat. This turns the sequence into a geometric path.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.62\textwidth,height=0.62\textwidth,
+  xmin=0,xmax=1.25,ymin=0,ymax=1.25,
+  axis lines=left, xlabel={$x$}, ylabel={$y$},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.97,0.97)},anchor=north east,fill=white,draw=chapterdark!20},
+  title={Cobweb iteration for $x_{n+1}=\cos(x_n)$}
+]
+\addplot[chapterblue,very thick,domain=0:1.25,samples=200] {cos(x)};
+\addlegendentry{$y=\cos x$}
+\addplot[chapterdark,dashed,domain=0:1.25] {x};
+\addlegendentry{$y=x$}
+  \draw[chapterorange, thick] (axis cs:1.200000,1.200000) -- (axis cs:1.200000,0.362358);
+  \draw[chapterorange, thick] (axis cs:1.200000,0.362358) -- (axis cs:0.362358,0.362358);
+  \draw[chapterorange, thick] (axis cs:0.362358,0.362358) -- (axis cs:0.362358,0.935064);
+  \draw[chapterorange, thick] (axis cs:0.362358,0.935064) -- (axis cs:0.935064,0.935064);
+  \draw[chapterorange, thick] (axis cs:0.935064,0.935064) -- (axis cs:0.935064,0.593767);
+  \draw[chapterorange, thick] (axis cs:0.935064,0.593767) -- (axis cs:0.593767,0.593767);
+  \draw[chapterorange, thick] (axis cs:0.593767,0.593767) -- (axis cs:0.593767,0.828839);
+  \draw[chapterorange, thick] (axis cs:0.593767,0.828839) -- (axis cs:0.828839,0.828839);
+  \draw[chapterorange, thick] (axis cs:0.828839,0.828839) -- (axis cs:0.828839,0.675732);
+  \draw[chapterorange, thick] (axis cs:0.828839,0.675732) -- (axis cs:0.675732,0.675732);
+  \draw[chapterorange, thick] (axis cs:0.675732,0.675732) -- (axis cs:0.675732,0.780249);
+  \draw[chapterorange, thick] (axis cs:0.675732,0.780249) -- (axis cs:0.780249,0.780249);
+  \draw[chapterorange, thick] (axis cs:0.780249,0.780249) -- (axis cs:0.780249,0.710738);
+  \draw[chapterorange, thick] (axis cs:0.780249,0.710738) -- (axis cs:0.710738,0.710738);
+  \draw[chapterorange, thick] (axis cs:0.710738,0.710738) -- (axis cs:0.710738,0.757880);
+  \draw[chapterorange, thick] (axis cs:0.710738,0.757880) -- (axis cs:0.757880,0.757880);
+  \draw[chapterorange, thick] (axis cs:0.757880,0.757880) -- (axis cs:0.757880,0.726295);
+  \draw[chapterorange, thick] (axis cs:0.757880,0.726295) -- (axis cs:0.726295,0.726295);
+  \draw[chapterorange, thick] (axis cs:0.726295,0.726295) -- (axis cs:0.726295,0.747640);
+  \draw[chapterorange, thick] (axis cs:0.726295,0.747640) -- (axis cs:0.747640,0.747640);
+  \draw[chapterorange, thick] (axis cs:0.747640,0.747640) -- (axis cs:0.747640,0.733295);
+  \draw[chapterorange, thick] (axis cs:0.747640,0.733295) -- (axis cs:0.733295,0.733295);
+  \draw[chapterorange, thick] (axis cs:0.733295,0.733295) -- (axis cs:0.733295,0.742973);
+  \draw[chapterorange, thick] (axis cs:0.733295,0.742973) -- (axis cs:0.742973,0.742973);
+\fill[chapterorange] (axis cs:0.739085,0.739085) circle (2pt);
+\node[anchor=south west] at (axis cs:0.74,0.74) {$x^*\approx0.739085$};
+\end{axis}
+\end{tikzpicture}
+\caption{A stable fixed-point iteration produces an inward cobweb.}
+\end{figure}
+
+For $g(x)=\cos x$, the fixed point satisfies $x=\cos x$. Since $g'(x)=-\sin x$ and $\abs{g'(0.739085)}<1$, the fixed point is attracting.
+
+\section{Newton's Method as a Sequence}
+
+Newton's method produces a sequence
+\[
+  x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.
+\]
+This is a fixed-point iteration with
+\[
+  g(x)=x-\frac{f(x)}{f'(x)}.
+\]
+When the method works well, the sequence $x_n$ converges to a root of $f$. However, Newton's method can fail if the initial guess is poor, if $f'(x_n)$ is close to zero, or if the geometry sends the tangent line far away.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth,height=0.75\textwidth,
+  xmin=0,xmax=10,ymin=1e-14,ymax=10,
+  ymode=log,
+  axis lines=left, xlabel={iteration $n$}, ylabel={absolute error},
+  grid=both, grid style={chaptergray},
+  title={Newton error for $\sqrt2$}
+]
+\addplot+[mark=*,chapterorange,very thick] coordinates {(0,8.58579) (1,3.68579) (2,1.33186) (3,0.322981) (4,0.0300245) (5,0.000312093) (6,3.44292e-08) (7,2.22045e-16) (8,2.22045e-16)};
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$n$ & $x_n$ & $\abs{x_n-\sqrt2}$ \\
+\midrule
+0 & 10.0000000000 & 8.586e+00 \\
+1 & 5.1000000000 & 3.686e+00 \\
+2 & 2.7460784314 & 1.332e+00 \\
+3 & 1.7371948744 & 3.230e-01 \\
+4 & 1.4442380949 & 3.002e-02 \\
+5 & 1.4145256551 & 3.121e-04 \\
+6 & 1.4142135968 & 3.443e-08 \\
+\bottomrule
+\end{tabular}
+\end{subfigure}
+\caption{Newton iteration often converges extremely quickly near a simple root.}
+\end{figure}
+
+\begin{examplebox}{convergence to a root}
+For
+\[
+  f(x)=x^3-x-1,
+\]
+Newton's method gives
+\[
+  x_{n+1}=x_n-\frac{x_n^3-x_n-1}{3x_n^2-1}.
+\]
+Starting at $x_0=1.5$, the sequence converges quickly to the real root. The sequence viewpoint separates the current approximation $x_n$, the update $x_{n+1}$, the residual $\abs{f(x_n)}$, and stopping criteria.
+\end{examplebox}
+
+\section{Gradient Descent as a Sequence}
+
+Gradient descent in one variable has the recurrence
+\[
+  x_{n+1}=x_n-\eta L'(x_n),
+\]
+where $\eta>0$ is the learning rate. This is a sequence of parameter values. The goal is for $x_n$ to converge to a minimizer of the loss function $L$.
+
+For the quadratic loss
+\[
+  L(x)=\frac12\lambda x^2,\qquad \lambda>0,
+\]
+gradient descent gives
+\[
+  x_{n+1}=x_n-\eta\lambda x_n=(1-\eta\lambda)x_n.
+\]
+This is a linear recurrence. It converges to $0$ precisely when
+\[
+  \abs{1-\eta\lambda}<1,
+\]
+so
+\[
+  0<\eta<\frac{2}{\lambda}.
+\]
+This simple result explains a deep computational lesson: the learning rate must be chosen relative to curvature. If the learning rate is too large, the iteration may oscillate or diverge.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth,height=0.42\textwidth,
+  xmin=0,xmax=18,ymin=-22,ymax=35,
+  axis lines=left, xlabel={iteration $n$}, ylabel={$x_n$},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.02,0.05)},anchor=south west,fill=white,draw=chapterdark!20},
+  title={Gradient descent on $L(x)=2x^2$ for different learning rates}
+]
+\addplot+[mark=*,mark size=1.4pt,chapterblue,very thick] coordinates {(0,3) (1,1.8) (2,1.08) (3,0.648) (4,0.3888) (5,0.23328) (6,0.139968) (7,0.0839808) (8,0.0503885) (9,0.0302331) (10,0.0181399) (11,0.0108839) (12,0.00653035) (13,0.00391821) (14,0.00235092) (15,0.00141055) (16,0.000846333) (17,0.0005078) (18,0.00030468)};
+\addlegendentry{$\eta=0.10$}
+\addplot+[mark=square*,mark size=1.4pt,chaptergreen,very thick] coordinates {(0,3) (1,-0.6) (2,0.12) (3,-0.024) (4,0.0048) (5,-0.00096) (6,0.000192) (7,-3.84e-05) (8,7.68e-06) (9,-1.536e-06) (10,3.072e-07) (11,-6.144e-08) (12,1.2288e-08) (13,-2.4576e-09) (14,4.9152e-10) (15,-9.8304e-11) (16,1.96608e-11) (17,-3.93216e-12) (18,7.86432e-13)};
+\addlegendentry{$\eta=0.30$}
+\addplot+[mark=triangle*,mark size=1.5pt,chapterorange,very thick] coordinates {(0,3) (1,-2.88) (2,2.7648) (3,-2.65421) (4,2.54804) (5,-2.44612) (6,2.34827) (7,-2.25434) (8,2.16417) (9,-2.0776) (10,1.9945) (11,-1.91472) (12,1.83813) (13,-1.7646) (14,1.69402) (15,-1.62626) (16,1.56121) (17,-1.49876) (18,1.43881)};
+\addlegendentry{$\eta=0.49$}
+\addplot+[mark=diamond*,mark size=1.6pt,chapterred,very thick] coordinates {(0,3) (1,-3.6) (2,4.32) (3,-5.184) (4,6.2208) (5,-7.46496) (6,8.95795) (7,-10.7495) (8,12.8995) (9,-15.4793) (10,18.5752) (11,-22.2903) (12,26.7483) (13,-32.098) (14,38.5176) (15,-46.2211) (16,55.4653) (17,-66.5583) (18,79.87)};
+\addlegendentry{$\eta=0.55$}
+\addplot[chapterdark,dashed,domain=0:18] {0};
+\end{axis}
+\end{tikzpicture}
+\caption{Small learning rates converge slowly; rates near the stability edge oscillate; rates above the edge diverge.}
+\end{figure}
+
+\section{Euler's Method as a Recurrence}
+
+Euler's method for the differential equation
+\[
+  y'=F(t,y),\qquad y(t_0)=y_0,
+\]
+is the recurrence
+\[
+  y_{n+1}=y_n+hF(t_n,y_n),\qquad t_{n+1}=t_n+h.
+\]
+Thus a continuous model becomes a sequence of numerical approximations. The step size $h$ controls accuracy and stability.
+
+\begin{examplebox}{discrete approximation to exponential decay}
+For $y'=-ky$, Euler's method gives
+\[
+  y_{n+1}=y_n-hky_n=(1-hk)y_n.
+\]
+This is the same linear recurrence studied earlier. It converges to $0$ when
+\[
+  \abs{1-hk}<1,
+\]
+or
+\[
+  0<h<\frac{2}{k}.
+\]
+If $h$ is too large, the numerical method may oscillate or diverge even though the true solution $y(t)=y_0\e^{-kt}$ decays smoothly to $0$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth,height=0.42\textwidth,
+  xmin=0,xmax=3,ymin=-5,ymax=5,
+  axis lines=left, xlabel={$t$}, ylabel={$y$},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.98,0.98)},anchor=north east,fill=white,draw=chapterdark!20},
+  title={Euler approximation to $y'=-5y$}
+]
+\addplot[chapterdark,dashed,domain=0:3,samples=200] {exp(-5*x)};
+\addlegendentry{exact}
+\addplot+[mark=*,mark size=1.4pt,chapterblue,very thick] coordinates {(0,1) (0.1,0.5) (0.2,0.25) (0.30000000000000004,0.125) (0.4,0.0625) (0.5,0.03125) (0.6000000000000001,0.015625) (0.7000000000000001,0.0078125) (0.8,0.00390625) (0.9,0.00195312) (1.0,0.000976562) (1.1,0.000488281) (1.2000000000000002,0.000244141) (1.3,0.00012207) (1.4000000000000001,6.10352e-05) (1.5,3.05176e-05) (1.6,1.52588e-05) (1.7000000000000002,7.62939e-06) (1.8,3.8147e-06) (1.9000000000000001,1.90735e-06) (2.0,9.53674e-07) (2.1,4.76837e-07) (2.2,2.38419e-07) (2.3000000000000003,1.19209e-07) (2.4000000000000004,5.96046e-08) (2.5,2.98023e-08) (2.6,1.49012e-08) (2.7,7.45058e-09) (2.8000000000000003,3.72529e-09) (2.9000000000000004,1.86265e-09) (3.0,9.31323e-10)};
+\addlegendentry{$h=0.10$}
+\addplot+[mark=square*,mark size=1.5pt,chaptergreen,very thick] coordinates {(0,1) (0.3,-0.5) (0.6,0.25) (0.8999999999999999,-0.125) (1.2,0.0625) (1.5,-0.03125) (1.7999999999999998,0.015625) (2.1,-0.0078125) (2.4,0.00390625) (2.6999999999999997,-0.00195312) (3.0,0.000976562)};
+\addlegendentry{$h=0.30$}
+\addplot+[mark=triangle*,mark size=1.7pt,chapterred,very thick] coordinates {(0,1) (0.45,-1.25) (0.9,1.5625) (1.35,-1.95312) (1.8,2.44141) (2.25,-3.05176) (2.7,3.8147)};
+\addlegendentry{$h=0.45$}
+\addplot[chapterdark,dashed,domain=0:3] {0};
+\end{axis}
+\end{tikzpicture}
+\caption{Euler's method can be unstable when the step size is too large.}
+\end{figure}
+
+\section{Logistic Recursion and Nonlinear Behavior}
+
+Linear recurrences are predictable. Nonlinear recurrences can be much richer. A famous example is the logistic map
+\[
+  x_{n+1}=r x_n(1-x_n),\qquad 0\le x_n\le1,
+\]
+where $r$ is a parameter. This is not the same as the logistic differential equation, but it is a discrete analogue used to study population dynamics and nonlinear systems.
+
+The fixed points satisfy
+\[
+  x=rx(1-x).
+\]
+Thus
+\[
+  x=0
+\]
+or, if $x\ne0$,
+\[
+  x=1-\frac1r.
+\]
+The stability of these fixed points depends on $r$. As $r$ changes, the sequence may converge to a fixed point, settle into a cycle, or behave chaotically.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth,height=0.43\textwidth,
+  xmin=0,xmax=44,ymin=0,ymax=1,
+  axis lines=left, xlabel={$n$}, ylabel={$x_n$},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.02,0.98)},anchor=north west,fill=white,draw=chapterdark!20},
+  title={Logistic recursion $x_{n+1}=r x_n(1-x_n)$}
+]
+\addplot[chapterblue,very thick] coordinates {(0,0.2) (1,0.4) (2,0.6) (3,0.6) (4,0.6) (5,0.6) (6,0.6) (7,0.6) (8,0.6) (9,0.6) (10,0.6) (11,0.6) (12,0.6) (13,0.6) (14,0.6) (15,0.6) (16,0.6) (17,0.6) (18,0.6) (19,0.6) (20,0.6) (21,0.6) (22,0.6) (23,0.6) (24,0.6) (25,0.6) (26,0.6) (27,0.6) (28,0.6) (29,0.6) (30,0.6) (31,0.6) (32,0.6) (33,0.6) (34,0.6) (35,0.6) (36,0.6) (37,0.6) (38,0.6) (39,0.6) (40,0.6) (41,0.6) (42,0.6) (43,0.6) (44,0.6)};
+\addlegendentry{$r=2.5$}
+\addplot[chaptergreen,very thick] coordinates {(0,0.2) (1,0.512) (2,0.799539) (3,0.512884) (4,0.799469) (5,0.513019) (6,0.799458) (7,0.51304) (8,0.799456) (9,0.513044) (10,0.799456) (11,0.513044) (12,0.799455) (13,0.513044) (14,0.799455) (15,0.513045) (16,0.799455) (17,0.513045) (18,0.799455) (19,0.513045) (20,0.799455) (21,0.513045) (22,0.799455) (23,0.513045) (24,0.799455) (25,0.513045) (26,0.799455) (27,0.513045) (28,0.799455) (29,0.513045) (30,0.799455) (31,0.513045) (32,0.799455) (33,0.513045) (34,0.799455) (35,0.513045) (36,0.799455) (37,0.513045) (38,0.799455) (39,0.513045) (40,0.799455) (41,0.513045) (42,0.799455) (43,0.513045) (44,0.799455)};
+\addlegendentry{$r=3.2$}
+\addplot[chapterorange,very thick] coordinates {(0,0.2) (1,0.56) (2,0.8624) (3,0.415332) (4,0.84991) (5,0.446472) (6,0.864971) (7,0.408785) (8,0.84588) (9,0.456285) (10,0.868312) (11,0.400213) (12,0.840149) (13,0.470046) (14,0.87186) (15,0.391022) (16,0.833433) (17,0.485879) (18,0.874302) (19,0.384643) (20,0.828425) (21,0.49748) (22,0.874978) (23,0.382871) (24,0.826983) (25,0.500788) (26,0.874998) (27,0.382818) (28,0.826939) (29,0.500887) (30,0.874997) (31,0.38282) (32,0.826941) (33,0.500884) (34,0.874997) (35,0.38282) (36,0.826941) (37,0.500884) (38,0.874997) (39,0.38282) (40,0.826941) (41,0.500884) (42,0.874997) (43,0.38282) (44,0.826941)};
+\addlegendentry{$r=3.5$}
+\addplot[chapterred,very thick] coordinates {(0,0.2) (1,0.624) (2,0.915034) (3,0.303214) (4,0.823973) (5,0.565661) (6,0.958185) (7,0.156258) (8,0.514181) (9,0.974216) (10,0.097966) (11,0.344638) (12,0.880864) (13,0.409276) (14,0.9429) (15,0.209975) (16,0.646953) (17,0.890778) (18,0.37944) (19,0.918314) (20,0.292551) (21,0.807164) (22,0.607036) (23,0.930319) (24,0.252821) (25,0.73672) (26,0.756458) (27,0.718494) (28,0.788815) (29,0.649684) (30,0.887619) (31,0.38903) (32,0.926974) (33,0.264003) (34,0.757791) (35,0.71582) (36,0.793345) (37,0.6394) (38,0.899214) (39,0.353451) (40,0.891241) (41,0.378028) (42,0.916979) (43,0.296901) (44,0.814129)};
+\addlegendentry{$r=3.9$}
+\end{axis}
+\end{tikzpicture}
+\caption{The logistic map shows fixed-point convergence, cycles, and irregular behavior.}
+\end{figure}
+
+\begin{warningbox}{Nonlinear warning}
+A nonlinear recurrence may behave very differently from a nonlinear differential equation with a similar formula. Discretization is not neutral. Step size, parameter value, and update rule can create oscillation or chaos.
+\end{warningbox}
+
+\section{Fibonacci Recursion and Ratios}
+
+A recurrence may depend on more than one previous term. The Fibonacci sequence is defined by
+\[
+  F_0=0,\qquad F_1=1,\qquad F_{n+1}=F_n+F_{n-1}.
+\]
+It begins
+\[
+  0,1,1,2,3,5,8,13,21,34,\ldots.
+\]
+The ratios
+\[
+  \frac{F_{n+1}}{F_n}
+\]
+approach the golden ratio
+\[
+  \phigolden=\frac{1+\sqrt5}{2}.
+\]
+If the ratio converges to $L$, then
+\[
+  \frac{F_{n+1}}{F_n}=1+\frac{F_{n-1}}{F_n}=1+\frac{1}{F_n/F_{n-1}}.
+\]
+Passing to the limit gives
+\[
+  L=1+\frac1L,
+\]
+so $L^2=L+1$ and
+\[
+  L=\frac{1+\sqrt5}{2}.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth,height=0.38\textwidth,
+  xmin=1,xmax=22,ymin=0.9,ymax=2.05,
+  axis lines=left, xlabel={$n$}, ylabel={$F_{n+1}/F_n$},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.98,0.98)},anchor=north east,fill=white,draw=chapterdark!20},
+  title={Fibonacci ratios}
+]
+\addplot+[mark=*,chapterorange,very thick] coordinates {(1,1) (2,2) (3,1.5) (4,1.6666667) (5,1.6) (6,1.625) (7,1.6153846) (8,1.6190476) (9,1.6176471) (10,1.6181818) (11,1.6179775) (12,1.6180556) (13,1.6180258) (14,1.6180371) (15,1.6180328) (16,1.6180344) (17,1.6180338) (18,1.6180341) (19,1.618034) (20,1.618034) (21,1.618034) (22,1.618034)};
+\addlegendentry{$F_{n+1}/F_n$}
+\addplot[chapterblue,dashed,domain=1:22] {1.6180339887};
+\addlegendentry{$\varphi$}
+\end{axis}
+\end{tikzpicture}
+\caption{Ratios of consecutive Fibonacci numbers approach the golden ratio.}
+\end{figure}
+
+The Fibonacci recurrence is an example of a linear recurrence of order two. Such recurrences are closely related to eigenvalues of matrices, which become central in linear algebra and data science.
+
+\section{Sequences of Functions and Approximation}
+
+In this book we mostly study sequences of numbers. However, computation often produces sequences of functions. Examples include polynomial approximations to a complicated function, iterates of an optimization algorithm, partial sums of a Fourier series, neural-network models during training, and numerical solutions on finer grids.
+
+For example, the sequence
+\[
+  p_n(x)=\sum_{k=0}^n\frac{x^k}{k!}
+\]
+approaches $\e^x$ for each fixed $x$. A power series is an infinite polynomial, and its meaning depends on convergence of a sequence of partial sums.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth,height=0.44\textwidth,
+  xmin=-2,xmax=2,ymin=-1,ymax=8,
+  axis lines=left, xlabel={$x$}, ylabel={value},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.02,0.98)},anchor=north west,fill=white,draw=chapterdark!20},
+  title={Polynomial approximations to $e^x$}
+]
+\addplot[chapterdark,very thick,domain=-2:2,samples=250] {exp(x)};
+\addlegendentry{$e^x$}
+\addplot[chapterblue,thick,domain=-2:2,samples=250] {1+x};
+\addlegendentry{$p_1$}
+\addplot[chaptergreen,thick,domain=-2:2,samples=250] {1+x+x^2/2};
+\addlegendentry{$p_2$}
+\addplot[chapterorange,thick,domain=-2:2,samples=250] {1+x+x^2/2+x^3/6};
+\addlegendentry{$p_3$}
+\addplot[chapterpurple,thick,domain=-2:2,samples=250] {1+x+x^2/2+x^3/6+x^4/24+x^5/120};
+\addlegendentry{$p_5$}
+\end{axis}
+\end{tikzpicture}
+\caption{A sequence of simpler functions can approach a more complicated function.}
+\end{figure}
+
+\section{Numerical Stopping Criteria}
+
+In exact mathematics, we ask whether $a_n\to L$ as $n\to\infty$. In computation, we cannot run infinitely many steps. Instead, we choose a stopping rule.
+
+Common stopping criteria include
+\[
+  \abs{x_{n+1}-x_n}<\text{tolerance},\qquad \abs{f(x_n)}<\text{tolerance},\qquad n\ge \text{maximum number of iterations}.
+\]
+Each criterion measures something different. A small step size does not always mean the current value is accurate. A small residual does not always mean the root is well-conditioned. A maximum iteration count prevents infinite loops but may stop before convergence.
+
+\begin{warningbox}{Computational warning}
+Do not confuse mathematical convergence with numerical success. A recursive method may converge in theory but fail in floating-point arithmetic because of roundoff error, overflow, underflow, poor scaling, or an unstable update rule.
+\end{warningbox}
+
+\begin{lstlisting}[style=pythonstyle,caption={A practical Newton solver records both residual and step size.}]
+def newton_trace(f, fp, x0, tol=1e-12, max_iter=30):
+    x = float(x0)
+    rows = []
+    for k in range(max_iter):
+        fx = f(x)
+        step = -fx / fp(x)
+        rows.append((k, x, abs(fx), abs(step)))
+        x = x + step
+        if abs(step) < tol and abs(f(x)) < tol:
+            break
+    return rows
+\end{lstlisting}
+
+A responsible numerical method reports how it stopped, not merely the final answer.
+
+\section{AI-Age Connection: Iteration Is Learning}
+
+Many algorithms in data science and AI are sequences in disguise.
+
+\begin{aibox}{Training as recursion}
+A parameter vector $\theta_n$ is updated repeatedly:
+\[
+  \theta_{n+1}=\theta_n-\eta_n\nabla L(\theta_n).
+\]
+In one variable this becomes
+\[
+  x_{n+1}=x_n-\eta_n L'(x_n).
+\]
+The training process is a sequence of models. Convergence means the model parameters stabilize or the loss stops decreasing significantly.
+\end{aibox}
+
+\begin{aibox}{Streaming averages and moving averages}
+Given data values $z_1,z_2,z_3,\ldots$, the running average satisfies
+\[
+  m_{n+1}=m_n+\frac{1}{n+1}(z_{n+1}-m_n).
+\]
+Optimization algorithms such as momentum and adaptive gradient methods use recurrences similar to
+\[
+  v_{n+1}=\beta v_n+(1-\beta)g_n,
+\]
+where $g_n$ is a new gradient observation and $0<\beta<1$. This recurrence smooths noisy information. The closer $\beta$ is to $1$, the longer the memory.
+\end{aibox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[node distance=1.1cm]
+\node[process] (data) {new data\\$z_{n+1}$};
+\node[process, below=of data] (state) {current state\\$m_n$ or $\theta_n$};
+\node[process, below=of state] (update) {update rule\\$x_{n+1}=g(x_n)$};
+\node[goodnode, below=of update] (new) {next state\\$m_{n+1}$ or $\theta_{n+1}$};
+\draw[arrow] (data) -- (update);
+\draw[arrow] (state) -- (update);
+\draw[arrow] (update) -- (new);
+\draw[arrow] (new.east) .. controls +(1.3,0) and +(1.3,0) .. (state.east);
+\end{tikzpicture}
+\caption{Algorithmic recursion}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.50\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth,height=0.70\textwidth,
+  xmin=0,xmax=80,ymin=1.4,ymax=2.6,
+  axis lines=left, xlabel={observations}, ylabel={running average},
+  grid=both, grid style={chaptergray},
+  title={Running average stabilizes}
+]
+\addplot[chapterpurple,very thick] coordinates {(0,3.66616) (1,2.76096) (2,1.98051) (3,2.16425) (4,2.33342) (5,2.15151) (6,1.96184) (7,2.12976) (8,2.22378) (9,2.13177) (10,2.14818) (11,2.26879) (12,2.21786) (13,2.10184) (14,2.15062) (15,2.18583) (16,2.13196) (17,2.10373) (18,2.15696) (19,2.17854) (20,2.11926) (21,2.1143) (22,2.17835) (23,2.15478) (24,2.11109) (25,2.10524) (26,2.16127) (27,2.12837) (28,2.07269) (29,2.08334) (30,2.09197) (31,2.04221) (32,2.02318) (33,2.07036) (34,2.06158) (35,2.03958) (36,2.02771) (37,2.05844) (38,2.05942) (39,2.04264) (40,2.06902) (41,2.10063) (42,2.07919) (43,2.05075) (44,2.08277) (45,2.0809) (46,2.06482) (47,2.0567) (48,2.07011) (49,2.05885) (50,2.03064) (51,2.03166) (52,2.04224) (53,2.03358) (54,2.01827) (55,2.03395) (56,2.04058) (57,2.02902) (58,2.02364) (59,2.03696) (60,2.02881) (61,2.00471) (62,2.0135) (63,2.03708) (64,2.01959) (65,2.01164) (66,2.01695) (67,2.03195) (68,2.02212) (69,2.01572) (70,2.03025) (71,2.03266) (72,2.02183) (73,2.0268) (74,2.03531) (75,2.03528) (76,2.01491) (77,2.02707) (78,2.04302) (79,2.03115)};
+\addplot[chapterblue,dashed,domain=0:80] {2};
+\end{axis}
+\end{tikzpicture}
+\caption{A recursive average}
+\end{subfigure}
+\caption{Iteration is the grammar of many data and AI algorithms.}
+\end{figure}
+
+Fixed-point algorithms also appear in PageRank, value iteration, expectation-maximization, and iterative solvers for linear systems. The same core question appears again:
+\[
+  x_{n+1}=g(x_n),\qquad \text{does }x_n\text{ converge?}
+\]
+
+\section{Chapter Summary}
+
+A sequence is a function with integer input. It may be given explicitly, such as $a_n=1/n$, or recursively, such as $x_{n+1}=g(x_n)$. The most important concept is convergence: $a_n\to L$ if the terms become arbitrarily close to $L$ and stay close.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{0.95\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Idea} & \textbf{Meaning} \\
+\midrule
+Sequence & A function of an integer index: $a_n=a(n)$. \\
+Convergence & The terms settle toward a finite value $L$. \\
+Squeeze theorem & Trap a sequence between two sequences with the same limit. \\
+Monotone convergence & Increasing and bounded above, or decreasing and bounded below, implies convergence. \\
+Subsequences & Different subsequential limits prove divergence. \\
+Linear recurrence & $x_{n+1}=a x_n+b$ has solution $x_n=x^*+a^n(x_0-x^*)$. \\
+Fixed point & A value satisfying $g(x^*)=x^*$. \\
+Stability & $\abs{g'(x^*)}<1$ gives local attraction. \\
+Algorithms & Newton's method, gradient descent, Euler's method, running averages, and training are sequences. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{multicols}{2}
+\begin{enumerate}
+  \item Explain why a sequence can be viewed as a function.
+  \item Give an example of a convergent sequence that is not monotone.
+  \item Give an example of a bounded sequence that does not converge.
+  \item Give an example of a monotone sequence that does not converge to a finite number.
+  \item Explain the difference between an explicit formula and a recursive definition.
+  \item Why does $a_n\to L$ imply that every subsequence also converges to $L$?
+  \item Explain why $(-1)^n$ diverges.
+  \item Explain why $(-1)^n/n$ converges.
+  \item What does it mean for a recursive sequence to have a fixed point?
+  \item Why must the limit of $x_{n+1}=g(x_n)$ be a fixed point of $g$, assuming $g$ is continuous?
+  \item Explain why boundedness alone does not imply convergence.
+  \item Explain why monotonicity alone does not imply convergence.
+  \item State the Monotone Convergence Theorem in your own words.
+  \item Why is the Monotone Convergence Theorem an existence theorem?
+  \item Explain the role of the derivative in fixed-point stability.
+  \item What does it mean for a fixed point to be attracting?
+  \item What does it mean for a fixed point to be repelling?
+  \item How can a negative derivative at a fixed point create oscillation?
+  \item Why is a stopping criterion necessary in computation?
+  \item Explain why mathematical convergence and numerical success are not identical.
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Basic limit exercises}
+Find the limit or state that the sequence diverges.
+\begin{multicols}{3}
+\begin{enumerate}[resume]
+  \item $a_n=\frac{3}{n}$.
+  \item $a_n=\frac{n}{n+4}$.
+  \item $a_n=\frac{5n^2+1}{2n^2-7}$.
+  \item $a_n=\frac{n^2}{n^3+1}$.
+  \item $a_n=\frac{4n^3-n}{9n^3+2n^2+1}$.
+  \item $a_n=(-1)^n$.
+  \item $a_n=\frac{(-1)^n}{\sqrt n}$.
+  \item $a_n=\sin n$.
+  \item $a_n=\frac{\sin n}{n}$.
+  \item $a_n=\frac{\cos(n^2)}{\sqrt n}$.
+  \item $a_n=\left(1+\frac1n\right)^n$.
+  \item $a_n=\left(1+\frac2n\right)^n$.
+  \item $a_n=\left(1-\frac3n\right)^n$.
+  \item $a_n=\frac{n^3}{2^n}$.
+  \item $a_n=\frac{\log n}{n}$.
+  \item $a_n=\sqrt{n+1}-\sqrt n$.
+  \item $a_n=\frac{\sqrt{n^2+3n}}{n}$.
+  \item $a_n=n\left(\sqrt{1+\frac1n}-1\right)$.
+  \item $a_n=\frac{2^n+3^n}{4^n}$.
+  \item $a_n=\frac{3^n+5^n}{5^n-2^n}$.
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Proof and reasoning exercises}
+\begin{enumerate}[resume]
+  \item Use the $\eps$ definition to prove that $2/n\to0$.
+  \item Use the $\eps$ definition to prove that $1/(n+3)\to0$.
+  \item Prove that if $a_n\to0$ and $b_n$ is bounded, then $a_nb_n\to0$.
+  \item Use the Squeeze Theorem to prove that $\cos n/n\to0$.
+  \item Prove that $n/(n+1)\to1$.
+  \item Prove that if $a_n\to A$ and $b_n\to B$, then $a_n+b_n\to A+B$.
+  \item Show that $a_n=1-1/n$ is increasing and bounded above.
+  \item Show that $a_n=1+1/n$ is decreasing and bounded below.
+  \item Give an example of two divergent sequences whose sum converges.
+  \item Give an example of two divergent sequences whose product converges.
+  \item Suppose $a_n\to L$ and $a_n\ge0$ for all $n$. Must $L\ge0$? Justify your answer.
+  \item Suppose $a_n\le b_n$ for all $n$, $a_n\to A$, and $b_n\to B$. Prove that $A\le B$.
+  \item Show that $a_n=(-1)^n+1/n$ diverges by using subsequences.
+  \item Show that if $a_n$ is increasing and $a_n\le10$ for all $n$, then $a_n$ converges.
+  \item Explain why the Monotone Convergence Theorem does not tell you the value of the limit.
+\end{enumerate}
+
+\subsection*{Recursive sequence exercises}
+\begin{multicols}{2}
+\begin{enumerate}[resume]
+  \item Let $x_0=0$ and $x_{n+1}=\frac{x_n+4}{2}$. Compute the first five terms and find the limit.
+  \item Let $x_0=10$ and $x_{n+1}=0.8x_n+3$. Find the fixed point and determine whether the sequence converges.
+  \item Let $x_0=1$ and $x_{n+1}=-0.5x_n+2$. Find the fixed point and describe the convergence pattern.
+  \item Let $x_0=1$ and $x_{n+1}=1.2x_n+1$. Determine whether the sequence converges.
+  \item Solve $x_{n+1}=0.6x_n+5$ with $x_0=2$.
+  \item Solve $x_{n+1}=a x_n+b$ for $a\ne1$.
+  \item For what values of $a$ does $x_{n+1}=a x_n+b$ converge for every initial value?
+  \item Let $x_{n+1}=\sqrt{3+x_n}$ with $x_0=1$. If the sequence converges, find its possible limit.
+  \item Let $x_{n+1}=\frac12(x_n+3/x_n)$ with $x_0>0$. What value is this recurrence designed to compute?
+  \item Let $x_{n+1}=\cos x_n$. Use the fixed-point equation to describe the limiting value.
+  \item Let $x_{n+1}=1/x_n$ with $x_0=2$. Does the sequence converge?
+  \item Let $x_{n+1}=2-x_n$ with $x_0=0.3$. Does the sequence converge?
+  \item Let $x_{n+1}=x_n^2$ with $0<x_0<1$. Find the limit.
+  \item Let $x_{n+1}=x_n^2$ with $x_0>1$. Describe the behavior.
+  \item Let $x_{n+1}=r x_n(1-x_n)$. Find all fixed points.
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Fixed-point stability exercises}
+\begin{multicols}{2}
+\begin{enumerate}[resume]
+  \item For $g(x)=\cos x$, find $g'(x)$ and explain why the fixed point is attracting.
+  \item For $g(x)=x^2$, analyze the stability of fixed points $0$ and $1$.
+  \item For $g(x)=2x(1-x)$, find the fixed points and analyze their stability.
+  \item For $g(x)=3x(1-x)$, find the fixed points and analyze their stability.
+  \item For $g(x)=\frac{x+2}{3}$, find the fixed point and determine whether it is attracting.
+  \item For $g(x)=4-2x$, find the fixed point and determine whether it is attracting.
+  \item Give an example of an attracting fixed point where convergence alternates around the fixed point.
+  \item Give an example of a repelling fixed point.
+  \item Explain why $\abs{g'(x^*)}=1$ is inconclusive.
+  \item Construct a fixed-point iteration for solving $x^2=5$.
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Numerical method exercises}
+\begin{multicols}{2}
+\begin{enumerate}[resume]
+  \item Write Newton's method as a recurrence for solving $x^2-7=0$.
+  \item Starting with $x_0=3$, compute three Newton iterates for $x^2-7=0$.
+  \item Write Newton's method as a recurrence for solving $\cos x=x$.
+  \item Write Euler's method as a recurrence for $y'=-2y$.
+  \item For $y'=-2y$, determine for which step sizes Euler's method is stable.
+  \item Apply Euler's method with $h=0.25$ to $y'=-2y$, $y_0=1$, for four steps.
+  \item Apply Euler's method with $h=1.1$ to $y'=-2y$, $y_0=1$, for four steps. Describe what goes wrong.
+  \item For gradient descent on $L(x)=3x^2/2$, find the range of stable learning rates.
+  \item For gradient descent on $L(x)=x^2$, compute the first five iterates with $x_0=5$ and $\eta=0.4$.
+  \item Repeat the previous exercise with $\eta=1.2$ and describe the behavior.
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Modeling and AI-age exercises}
+\begin{enumerate}[resume]
+  \item A running average is updated by $m_{n+1}=m_n+(z_{n+1}-m_n)/(n+1)$. Derive this formula from the definition of an average.
+  \item An exponential moving average is defined by $v_{n+1}=0.9v_n+0.1g_n$. Explain what happens when $g_n$ is constant.
+  \item A model parameter is updated by $\theta_{n+1}=\theta_n-\eta(2\theta_n-6)$. Find the limiting value for stable $\eta$.
+  \item In a data stream, why might a moving average be preferred to storing all observations?
+  \item Explain how early stopping in machine learning is a stopping criterion for a sequence.
+  \item Give an example of an algorithm that produces a sequence of approximations.
+  \item Explain why choosing a learning rate too large may cause divergence.
+  \item Suppose a training loss decreases for many iterations and then increases on validation data. What sequence behavior is being observed?
+  \item Explain how recurrence appears in simulation of differential equations.
+  \item Explain why a chaotic recurrence can be deterministic but still hard to predict.
+\end{enumerate}
+
+\subsection*{Python exercises}
+\begin{multicols}{2}
+\begin{enumerate}[resume]
+  \item Use Python to plot the first 100 terms of $a_n=\sin(n)/n$.
+  \item Use Python to compare $n^3$ and $2^n$ for $1\le n\le50$.
+  \item Use Python to compute $\left(1+1/n\right)^n$ for $n=10,100,1000,10000$.
+  \item Use Python to iterate $x_{n+1}=\cos x_n$ from several different initial values.
+  \item Use Python to create a cobweb diagram for $x_{n+1}=0.5x_n+1$.
+  \item Use Python to explore the logistic map for $r=2.8,3.2,3.6,3.9$.
+  \item Use Python to compare Euler's method for $y'=-y$ using $h=0.1$ and $h=1.5$.
+  \item Use Python to simulate gradient descent on $L(x)=x^4-x^2$ from several initial points.
+  \item Use Python to compute Fibonacci ratios up to $n=30$.
+  \item Use Python to simulate a running average for random data and describe its behavior.
+\end{enumerate}
+\end{multicols}
+
+\section*{Python Lab and Interactive Page}
+\begin{tipbox}{Companion resources}
+The Python lab explores sequence convergence, recursive iteration, fixed-point stability, Newton iteration, gradient descent, Euler stability, the logistic map, Fibonacci ratios, running averages, and polynomial approximation.
+
+The interactive page includes sliders for recursive sequences, fixed-point iteration, logistic maps, and learning-rate stability.
+\end{tipbox}
+
+\backmatter
+\end{document}

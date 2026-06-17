@@ -1,0 +1,1566 @@
+---
+title: "Chapter 23: Infinite Series"
+---
+
+# Chapter 23: Infinite Series {#sec-infinite-series}
+
+::: {.callout-note}
+## Chapter theme
+A sequence lists numbers one at a time. A series adds them forever. Infinite series are the mathematical language of accumulated small effects: interest payments, numerical approximations, probability tails, signal expansions, and the repeated corrections used in computation and learning.
+:::
+
+## Learning goals
+
+By the end of this chapter, students should be able to:
+
+- define an infinite series as a limit of partial sums;
+- distinguish between convergence of a sequence of terms and convergence of a series;
+- compute sums of geometric and telescoping series;
+- use the nth-term test to detect divergence;
+- analyze $p$-series and use them as comparison standards;
+- apply direct comparison, limit comparison, integral, ratio, root, and alternating series tests;
+- distinguish absolute convergence, conditional convergence, and divergence;
+- estimate the error made by truncating an infinite series;
+- use Python to explore partial sums, convergence speed, and numerical stability;
+- connect infinite series to probability, computation, approximation, and AI-era numerical methods.
+
+## 23.1 From sequences to infinite sums
+
+In Chapter 22, we studied sequences $a_1,a_2,a_3,\ldots$ and asked whether the individual terms approach a limiting value. A series asks a different question. Instead of looking only at the terms, we add them:
+
+$$
+a_1+a_2+a_3+\cdots.
+$$
+
+The dots do not mean that we literally finish an infinite addition. They mean that we study the sequence of finite partial sums
+
+$$
+s_n=a_1+a_2+\cdots+a_n.
+$$
+
+If the partial sums approach a finite limit, the infinite sum is assigned that limit.
+
+::: {.callout-definition}
+## Infinite series and partial sums
+Let $\{a_n\}$ be a sequence. The infinite series with terms $a_n$ is written
+
+$$
+\sum_{n=1}^{\infty} a_n.
+$$
+
+Its $n$th partial sum is
+
+$$
+s_n=\sum_{k=1}^{n} a_k.
+$$
+
+The series converges to $S$ if
+
+$$
+\lim_{n\to\infty} s_n=S
+$$
+
+for some finite number $S$. In that case, we write
+
+$$
+\sum_{n=1}^{\infty} a_n=S.
+$$
+
+If the sequence $\{s_n\}$ does not approach a finite limit, the series diverges.
+:::
+
+The key point is that a series is not judged by the behavior of a single term. It is judged by the behavior of the accumulated partial sums.
+
+### Example 23.1: A convergent series
+
+Consider
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{2^n}.
+$$
+
+The partial sums are
+
+$$
+s_1=\frac12,\qquad
+s_2=\frac12+\frac14=\frac34,
+$$
+
+$$
+s_3=\frac12+\frac14+\frac18=\frac78.
+$$
+
+In general,
+
+$$
+s_n=1-\frac{1}{2^n}.
+$$
+
+Therefore,
+
+$$
+\lim_{n\to\infty}s_n=1.
+$$
+
+So
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{2^n}=1.
+$$
+
+### Example 23.2: Small terms do not guarantee convergence
+
+The harmonic series is
+
+$$
+\sum_{n=1}^{\infty}\frac1n.
+$$
+
+The terms $1/n$ approach $0$. But the partial sums grow without bound, very slowly:
+
+$$
+1,\quad 1+\frac12,\quad 1+\frac12+\frac13,\quad \ldots
+$$
+
+Thus the harmonic series diverges, even though its terms go to zero. This example is one of the most important warnings in calculus.
+
+::: {.callout-warning}
+## The first warning about infinite sums
+For a series $\sum a_n$ to converge, it is necessary that $a_n\to 0$. But this condition is not sufficient. Terms going to zero only means the additions become small. It does not mean their total accumulation stays finite.
+:::
+
+```{python}
+#| label: fig-ch23-partial-sums-first
+#| fig-cap: "Partial sums of a geometric series and the harmonic series."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+n = np.arange(1, 101)
+geometric_terms = 1 / 2.0**n
+harmonic_terms = 1 / n
+
+geometric_sums = np.cumsum(geometric_terms)
+harmonic_sums = np.cumsum(harmonic_terms)
+
+plt.figure()
+plt.plot(n, geometric_sums, label="geometric partial sums")
+plt.plot(n, harmonic_sums, label="harmonic partial sums")
+plt.axhline(1, linestyle="--", label="limit of geometric series")
+plt.xlabel("n")
+plt.ylabel("partial sum")
+plt.title("Convergent and divergent partial sums")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+## 23.2 Geometric series
+
+Geometric series are the first complete family of infinite series we can sum exactly. They appear whenever a quantity is repeatedly multiplied by the same factor: compound discounting, radioactive decay, feedback loops, repeated reflections, and simple iterative algorithms.
+
+::: {.callout-definition}
+## Geometric series
+A geometric series has the form
+
+$$
+\sum_{n=0}^{\infty} ar^n=a+ar+ar^2+ar^3+\cdots,
+$$
+
+where $a$ is the initial term and $r$ is the common ratio.
+:::
+
+The $N$th partial sum is
+
+$$
+s_N=a+ar+ar^2+\cdots+ar^N.
+$$
+
+Multiplying by $r$ gives
+
+$$
+rs_N=ar+ar^2+\cdots+ar^N+ar^{N+1}.
+$$
+
+Subtracting,
+
+$$
+(1-r)s_N=a-ar^{N+1}=a(1-r^{N+1}).
+$$
+
+If $r\ne 1$, then
+
+$$
+s_N=\frac{a(1-r^{N+1})}{1-r}.
+$$
+
+If $|r|<1$, then $r^{N+1}\to 0$, so
+
+$$
+\sum_{n=0}^{\infty} ar^n=\frac{a}{1-r}.
+$$
+
+If $|r|\ge 1$, the series diverges.
+
+::: {.callout-theorem}
+## Geometric series test and sum
+The geometric series
+
+$$
+\sum_{n=0}^{\infty} ar^n
+$$
+
+converges exactly when $|r|<1$. In that case,
+
+$$
+\sum_{n=0}^{\infty} ar^n=\frac{a}{1-r}.
+$$
+
+If $|r|\ge 1$ and $a\ne 0$, the series diverges.
+:::
+
+### Example 23.3: A simple geometric sum
+
+Compute
+
+$$
+\sum_{n=0}^{\infty} 5\left(\frac{2}{3}\right)^n.
+$$
+
+Here $a=5$ and $r=2/3$. Since $|r|<1$,
+
+$$
+\sum_{n=0}^{\infty} 5\left(\frac{2}{3}\right)^n
+=\frac{5}{1-2/3}=15.
+$$
+
+### Example 23.4: A divergent geometric series
+
+The series
+
+$$
+\sum_{n=0}^{\infty} 3(-2)^n
+$$
+
+diverges because $|r|=2>1$. The terms do not even approach zero.
+
+### Example 23.5: A discounted value model
+
+Suppose a payment of $100$ dollars is received at the end of every year forever, and future money is discounted by a factor $0.95$ per year. The present value is modeled by
+
+$$
+100(0.95)+100(0.95)^2+100(0.95)^3+\cdots.
+$$
+
+This is a geometric series with first term $100(0.95)$ and ratio $0.95$. Hence
+
+$$
+S=\frac{100(0.95)}{1-0.95}=1900.
+$$
+
+This is not just a formal calculation. It is a basic model of how repeated future contributions can have a finite present value when sufficiently discounted.
+
+```{python}
+#| label: fig-ch23-geometric-ratios
+#| fig-cap: "Partial sums of geometric series for different ratios."
+#| fig-width: 7
+#| fig-height: 4.5
+
+n = np.arange(0, 40)
+ratios = [0.25, 0.5, 0.8, -0.7]
+
+plt.figure()
+for r in ratios:
+    terms = r**n
+    sums = np.cumsum(terms)
+    plt.plot(n, sums, marker="o", markersize=3, label=f"r = {r}")
+
+plt.xlabel("N")
+plt.ylabel("partial sum through N")
+plt.title("Geometric partial sums")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+## 23.3 Telescoping series
+
+Some series converge because nearly all terms cancel. Such series are called telescoping series.
+
+::: {.callout-definition}
+## Telescoping series
+A telescoping series is a series whose partial sums simplify because consecutive terms cancel. A common form is
+
+$$
+\sum_{n=1}^{\infty} (b_n-b_{n+1}).
+$$
+
+The partial sums are
+
+$$
+s_N=(b_1-b_2)+(b_2-b_3)+\cdots+(b_N-b_{N+1})=b_1-b_{N+1}.
+$$
+:::
+
+If $b_{N+1}\to L$, then
+
+$$
+\sum_{n=1}^{\infty} (b_n-b_{n+1})=b_1-L.
+$$
+
+### Example 23.6: A rational telescoping series
+
+Compute
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{n(n+1)}.
+$$
+
+Using partial fractions,
+
+$$
+\frac{1}{n(n+1)}=\frac1n-\frac{1}{n+1}.
+$$
+
+Thus
+
+$$
+\sum_{n=1}^{N}\frac{1}{n(n+1)}
+=\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\cdots+\left(\frac1N-\frac{1}{N+1}\right)
+=1-\frac{1}{N+1}.
+$$
+
+Letting $N\to\infty$ gives
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{n(n+1)}=1.
+$$
+
+### Example 23.7: Not every partial fraction series telescopes completely
+
+The series
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{n(n+2)}
+$$
+
+can be written as
+
+$$
+\frac{1}{n(n+2)}=\frac12\left(\frac1n-\frac{1}{n+2}\right).
+$$
+
+The partial sums are
+
+$$
+\frac12\left(1+\frac12-\frac{1}{N+1}-\frac{1}{N+2}\right).
+$$
+
+Therefore the sum is
+
+$$
+\frac12\left(1+\frac12\right)=\frac34.
+$$
+
+```{python}
+#| label: tbl-ch23-telescoping
+#| echo: true
+
+import pandas as pd
+
+N_values = [2, 5, 10, 50, 200]
+rows = []
+for N in N_values:
+    n_vals = np.arange(1, N + 1)
+    partial = np.sum(1 / (n_vals * (n_vals + 1)))
+    exact_partial = 1 - 1 / (N + 1)
+    rows.append((N, partial, exact_partial, abs(1 - partial)))
+
+pd.DataFrame(rows, columns=["N", "computed partial sum", "exact partial sum", "error from limit"])
+```
+
+## 23.4 The nth-term test for divergence
+
+Before applying more sophisticated tests, always check the simplest necessary condition.
+
+::: {.callout-theorem}
+## Nth-term test for divergence
+If
+
+$$
+\lim_{n\to\infty} a_n \ne 0
+$$
+
+or if the limit does not exist, then the series
+
+$$
+\sum_{n=1}^{\infty} a_n
+$$
+
+diverges.
+:::
+
+This test can prove divergence only. It cannot prove convergence.
+
+### Why the theorem is true
+
+If $\sum a_n$ converges, then its partial sums $s_n$ approach a finite limit $S$. Since
+
+$$
+a_n=s_n-s_{n-1},
+$$
+
+we get
+
+$$
+\lim_{n\to\infty}a_n=S-S=0.
+$$
+
+Therefore, if the terms do not approach zero, convergence is impossible.
+
+### Example 23.8: Divergence by the nth-term test
+
+The series
+
+$$
+\sum_{n=1}^{\infty}\frac{3n+1}{2n+5}
+$$
+
+diverges because
+
+$$
+\lim_{n\to\infty}\frac{3n+1}{2n+5}=\frac32\ne 0.
+$$
+
+### Example 23.9: The test is inconclusive
+
+For the harmonic series,
+
+$$
+\lim_{n\to\infty}\frac1n=0.
+$$
+
+The nth-term test says nothing. The series still diverges.
+
+::: {.callout-warning}
+## A common mistake
+Never conclude that $\sum a_n$ converges merely because $a_n\to 0$. That is a necessary condition, not a sufficient condition.
+:::
+
+## 23.5 $p$-series: the basic scale of convergence
+
+One of the most important benchmark families is the $p$-series.
+
+::: {.callout-definition}
+## $p$-series
+A $p$-series is a series of the form
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{n^p}.
+$$
+:::
+
+The value of $p$ determines convergence.
+
+::: {.callout-theorem}
+## $p$-series test
+The series
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{n^p}
+$$
+
+converges if $p>1$ and diverges if $p\le 1$.
+:::
+
+### Proof sketch using improper integrals
+
+For $p>0$, the function $f(x)=1/x^p$ is positive and decreasing on $[1,\infty)$. The integral test, developed later in this chapter, compares the series with
+
+$$
+\int_1^{\infty}\frac{1}{x^p}\,dx.
+$$
+
+If $p\ne 1$,
+
+$$
+\int_1^b x^{-p}\,dx=\frac{b^{1-p}-1}{1-p}.
+$$
+
+As $b\to\infty$, this has a finite limit exactly when $1-p<0$, meaning $p>1$. When $p=1$,
+
+$$
+\int_1^b\frac1x\,dx=\ln b\to\infty.
+$$
+
+This matches the behavior of the corresponding series.
+
+### Example 23.10: Classifying $p$-series
+
+The series
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{n^2}
+$$
+
+converges because $p=2>1$.
+
+The series
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{\sqrt n}
+$$
+
+diverges because $p=1/2\le 1$.
+
+The series
+
+$$
+\sum_{n=2}^{\infty}\frac{1}{n\ln n}
+$$
+
+is not a $p$-series. It requires a different test.
+
+```{python}
+#| label: fig-ch23-p-series
+#| fig-cap: "Partial sums for several p-series. The boundary p = 1 separates convergence from divergence."
+#| fig-width: 7
+#| fig-height: 4.5
+
+N = 5000
+n = np.arange(1, N + 1)
+p_values = [0.8, 1.0, 1.2, 2.0]
+
+plt.figure()
+for p in p_values:
+    sums = np.cumsum(1 / n**p)
+    plt.plot(n, sums, label=f"p = {p}")
+
+plt.xscale("log")
+plt.xlabel("n")
+plt.ylabel("partial sum")
+plt.title("Growth of p-series partial sums")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+## 23.6 Direct comparison
+
+Many series cannot be summed exactly. Instead, we compare them to known benchmark series.
+
+::: {.callout-theorem}
+## Direct comparison test
+Suppose $0\le a_n\le b_n$ for all sufficiently large $n$.
+
+1. If $\sum b_n$ converges, then $\sum a_n$ converges.
+2. If $\sum a_n$ diverges, then $\sum b_n$ diverges.
+:::
+
+The logic is simple: a smaller positive accumulation cannot exceed a finite larger accumulation; a larger positive accumulation cannot stay finite if a smaller one already grows without bound.
+
+### Example 23.11: Comparison with a convergent $p$-series
+
+Determine whether
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{n^2+5}
+$$
+
+converges.
+
+Since
+
+$$
+0\le \frac{1}{n^2+5}\le \frac{1}{n^2},
+$$
+
+and $\sum 1/n^2$ converges, the given series converges by direct comparison.
+
+### Example 23.12: Comparison with a divergent harmonic series
+
+Determine whether
+
+$$
+\sum_{n=1}^{\infty}\frac{n+2}{n^2+1}
+$$
+
+converges.
+
+For large $n$, the term behaves like $1/n$. To use direct comparison, observe that for $n\ge 1$,
+
+$$
+\frac{n+2}{n^2+1}\ge \frac{n}{n^2+n^2}=\frac{1}{2n}.
+$$
+
+Since $\sum 1/(2n)$ diverges, the given series diverges.
+
+### Example 23.13: Choosing the correct comparison
+
+Consider
+
+$$
+\sum_{n=2}^{\infty}\frac{1}{n^2-1}.
+$$
+
+A natural comparison is $1/n^2$, because the leading term in the denominator is $n^2$. For $n\ge 2$,
+
+$$
+\frac{1}{n^2-1}\le \frac{2}{n^2}.
+$$
+
+Since $\sum 2/n^2$ converges, the original series converges.
+
+::: {.callout-tip}
+## How to choose a comparison
+For rational expressions in $n$, compare using the highest powers of $n$ in the numerator and denominator. For example,
+
+$$
+\frac{3n^2+1}{5n^5-7}\sim \frac{3n^2}{5n^5}=\frac{3}{5n^3}.
+$$
+
+This suggests comparison with a $p$-series.
+:::
+
+## 23.7 Limit comparison
+
+Direct comparison can be difficult when inequalities are not obvious. Limit comparison formalizes the idea of comparing dominant behavior.
+
+::: {.callout-theorem}
+## Limit comparison test
+Suppose $a_n>0$ and $b_n>0$ for all sufficiently large $n$. If
+
+$$
+\lim_{n\to\infty}\frac{a_n}{b_n}=c,
+$$
+
+where $0<c<\infty$, then $\sum a_n$ and $\sum b_n$ either both converge or both diverge.
+:::
+
+### Example 23.14: Rational expression
+
+Determine whether
+
+$$
+\sum_{n=1}^{\infty}\frac{4n^3+2n}{7n^5+9}
+$$
+
+converges.
+
+The term behaves like
+
+$$
+\frac{4n^3}{7n^5}=\frac{4}{7n^2}.
+$$
+
+Let $b_n=1/n^2$. Then
+
+$$
+\lim_{n\to\infty}\frac{(4n^3+2n)/(7n^5+9)}{1/n^2}
+=\lim_{n\to\infty}\frac{4n^5+2n^3}{7n^5+9}=\frac47.
+$$
+
+Since $\sum 1/n^2$ converges, the given series converges.
+
+### Example 23.15: A logarithmic correction
+
+Consider
+
+$$
+\sum_{n=2}^{\infty}\frac{1}{n\sqrt{\ln n}}.
+$$
+
+Compared with $1/n$, the extra factor $1/\sqrt{\ln n}$ makes terms smaller, but not enough to force convergence. The integral test shows divergence. Limit comparison with $1/n$ does not work because
+
+$$
+\lim_{n\to\infty}\frac{1/(n\sqrt{\ln n})}{1/n}=0.
+$$
+
+A zero limit does not give a conclusion under the limit comparison test. This example reminds us that no single test solves every problem.
+
+```{python}
+#| label: fig-ch23-comparison
+#| fig-cap: "Two series whose terms have the same dominant n^{-2} behavior."
+#| fig-width: 7
+#| fig-height: 4.5
+
+n = np.arange(1, 500)
+a = (4*n**3 + 2*n) / (7*n**5 + 9)
+b = 1 / n**2
+ratio = a / b
+
+plt.figure()
+plt.plot(n, ratio)
+plt.axhline(4/7, linestyle="--", label="limit 4/7")
+plt.xlabel("n")
+plt.ylabel("a_n / b_n")
+plt.title("Limit comparison ratio")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+## 23.8 The integral test
+
+Since series and improper integrals both measure infinite accumulation, they are closely related. The integral test uses area to decide whether a positive decreasing series converges.
+
+::: {.callout-theorem}
+## Integral test
+Let $f$ be positive, continuous, and decreasing for $x\ge N$, and suppose $a_n=f(n)$. Then
+
+$$
+\sum_{n=N}^{\infty} a_n
+$$
+
+and
+
+$$
+\int_N^{\infty} f(x)\,dx
+$$
+
+both converge or both diverge.
+:::
+
+The integral test does not usually give the exact sum. It gives convergence or divergence.
+
+### Example 23.16: Harmonic series again
+
+For $a_n=1/n$, use $f(x)=1/x$. Since
+
+$$
+\int_1^{\infty}\frac1x\,dx
+$$
+
+diverges, the harmonic series diverges.
+
+### Example 23.17: A logarithmic series
+
+Determine whether
+
+$$
+\sum_{n=2}^{\infty}\frac{1}{n(\ln n)^2}
+$$
+
+converges.
+
+Use $f(x)=1/[x(\ln x)^2]$. With $u=\ln x$, $du=dx/x$, so
+
+$$
+\int_2^{\infty}\frac{1}{x(\ln x)^2}\,dx
+=\int_{\ln 2}^{\infty}u^{-2}\,du.
+$$
+
+Since the last improper integral converges, the series converges.
+
+### Example 23.18: A similar series that diverges
+
+The series
+
+$$
+\sum_{n=2}^{\infty}\frac{1}{n\ln n}
+$$
+
+diverges because
+
+$$
+\int_2^{\infty}\frac{1}{x\ln x}\,dx
+=\int_{\ln 2}^{\infty}\frac1u\,du
+$$
+
+diverges.
+
+::: {.callout-note}
+## Slowly varying factors matter
+The difference between $1/[n\ln n]$ and $1/[n(\ln n)^2]$ is small for moderate $n$, but it changes the convergence behavior. Infinite series often reveal long-run effects that are invisible in short numerical experiments.
+:::
+
+## 23.9 Remainder estimates from the integral test
+
+If a positive decreasing series converges, then the error after $N$ terms is
+
+$$
+R_N=\sum_{n=N+1}^{\infty}a_n=S-s_N.
+$$
+
+For $a_n=f(n)$ with $f$ positive and decreasing, the integral test gives the bounds
+
+$$
+\int_{N+1}^{\infty}f(x)\,dx\le R_N\le \int_N^{\infty}f(x)\,dx.
+$$
+
+These inequalities are extremely useful in computation. They answer the practical question: how many terms are enough?
+
+### Example 23.19: Error for a $p$-series
+
+Estimate the error after $N$ terms in
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{n^2}.
+$$
+
+Since $f(x)=1/x^2$,
+
+$$
+R_N\le \int_N^{\infty}\frac{1}{x^2}\,dx=\frac1N.
+$$
+
+Thus after $1000$ terms, the error is at most $0.001$. This is useful, but it also shows that convergence may be slow.
+
+```{python}
+#| label: fig-ch23-remainder-pseries
+#| fig-cap: "Integral-test remainder bounds for the p-series with p = 2."
+#| fig-width: 7
+#| fig-height: 4.5
+
+N = np.arange(10, 1001)
+upper_bound = 1 / N
+lower_bound = 1 / (N + 1)
+
+plt.figure()
+plt.plot(N, upper_bound, label="upper bound 1/N")
+plt.plot(N, lower_bound, label="lower bound 1/(N+1)")
+plt.xlabel("N")
+plt.ylabel("remainder bound")
+plt.title("Remainder estimates for sum 1/n^2")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+## 23.10 Alternating series
+
+So far, most tests have focused on positive terms. Many important series have signs that alternate:
+
+$$
+a_1-a_2+a_3-a_4+\cdots.
+$$
+
+Sign cancellation can make a series converge even when the corresponding positive-term series diverges.
+
+::: {.callout-theorem}
+## Alternating series test
+Suppose $b_n>0$, $b_{n+1}\le b_n$ for all sufficiently large $n$, and $b_n\to 0$. Then the alternating series
+
+$$
+\sum_{n=1}^{\infty}(-1)^{n+1}b_n
+$$
+
+converges.
+:::
+
+### Example 23.20: Alternating harmonic series
+
+The alternating harmonic series
+
+$$
+\sum_{n=1}^{\infty}(-1)^{n+1}\frac1n
+=1-\frac12+\frac13-\frac14+\cdots
+$$
+
+converges because $b_n=1/n$ decreases to $0$.
+
+It converges even though the ordinary harmonic series diverges.
+
+::: {.callout-theorem}
+## Alternating series error bound
+If $S$ is the sum of an alternating series satisfying the hypotheses of the alternating series test, and $s_N$ is the $N$th partial sum, then
+
+$$
+|S-s_N|\le b_{N+1}.
+$$
+
+The true sum lies between two consecutive partial sums.
+:::
+
+### Example 23.21: Approximation error
+
+For
+
+$$
+S=1-\frac12+\frac13-\frac14+\cdots,
+$$
+
+the error after $N$ terms satisfies
+
+$$
+|S-s_N|\le \frac{1}{N+1}.
+$$
+
+To guarantee error less than $0.001$, it is enough to choose $N+1>1000$, so $N\ge 1000$.
+
+```{python}
+#| label: fig-ch23-alternating-harmonic
+#| fig-cap: "Partial sums of the alternating harmonic series."
+#| fig-width: 7
+#| fig-height: 4.5
+
+n = np.arange(1, 101)
+terms = (-1)**(n + 1) / n
+sums = np.cumsum(terms)
+
+plt.figure()
+plt.plot(n, sums, marker="o", markersize=3)
+plt.axhline(np.log(2), linestyle="--", label="log(2)")
+plt.xlabel("N")
+plt.ylabel("partial sum")
+plt.title("Alternating harmonic partial sums")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+## 23.11 Absolute and conditional convergence
+
+Alternating signs can create convergence through cancellation. To separate convergence due to small magnitudes from convergence due to cancellation, we use absolute convergence.
+
+::: {.callout-definition}
+## Absolute and conditional convergence
+A series $\sum a_n$ is absolutely convergent if
+
+$$
+\sum |a_n|
+$$
+
+converges.
+
+A series is conditionally convergent if $\sum a_n$ converges but $\sum |a_n|$ diverges.
+:::
+
+::: {.callout-theorem}
+## Absolute convergence implies convergence
+If $\sum |a_n|$ converges, then $\sum a_n$ converges.
+:::
+
+### Proof sketch
+
+For every real number $a_n$,
+
+$$
+0\le a_n+|a_n|\le 2|a_n|.
+$$
+
+If $\sum |a_n|$ converges, then by comparison $\sum (a_n+|a_n|)$ converges. Since
+
+$$
+a_n=(a_n+|a_n|)-|a_n|,
+$$
+
+$\sum a_n$ is the difference of two convergent series and therefore converges.
+
+### Example 23.22: Absolute convergence
+
+The series
+
+$$
+\sum_{n=1}^{\infty}(-1)^n\frac{1}{n^2}
+$$
+
+is absolutely convergent because
+
+$$
+\sum_{n=1}^{\infty}\left|(-1)^n\frac{1}{n^2}\right|
+=\sum_{n=1}^{\infty}\frac{1}{n^2}
+$$
+
+converges.
+
+### Example 23.23: Conditional convergence
+
+The alternating harmonic series
+
+$$
+\sum_{n=1}^{\infty}(-1)^{n+1}\frac1n
+$$
+
+converges by the alternating series test. But the absolute value series is the harmonic series, which diverges. Therefore the alternating harmonic series is conditionally convergent.
+
+::: {.callout-warning}
+## Conditional convergence is delicate
+Absolutely convergent series behave much like finite sums. Conditionally convergent series are more fragile. Rearranging the terms can change the sum. This phenomenon is one reason infinite sums require careful definitions.
+:::
+
+## 23.12 Ratio and root tests
+
+The ratio and root tests are especially useful for series involving exponentials, factorials, or powers of $n$. They will become even more important for power series in Chapter 24.
+
+::: {.callout-theorem}
+## Ratio test
+Let $\sum a_n$ be a series with nonzero terms, and suppose
+
+$$
+L=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|.
+$$
+
+If $L<1$, then $\sum a_n$ converges absolutely. If $L>1$ or $L=\infty$, then $\sum a_n$ diverges. If $L=1$, the test is inconclusive.
+:::
+
+### Example 23.24: Factorials
+
+Determine whether
+
+$$
+\sum_{n=1}^{\infty}\frac{n!}{5^n}
+$$
+
+converges.
+
+Let $a_n=n!/5^n$. Then
+
+$$
+\left|\frac{a_{n+1}}{a_n}\right|
+=\frac{(n+1)!}{5^{n+1}}\frac{5^n}{n!}
+=\frac{n+1}{5}.
+$$
+
+As $n\to\infty$, this ratio tends to infinity. Therefore the series diverges. Indeed, the terms themselves eventually grow rather than shrink.
+
+### Example 23.25: Factorial in the denominator
+
+Determine whether
+
+$$
+\sum_{n=0}^{\infty}\frac{3^n}{n!}
+$$
+
+converges.
+
+Let $a_n=3^n/n!$. Then
+
+$$
+\left|\frac{a_{n+1}}{a_n}\right|
+=\frac{3^{n+1}}{(n+1)!}\frac{n!}{3^n}
+=\frac{3}{n+1}.
+$$
+
+The limit is $0<1$, so the series converges absolutely.
+
+::: {.callout-theorem}
+## Root test
+Let $\sum a_n$ be a series and suppose
+
+$$
+L=\lim_{n\to\infty}\sqrt[n]{|a_n|}.
+$$
+
+If $L<1$, then $\sum a_n$ converges absolutely. If $L>1$ or $L=\infty$, then $\sum a_n$ diverges. If $L=1$, the test is inconclusive.
+:::
+
+### Example 23.26: Powers with complicated bases
+
+Determine whether
+
+$$
+\sum_{n=1}^{\infty}\left(\frac{2n+1}{5n-3}\right)^n
+$$
+
+converges.
+
+Let
+
+$$
+a_n=\left(\frac{2n+1}{5n-3}\right)^n.
+$$
+
+Then
+
+$$
+\sqrt[n]{|a_n|}=\frac{2n+1}{5n-3}\to \frac25.
+$$
+
+Since $2/5<1$, the series converges absolutely.
+
+### When ratio and root tests fail
+
+For a $p$-series $a_n=1/n^p$,
+
+$$
+\left|\frac{a_{n+1}}{a_n}\right|=\left(\frac{n}{n+1}\right)^p\to 1.
+$$
+
+The ratio test is inconclusive. The root test is also inconclusive because
+
+$$
+\sqrt[n]{\frac{1}{n^p}}\to 1.
+$$
+
+Use the $p$-series test instead.
+
+```{python}
+#| label: fig-ch23-ratio-test
+#| fig-cap: "Ratio-test quantities for two factorial series."
+#| fig-width: 7
+#| fig-height: 4.5
+
+n = np.arange(1, 40)
+ratio_divergent = (n + 1) / 5
+ratio_convergent = 3 / (n + 1)
+
+plt.figure()
+plt.plot(n, ratio_divergent, marker="o", markersize=3, label="n! / 5^n")
+plt.plot(n, ratio_convergent, marker="o", markersize=3, label="3^n / n!")
+plt.axhline(1, linestyle="--", label="threshold L = 1")
+plt.xlabel("n")
+plt.ylabel("|a_{n+1} / a_n|")
+plt.title("Ratio-test behavior")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+## 23.13 Strategy for testing series
+
+There is no universal test that is best for every series. The following decision process is a practical guide.
+
+::: {.callout-tip}
+## Series testing strategy
+1. Check whether $a_n\to 0$. If not, the series diverges.
+2. Look for a geometric or telescoping structure.
+3. If the terms are positive and resemble $1/n^p$, try comparison or limit comparison.
+4. If the terms are positive, decreasing, and related to a function with a manageable integral, try the integral test.
+5. If signs alternate, try the alternating series test and then check absolute convergence.
+6. If factorials, exponentials, or powers appear, try the ratio test or root test.
+7. If a test gives an inconclusive result, choose another test.
+:::
+
+### Example 23.27: A mixed expression
+
+Determine whether
+
+$$
+\sum_{n=2}^{\infty}\frac{n^2+\ln n}{n^4+3n}
+$$
+
+converges.
+
+The dominant behavior is
+
+$$
+\frac{n^2}{n^4}=\frac1{n^2}.
+$$
+
+Using limit comparison with $1/n^2$,
+
+$$
+\lim_{n\to\infty}
+\frac{(n^2+\ln n)/(n^4+3n)}{1/n^2}
+=
+\lim_{n\to\infty}\frac{n^4+n^2\ln n}{n^4+3n}=1.
+$$
+
+Since $\sum 1/n^2$ converges, the original series converges.
+
+### Example 23.28: An alternating series with absolute convergence
+
+Consider
+
+$$
+\sum_{n=1}^{\infty}(-1)^n\frac{n}{n^3+1}.
+$$
+
+The absolute value series is
+
+$$
+\sum_{n=1}^{\infty}\frac{n}{n^3+1}.
+$$
+
+For large $n$, this behaves like $1/n^2$, so it converges by limit comparison. Therefore the original series converges absolutely.
+
+### Example 23.29: An alternating series with conditional convergence
+
+Consider
+
+$$
+\sum_{n=2}^{\infty}(-1)^n\frac{1}{\ln n}.
+$$
+
+The terms $1/\ln n$ decrease to $0$, so the alternating series converges. But the absolute value series
+
+$$
+\sum_{n=2}^{\infty}\frac{1}{\ln n}
+$$
+
+diverges because its terms are eventually larger than $1/n$. Therefore the original series is conditionally convergent.
+
+## 23.14 Infinite series in probability and statistics
+
+Series appear naturally in discrete probability. If $X$ is a discrete random variable with possible values $x_1,x_2,x_3,\ldots$, then the probabilities must satisfy
+
+$$
+\sum_{n=1}^{\infty}P(X=x_n)=1.
+$$
+
+Expected values are also series:
+
+$$
+E[X]=\sum_{n=1}^{\infty}x_n P(X=x_n),
+$$
+
+provided the series converges absolutely in the appropriate sense.
+
+### Example 23.30: A geometric distribution
+
+Suppose $X$ is the number of trials needed to get the first success, where each trial succeeds with probability $p$. Then
+
+$$
+P(X=n)=(1-p)^{n-1}p,
+\qquad n=1,2,3,\ldots.
+$$
+
+The total probability is
+
+$$
+\sum_{n=1}^{\infty}(1-p)^{n-1}p
+=p\sum_{n=1}^{\infty}(1-p)^{n-1}
+=p\sum_{k=0}^{\infty}(1-p)^k.
+$$
+
+Since $0<1-p<1$,
+
+$$
+p\sum_{k=0}^{\infty}(1-p)^k
+=p\cdot\frac{1}{1-(1-p)}=1.
+$$
+
+This is why the geometric distribution is a valid probability model.
+
+### Example 23.31: A heavy-tailed discrete distribution
+
+For $p>1$, define
+
+$$
+P(X=n)=\frac{1}{C n^p},
+\qquad n=1,2,3,\ldots,
+$$
+
+where
+
+$$
+C=\sum_{n=1}^{\infty}\frac{1}{n^p}.
+$$
+
+The constant $C$ is finite exactly when $p>1$. But the expected value involves
+
+$$
+E[X]=\sum_{n=1}^{\infty}n\cdot\frac{1}{C n^p}
+=\frac1C\sum_{n=1}^{\infty}\frac{1}{n^{p-1}}.
+$$
+
+This expected value is finite only when $p-1>1$, meaning $p>2$.
+
+Thus a distribution may have total probability $1$ but infinite mean. This matters in risk modeling, finance, networks, and robust statistics.
+
+```{python}
+#| label: fig-ch23-discrete-tail
+#| fig-cap: "Partial normalization and partial mean for a discrete power-law model."
+#| fig-width: 7
+#| fig-height: 4.5
+
+N = 10000
+n = np.arange(1, N + 1)
+p = 1.5
+weights = 1 / n**p
+partial_total = np.cumsum(weights)
+partial_mean_unnormalized = np.cumsum(n * weights)
+
+plt.figure()
+plt.plot(n, partial_total / partial_total[-1], label="partial probability mass, normalized")
+plt.plot(n, partial_mean_unnormalized / partial_mean_unnormalized[-1], label="partial mean contribution, normalized")
+plt.xscale("log")
+plt.xlabel("largest included n")
+plt.ylabel("fraction of partial total")
+plt.title("Heavy tails can make means unstable")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+## 23.15 Infinite series in computation and AI
+
+Modern computation often replaces a difficult object by a sequence of simpler approximations. Infinite series explain why these approximations work and how errors accumulate.
+
+### Iterative corrections
+
+Suppose a model improves by adding smaller and smaller corrections:
+
+$$
+\text{model}=\text{first guess}+\text{correction}_1+\text{correction}_2+\cdots.
+$$
+
+If the corrections form a convergent series, the process approaches a stable limit. If not, the iterative procedure may drift, oscillate, or explode.
+
+Gradient-based optimization also involves accumulated updates. In one dimension,
+
+$$
+x_{k+1}=x_k-\eta_k f'(x_k).
+$$
+
+The total movement after many iterations is a series of update sizes. In advanced optimization theory, conditions such as
+
+$$
+\sum_{k=1}^{\infty}\eta_k=\infty,
+\qquad
+\sum_{k=1}^{\infty}\eta_k^2<\infty
+$$
+
+appear frequently. These say that the steps are large enough to keep learning but small enough to control accumulated noise.
+
+### Approximation and truncation
+
+A computer never adds infinitely many terms. It computes a partial sum
+
+$$
+s_N=\sum_{n=1}^{N}a_n.
+$$
+
+Mathematical analysis asks how large the truncation error is:
+
+$$
+R_N=S-s_N.
+$$
+
+A series representation is useful only if $R_N$ can be made small with feasible $N$.
+
+### Numerical caution
+
+A mathematically convergent series can still be numerically inefficient. For example, the harmonic-like alternating series for $\ln 2$ converges very slowly. Faster equivalent formulas are often preferred in computation.
+
+```{python}
+#| label: fig-ch23-step-size-series
+#| fig-cap: "Step-size sequences used in optimization: sums of eta_k and eta_k squared."
+#| fig-width: 7
+#| fig-height: 4.5
+
+K = 5000
+k = np.arange(1, K + 1)
+eta = 1 / k
+sum_eta = np.cumsum(eta)
+sum_eta_sq = np.cumsum(eta**2)
+
+plt.figure()
+plt.plot(k, sum_eta, label="sum of eta_k")
+plt.plot(k, sum_eta_sq, label="sum of eta_k squared")
+plt.xscale("log")
+plt.xlabel("K")
+plt.ylabel("partial sum")
+plt.title("A common optimization step-size pattern")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+## 23.16 Numerical experiments with convergence speed
+
+Convergence is not just a yes-or-no property. The speed of convergence matters. A series may converge but require millions of terms to obtain modest accuracy.
+
+### Example 23.32: Comparing convergence speeds
+
+The series
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{n^2}
+$$
+
+converges slowly, with error roughly on the order of $1/N$. The series
+
+$$
+\sum_{n=0}^{\infty}\left(\frac12\right)^n
+$$
+
+converges much faster, with geometric error on the order of $(1/2)^N$.
+
+```{python}
+#| label: tbl-ch23-convergence-speed
+#| echo: true
+
+N_values = [10, 100, 1000, 10000]
+rows = []
+for N in N_values:
+    n = np.arange(1, N + 1)
+    p2_partial = np.sum(1 / n**2)
+    p2_error_bound = 1 / N
+    geom_partial = np.sum((1/2)**np.arange(0, N + 1))
+    geom_exact = 2
+    geom_error = abs(geom_exact - geom_partial)
+    rows.append((N, p2_error_bound, geom_error))
+
+pd.DataFrame(rows, columns=["N", "p-series error bound", "geometric actual error"])
+```
+
+The table shows an important computational lesson: convergence alone is not enough. We also need rates of convergence.
+
+## 23.17 A compact map of common tests
+
+The following table summarizes the main tests of this chapter.
+
+| Series pattern | Typical test | Main idea |
+|---|---:|---|
+| $a_n$ does not approach $0$ | nth-term test | convergence is impossible |
+| $ar^n$ | geometric series | converges exactly when $|r|<1$ |
+| cancellation like $b_n-b_{n+1}$ | telescoping | most terms cancel in partial sums |
+| resembles $1/n^p$ | $p$-series or comparison | boundary is $p=1$ |
+| positive and comparable to known series | direct comparison | bound by a known series |
+| same dominant behavior as known series | limit comparison | compare ratio of terms |
+| positive decreasing terms from $f(n)$ | integral test | compare sum to area |
+| alternating decreasing terms | alternating series test | cancellation forces convergence |
+| factorials or exponentials | ratio test | compare consecutive terms |
+| terms raised to the $n$th power | root test | extract the exponential rate |
+
+## 23.18 Summary
+
+An infinite series is the limit of its partial sums. This simple definition turns infinite addition into a sequence problem. Some series can be summed exactly, especially geometric and telescoping series. Many others cannot be summed exactly, so we use convergence tests.
+
+The main principles are:
+
+- If $a_n$ does not approach $0$, then $\sum a_n$ diverges.
+- Geometric series converge exactly when $|r|<1$.
+- $p$-series converge exactly when $p>1$.
+- Comparison tests transfer known convergence behavior to new series.
+- The integral test connects infinite sums to improper integrals.
+- Alternating signs can produce conditional convergence.
+- Absolute convergence is stronger and more stable than conditional convergence.
+- Ratio and root tests are powerful for factorials, exponentials, and powers.
+- Remainder estimates turn convergence theory into computational accuracy.
+
+Infinite series are central to later chapters on power series and Taylor series. They are also central to modern computation, where complicated objects are approximated by finite truncations of infinite processes.
+
+## Exercises
+
+### Conceptual exercises
+
+1. Explain the difference between a sequence and a series.
+2. What is the sequence of partial sums for $\sum_{n=1}^{\infty}a_n$?
+3. Give an example of a sequence $a_n$ such that $a_n\to 0$ but $\sum a_n$ diverges.
+4. Explain why the nth-term test can prove divergence but not convergence.
+5. Explain in words why a geometric series with $|r|<1$ converges.
+6. Explain in words why a geometric series with $r=1$ diverges when $a\ne 0$.
+7. What does it mean for a series to telescope?
+8. Why are $p$-series important as comparison standards?
+9. Explain the difference between direct comparison and limit comparison.
+10. Why does the integral test require the function to be positive and decreasing?
+11. What is the difference between absolute and conditional convergence?
+12. Why is conditional convergence more delicate than absolute convergence?
+13. Give an example of a series for which the ratio test is inconclusive.
+14. Give an example of a series for which the root test is useful.
+15. Explain why convergence speed matters in numerical computation.
+
+### Basic computational exercises
+
+16. Find the first five partial sums of $\sum_{n=1}^{\infty}1/3^n$.
+17. Find the first five partial sums of $\sum_{n=1}^{\infty}(-1)^{n+1}/n$.
+18. Determine whether $\sum_{n=0}^{\infty}4(1/5)^n$ converges, and find its sum if it converges.
+19. Determine whether $\sum_{n=0}^{\infty}7(-3/4)^n$ converges, and find its sum if it converges.
+20. Determine whether $\sum_{n=0}^{\infty}2(5/4)^n$ converges.
+21. Compute $\sum_{n=1}^{\infty}1/[n(n+1)]$.
+22. Compute $\sum_{n=2}^{\infty}1/[n(n-1)]$.
+23. Compute $\sum_{n=1}^{\infty}2/[n(n+2)]$.
+24. Determine whether $\sum_{n=1}^{\infty}(n+1)/(3n+2)$ converges.
+25. Determine whether $\sum_{n=1}^{\infty}\sin(n)/n$ can be decided by the nth-term test.
+
+### $p$-series and comparison exercises
+
+26. Determine whether $\sum_{n=1}^{\infty}1/n^{3/2}$ converges.
+27. Determine whether $\sum_{n=1}^{\infty}1/n^{0.9}$ converges.
+28. Determine whether $\sum_{n=1}^{\infty}1/\sqrt{n^3}$ converges.
+29. Determine whether $\sum_{n=1}^{\infty}1/(n^2+1)$ converges.
+30. Determine whether $\sum_{n=1}^{\infty}1/(n+5)$ converges.
+31. Determine whether $\sum_{n=1}^{\infty}(2n+1)/(n^3+4)$ converges.
+32. Determine whether $\sum_{n=1}^{\infty}(n^2+3)/(n^4+n)$ converges.
+33. Determine whether $\sum_{n=1}^{\infty}\sqrt n/(n^2+1)$ converges.
+34. Determine whether $\sum_{n=2}^{\infty}1/[n(\ln n)^2]$ converges.
+35. Determine whether $\sum_{n=2}^{\infty}1/[n\ln n]$ converges.
+
+### Integral-test exercises
+
+36. Use the integral test to decide whether $\sum_{n=1}^{\infty}1/(n+1)^2$ converges.
+37. Use the integral test to decide whether $\sum_{n=2}^{\infty}1/[n(\ln n)^3]$ converges.
+38. Use the integral test to decide whether $\sum_{n=3}^{\infty}1/[n\ln n\ln(\ln n)]$ converges.
+39. Use the integral test to estimate the error after $100$ terms of $\sum 1/n^2$.
+40. Use the integral test to find $N$ such that the tail of $\sum 1/n^3$ after $N$ terms is less than $10^{-4}$.
+41. Explain why numerical partial sums may be misleading for slowly divergent series.
+42. Compare the first $1000$ partial sums of $\sum 1/n$ and $\sum 1/[n\ln n]$.
+43. For $p>1$, derive an upper bound for the remainder of $\sum 1/n^p$.
+44. For $p=2$, compare the actual numerical tail after $N=100$ terms with the integral bound using Python.
+45. Give an example of a positive decreasing sequence where the integral test applies.
+
+### Alternating-series exercises
+
+46. Determine whether $\sum_{n=1}^{\infty}(-1)^{n+1}/\sqrt n$ converges.
+47. Determine whether $\sum_{n=1}^{\infty}(-1)^n/n^2$ converges absolutely, conditionally, or diverges.
+48. Determine whether $\sum_{n=2}^{\infty}(-1)^n/\ln n$ converges absolutely, conditionally, or diverges.
+49. Determine whether $\sum_{n=1}^{\infty}(-1)^n n/(n^2+1)$ converges absolutely, conditionally, or diverges.
+50. Estimate how many terms are needed to approximate $\sum (-1)^{n+1}/n$ within $0.0001$.
+51. Estimate how many terms are needed to approximate $\sum (-1)^{n+1}/n^2$ within $0.0001$.
+52. Explain why the alternating series test does not apply to $\sum (-1)^n(2+rac1n)$.
+53. Find an alternating series whose terms go to zero but are not eventually decreasing.
+54. Does the alternating series test prove convergence for $\sum (-1)^n\sin(1/n)$? Explain.
+55. Use Python to plot partial sums of an alternating convergent series and describe the oscillation.
+
+### Ratio and root test exercises
+
+56. Use the ratio test on $\sum n!/10^n$.
+57. Use the ratio test on $\sum 5^n/n!$.
+58. Use the ratio test on $\sum n^3/2^n$.
+59. Use the ratio test on $\sum 2^n/n^3$.
+60. Use the root test on $\sum [(3n+1)/(4n+5)]^n$.
+61. Use the root test on $\sum [(n+2)/(2n+1)]^n$.
+62. Use the root test on $\sum (1+1/n)^{n^2}/3^n$.
+63. Give an example where the ratio test gives $L=1$ but the series converges.
+64. Give an example where the ratio test gives $L=1$ but the series diverges.
+65. Give an example where the root test gives $L=1$ and is inconclusive.
+
+### Modeling and application exercises
+
+66. A machine produces yearly savings of $5000$ dollars, discounted by $0.92$ each year. Model the present value as a geometric series and find the sum.
+67. A medication dose contributes effects that decay by a factor of $0.7$ each hour. If each dose contributes initial effect $D$, model the long-run accumulated effect after repeated hourly dosing.
+68. A probability model has $P(X=n)=c(0.8)^n$ for $n=0,1,2,\ldots$. Find $c$.
+69. A probability model has $P(X=n)=c/n^3$ for $n=1,2,3,\ldots$. Explain why $c$ exists.
+70. For the model in Exercise 69, determine whether $E[X]$ is finite.
+71. A model has update sizes $\eta_k=1/k$. Does $\sum \eta_k$ converge? Does $\sum \eta_k^2$ converge?
+72. A model has update sizes $\eta_k=1/\sqrt k$. Does $\sum \eta_k$ converge? Does $\sum \eta_k^2$ converge?
+73. Explain why a learning algorithm might require step sizes that go to zero.
+74. Explain why step sizes that go to zero too quickly might stop learning too soon.
+75. A signal is approximated by adding harmonics with amplitudes $1/n^2$. Explain why the total amplitude is controlled.
+
+### Python exercises
+
+76. Write Python code to compute the first $N$ partial sums of a given sequence $a_n$.
+77. Plot partial sums of $\sum 1/n^p$ for $p=0.8,1,1.2,2$.
+78. Estimate numerically how many terms of $\sum 1/n^2$ are needed so that the integral-test upper bound is less than $10^{-5}$.
+79. Compute and plot partial sums of the alternating harmonic series.
+80. Use Python to compare the convergence speed of $\sum (1/2)^n$ and $\sum 1/n^2$.
+81. Use Python to explore the ratio-test quantity for $a_n=n^4/3^n$.
+82. Use Python to explore the root-test quantity for $a_n=((2n+1)/(5n-1))^n$.
+83. Simulate a geometric distribution and compare empirical probabilities with the geometric series formula.
+84. Numerically investigate the partial sums of $\sum 1/[n\ln n]$ for large $N$.
+85. Create a table showing partial sums of $\sum 1/n^p$ for several $p$ and $N$ values.
+
+### Challenge exercises
+
+86. Prove the formula for finite geometric sums.
+87. Prove the nth-term test using partial sums.
+88. Prove the direct comparison test for nonnegative series.
+89. Prove the limit comparison test using inequalities.
+90. Prove the alternating series error bound.
+91. Show that $\sum_{n=1}^{\infty}1/[n(n+1)(n+2)]$ converges and find its sum.
+92. Determine whether $\sum_{n=2}^{\infty}1/[n(\ln n)(\ln(\ln n))^2]$ converges.
+93. Determine whether $\sum_{n=1}^{\infty}(-1)^n\ln n/n$ converges.
+94. Determine whether $\sum_{n=1}^{\infty}n^n/n!$ converges or diverges.
+95. Determine whether $\sum_{n=1}^{\infty}n!/n^n$ converges or diverges.
+96. Let $a_n>0$ and suppose $\lim n a_n=5$. Determine whether $\sum a_n$ converges or diverges.
+97. Let $a_n>0$ and suppose $\lim n^2 a_n=5$. Determine whether $\sum a_n$ converges or diverges.
+98. Find a conditionally convergent series and explain why rearrangement is dangerous.
+99. Research a computational algorithm that uses an infinite series and describe how it is truncated in practice.
+100. Write a short essay explaining why infinite series are a bridge from calculus to numerical analysis, probability, and machine learning.
+
+## Python lab
+
+**Lab file:** [calculus-single-chapter-23-lab.ipynb](../labs/calculus-single-chapter-23-lab.ipynb)
+
+Lab theme: Visualize partial sums, test convergence numerically, compare convergence rates, and estimate truncation error.
+
+## Interactive HTML page
+
+**Interactive page:** [calculus-single-chapter-23-interactive.html](../htmls/calculus-single-chapter-23-interactive.html)
+

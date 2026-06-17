@@ -1,0 +1,12 @@
+{
+  "hash": "4b81775d106f883256c5df8bde28ee3f",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: \"Python Reference\"\n---\n\n# Python Reference\n\n## Standard imports\n\n::: {#e48a308c .cell execution_count=1}\n``` {.python .cell-code}\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport sympy as sp\n```\n:::\n\n\n## Plotting a function\n\n::: {#02ec531d .cell execution_count=2}\n``` {.python .cell-code}\nx = np.linspace(-2, 2, 400)\ny = x**2\nplt.plot(x, y)\nplt.axhline(0, linewidth=0.8)\nplt.axvline(0, linewidth=0.8)\nplt.show()\n```\n:::\n\n\n## Symbolic differentiation\n\n::: {#0b334542 .cell execution_count=3}\n``` {.python .cell-code}\nx = sp.symbols('x')\nf = sp.exp(-x**2)\nsp.diff(f, x)\n```\n:::\n\n\n## Numerical integration\n\n::: {#ba25f30c .cell execution_count=4}\n``` {.python .cell-code}\nfrom scipy.integrate import quad\nvalue, error = quad(lambda x: np.exp(-x**2), 0, 1)\n```\n:::\n\n\n",
+    "supporting": [
+      "python-reference_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

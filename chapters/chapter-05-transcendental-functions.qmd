@@ -1,0 +1,1412 @@
+---
+title: "Chapter 5: Exponential, Logarithmic, and Trigonometric Functions"
+---
+
+# Exponential, Logarithmic, and Trigonometric Functions {#sec-transcendental-functions}
+
+The previous chapters developed limits, continuity, derivatives, and the basic rules for differentiating functions built from powers and algebraic operations. Those functions are powerful, but they are not enough for modern modeling. Many of the most important phenomena in applied mathematics, statistics, data science, machine learning, physics, biology, finance, and engineering are governed by three families of functions:
+
+1. **exponential functions**, which model multiplicative growth and decay;
+2. **logarithmic functions**, which turn multiplication into addition and measure scale;
+3. **trigonometric functions**, which model oscillation, periodicity, rotation, and waves.
+
+These functions are often called **transcendental functions** because they go beyond algebraic combinations of polynomials. In calculus, they are not optional decorations. They are part of the core language. Exponentials appear in growth, radioactive decay, compound interest, differential equations, probability densities, neural-network activations, and continuous-time stochastic models. Logarithms appear in entropy, information, likelihood, loss functions, scaling laws, and numerical stability. Trigonometric functions appear in waves, Fourier analysis, seasonal data, signal processing, rotations, and periodic feature engineering.
+
+::: {.callout-note}
+## Chapter theme
+Exponential, logarithmic, and trigonometric functions are the standard nonlinear functions of continuous change. Their derivatives reveal why they are so useful: exponentials reproduce themselves under differentiation, logarithms measure relative change, and sine and cosine convert circular motion into periodic signals.
+:::
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. describe why exponential, logarithmic, and trigonometric functions are central in modeling;
+2. use the defining properties of $e^x$ and $\ln x$ to compute derivatives;
+3. distinguish absolute change from relative change;
+4. compute derivatives of $a^x$, $\ln x$, $\log_a x$, and compositions involving them;
+5. use logarithmic differentiation to simplify derivative calculations;
+6. model exponential growth, exponential decay, doubling time, and half-life;
+7. understand radians, the unit circle, periodicity, amplitude, period, and phase shift;
+8. compute derivatives of $\sin x$, $\cos x$, $\tan x$, and the reciprocal trigonometric functions;
+9. compute derivatives of inverse trigonometric functions;
+10. use Python to visualize exponential, logarithmic, and sinusoidal behavior;
+11. explain how these functions appear in probability, statistics, optimization, signal processing, and machine learning.
+
+## 5.1 Why transcendental functions are necessary
+
+A polynomial can express many useful relationships, but not all relationships are polynomial. For example, suppose a quantity grows by the same **percentage** during each unit of time. If a population increases by $5\%$ per year, then after one year it is multiplied by $1.05$. After two years it is multiplied by $1.05^2$. After $t$ years, a natural model is
+
+$$
+P(t)=P_0(1.05)^t.
+$$
+
+The variable is in the exponent. This is qualitatively different from a polynomial.
+
+Now suppose we want to ask how long it takes the population to double. We must solve
+
+$$
+2P_0=P_0(1.05)^t.
+$$
+
+After canceling $P_0$, the unknown $t$ is still in the exponent:
+
+$$
+2=(1.05)^t.
+$$
+
+To solve for $t$, we need a logarithm.
+
+Similarly, suppose a system oscillates: temperature over a day, voltage in an alternating-current circuit, a sound wave, or a seasonal pattern in sales. A polynomial may fit a short interval, but it does not naturally repeat forever. Periodic behavior is expressed by trigonometric functions such as
+
+$$
+f(t)=A\cos(\omega t+\phi)+D.
+$$
+
+Each of these function families reflects a basic type of structure:
+
+| Function type | Fundamental structure | Typical model |
+|---|---|---|
+| Exponential | constant relative change | growth, decay, compounding |
+| Logarithmic | scale and inverse exponential behavior | solving for time, information, likelihood |
+| Trigonometric | periodic change | waves, signals, rotation, seasonality |
+
+::: {.callout-tip}
+## Modeling principle
+Use exponential functions when change is proportional to the current amount. Use logarithms when the input spans many scales or when an unknown appears in an exponent. Use trigonometric functions when the phenomenon repeats or arises from circular motion.
+:::
+
+## 5.2 The natural exponential function
+
+The most important exponential function is the **natural exponential function**, written $e^x$ or $\exp(x)$. The number $e$ is approximately
+
+$$
+e\approx 2.718281828459045.
+$$
+
+The natural exponential function is special because it is its own derivative.
+
+::: {.callout-tip}
+## Definition 5.1: The natural exponential function
+The natural exponential function is the function $f(x)=e^x$ characterized by
+
+$$
+f'(x)=f(x)
+$$
+
+and
+
+$$
+f(0)=1.
+$$
+
+Equivalently,
+
+$$
+\frac{d}{dx}e^x=e^x.
+$$
+:::
+
+This property says that the instantaneous rate of change of $e^x$ is exactly equal to its current value. When $x$ is large, $e^x$ is large and grows rapidly. When $x$ is negative, $e^x$ is positive but small.
+
+The exponential function has the fundamental algebraic laws
+
+$$
+e^{x+y}=e^x e^y,
+$$
+
+$$
+e^{x-y}=\frac{e^x}{e^y},
+$$
+
+and
+
+$$
+e^0=1.
+$$
+
+It is always positive:
+
+$$
+e^x>0
+$$
+
+for every real number $x$.
+
+### Example 5.1: Differentiating expressions involving $e^x$
+
+Let
+
+$$
+f(x)=4e^x-3x^2+7.
+$$
+
+Using linearity and the derivative of $e^x$,
+
+$$
+f'(x)=4e^x-6x.
+$$
+
+If
+
+$$
+g(x)=e^{x^2+1},
+$$
+
+then the chain rule gives
+
+$$
+g'(x)=e^{x^2+1}\cdot 2x.
+$$
+
+The outer function is $e^u$, whose derivative is $e^u$. The inner function is $u=x^2+1$, whose derivative is $2x$.
+
+### Example 5.2: Exponential growth from a differential equation
+
+Suppose a quantity $P(t)$ satisfies
+
+$$
+\frac{dP}{dt}=0.08P.
+$$
+
+This says the rate of change is $8\%$ of the current amount per unit time. A solution is
+
+$$
+P(t)=P_0e^{0.08t}.
+$$
+
+Indeed,
+
+$$
+\frac{d}{dt}P_0e^{0.08t}=0.08P_0e^{0.08t}=0.08P(t).
+$$
+
+This equation is a prototype for many models. Growth proportional to current size leads to exponentials.
+
+```{python}
+#| label: fig-ch05-exponential-growth
+#| fig-cap: "Exponential growth and decay compared with a constant baseline."
+#| echo: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-3, 3, 400)
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, np.exp(x), label="exp(x)")
+plt.plot(x, np.exp(-x), label="exp(-x)")
+plt.axhline(1, linestyle="--", linewidth=1, label="y = 1")
+plt.axhline(0, linewidth=1)
+plt.axvline(0, linewidth=1)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Exponential growth and decay")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+::: {.callout-warning}
+## Common mistake
+Do not confuse $e^{x^2}$ with $(e^x)^2$. They are different functions:
+
+$$
+e^{x^2}\ne e^{2x}
+$$
+
+in general. The first has exponent $x^2$; the second has exponent $2x$.
+:::
+
+## 5.3 General exponential functions
+
+A general exponential function has the form
+
+$$
+f(x)=a^x,
+$$
+
+where $a>0$ and $a\ne 1$. Every such function can be written using the natural exponential function:
+
+$$
+a^x=e^{x\ln a}.
+$$
+
+This identity is one reason the natural exponential is the central exponential function. It allows all bases to be handled using $e^x$ and logarithms.
+
+::: {.callout-tip}
+## Theorem 5.1: Derivative of $a^x$
+If $a>0$ and $a\ne 1$, then
+
+$$
+\frac{d}{dx}a^x=a^x\ln a.
+$$
+:::
+
+### Proof
+
+Using $a^x=e^{x\ln a}$ and the chain rule,
+
+$$
+\frac{d}{dx}a^x=\frac{d}{dx}e^{x\ln a}=e^{x\ln a}\ln a=a^x\ln a.
+$$
+
+The derivative depends on the base through the factor $\ln a$. When $a=e$, this factor is $1$, so the formula becomes
+
+$$
+\frac{d}{dx}e^x=e^x.
+$$
+
+### Example 5.3: Comparing bases
+
+Differentiate
+
+$$
+f(x)=2^x+10^x.
+$$
+
+The derivative is
+
+$$
+f'(x)=2^x\ln 2+10^x\ln 10.
+$$
+
+The base $10$ term grows faster than the base $2$ term because both $10^x$ and $\ln 10$ are larger than the corresponding base $2$ quantities for large positive $x$.
+
+## 5.4 The natural logarithm
+
+The natural logarithm, written $\ln x$, is the inverse function of $e^x$. This means
+
+$$
+y=\ln x
+$$
+
+if and only if
+
+$$
+e^y=x.
+$$
+
+The domain of $\ln x$ is $x>0$, and its range is all real numbers. The logarithm answers the question: **to what power must we raise $e$ to obtain $x$?**
+
+::: {.callout-tip}
+## Definition 5.2: Natural logarithm
+For $x>0$, $\ln x$ is the unique real number satisfying
+
+$$
+e^{\ln x}=x.
+$$
+
+Equivalently, for all real $x$,
+
+$$
+\ln(e^x)=x.
+$$
+:::
+
+The inverse relationship gives the graph of $\ln x$ as the reflection of the graph of $e^x$ across the line $y=x$.
+
+```{python}
+#| label: fig-ch05-exp-log-inverse
+#| fig-cap: "The natural exponential and natural logarithm are inverse functions."
+#| echo: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+x_exp = np.linspace(-3, 3, 400)
+x_log = np.linspace(0.05, 6, 400)
+line = np.linspace(-3, 6, 400)
+
+plt.figure(figsize=(6, 6))
+plt.plot(x_exp, np.exp(x_exp), label="exp(x)")
+plt.plot(x_log, np.log(x_log), label="ln(x)")
+plt.plot(line, line, linestyle="--", linewidth=1, label="y = x")
+plt.xlim(-3, 6)
+plt.ylim(-3, 6)
+plt.axhline(0, linewidth=1)
+plt.axvline(0, linewidth=1)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Inverse relationship between exp and ln")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+### Logarithm laws
+
+For $x>0$, $y>0$, and any real number $r$,
+
+$$
+\ln(xy)=\ln x+\ln y,
+$$
+
+$$
+\ln\left(\frac{x}{y}\right)=\ln x-\ln y,
+$$
+
+and
+
+$$
+\ln(x^r)=r\ln x.
+$$
+
+These laws explain why logarithms are useful for scale. Multiplication becomes addition, division becomes subtraction, and exponents become coefficients.
+
+::: {.callout-warning}
+## Common mistake
+The logarithm does not distribute over addition:
+
+$$
+\ln(x+y)\ne \ln x+\ln y
+$$
+
+in general. Logarithms turn products into sums, not sums into sums.
+:::
+
+## 5.5 The derivative of the logarithm
+
+Since $\ln x$ is the inverse of $e^x$, we can derive its derivative using implicit differentiation.
+
+Let
+
+$$
+y=\ln x.
+$$
+
+Then
+
+$$
+e^y=x.
+$$
+
+Differentiate both sides with respect to $x$:
+
+$$
+e^y\frac{dy}{dx}=1.
+$$
+
+Since $e^y=x$, this becomes
+
+$$
+x\frac{dy}{dx}=1.
+$$
+
+Therefore,
+
+$$
+\frac{dy}{dx}=\frac{1}{x}.
+$$
+
+::: {.callout-tip}
+## Theorem 5.2: Derivative of the natural logarithm
+For $x>0$,
+
+$$
+\frac{d}{dx}\ln x=\frac{1}{x}.
+$$
+
+More generally, if $u(x)>0$ is differentiable, then
+
+$$
+\frac{d}{dx}\ln(u(x))=\frac{u'(x)}{u(x)}.
+$$
+:::
+
+The formula
+
+$$
+\frac{d}{dx}\ln(u(x))=\frac{u'(x)}{u(x)}
+$$
+
+is one of the most important formulas in applied mathematics. It says that the derivative of a logarithm is a **relative rate of change**.
+
+### Example 5.4: Relative change
+
+Let
+
+$$
+P(t)=P_0e^{kt}.
+$$
+
+Then
+
+$$
+\ln P(t)=\ln P_0+kt.
+$$
+
+Differentiating gives
+
+$$
+\frac{d}{dt}\ln P(t)=k.
+$$
+
+But by the chain rule,
+
+$$
+\frac{d}{dt}\ln P(t)=\frac{P'(t)}{P(t)}.
+$$
+
+Thus
+
+$$
+\frac{P'(t)}{P(t)}=k.
+$$
+
+The constant $k$ is the relative growth rate. If $k=0.08$, then the quantity grows at an instantaneous rate of $8\%$ per unit time.
+
+### Example 5.5: Logarithmic differentiation
+
+Differentiate
+
+$$
+y=x^x,
+$$
+
+for $x>0$.
+
+This function is not a simple power function, because the exponent is variable. It is not a simple exponential function, because the base is variable. We use logarithmic differentiation.
+
+Take the natural logarithm of both sides:
+
+$$
+\ln y=\ln(x^x)=x\ln x.
+$$
+
+Differentiate implicitly:
+
+$$
+\frac{y'}{y}=\ln x+1.
+$$
+
+Therefore,
+
+$$
+y'=y(\ln x+1)=x^x(\ln x+1).
+$$
+
+::: {.callout-note}
+## Why logarithmic differentiation works
+Logarithmic differentiation is useful when a function contains products, quotients, powers, or variable exponents. The logarithm converts complicated multiplicative structure into additive structure before differentiation.
+:::
+
+## 5.6 Logarithms with other bases
+
+For $a>0$ and $a\ne 1$, the logarithm base $a$ is defined by
+
+$$
+y=\log_a x
+$$
+
+if and only if
+
+$$
+a^y=x.
+$$
+
+Using the natural logarithm, we can write
+
+$$
+\log_a x=\frac{\ln x}{\ln a}.
+$$
+
+::: {.callout-tip}
+## Theorem 5.3: Derivative of $\log_a x$
+For $a>0$, $a\ne 1$, and $x>0$,
+
+$$
+\frac{d}{dx}\log_a x=\frac{1}{x\ln a}.
+$$
+:::
+
+### Example 5.6: Derivative of a base-10 logarithm
+
+Since
+
+$$
+\log_{10}x=\frac{\ln x}{\ln 10},
+$$
+
+we have
+
+$$
+\frac{d}{dx}\log_{10}x=\frac{1}{x\ln 10}.
+$$
+
+Base-10 logarithms are common when measuring orders of magnitude. Natural logarithms are more natural for calculus because their derivative has the clean form $1/x$.
+
+## 5.7 Exponential growth, decay, doubling time, and half-life
+
+The model
+
+$$
+P(t)=P_0e^{kt}
+$$
+
+has three important cases:
+
+- if $k>0$, the quantity grows exponentially;
+- if $k=0$, the quantity remains constant;
+- if $k<0$, the quantity decays exponentially.
+
+### Doubling time
+
+If $k>0$, the doubling time $T_d$ satisfies
+
+$$
+P(T_d)=2P_0.
+$$
+
+Using the model,
+
+$$
+P_0e^{kT_d}=2P_0.
+$$
+
+Cancel $P_0$ and take logarithms:
+
+$$
+kT_d=\ln 2.
+$$
+
+Thus
+
+$$
+T_d=\frac{\ln 2}{k}.
+$$
+
+### Half-life
+
+If $k<0$, the half-life $T_h$ satisfies
+
+$$
+P(T_h)=\frac{1}{2}P_0.
+$$
+
+Then
+
+$$
+e^{kT_h}=\frac{1}{2}.
+$$
+
+Taking logarithms gives
+
+$$
+kT_h=-\ln 2.
+$$
+
+Therefore
+
+$$
+T_h=\frac{-\ln 2}{k}.
+$$
+
+Since $k<0$, the half-life is positive.
+
+### Example 5.7: A decay model
+
+Suppose a substance decays according to
+
+$$
+A(t)=100e^{-0.03t},
+$$
+
+where $t$ is measured in years. The half-life is
+
+$$
+T_h=\frac{-\ln 2}{-0.03}=\frac{\ln 2}{0.03}\approx 23.10.
+$$
+
+So the amount is cut in half approximately every $23.10$ years.
+
+```{python}
+#| label: fig-ch05-growth-decay-parameters
+#| fig-cap: "Exponential models with different growth and decay rates."
+#| echo: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 10, 400)
+rates = [-0.3, -0.1, 0.0, 0.1, 0.3]
+
+plt.figure(figsize=(7, 4.5))
+for k in rates:
+    plt.plot(t, np.exp(k*t), label=f"k = {k}")
+plt.xlabel("t")
+plt.ylabel("exp(k t)")
+plt.title("Effect of the rate parameter k")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 5.8 Radians and circular motion
+
+Trigonometric functions are most naturally defined using the unit circle. Before doing calculus with trigonometric functions, we must measure angles in **radians**, not degrees.
+
+::: {.callout-tip}
+## Definition 5.3: Radian measure
+An angle has measure $\theta$ radians if it cuts off an arc of length $\theta$ on the unit circle.
+
+On a circle of radius $r$, an angle of $\theta$ radians cuts off arc length
+
+$$
+s=r\theta.
+$$
+:::
+
+One full revolution around the unit circle has circumference $2\pi$, so
+
+$$
+360^\circ=2\pi \text{ radians}.
+$$
+
+Thus
+
+$$
+180^\circ=\pi \text{ radians}.
+$$
+
+Radians are essential in calculus because the clean derivative formulas for sine and cosine depend on radian measure.
+
+::: {.callout-warning}
+## Radians are not optional in calculus
+The formula
+
+$$
+\frac{d}{dx}\sin x=\cos x
+$$
+
+is true when $x$ is measured in radians. If degrees are used, an extra conversion factor appears.
+:::
+
+## 5.9 Sine and cosine from the unit circle
+
+Let a point move around the unit circle. If the angle from the positive $x$-axis is $\theta$, then the point has coordinates
+
+$$
+(\cos\theta,\sin\theta).
+$$
+
+This defines cosine as the horizontal coordinate and sine as the vertical coordinate.
+
+::: {.callout-tip}
+## Definition 5.4: Sine and cosine
+For a real number $\theta$, let $(x,y)$ be the point on the unit circle corresponding to angle $\theta$ radians. Then
+
+$$
+\cos\theta=x
+$$
+
+and
+
+$$
+\sin\theta=y.
+$$
+:::
+
+The unit circle immediately gives the fundamental identity
+
+$$
+\sin^2\theta+\cos^2\theta=1.
+$$
+
+It also shows that sine and cosine are periodic:
+
+$$
+\sin(\theta+2\pi)=\sin\theta,
+$$
+
+$$
+\cos(\theta+2\pi)=\cos\theta.
+$$
+
+The number $2\pi$ is the period of both sine and cosine.
+
+```{python}
+#| label: fig-ch05-sin-cos
+#| fig-cap: "Sine and cosine are periodic signals shifted relative to each other."
+#| echo: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-2*np.pi, 2*np.pi, 800)
+plt.figure(figsize=(8, 4.5))
+plt.plot(x, np.sin(x), label="sin(x)")
+plt.plot(x, np.cos(x), label="cos(x)")
+plt.axhline(0, linewidth=1)
+plt.axvline(0, linewidth=1)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Sine and cosine")
+plt.xticks([-2*np.pi, -np.pi, 0, np.pi, 2*np.pi], ["-2π", "-π", "0", "π", "2π"])
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 5.10 Derivatives of sine and cosine
+
+The derivative formulas for sine and cosine are among the central results of differential calculus.
+
+::: {.callout-tip}
+## Theorem 5.4: Derivatives of sine and cosine
+For $x$ measured in radians,
+
+$$
+\frac{d}{dx}\sin x=\cos x
+$$
+
+and
+
+$$
+\frac{d}{dx}\cos x=-\sin x.
+$$
+:::
+
+These formulas match the geometry of circular motion. When a point moves around the unit circle, its vertical coordinate is $\sin x$ and its horizontal coordinate is $\cos x$. The rate of change of one coordinate is controlled by the other coordinate, with a sign determined by direction of motion.
+
+### Example 5.8: Differentiating trigonometric functions
+
+Let
+
+$$
+f(x)=3\sin x-5\cos x.
+$$
+
+Then
+
+$$
+f'(x)=3\cos x+5\sin x.
+$$
+
+The sign on the second term changes because the derivative of $\cos x$ is $-\sin x$.
+
+### Example 5.9: Chain rule with trigonometric functions
+
+Let
+
+$$
+g(t)=\sin(4t^2+1).
+$$
+
+Then
+
+$$
+g'(t)=\cos(4t^2+1)\cdot 8t.
+$$
+
+The outer function is $\sin u$, whose derivative is $\cos u$. The inner function is $u=4t^2+1$, whose derivative is $8t$.
+
+## 5.11 Tangent, secant, cosecant, and cotangent
+
+The remaining trigonometric functions are defined from sine and cosine:
+
+$$
+\tan x=\frac{\sin x}{\cos x},
+$$
+
+$$
+\sec x=\frac{1}{\cos x},
+$$
+
+$$
+\csc x=\frac{1}{\sin x},
+$$
+
+and
+
+$$
+\cot x=\frac{\cos x}{\sin x}.
+$$
+
+Their domains exclude values where the denominator is zero.
+
+Using the quotient rule and the derivatives of sine and cosine, we obtain the following formulas.
+
+::: {.callout-tip}
+## Theorem 5.5: Derivatives of the other trigonometric functions
+Where the functions are defined,
+
+$$
+\frac{d}{dx}\tan x=\sec^2 x,
+$$
+
+$$
+\frac{d}{dx}\sec x=\sec x\tan x,
+$$
+
+$$
+\frac{d}{dx}\csc x=-\csc x\cot x,
+$$
+
+and
+
+$$
+\frac{d}{dx}\cot x=-\csc^2 x.
+$$
+:::
+
+### Example 5.10: Derivative of tangent from the quotient rule
+
+Since
+
+$$
+\tan x=\frac{\sin x}{\cos x},
+$$
+
+the quotient rule gives
+
+$$
+\frac{d}{dx}\tan x
+=\frac{(\cos x)(\cos x)-(\sin x)(-\sin x)}{\cos^2 x}.
+$$
+
+Therefore
+
+$$
+\frac{d}{dx}\tan x
+=\frac{\cos^2 x+\sin^2 x}{\cos^2 x}
+=\frac{1}{\cos^2 x}
+=\sec^2 x.
+$$
+
+## 5.12 Sinusoidal models: amplitude, period, and phase
+
+Many real signals are approximately sinusoidal. A general cosine model has the form
+
+$$
+y=A\cos(B(t-C))+D.
+$$
+
+The parameters have geometric meanings:
+
+| Parameter | Meaning |
+|---|---|
+| $A$ | amplitude, the size of oscillation |
+| $B$ | angular frequency |
+| $C$ | phase shift, horizontal shift |
+| $D$ | vertical shift or baseline |
+
+The period is
+
+$$
+T=\frac{2\pi}{|B|}.
+$$
+
+The angular frequency $B$ measures radians per unit time, while the ordinary frequency is
+
+$$
+f=\frac{1}{T}=\frac{|B|}{2\pi}.
+$$
+
+### Example 5.11: A seasonal temperature model
+
+Suppose daily average temperature is modeled by
+
+$$
+T(t)=58+22\cos\left(\frac{2\pi}{365}(t-200)\right),
+$$
+
+where $t$ is measured in days from January 1. The baseline temperature is $58$, the amplitude is $22$, and the period is $365$ days. The warmest day occurs near $t=200$ because the cosine term is maximal when its input is $0$.
+
+The derivative is
+
+$$
+T'(t)=-22\sin\left(\frac{2\pi}{365}(t-200)\right)\frac{2\pi}{365}.
+$$
+
+This derivative measures how quickly the temperature is changing with respect to time.
+
+```{python}
+#| label: fig-ch05-seasonal-model
+#| fig-cap: "A sinusoidal model for seasonal temperature."
+#| echo: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 365, 500)
+T = 58 + 22*np.cos((2*np.pi/365)*(t - 200))
+
+plt.figure(figsize=(8, 4.5))
+plt.plot(t, T)
+plt.xlabel("day of year")
+plt.ylabel("temperature")
+plt.title("Seasonal sinusoidal model")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 5.13 Inverse trigonometric functions
+
+The trigonometric functions are periodic, so they are not one-to-one on their full domains. To define inverse trigonometric functions, we restrict their domains.
+
+For example, sine is restricted to the interval $[-\pi/2,\pi/2]$, where it is one-to-one and has range $[-1,1]$. Its inverse is $\sin^{-1}x$, also written $\arcsin x$.
+
+::: {.callout-tip}
+## Definition 5.5: Principal inverse trigonometric functions
+The inverse sine function $\sin^{-1}x$ has domain $[-1,1]$ and range $[-\pi/2,\pi/2]$.
+
+The inverse cosine function $\cos^{-1}x$ has domain $[-1,1]$ and range $[0,\pi]$.
+
+The inverse tangent function $\tan^{-1}x$ has domain $(-\infty,\infty)$ and range $(-\pi/2,\pi/2)$.
+:::
+
+The notation $\sin^{-1}x$ can be dangerous. It means inverse sine, not reciprocal sine. The reciprocal of sine is $\csc x$.
+
+::: {.callout-warning}
+## Notation warning
+In calculus,
+
+$$
+\sin^{-1}x=\arcsin x,
+$$
+
+but
+
+$$
+(\sin x)^{-1}=\frac{1}{\sin x}=\csc x.
+$$
+
+These are completely different expressions.
+:::
+
+## 5.14 Derivatives of inverse trigonometric functions
+
+Inverse trigonometric derivatives are useful in integration, geometry, probability, and differential equations.
+
+::: {.callout-tip}
+## Theorem 5.6: Derivatives of inverse trigonometric functions
+For $-1<x<1$,
+
+$$
+\frac{d}{dx}\sin^{-1}x=\frac{1}{\sqrt{1-x^2}},
+$$
+
+and
+
+$$
+\frac{d}{dx}\cos^{-1}x=-\frac{1}{\sqrt{1-x^2}}.
+$$
+
+For all real $x$,
+
+$$
+\frac{d}{dx}\tan^{-1}x=\frac{1}{1+x^2}.
+$$
+:::
+
+### Proof of the derivative of $\sin^{-1}x$
+
+Let
+
+$$
+y=\sin^{-1}x.
+$$
+
+Then
+
+$$
+\sin y=x,
+$$
+
+where $-\pi/2<y<\pi/2$. Differentiate implicitly:
+
+$$
+\cos y\frac{dy}{dx}=1.
+$$
+
+Thus
+
+$$
+\frac{dy}{dx}=\frac{1}{\cos y}.
+$$
+
+Since $\sin y=x$ and $y$ is in $(-\pi/2,\pi/2)$, we have $\cos y>0$ and
+
+$$
+\cos y=\sqrt{1-\sin^2 y}=\sqrt{1-x^2}.
+$$
+
+Therefore
+
+$$
+\frac{d}{dx}\sin^{-1}x=\frac{1}{\sqrt{1-x^2}}.
+$$
+
+### Example 5.12: Chain rule with inverse tangent
+
+Let
+
+$$
+f(x)=\tan^{-1}(3x^2).
+$$
+
+Then
+
+$$
+f'(x)=\frac{1}{1+(3x^2)^2}\cdot 6x=\frac{6x}{1+9x^4}.
+$$
+
+## 5.15 Hyperbolic functions and activation functions
+
+Although this chapter focuses on exponentials, logarithms, and circular trigonometric functions, one more family is worth introducing because it appears naturally in calculus and machine learning: the hyperbolic functions.
+
+The hyperbolic sine and cosine are defined by
+
+$$
+\sinh x=\frac{e^x-e^{-x}}{2}
+$$
+
+and
+
+$$
+\cosh x=\frac{e^x+e^{-x}}{2}.
+$$
+
+Their derivatives are
+
+$$
+\frac{d}{dx}\sinh x=\cosh x
+$$
+
+and
+
+$$
+\frac{d}{dx}\cosh x=\sinh x.
+$$
+
+The hyperbolic tangent is
+
+$$
+\tanh x=\frac{\sinh x}{\cosh x}=\frac{e^x-e^{-x}}{e^x+e^{-x}}.
+$$
+
+It maps real numbers into the interval $(-1,1)$ and is closely related to activation functions used in neural networks.
+
+Another common activation function is the logistic sigmoid
+
+$$
+\sigma(x)=\frac{1}{1+e^{-x}}.
+$$
+
+Its derivative is especially elegant:
+
+$$
+\sigma'(x)=\sigma(x)(1-\sigma(x)).
+$$
+
+This identity is one reason the sigmoid function is mathematically convenient, though modern deep learning often uses other activations for numerical and optimization reasons.
+
+```{python}
+#| label: fig-ch05-activation-functions
+#| fig-cap: "The logistic sigmoid and hyperbolic tangent are smooth activation functions."
+#| echo: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-6, 6, 600)
+sigmoid = 1/(1 + np.exp(-x))
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, sigmoid, label="sigmoid")
+plt.plot(x, np.tanh(x), label="tanh")
+plt.axhline(0, linewidth=1)
+plt.axvline(0, linewidth=1)
+plt.xlabel("x")
+plt.ylabel("activation")
+plt.title("Smooth nonlinear activation functions")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 5.16 Numerical stability and logarithmic scale
+
+Exponentials grow very quickly. In computation, this can cause overflow. Logarithms are often used to stabilize calculations.
+
+For example, suppose we need to compute a product of many positive numbers:
+
+$$
+P=x_1x_2\cdots x_n.
+$$
+
+If $n$ is large, this product may overflow or underflow. Instead, compute
+
+$$
+\ln P=\ln x_1+\ln x_2+\cdots+\ln x_n.
+$$
+
+This converts a product into a sum.
+
+In statistics and machine learning, likelihoods are often products of probabilities. Since probabilities are usually less than $1$, long products can become extremely small. For this reason, optimization is usually performed using the log-likelihood instead of the likelihood.
+
+### Example 5.13: Log-likelihood for Bernoulli data
+
+Suppose $y_1,\ldots,y_n$ are observations equal to $0$ or $1$, and suppose
+
+$$
+P(Y_i=1)=p.
+$$
+
+The likelihood is
+
+$$
+L(p)=\prod_{i=1}^n p^{y_i}(1-p)^{1-y_i}.
+$$
+
+The log-likelihood is
+
+$$
+\ell(p)=\sum_{i=1}^n \left[y_i\ln p+(1-y_i)\ln(1-p)\right].
+$$
+
+The log-likelihood is easier to differentiate, easier to compute, and easier to optimize.
+
+```{python}
+#| label: fig-ch05-likelihood-loglikelihood
+#| fig-cap: "Likelihoods can be very small, while log-likelihoods remain numerically manageable."
+#| echo: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+p = np.linspace(0.01, 0.99, 500)
+y = np.array([1, 0, 1, 1, 0, 1, 1, 1, 0, 1])
+loglik = np.array([np.sum(y*np.log(pi) + (1-y)*np.log(1-pi)) for pi in p])
+lik = np.exp(loglik)
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(p, lik, label="likelihood")
+plt.xlabel("p")
+plt.ylabel("L(p)")
+plt.title("Bernoulli likelihood")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(p, loglik, label="log-likelihood")
+plt.xlabel("p")
+plt.ylabel("log L(p)")
+plt.title("Bernoulli log-likelihood")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+## 5.17 Symbolic and numerical verification in Python
+
+Python can help verify derivative formulas, explore graphs, and test modeling behavior. Symbolic computation is useful for exact formulas, while numerical computation is useful for data and approximation.
+
+```{python}
+#| label: lst-ch05-symbolic-derivatives
+#| echo: true
+import sympy as sp
+
+x = sp.symbols("x")
+functions = [
+    sp.exp(3*x),
+    sp.log(x**2 + 1),
+    sp.sin(x)*sp.exp(x),
+    sp.atan(2*x),
+    x**x
+]
+
+for f in functions:
+    print("f(x) =", f)
+    print("f'(x) =", sp.diff(f, x))
+    print()
+```
+
+The output should be compared with the derivative rules in this chapter. Symbolic tools are useful, but they should not replace understanding. A computer algebra system can produce a formula without explaining why the formula is true or how it should be interpreted.
+
+::: {.callout-note}
+## Computational practice
+When using symbolic or numerical tools, always ask three questions:
+
+1. Does the output match the mathematical rules?
+2. Is the domain of the function being respected?
+3. Does the result make sense graphically or in the modeling context?
+:::
+
+## 5.18 AI-age connections
+
+The functions in this chapter appear repeatedly in modern applied mathematics.
+
+### Exponentials in machine learning and statistics
+
+Exponentials are used to convert scores into positive weights. For example, the softmax transformation uses exponentials to convert real-valued scores $z_1,\ldots,z_K$ into probabilities:
+
+$$
+p_i=\frac{e^{z_i}}{e^{z_1}+\cdots+e^{z_K}}.
+$$
+
+This is central in multiclass classification.
+
+### Logarithms in loss functions
+
+Many learning algorithms minimize logarithmic loss. For binary classification, a common loss is
+
+$$
+-\left[y\ln p+(1-y)\ln(1-p)\right].
+$$
+
+This loss strongly penalizes confident wrong predictions and is mathematically connected to maximum likelihood estimation.
+
+### Trigonometric functions in features and signals
+
+Sine and cosine are used to represent periodic data. For example, if $t$ represents time of day, then instead of using $t$ directly, one can use
+
+$$
+\sin\left(\frac{2\pi t}{24}\right)
+$$
+
+and
+
+$$
+\cos\left(\frac{2\pi t}{24}\right)
+$$
+
+to encode the circular nature of the clock. This avoids the artificial discontinuity between $23{:}59$ and $00{:}00$.
+
+### Differentiability and optimization
+
+The derivative formulas in this chapter are also central to optimization. Gradient-based methods need derivatives of loss functions. When a model uses exponentials, logarithms, trigonometric features, or activation functions, the chain rule combines all of their derivatives.
+
+## Chapter summary
+
+This chapter introduced the main transcendental functions used in calculus and modeling.
+
+- The natural exponential function satisfies $\frac{d}{dx}e^x=e^x$.
+- General exponential functions satisfy $\frac{d}{dx}a^x=a^x\ln a$.
+- The natural logarithm is the inverse of $e^x$ and satisfies $\frac{d}{dx}\ln x=1/x$.
+- Logarithmic differentiation is useful for products, quotients, powers, and variable exponents.
+- Exponential models describe constant relative change.
+- Radian measure makes trigonometric derivative formulas simple.
+- Sine and cosine come from the unit circle and satisfy $\frac{d}{dx}\sin x=\cos x$ and $\frac{d}{dx}\cos x=-\sin x$.
+- Other trigonometric derivative formulas follow from the quotient rule.
+- Inverse trigonometric derivatives are derived by implicit differentiation.
+- Exponentials, logarithms, and trigonometric functions are central in statistics, probability, signal processing, machine learning, and AI.
+
+## Exercises
+
+### Conceptual questions
+
+1. Explain why exponential functions are natural for modeling constant percentage growth.
+2. Explain the difference between absolute rate of change and relative rate of change.
+3. Why is $e^x$ called the natural exponential function?
+4. What does $\ln x$ mean in words?
+5. Explain why $\ln(x+y)=\ln x+\ln y$ is usually false.
+6. Why must angles be measured in radians when using the standard derivative formulas for sine and cosine?
+7. Explain why sine and cosine are periodic.
+8. What is the difference between $\sin^{-1}x$ and $(\sin x)^{-1}$?
+9. Explain how a logarithm can help prevent numerical underflow.
+10. Describe one use of sine and cosine in data science or machine learning.
+
+### Derivative practice
+
+Differentiate the functions in Exercises 11--34.
+
+11. $f(x)=7e^x-4x^3+2x$.
+12. $f(x)=e^{5x}$.
+13. $f(x)=e^{-x^2}$.
+14. $f(x)=x^2e^x$.
+15. $f(x)=\frac{e^x}{1+x^2}$.
+16. $f(x)=2^x+3^x$.
+17. $f(x)=\ln x+x^4$.
+18. $f(x)=\ln(x^2+1)$.
+19. $f(x)=\ln(\sqrt{x})$ for $x>0$.
+20. $f(x)=\log_{10}(x^2+3)$.
+21. $f(x)=x\ln x$ for $x>0$.
+22. $f(x)=\ln(\ln x)$ for $x>1$.
+23. $f(x)=\sin x+\cos x$.
+24. $f(x)=x\sin x$.
+25. $f(x)=e^x\cos x$.
+26. $f(x)=\sin(x^2)$.
+27. $f(x)=\cos(e^x)$.
+28. $f(x)=\tan(3x)$.
+29. $f(x)=\sec(x^2)$.
+30. $f(x)=\cot(5x+1)$.
+31. $f(x)=\sin^{-1}(x)$.
+32. $f(x)=\tan^{-1}(2x)$.
+33. $f(x)=\cos^{-1}(x^2)$.
+34. $f(x)=x^x$ for $x>0$.
+
+### Logarithmic differentiation
+
+35. Use logarithmic differentiation to differentiate $y=x^x$.
+36. Use logarithmic differentiation to differentiate $y=(\sin x)^x$ on intervals where $\sin x>0$.
+37. Use logarithmic differentiation to differentiate $y=\frac{x^3\sqrt{x^2+1}}{(x+2)^5}$ for $x>0$.
+38. Use logarithmic differentiation to differentiate $y=(x^2+1)^{\sin x}$.
+39. Let $y=f(x)^{g(x)}$ where $f(x)>0$. Derive a general formula for $y'$.
+40. Explain why logarithmic differentiation requires attention to domains.
+
+### Exponential and logarithmic modeling
+
+41. A population is modeled by $P(t)=500e^{0.04t}$. Find $P'(t)$ and interpret it.
+42. For the model in Exercise 41, find the doubling time.
+43. A substance decays according to $A(t)=80e^{-0.12t}$. Find the half-life.
+44. If $P'(t)=0.03P(t)$ and $P(0)=1200$, find $P(t)$.
+45. If $Q'(t)=-0.07Q(t)$ and $Q(0)=50$, find $Q(t)$.
+46. Suppose an investment grows continuously at annual rate $r$. Write a model for its value after $t$ years.
+47. A quantity doubles every $9$ years. Find the corresponding continuous growth rate $k$.
+48. A quantity has half-life $14$ days. Find the corresponding decay rate $k$.
+49. Show that if $P(t)=P_0e^{kt}$, then $P(t+s)=P(t)e^{ks}$.
+50. Explain why an exponential model cannot become negative if $P_0>0$.
+
+### Trigonometric functions and models
+
+51. Convert $30^\circ$, $45^\circ$, $60^\circ$, $90^\circ$, and $180^\circ$ to radians.
+52. Find the amplitude, period, phase shift, and vertical shift of $y=3\cos(2(x-1))+5$.
+53. Find the amplitude and period of $y=-4\sin(\pi t/6)$.
+54. Write a sinusoidal model with amplitude $10$, period $24$, vertical shift $50$, and maximum at $t=6$.
+55. Differentiate $y=5\sin(2t-1)$.
+56. Differentiate $y=7\cos(\pi t)$.
+57. The temperature is modeled by $T(t)=60+15\cos(2\pi(t-180)/365)$. Find $T'(t)$.
+58. For Exercise 57, identify the day when the model predicts the maximum temperature.
+59. Explain why sine and cosine features are better than raw hour-of-day for representing daily periodicity.
+60. Show that $\sin^2 x+\cos^2 x=1$ implies $2\sin x\cos x+2\cos x(-\sin x)=0$ after differentiating both sides.
+
+### Inverse trigonometric functions
+
+61. State the domain and range of $\sin^{-1}x$.
+62. State the domain and range of $\cos^{-1}x$.
+63. State the domain and range of $\tan^{-1}x$.
+64. Differentiate $f(x)=\sin^{-1}(3x)$ and state where the derivative formula is valid.
+65. Differentiate $f(x)=\tan^{-1}(x^2+1)$.
+66. Differentiate $f(x)=\cos^{-1}(e^{-x})$ and state a reasonable domain.
+67. Derive the formula $\frac{d}{dx}\tan^{-1}x=\frac{1}{1+x^2}$ using implicit differentiation.
+68. Explain why the derivative of $\sin^{-1}x$ becomes large near $x=1$ and $x=-1$.
+
+### Python exercises
+
+69. Use Python to plot $e^x$, $2^x$, and $10^x$ on the same axes for $-2\le x\le 2$.
+70. Use Python to plot $\ln x$, $\log_{10}x$, and $\log_2 x$ for $0.1\le x\le 10$.
+71. Numerically estimate the derivative of $e^x$ at $x=1$ using central differences for several step sizes.
+72. Use SymPy to differentiate $f(x)=e^x\sin x$ and verify the result by hand.
+73. Use Python to simulate exponential decay with three different decay rates.
+74. Generate a sinusoidal data set with noise and fit a sinusoidal curve visually.
+75. Plot the logistic sigmoid and its derivative on the interval $[-8,8]$.
+76. For Bernoulli data, plot the log-likelihood as a function of $p$ and identify its maximum numerically.
+77. Use sine and cosine to encode hour-of-day values from $0$ to $23$ and plot the resulting points in the plane.
+78. Use Python to compare $\ln(1+x)$ and its linear approximation $x$ near $x=0$.
+
+### Challenge problems
+
+79. Prove that if $f'(x)=f(x)$ and $f(0)=1$, then $f(x)>0$ for all $x$.
+80. Suppose $f'(x)=kf(x)$ and $f(0)=f_0$. Show that $f(x)=f_0e^{kx}$.
+81. Let $L(x)=\ln f(x)$ for a positive differentiable function $f$. Explain why $L'(x)$ measures relative change.
+82. Derive the derivative of $\sec x$ from the identity $\sec x=1/\cos x$.
+83. Derive the derivative of $\cos^{-1}x$ using implicit differentiation.
+84. Show that the function $\sigma(x)=1/(1+e^{-x})$ satisfies $\sigma'(x)=\sigma(x)(1-\sigma(x))$.
+85. Let $f(t)=A\cos(\omega t)+B\sin(\omega t)$. Show that $f''(t)=-\omega^2 f(t)$.
+86. Explain why the formula in Exercise 85 is important for oscillation and wave models.
+87. Let $z_1$ and $z_2$ be real numbers. Define $p_1=\frac{e^{z_1}}{e^{z_1}+e^{z_2}}$. Show that $p_1$ can be written as $\frac{1}{1+e^{-(z_1-z_2)}}$.
+88. The expression $\ln(e^a+e^b)$ can overflow numerically if $a$ and $b$ are large. Show algebraically that
+
+$$
+\ln(e^a+e^b)=m+\ln(e^{a-m}+e^{b-m}),
+$$
+
+where $m=\max(a,b)$.
+
+89. Use the result of Exercise 88 to explain the idea behind the log-sum-exp trick.
+90. Write a short paragraph explaining how exponentials, logarithms, and trigonometric functions prepare students for probability, statistics, machine learning, and multivariable calculus.

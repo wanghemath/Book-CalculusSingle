@@ -1,0 +1,17 @@
+\contentsline {chapter}{\numberline {3}The Derivative as Local Change}{1}{chapter.3}%
+\contentsline {section}{Learning goals}{1}{section*.2}%
+\contentsline {section}{\numberline {3.1}Average rate of change}{2}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Secant lines and the geometry of change}{3}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Instantaneous rate of change}{4}{section.3.3}%
+\contentsline {section}{\numberline {3.4}The derivative as slope of the tangent line}{6}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Units and interpretations}{7}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Alternative notation for derivatives}{8}{section.3.6}%
+\contentsline {section}{\numberline {3.7}The derivative as a function}{9}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Differentiability and continuity}{10}{section.3.8}%
+\contentsline {section}{\numberline {3.9}One-sided derivatives}{11}{section.3.9}%
+\contentsline {section}{\numberline {3.10}Numerical derivatives and finite differences}{12}{section.3.10}%
+\contentsline {section}{\numberline {3.11}Data, noise, and derivative estimation}{14}{section.3.11}%
+\contentsline {section}{\numberline {3.12}Local linearity}{14}{section.3.12}%
+\contentsline {section}{\numberline {3.13}Derivatives in optimization and learning}{16}{section.3.13}%
+\contentsline {section}{\numberline {3.14}Summary of core ideas}{17}{section.3.14}%
+\contentsline {section}{Exercises}{18}{section*.19}%

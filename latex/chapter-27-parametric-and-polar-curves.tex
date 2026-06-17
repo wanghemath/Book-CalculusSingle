@@ -1,0 +1,1310 @@
+% Chapter 27 LaTeX source generated from chapter-27-parametric-and-polar-curves.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol,makecell,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,patterns.meta,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings,matrix,shapes.misc}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+\allowdisplaybreaks
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple,
+  pdftitle={Chapter 27: Parametric and Polar Curves},
+  pdfauthor={Single Variable Calculus}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 27: Parametric and Polar Curves}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+\lstset{style=pythonstyle}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  axisline/.style={chapterdark,->,>=Latex,thick},
+  vector/.style={->,>=Latex,very thick,chapterblue},
+  accel/.style={->,>=Latex,very thick,chapterred},
+  note/.style={draw=chapterblue!60,fill=softblue,rounded corners=2pt,align=center,inner sep=4pt,font=\small},
+  process/.style={draw=chapterblue!70!black,fill=softblue,rounded corners=2pt,align=center,minimum width=2.4cm,minimum height=0.9cm,font=\small\sffamily},
+  data/.style={draw=chaptergreen!70!black,fill=softgreen,rounded corners=2pt,align=center,minimum width=2.4cm,minimum height=0.9cm,font=\small\sffamily},
+  danger/.style={draw=chapterred!75!black,fill=softred,rounded corners=2pt,align=center,font=\small\sffamily},
+  arrow/.style={->,>=Latex,thick,chapterdark}
+}
+
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\ds}{\displaystyle}
+
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{1.0cm}
+{\Huge\bfseries Chapter 27\\[0.35em] Parametric and Polar Curves\par}
+\vspace{0.6cm}
+{\Large Single Variable Calculus\par}
+\vspace{1.2cm}
+\begin{tikzpicture}[scale=1.0]
+  \draw[axisline] (-4.6,0)--(4.8,0) node[right] {$x$};
+  \draw[axisline] (0,-3.1)--(0,3.2) node[above] {$y$};
+  % Lissajous background
+  \draw[chapterblue,very thick,domain=0:360,samples=360,smooth]
+    plot ({2.0*sin(3*\x)},{1.5*sin(4*\x+25)});
+  % spiral foreground
+  \draw[chapterorange,very thick,domain=0:720,samples=320,smooth]
+    plot ({0.004*\x*cos(\x)},{0.004*\x*sin(\x)});
+  % tangent and vectors
+  \fill[chapterpurple] (2,1.5) circle (2pt);
+  \draw[vector] (2,1.5)--(2.65,1.10) node[right] {$v$};
+  \draw[accel] (2,1.5)--(1.25,0.95) node[left] {$a$};
+  \node[note] at (0,-2.65) {Curves as motion, angle, data, and geometry};
+\end{tikzpicture}
+\vfill
+{\large Generated from the Chapter 27 Quarto source, with TikZ and PGFPlots illustrations.\par}
+\end{titlepage}
+
+\tableofcontents
+\mainmatter
+\setcounter{chapter}{26}
+\chapter{Parametric and Polar Curves}
+
+\begin{chaptertheme}
+\textbf{Part VI. Bridge to Multivariable Calculus.} Many curves in science, engineering, statistics, computer graphics, robotics, and data visualization are not best described as graphs $y=f(x)$. A particle may move forward and backward, a curve may loop, a sensor may report distance and angle, and a plane curve may be generated by two signals changing with time. Parametric and polar descriptions expand the language of one-variable calculus while preparing us for vector-valued functions, line integrals, and multivariable geometry.
+\end{chaptertheme}
+
+\begin{principlebox}{Learning goals}
+By the end of this chapter, students should be able to describe a plane curve parametrically as $x=x(t)$ and $y=y(t)$; compute velocity, acceleration, speed, tangent lines, and arc length; distinguish between the trace of a curve and its parametrization; convert between rectangular and polar coordinates; graph basic polar curves; compute polar slope, area, and arc length; and use computation to visualize curves, estimate geometric quantities, and connect these ideas to data, motion, and AI-age applications.
+\end{principlebox}
+
+\section{Why curves need more than $y=f(x)$}
+
+A function graph $y=f(x)$ passes the vertical line test. This is powerful, but restrictive. A circle, a looping path, and the trajectory of a robot turning around cannot usually be represented as a single-valued function of $x$.
+
+A circle centered at the origin satisfies
+\[
+  x^2+y^2=1.
+\]
+Solving for $y$ gives two functions,
+\[
+  y=\rho\sqrt{1-x^2}, \qquad \rho=1 \text{ or } \rho=-1,
+\]
+where $\rho=1$ gives the upper semicircle and $\rho=-1$ gives the lower semicircle. The full circle is not a single graph $y=f(x)$. A better description is
+\[
+  x=\cos t, \qquad y=\sin t, \qquad 0\le t\le 2\pi.
+\]
+As $t$ increases, the point $(x(t),y(t))$ moves around the circle. The parameter $t$ can be time, angle, distance along a curve, or simply a variable that organizes the motion.
+
+\begin{tipbox}{Trace versus parametrization}
+The \textbf{trace} is the set of points in the plane. The \textbf{parametrization} is the rule that tells us how the points are traced. The same trace can be parametrized many different ways, and different parametrizations can have different speeds and directions.
+\end{tipbox}
+
+For example,
+\[
+  x=\cos t, \qquad y=\sin t
+\]
+and
+\[
+  x=\cos(2t), \qquad y=\sin(2t)
+\]
+trace the same unit circle, but the second parametrization goes around twice as fast. This distinction matters in computation: a graphics engine, simulation, or robot controller usually needs not only where the curve is, but also how it is traversed.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,height=7cm,
+  axis equal image,
+  xmin=-1.35,xmax=1.35,ymin=-1.35,ymax=1.35,
+  axis lines=middle,
+  xlabel={$x$},ylabel={$y$},
+  grid=both,minor tick num=1,
+  legend style={at={(0.5,-0.12)},anchor=north,legend columns=2},
+  title={Same trace, different parametrizations}
+]
+\addplot[chapterblue,very thick,domain=0:2*pi,samples=250] ({cos(x)},{sin(x)});
+\addlegendentry{$(\cos t,\sin t)$}
+\addplot[chapterorange,very thick,dashed,domain=0:2*pi,samples=250] ({cos(2*x)},{sin(2*x)});
+\addlegendentry{$(\cos 2t,\sin 2t)$}
+\addplot[only marks,mark=*,chapterpurple] coordinates {(1,0)};
+\node[anchor=south west,chapterpurple] at (axis cs:1,0) {$t=0$};
+\end{axis}
+\end{tikzpicture}
+\caption{Two parametrizations of the same unit circle. The trace is the same; the traversal speed is different.}
+\end{figure}
+
+\section{Parametric curves}
+
+\begin{definitionbox}{Parametric plane curve}
+A \textbf{parametric plane curve} is given by two functions
+\[
+  x=x(t), \qquad y=y(t), \qquad a\le t\le b.
+\]
+The variable $t$ is called the \textbf{parameter}. The point on the curve at parameter value $t$ is
+\[
+  \vect r(t)=(x(t),y(t)).
+\]
+\end{definitionbox}
+
+The notation $\vect r(t)$ is a preview of vector-valued functions. In single-variable calculus, $t$ is still one variable. The difference is that the output is a point in the plane rather than a number.
+
+\begin{examplebox}{A line segment}
+The line segment from $P=(x_0,y_0)$ to $Q=(x_1,y_1)$ can be parametrized by
+\[
+  \vect r(t)=(1-t)P+tQ, \qquad 0\le t\le 1.
+\]
+In coordinates,
+\[
+  x(t)=(1-t)x_0+tx_1, \qquad y(t)=(1-t)y_0+ty_1.
+\]
+At $t=0$ the point is $P$; at $t=1$ it is $Q$; and for $0<t<1$ the point moves linearly between them.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[axisline] (-0.4,0)--(5.0,0) node[right] {$x$};
+  \draw[axisline] (0,-0.4)--(0,3.6) node[above] {$y$};
+  \coordinate (P) at (0.8,0.7);
+  \coordinate (Q) at (4.2,2.9);
+  \draw[chapterblue,very thick] (P)--(Q);
+  \foreach \t in {0,0.25,0.5,0.75,1}{
+    \coordinate (A) at ($(P)!\t!(Q)$);
+    \fill[chapterorange] (A) circle (2pt);
+  }
+  \draw[vector] (1.55,1.18)--(2.2,1.60);
+  \node[below left] at (P) {$P$};
+  \node[above right] at (Q) {$Q$};
+  \node[note] at (2.55,0.35) {$\vect r(t)=(1-t)P+tQ$};
+\end{tikzpicture}
+\caption{Linear interpolation traces a line segment at constant speed.}
+\end{figure}
+
+\begin{examplebox}{An ellipse}
+The ellipse
+\[
+  \frac{x^2}{a^2}+\frac{y^2}{b^2}=1
+\]
+has the parametrization
+\[
+  x=a\cos t, \qquad y=b\sin t, \qquad 0\le t\le 2\pi.
+\]
+Substitution verifies the equation:
+\[
+  \frac{(a\cos t)^2}{a^2}+\frac{(b\sin t)^2}{b^2}=\cos^2 t+\sin^2 t=1.
+\]
+\end{examplebox}
+
+\begin{examplebox}{A cycloid}
+A cycloid is the curve traced by a point on the rim of a rolling wheel:
+\[
+  x=a(t-\sin t), \qquad y=a(1-\cos t).
+\]
+This curve is not a function of $x$ at the cusps, but it is naturally parametrized by the angle through which the wheel has rotated.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 2, horizontal sep=1.2cm, vertical sep=1.1cm},
+  width=0.43\textwidth,height=5.0cm,
+  axis equal image,
+  axis lines=middle,
+  grid=both,
+  xtick=\empty,ytick=\empty
+]
+\nextgroupplot[title={Ellipse}]
+\addplot[chapterblue,very thick,domain=0:2*pi,samples=220] ({2*cos(x)},{sin(x)});
+\nextgroupplot[title={Cycloid arch},xmin=-0.2,xmax=6.6,ymin=-0.2,ymax=2.25]
+\addplot[chapterorange,very thick,domain=0:2*pi,samples=260] ({x-sin(x)},{1-cos(x)});
+\nextgroupplot[title={Astroid}]
+\addplot[chaptergreen!70!black,very thick,domain=0:2*pi,samples=260] ({(cos(x))^3},{(sin(x))^3});
+\nextgroupplot[title={Lissajous}]
+\addplot[chapterpurple,very thick,domain=0:2*pi,samples=500] ({sin(3*x)},{sin(4*x)});
+\end{groupplot}
+\end{tikzpicture}
+\caption{A gallery of parametric curves: ellipses, cycloids, astroids, and Lissajous curves illustrate how parametrizations can loop, cusp, and oscillate.}
+\end{figure}
+
+\section{Tangents and slope for parametric curves}
+
+Suppose $x=x(t)$ and $y=y(t)$ are differentiable. If $x'(t)\ne 0$, then near that parameter value we may think of $y$ as a function of $x$, at least locally. By the chain rule,
+\[
+  \frac{dy}{dt}=\frac{dy}{dx}\frac{dx}{dt}.
+\]
+Therefore,
+\[
+  \frac{dy}{dx}=\frac{dy/dt}{dx/dt}, \qquad x'(t)\ne 0.
+\]
+
+\begin{theorembox}{Slope of a parametric curve}
+For a differentiable parametric curve $x=x(t)$, $y=y(t)$, if $x'(t_0)\ne 0$, then the slope of the tangent line at $t=t_0$ is
+\[
+  \left.\frac{dy}{dx}\right|_{t=t_0}=\frac{y'(t_0)}{x'(t_0)}.
+\]
+If $x'(t_0)=0$ and $y'(t_0)\ne 0$, the tangent is vertical. If both derivatives are zero, the formula is inconclusive; a cusp or more subtle behavior may occur.
+\end{theorembox}
+
+\begin{examplebox}{Tangent to an ellipse}
+Let
+\[
+  x=2\cos t, \qquad y=\sin t.
+\]
+Then
+\[
+  \frac{dx}{dt}=-2\sin t, \qquad \frac{dy}{dt}=\cos t.
+\]
+For $\sin t\ne 0$,
+\[
+  \frac{dy}{dx}=\frac{\cos t}{-2\sin t}=-\frac12\cot t.
+\]
+At $t=\pi/3$,
+\[
+  (x,y)=\left(1,\frac{\sqrt3}{2}\right), \qquad \frac{dy}{dx}=-\frac{1}{2\sqrt3}.
+\]
+The tangent line is
+\[
+  y-\frac{\sqrt3}{2}=-\frac{1}{2\sqrt3}(x-1).
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.75\textwidth,height=6.5cm,
+  axis equal image,
+  xmin=-2.4,xmax=2.4,ymin=-1.4,ymax=1.4,
+  axis lines=middle,
+  xlabel={$x$},ylabel={$y$},
+  grid=both,
+  title={Tangent line to $x=2\cos t$, $y=\sin t$ at $t=\pi/3$}
+]
+\addplot[chapterblue,very thick,domain=0:2*pi,samples=250] ({2*cos(x)},{sin(x)});
+\addplot[chapterorange,very thick,domain=-0.6:2.6,samples=2] {sqrt(3)/2 - (x-1)/(2*sqrt(3))};
+\addplot[only marks,mark=*,mark size=2.2pt,chapterpurple] coordinates {(1,0.8660254)};
+\node[anchor=south west] at (axis cs:1,0.866) {$\left(1,\sqrt3/2\right)$};
+\end{axis}
+\end{tikzpicture}
+\caption{The tangent slope is computed by differentiating with respect to the parameter, then dividing: $dy/dx=(dy/dt)/(dx/dt)$.}
+\end{figure}
+
+\subsection*{Second derivative}
+
+The second derivative with respect to $x$ is not usually $y''(t)/x''(t)$. Since
+\[
+  \frac{dy}{dx}=\frac{y'(t)}{x'(t)},
+\]
+we differentiate with respect to $x$, not $t$. Because
+\[
+  \frac{d}{dx}=\frac{1}{x'(t)}\frac{d}{dt},
+\]
+we obtain
+\[
+  \frac{d^2y}{dx^2}=\frac{d}{dx}\left(\frac{dy}{dx}\right)
+  =\frac{1}{x'(t)}\frac{d}{dt}\left(\frac{y'(t)}{x'(t)}\right),
+\]
+provided $x'(t)\ne 0$.
+
+\begin{warningbox}{Common mistake}
+For parametric curves,
+\[
+  \frac{d^2y}{dx^2}\ne \frac{y''(t)}{x''(t)}
+\]
+in general. The derivative $d^2y/dx^2$ means that $dy/dx$ is changing with respect to $x$.
+\end{warningbox}
+
+\section{Motion, velocity, acceleration, and speed}
+
+When $t$ represents time, the parametric curve becomes a motion in the plane.
+
+\begin{definitionbox}{Velocity, acceleration, and speed}
+For a motion
+\[
+  \vect r(t)=(x(t),y(t)),
+\]
+the \textbf{velocity vector} is
+\[
+  \vect v(t)=\vect r'(t)=(x'(t),y'(t)),
+\]
+the \textbf{acceleration vector} is
+\[
+  \vect a(t)=\vect r''(t)=(x''(t),y''(t)),
+\]
+and the \textbf{speed} is the magnitude of velocity:
+\[
+  \norm{\vect v(t)}=\sqrt{(x'(t))^2+(y'(t))^2}.
+\]
+\end{definitionbox}
+
+Velocity tells direction and rate of motion. Speed tells only how fast the particle moves, not where it is heading.
+
+\begin{examplebox}{Circular motion}
+For uniform circular motion
+\[
+  \vect r(t)=(R\cos(\omega t),R\sin(\omega t)),
+\]
+where $R>0$ is radius and $\omega$ is angular speed. Then
+\[
+  \vect v(t)=(-R\omega\sin(\omega t),R\omega\cos(\omega t)), \qquad \norm{\vect v(t)}=R|\omega|.
+\]
+The acceleration is
+\[
+  \vect a(t)=(-R\omega^2\cos(\omega t),-R\omega^2\sin(\omega t))=-\omega^2\vect r(t).
+\]
+The acceleration points toward the center. This is one of the earliest examples showing that acceleration can change direction even when speed is constant.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \draw[axisline] (-2.7,0)--(2.9,0) node[right] {$x$};
+  \draw[axisline] (0,-2.7)--(0,2.9) node[above] {$y$};
+  \draw[chapterblue,very thick] (0,0) circle (2);
+  \foreach \ang in {25,100,185,300}{
+    \coordinate (P) at ({2*cos(\ang)},{2*sin(\ang)});
+    \fill[chapterpurple] (P) circle (1.8pt);
+    \draw[vector] (P)--++({-0.55*sin(\ang)},{0.55*cos(\ang)});
+    \draw[accel] (P)--++({-0.55*cos(\ang)},{-0.55*sin(\ang)});
+  }
+  \node[draw=chapterblue!70,fill=softblue,align=left,rounded corners=2pt,font=\small] at (4.0,1.2)
+    {$\vect v$ tangent\\$\vect a$ inward\\$\norm{\vect v}=R|\omega|$};
+  \draw[vector] (3.25,0.2)--(3.95,0.2) node[right] {velocity};
+  \draw[accel] (3.25,-0.3)--(3.95,-0.3) node[right] {acceleration};
+\end{tikzpicture}
+\caption{Velocity is tangent to circular motion, while acceleration points inward.}
+\end{figure}
+
+\section{Arc length of parametric curves}
+
+For a graph $y=f(x)$, arc length is
+\[
+  L=\int_a^b \sqrt{1+(f'(x))^2}\dd x.
+\]
+For a parametric curve, the corresponding formula comes from summing tiny distances traveled:
+\[
+  ds\approx \sqrt{(dx)^2+(dy)^2}.
+\]
+Since $dx=x'(t)\dd t$ and $dy=y'(t)\dd t$,
+\[
+  ds=\sqrt{(x'(t))^2+(y'(t))^2}\dd t.
+\]
+
+\begin{theorembox}{Parametric arc length}
+If $x(t)$ and $y(t)$ have continuous derivatives on $[a,b]$, then the arc length of the parametric curve is
+\[
+  L=\int_a^b \sqrt{(x'(t))^2+(y'(t))^2}\dd t.
+\]
+This integral is also the integral of speed:
+\[
+  L=\int_a^b \norm{\vect v(t)}\dd t.
+\]
+\end{theorembox}
+
+\begin{examplebox}{Arc length of a circle}
+For
+\[
+  x=R\cos t, \qquad y=R\sin t, \qquad 0\le t\le 2\pi,
+\]
+we have $x'=-R\sin t$ and $y'=R\cos t$. Thus
+\[
+  \sqrt{(x')^2+(y')^2}=R,
+\]
+and
+\[
+  L=\int_0^{2\pi}R\dd t=2\pi R.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Arc length of a cycloid arch}
+For one arch of the cycloid
+\[
+  x=a(t-\sin t), \qquad y=a(1-\cos t), \qquad 0\le t\le 2\pi,
+\]
+we compute
+\[
+  x'=a(1-\cos t), \qquad y'=a\sin t.
+\]
+The speed is
+\[
+  \sqrt{a^2(1-\cos t)^2+a^2\sin^2 t}=a\sqrt{2-2\cos t}=2a\sin(t/2),
+\]
+because $0\le t/2\le \pi$. Therefore,
+\[
+  L=\int_0^{2\pi}2a\sin(t/2)\dd t=8a.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth,height=6.2cm,
+  axis equal image,
+  xmin=-0.2,xmax=6.6,ymin=-0.25,ymax=2.35,
+  axis lines=middle,
+  xlabel={$x$},ylabel={$y$},
+  grid=both,
+  title={One cycloid arch $x=t-\sin t$, $y=1-\cos t$}
+]
+\addplot[chapterorange,very thick,domain=0:2*pi,samples=300] ({x-sin(x)},{1-cos(x)});
+\addplot[chaptergray,mark=*,only marks,mark size=1.4pt,domain=0:2*pi,samples=21] ({x-sin(x)},{1-cos(x)});
+\node[anchor=west] at (axis cs:3.3,1.8) {$L=8a$ for radius $a$};
+\end{axis}
+\end{tikzpicture}
+\caption{Polyline approximations converge to the arc length; for a cycloid arch the exact length is $8a$.}
+\end{figure}
+
+\section{Curvature and turning}
+
+Arc length measures how long a curve is. Curvature measures how rapidly a curve turns. Although curvature is often studied more deeply in multivariable calculus or differential geometry, a first encounter is useful here.
+
+For a smooth parametric curve $\vect r(t)=(x(t),y(t))$, the curvature is
+\[
+  \kappa(t)=\frac{|x'(t)y''(t)-y'(t)x''(t)|}{\left((x'(t))^2+(y'(t))^2\right)^{3/2}},
+\]
+provided the speed is not zero. A line has curvature $0$. A circle of radius $R$ has constant curvature $1/R$. Tighter curves have larger curvature.
+
+\begin{tipbox}{Why curvature matters}
+Curvature appears in road design, robot path planning, computer graphics, trajectory smoothing, and data analysis of shapes. A path with extremely high curvature may be mathematically valid but physically impossible for a vehicle to follow at high speed.
+\end{tipbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,height=6.2cm,
+  axis equal image,
+  xmin=-1.25,xmax=1.25,ymin=-1.25,ymax=1.25,
+  axis lines=middle,
+  xlabel={$x$},ylabel={$y$},
+  grid=both,
+  title={Turning regions on a Lissajous curve}
+]
+\addplot[chapterblue!65,very thick,domain=0:2*pi,samples=700] ({sin(3*x)},{sin(4*x+0.4)});
+\addplot[only marks,mark=*,mark size=1.7pt,chapterred,domain=0.38:2*pi,samples at={0.38,0.94,1.74,2.42,3.19,4.02,4.86,5.45}] ({sin(3*x)},{sin(4*x+0.4)});
+\node[anchor=west,chapterred] at (axis cs:0.35,1.08) {large turning};
+\end{axis}
+\end{tikzpicture}
+\caption{Curvature highlights places where the curve turns rapidly. The formula uses first and second derivatives of the parametrization.}
+\end{figure}
+
+\section{Reparametrization}
+
+The same curve can be traced at different speeds. A \textbf{reparametrization} replaces $t$ by another function of a new parameter.
+
+Suppose
+\[
+  \vect r(t)=(x(t),y(t))
+\]
+and $t=g(s)$. Then
+\[
+  \vect R(s)=\vect r(g(s))
+\]
+traces the same points if $g$ maps the new parameter interval onto the old one. If $g$ is increasing, direction is preserved. If $g$ is decreasing, direction is reversed.
+
+\begin{examplebox}{Changing speed around a circle}
+The parametrization
+\[
+  \vect r(t)=(\cos t,\sin t), \qquad 0\le t\le 2\pi,
+\]
+moves around the unit circle at constant speed $1$. The parametrization
+\[
+  \vect R(s)=(\cos(s^2),\sin(s^2)), \qquad 0\le s\le \sqrt{2\pi},
+\]
+traces the same circle, but the speed is
+\[
+  \norm{\vect R'(s)}=2s.
+\]
+It starts slowly and speeds up. Arc length is independent of parametrization as long as the same curve is traced once without pathological behavior.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[axisline] (-1.5,0)--(1.7,0) node[right] {$x$};
+  \draw[axisline] (0,-1.5)--(0,1.7) node[above] {$y$};
+  \draw[chapterblue,very thick] (0,0) circle (1);
+  \foreach \ang/\lab in {5/$s=0$,35/{},85/{},155/{},250/{},350/{fast}}{
+    \fill[chapterorange] ({cos(\ang)},{sin(\ang)}) circle (1.7pt);
+    \ifx\lab\empty\else \node[font=\small,anchor=west] at ({1.08*cos(\ang)},{1.08*sin(\ang)}) {\lab};\fi
+  }
+  \draw[chapterorange,->,>=Latex,very thick] (0.9,0.15) arc[start angle=10,end angle=45,radius=0.92];
+  \node[note] at (0,-1.95) {$t=s^2$: same trace, increasing speed};
+\end{tikzpicture}
+\caption{Reparametrization can keep the same trace while changing the speed along the trace.}
+\end{figure}
+
+\section{Polar coordinates}
+
+Rectangular coordinates describe a point by horizontal and vertical displacement: $(x,y)$. Polar coordinates describe a point by distance from the origin and angle from the positive $x$-axis: $(r,\theta)$. The conversion formulas are
+\[
+  x=r\cos\theta, \qquad y=r\sin\theta,
+\]
+and
+\[
+  r^2=x^2+y^2, \qquad \tan\theta=\frac{y}{x}
+\]
+when $x\ne 0$, with quadrant information needed to determine $\theta$ correctly.
+
+\begin{definitionbox}{Polar coordinate representation}
+A polar point $(r,\theta)$ represents the rectangular point
+\[
+  (r\cos\theta,r\sin\theta).
+\]
+A polar curve is often given by an equation
+\[
+  r=f(\theta).
+\]
+\end{definitionbox}
+
+Polar coordinates are not unique. The same point can be written as
+\[
+  (r,\theta), \qquad (r,\theta+2\pi), \qquad (-r,\theta+\pi).
+\]
+Negative $r$ means the point lies in the direction opposite the ray at angle $\theta$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  % polar grid
+  \foreach \rad in {0.5,1,1.5,2}{\draw[chaptergray!70!black,thin] (0,0) circle (\rad);}
+  \foreach \ang in {0,30,...,330}{\draw[chaptergray!80!black,thin] (0,0)--({2.15*cos(\ang)},{2.15*sin(\ang)});}
+  \draw[axisline] (-2.3,0)--(2.45,0) node[right] {$x$};
+  \draw[axisline] (0,-2.3)--(0,2.45) node[above] {$y$};
+  \def\rr{1.65}
+  \def\tt{45}
+  \draw[chapterorange,very thick] (0,0)--({\rr*cos(\tt)},{\rr*sin(\tt)});
+  \draw[chapterblue,thick,->,>=Latex] (0.55,0) arc[start angle=0,end angle=\tt,radius=0.55];
+  \fill[chapterpurple] ({\rr*cos(\tt)},{\rr*sin(\tt)}) circle (2.2pt);
+  \node[anchor=west] at ({\rr*cos(\tt)+0.08},{\rr*sin(\tt)}) {$(r,\theta)$};
+  \node[chapterblue] at (0.7,0.25) {$\theta$};
+  \node[chapterorange] at (0.95,0.95) {$r$};
+  \draw[dashed,chapterdark!55] ({\rr*cos(\tt)},{\rr*sin(\tt)})--({\rr*cos(\tt)},0) node[below] {$r\cos\theta$};
+  \draw[dashed,chapterdark!55] ({\rr*cos(\tt)},{\rr*sin(\tt)})--(0,{\rr*sin(\tt)}) node[left] {$r\sin\theta$};
+\end{tikzpicture}
+\caption{Polar coordinates use distance from the origin and angle from the positive $x$-axis.}
+\end{figure}
+
+\section{Graphing polar curves}
+
+To graph a polar curve $r=f(\theta)$, we can convert it to a parametric curve:
+\[
+  x(\theta)=f(\theta)\cos\theta, \qquad y(\theta)=f(\theta)\sin\theta.
+\]
+Thus polar curves are a special class of parametric curves where the parameter is angle.
+
+\begin{methodbox}{Common polar curves}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Curve type & Polar equation & Typical shape \\
+\midrule
+Circle centered at the origin & $r=a$ & circle \\
+Line through the origin & $\theta=\theta_0$ & ray/line \\
+Archimedean spiral & $r=a+b\theta$ & spiral \\
+Rose curve & $r=a\cos(k\theta)$ or $r=a\sin(k\theta)$ & petals \\
+Cardioid & $r=a(1\pm\cos\theta)$ or $r=a(1\pm\sin\theta)$ & heart-shaped loop \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{methodbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  % helper macro-like scopes
+  \begin{scope}[shift={(-4.7,1.9)}]
+    \draw[axisline] (-1.4,0)--(2.3,0); \draw[axisline] (0,-1.4)--(0,1.4);
+    \draw[chapterblue,very thick,domain=0:360,samples=260,smooth]
+      plot ({(1+cos(\x))*cos(\x)},{(1+cos(\x))*sin(\x)});
+    \node at (0.45,-1.75) {cardioid};
+  \end{scope}
+  \begin{scope}[shift={(0,1.9)}]
+    \draw[axisline] (-1.4,0)--(1.4,0); \draw[axisline] (0,-1.4)--(0,1.4);
+    \draw[chapterpurple,very thick,domain=0:360,samples=480,smooth]
+      plot ({cos(4*\x)*cos(\x)},{cos(4*\x)*sin(\x)});
+    \node at (0,-1.75) {rose};
+  \end{scope}
+  \begin{scope}[shift={(4.7,1.9)}]
+    \draw[axisline] (-2.1,0)--(2.1,0); \draw[axisline] (0,-1.8)--(0,1.8);
+    \draw[chapterorange,very thick,domain=0:360,samples=260,smooth]
+      plot ({(0.7+1.2*cos(\x))*cos(\x)},{(0.7+1.2*cos(\x))*sin(\x)});
+    \node at (0,-2.15) {limacon};
+  \end{scope}
+  \begin{scope}[shift={(0,-2.4)}]
+    \draw[axisline] (-2.5,0)--(2.5,0); \draw[axisline] (0,-2.1)--(0,2.1);
+    \draw[chaptergreen!70!black,very thick,domain=0:720,samples=480,smooth]
+      plot ({(0.08+0.0022*\x)*cos(\x)},{(0.08+0.0022*\x)*sin(\x)});
+    \node at (0,-2.45) {Archimedean spiral};
+  \end{scope}
+\end{tikzpicture}
+\caption{A gallery of polar curves converted to rectangular coordinates by $x=r\cos\theta$, $y=r\sin\theta$.}
+\end{figure}
+
+\subsection*{Symmetry tests}
+Polar graphs often have symmetry. The following tests are helpful, though not foolproof.
+\begin{itemize}
+  \item If replacing $\theta$ by $-\theta$ gives the same equation, the graph is symmetric about the $x$-axis.
+  \item If replacing $\theta$ by $\pi-\theta$ gives the same equation, the graph is symmetric about the $y$-axis.
+  \item If replacing $r$ by $-r$ or $\theta$ by $\theta+\pi$ gives the same equation, the graph is symmetric about the origin.
+\end{itemize}
+For example, $r=1+\cos\theta$ is symmetric about the $x$-axis because $\cos(-\theta)=\cos\theta$.
+
+\section{Slope and tangent lines in polar coordinates}
+
+Because a polar curve $r=f(\theta)$ can be viewed parametrically as
+\[
+  x=r\cos\theta, \qquad y=r\sin\theta,
+\]
+we can compute its slope using the parametric derivative formula. Differentiate with respect to $\theta$:
+\[
+  \frac{dx}{d\theta}=r'\cos\theta-r\sin\theta,
+\]
+and
+\[
+  \frac{dy}{d\theta}=r'\sin\theta+r\cos\theta.
+\]
+Therefore,
+\[
+  \frac{dy}{dx}=\frac{r'\sin\theta+r\cos\theta}{r'\cos\theta-r\sin\theta},
+\]
+provided the denominator is not zero.
+
+\begin{theorembox}{Slope of a polar curve}
+For $r=f(\theta)$, the slope of the tangent line is
+\[
+  \frac{dy}{dx}=\frac{f'(\theta)\sin\theta+f(\theta)\cos\theta}{f'(\theta)\cos\theta-f(\theta)\sin\theta},
+\]
+when the denominator is nonzero.
+\end{theorembox}
+
+\begin{examplebox}{Tangent to a cardioid}
+Let
+\[
+  r=1+\cos\theta.
+\]
+Then $r'=-\sin\theta$. At $\theta=\pi/2$, we have $r=1$ and $r'=-1$. The point is $(x,y)=(0,1)$. The slope is
+\[
+\frac{dy}{dx}
+=\frac{(-1)\sin(\pi/2)+1\cos(\pi/2)}{(-1)\cos(\pi/2)-1\sin(\pi/2)}
+=\frac{-1}{-1}=1.
+\]
+Thus the tangent line is $y-1=x$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.75\textwidth,height=6.5cm,
+  axis equal image,
+  xmin=-0.8,xmax=2.4,ymin=-1.5,ymax=1.5,
+  axis lines=middle,
+  xlabel={$x$},ylabel={$y$},
+  grid=both,
+  title={Tangent to the cardioid $r=1+\cos\theta$ at $\theta=\pi/2$}
+]
+\addplot[chapterblue,very thick,domain=0:2*pi,samples=400] ({(1+cos(x))*cos(x)},{(1+cos(x))*sin(x)});
+\addplot[chapterorange,very thick,domain=-0.45:0.8,samples=2] {x+1};
+\addplot[only marks,mark=*,mark size=2.3pt,chapterpurple] coordinates {(0,1)};
+\node[anchor=west] at (axis cs:0.08,1.0) {$(0,1)$};
+\end{axis}
+\end{tikzpicture}
+\caption{A polar tangent line is found by treating the polar equation as a parametrization with parameter $\theta$.}
+\end{figure}
+
+\section{Area in polar coordinates}
+
+The area formula in polar coordinates is one of the most beautiful applications of integration. A small sector with radius $r$ and angle width $\Delta\theta$ has area approximately
+\[
+  \frac12 r^2\Delta\theta.
+\]
+This leads to the integral formula.
+
+\begin{theorembox}{Area enclosed by a polar curve}
+If $r=f(\theta)\ge 0$ on $[\alpha,\beta]$, then the area swept out by the polar curve is
+\[
+  A=\frac12\int_\alpha^\beta [f(\theta)]^2\dd\theta.
+\]
+More generally, the same formula is used carefully over intervals that trace the desired region exactly once. For curves with loops or negative $r$, choosing the correct interval is essential.
+\end{theorembox}
+
+\begin{examplebox}{Area inside a circle}
+For $r=R$, $0\le \theta\le 2\pi$,
+\[
+  A=\frac12\int_0^{2\pi}R^2\dd\theta=\pi R^2.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Area inside one petal of a rose}
+Consider
+\[
+  r=\cos(3\theta).
+\]
+One petal occurs where $r\ge 0$ between $\theta=-\pi/6$ and $\theta=\pi/6$. Its area is
+\[
+  A=\frac12\int_{-\pi/6}^{\pi/6}\cos^2(3\theta)\dd\theta.
+\]
+Using $u=3\theta$,
+\[
+  A=\frac16\int_{-\pi/2}^{\pi/2}\cos^2 u\dd u=\frac16\cdot\frac{\pi}{2}=\frac{\pi}{12}.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=2.4]
+  \draw[axisline] (-0.25,0)--(1.25,0) node[right] {$x$};
+  \draw[axisline] (0,-0.65)--(0,0.65) node[above] {$y$};
+  \fill[chapterorange!25,domain=-30:30,samples=180,smooth]
+    plot ({cos(3*\x)*cos(\x)},{cos(3*\x)*sin(\x)}) -- cycle;
+  \draw[chapterorange,very thick,domain=-30:30,samples=180,smooth]
+    plot ({cos(3*\x)*cos(\x)},{cos(3*\x)*sin(\x)});
+  \draw[chapterdark!60,dashed] (0,0)--({cos(90)*cos(30)},{cos(90)*sin(30)});
+  \draw[chapterdark!60,dashed] (0,0)--({cos(-90)*cos(-30)},{cos(-90)*sin(-30)});
+  \node[note] at (0.62,-0.52) {$A=\frac12\int_{-\pi/6}^{\pi/6}\cos^2(3\theta)\dd\theta=\frac{\pi}{12}$};
+\end{tikzpicture}
+\caption{One petal of the polar rose $r=\cos(3\theta)$. The correct interval traces the desired region once.}
+\end{figure}
+
+\section{Arc length in polar coordinates}
+
+Since a polar curve is parametrized by
+\[
+  x=r\cos\theta, \qquad y=r\sin\theta,
+\]
+we can use the parametric arc length formula. From the derivatives,
+\[
+  \frac{dx}{d\theta}=r'\cos\theta-r\sin\theta, \qquad
+  \frac{dy}{d\theta}=r'\sin\theta+r\cos\theta.
+\]
+Adding squares gives
+\[
+  \left(\frac{dx}{d\theta}\right)^2+\left(\frac{dy}{d\theta}\right)^2=(r')^2+r^2.
+\]
+
+\begin{theorembox}{Polar arc length}
+If $r=f(\theta)$ has continuous derivative on $[\alpha,\beta]$, then the arc length of the polar curve is
+\[
+  L=\int_\alpha^\beta \sqrt{[f(\theta)]^2+[f'(\theta)]^2}\dd\theta.
+\]
+\end{theorembox}
+
+\begin{examplebox}{Arc length of an Archimedean spiral segment}
+Let
+\[
+  r=a\theta, \qquad 0\le \theta\le b.
+\]
+Then $r'=a$, so
+\[
+  L=\int_0^b \sqrt{a^2\theta^2+a^2}\dd\theta
+  =a\int_0^b \sqrt{1+\theta^2}\dd\theta.
+\]
+This integral can be evaluated using a hyperbolic substitution or computed numerically.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.76\textwidth,height=6.6cm,
+  axis equal image,
+  xmin=-5.0,xmax=5.0,ymin=-4.6,ymax=5.2,
+  axis lines=middle,
+  xlabel={$x$},ylabel={$y$},
+  grid=both,
+  title={Archimedean spiral $r=0.25\theta$}
+]
+\addplot[chaptergreen!70!black,very thick,domain=0:6*pi,samples=600] ({0.25*x*cos(x)},{0.25*x*sin(x)});
+\end{axis}
+\end{tikzpicture}
+\caption{For $r=a\theta$, the polar arc length integrand is $\sqrt{r^2+(r')^2}=a\sqrt{1+\theta^2}$.}
+\end{figure}
+
+\section{Intersections and multiple representations}
+
+Intersections in polar coordinates require care because polar coordinates are not unique. Two polar curves $r=f(\theta)$ and $r=g(\theta)$ can intersect when
+\[
+  f(\theta)=g(\theta),
+\]
+but they can also intersect when one curve reaches the same point using a different angle or a negative radius.
+
+\begin{examplebox}{The pole}
+Many polar curves pass through the origin. If $r=f(\theta)=0$ for several values of $\theta$, those parameter values all represent the same point, the pole. Thus the pole is a common source of repeated intersections.
+
+For the rose curve
+\[
+  r=\cos(3\theta),
+\]
+the equation $r=0$ holds when
+\[
+  3\theta=\frac{\pi}{2}+k\pi,
+\]
+or
+\[
+  \theta=\frac{\pi}{6}+\frac{k\pi}{3}.
+\]
+Each of these angles sends the curve through the origin.
+\end{examplebox}
+
+\begin{warningbox}{Polar intersections are subtle}
+Solving $f(\theta)=g(\theta)$ is useful but may miss intersections caused by different polar representations. When accuracy matters, convert to rectangular parametric form and check points geometrically.
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=2.1]
+  \draw[axisline] (-1.25,0)--(1.25,0) node[right] {$x$};
+  \draw[axisline] (0,-1.25)--(0,1.25) node[above] {$y$};
+  \draw[chapterpurple,very thick,domain=0:360,samples=720,smooth]
+    plot ({cos(3*\x)*cos(\x)},{cos(3*\x)*sin(\x)});
+  \fill[chapterred] (0,0) circle (2.0pt);
+  \foreach \ang in {30,90,150,210,270,330}{
+    \draw[chapterred!70,dashed] (0,0)--({0.75*cos(\ang)},{0.75*sin(\ang)});
+  }
+  \node[note] at (0,-1.45) {many $\theta$ values can represent the pole};
+\end{tikzpicture}
+\caption{The rose $r=\cos(3\theta)$ passes through the pole multiple times; all such parameter values represent the same point.}
+\end{figure}
+
+\section{Parametric and polar data in computation}
+
+Modern data often arrives in parametric or polar form. A GPS track is a list of points ordered by time:
+\[
+  (x_0,y_0), (x_1,y_1), \dots, (x_n,y_n).
+\]
+A radar or lidar device may measure distance and direction:
+\[
+  (r_i,\theta_i).
+\]
+A periodic signal can generate a parametric curve:
+\[
+  x(t)=\sin(3t), \qquad y(t)=\sin(4t+\phi).
+\]
+A robot path planner might minimize a loss that balances short path length, low curvature, and obstacle avoidance.
+
+\begin{examplebox}{Estimating length from sampled trajectory data}
+If we only have sampled points, a natural estimate of arc length is the polyline length
+\[
+  L_n=\sum_{i=0}^{n-1}\sqrt{(x_{i+1}-x_i)^2+(y_{i+1}-y_i)^2}.
+\]
+As the sampling becomes finer and the curve is sufficiently smooth, this approximation improves.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth,height=6.2cm,
+  xmin=-0.2,xmax=6.2,ymin=-1.7,ymax=1.7,
+  axis lines=middle,
+  xlabel={$x$},ylabel={$y$},
+  grid=both,
+  title={Sampled trajectories approximate smooth curves}
+]
+\addplot[chapterblue,very thick,domain=0:6,samples=400] {sin(x) + 0.2*sin(4*x)};
+\addplot[chapterorange,very thick,mark=*,mark size=1.5pt,samples=24,domain=0:6] {sin(x) + 0.2*sin(4*x)};
+\node[anchor=west] at (axis cs:3.8,1.18) {polyline length};
+\end{axis}
+\end{tikzpicture}
+\caption{A sampled trajectory estimates a smooth path by connecting neighboring sample points.}
+\end{figure}
+
+\begin{examplebox}{Polar sensor data}
+Suppose a sensor measures distance from the origin as a function of scan angle. The curve
+\[
+  r(\theta)=2+0.3\sin(5\theta)+0.15\cos(9\theta)
+\]
+can represent a slightly irregular boundary. Converting to rectangular coordinates allows us to plot, estimate area, and compute features.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.35]
+  \draw[axisline] (-3.0,0)--(3.2,0) node[right] {$x$};
+  \draw[axisline] (0,-3.0)--(0,3.2) node[above] {$y$};
+  \draw[chapterteal,very thick,domain=0:360,samples=720,smooth]
+    plot ({(2+0.3*sin(5*\x)+0.15*cos(9*\x))*cos(\x)},{(2+0.3*sin(5*\x)+0.15*cos(9*\x))*sin(\x)});
+  \foreach \ang in {0,60,...,300}{\draw[chaptergray!80!black,thin] (0,0)--({2.6*cos(\ang)},{2.6*sin(\ang)});}
+  \node[note] at (0,-3.25) {synthetic polar boundary from radial measurements};
+\end{tikzpicture}
+\caption{A synthetic polar boundary, similar to radial sensor data from radar or lidar.}
+\end{figure}
+
+\subsection*{Python sketch for computation}
+\begin{lstlisting}
+import numpy as np
+
+def polyline_length(x, y):
+    return np.sqrt(np.diff(x)**2 + np.diff(y)**2).sum()
+
+theta = np.linspace(0, 2*np.pi, 1200)
+r = 2 + 0.3*np.sin(5*theta) + 0.15*np.cos(9*theta)
+x = r*np.cos(theta)
+y = r*np.sin(theta)
+area_est = 0.5*np.trapz(r**2, theta)
+length_est = polyline_length(x, y)
+\end{lstlisting}
+
+\section{AI-age connection: curves as representations}
+
+Parametric and polar curves are not only classical calculus topics. They are representation tools.
+
+In robotics, a path is often represented parametrically. The derivative gives velocity, the second derivative gives acceleration, arc length estimates distance traveled, and curvature measures steering difficulty.
+
+In computer graphics, curves are used to represent shapes, fonts, animations, and camera paths. The same visible curve can have different parametrizations, and the parametrization affects rendering speed and interpolation.
+
+In data science, a time series can be embedded as a parametric curve. For example, two measurements evolving over time form a curve $(x(t),y(t))$. Phase plots in dynamical systems, recurrence analysis, and trajectory clustering all rely on this viewpoint.
+
+In machine learning, training itself is a trajectory through parameter space. Even when the parameter space is high-dimensional, the sequence of model states over time is a curve. One-variable parametric curves provide the first language for thinking about such paths.
+
+In sensor systems such as radar and lidar, polar coordinates are natural because measurements are radial: distance and angle. The mathematical conversion
+\[
+  x=r\cos\theta, \qquad y=r\sin\theta
+\]
+is part of the pipeline that turns raw measurements into geometric maps.
+
+\begin{aibox}{Representation matters}
+A curve is not just a set of points. The choice of coordinates and parameters affects what is easy to compute, what is stable numerically, and what structure is visible.
+\end{aibox}
+
+\section{Chapter summary}
+
+\begin{principlebox}{Core formulas}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.25\textwidth} X}
+\toprule
+Idea & Formula \\
+\midrule
+Parametric curve & $x=x(t),\ y=y(t),\ \vect r(t)=(x(t),y(t))$ \\
+Parametric slope & $\ds \frac{dy}{dx}=\frac{dy/dt}{dx/dt}$ when $dx/dt\ne0$ \\
+Motion & $\vect v(t)=(x'(t),y'(t))$, $\vect a(t)=(x''(t),y''(t))$ \\
+Speed & $\ds \norm{\vect v(t)}=\sqrt{(x')^2+(y')^2}$ \\
+Parametric arc length & $\ds L=\int_a^b \sqrt{(x'(t))^2+(y'(t))^2}\dd t$ \\
+Polar conversion & $x=r\cos\theta$, $y=r\sin\theta$, $r^2=x^2+y^2$ \\
+Polar slope & $\ds \frac{dy}{dx}=\frac{f'(\theta)\sin\theta+f(\theta)\cos\theta}{f'(\theta)\cos\theta-f(\theta)\sin\theta}$ \\
+Polar area & $\ds A=\frac12\int_\alpha^\beta [f(\theta)]^2\dd\theta$ \\
+Polar arc length & $\ds L=\int_\alpha^\beta\sqrt{[f(\theta)]^2+[f'(\theta)]^2}\dd\theta$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{principlebox}
+
+Parametric and polar curves form a bridge from ordinary function graphs to vector-valued functions, multivariable calculus, and geometric computation.
+
+\section{Python lab and interactive page}
+
+\begin{itemize}
+  \item \textbf{Lab file:} \texttt{calculus-single-chapter-27-lab.ipynb}. Theme: plot parametric and polar curves, estimate arc length and area, visualize velocity and acceleration, and analyze sampled trajectory data.
+  \item \textbf{Interactive page:} \texttt{calculus-single-chapter-27-interactive.html}. Suggested interaction: vary parameters in parametric and polar equations and immediately see how the curve, tangent direction, area, and arc length change.
+\end{itemize}
+
+\section{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}
+\item Explain why the full circle $x^2+y^2=1$ is not the graph of a single function $y=f(x)$.
+\item What is the difference between the trace of a parametric curve and its parametrization?
+\item Give two different parametrizations of the line segment from $(0,0)$ to $(2,3)$.
+\item Give two different parametrizations of the unit circle, one moving counterclockwise and one moving clockwise.
+\item Explain why a curve can have constant speed but nonzero acceleration.
+\item In the formula $dy/dx=(dy/dt)/(dx/dt)$, why must $dx/dt\ne 0$?
+\item What does it mean geometrically if $dx/dt=0$ and $dy/dt\ne 0$?
+\item Why is speed always nonnegative?
+\item Explain why arc length is the integral of speed.
+\item What is a reparametrization?
+\item Does reparametrization necessarily change the trace of a curve?
+\item Does reparametrization necessarily change the speed of a curve?
+\item Explain why polar coordinates are not unique.
+\item What does a negative polar radius mean?
+\item Explain why $r=f(\theta)$ can be treated as a parametric curve.
+\item Why is the polar area formula based on $r^2$ rather than $r$?
+\item Why can polar intersections be more subtle than rectangular intersections?
+\item Explain why sensor data may naturally be given in polar coordinates.
+\item Describe one application where curvature matters.
+\item Explain why parametric curves are a bridge to multivariable calculus.
+\end{enumerate}
+
+\subsection*{Hand-calculation exercises}
+\begin{enumerate}[resume]
+\begin{multicols}{2}
+\item For $x=t^2$, $y=t^3$, find $dy/dx$ when $t\ne0$.
+\item For $x=t^2$, $y=t^3$, find the tangent line at $t=1$.
+\item For $x=3\cos t$, $y=2\sin t$, find $dy/dx$.
+\item For $x=3\cos t$, $y=2\sin t$, find the tangent line at $t=\pi/3$.
+\item For $x=e^t$, $y=t^2$, find $dy/dx$.
+\item For $x=\ln t$, $y=t^3$, $t>0$, find $dy/dx$.
+\item For $x=t+1/t$, $y=t-1/t$, find $dy/dx$.
+\item For $x=\cos t$, $y=\sin t$, compute velocity, acceleration, and speed.
+\item For $x=2\cos(3t)$, $y=2\sin(3t)$, compute speed.
+\item For $x=t$, $y=t^2$, compute arc length from $t=0$ to $t=1$.
+\item For $x=3t$, $y=4t$, compute arc length from $t=0$ to $t=2$.
+\item For $x=\cos t$, $y=\sin t$, compute arc length from $t=0$ to $t=\pi$.
+\item For $x=a\cos t$, $y=a\sin t$, compute the circumference of the circle.
+\item For $x=t-\sin t$, $y=1-\cos t$, compute the speed.
+\item For the cycloid in Exercise 34, compute the length from $t=0$ to $t=2\pi$.
+\item Convert the polar point $(2,\pi/3)$ to rectangular coordinates.
+\item Convert the polar point $(-2,\pi/3)$ to rectangular coordinates.
+\item Convert the rectangular point $(1,1)$ to polar coordinates.
+\item Convert the rectangular point $(-1,\sqrt3)$ to polar coordinates.
+\item Write $x^2+y^2=9$ in polar coordinates.
+\item Write $x=2$ in polar coordinates.
+\item Write $y=3$ in polar coordinates.
+\item Write $r=4\cos\theta$ in rectangular form.
+\item Write $r=4\sin\theta$ in rectangular form.
+\item Find the slope of $r=2$ at $\theta=\pi/4$.
+\item Find the slope of $r=1+\cos\theta$ at $\theta=\pi/2$.
+\item Find the slope of $r=1+\sin\theta$ at $\theta=0$.
+\item Find the area inside $r=3$.
+\item Find the area swept by $r=2\theta$ for $0\le\theta\le1$.
+\item Find the area inside one petal of $r=\sin(2\theta)$.
+\item Find the area inside one petal of $r=\cos(4\theta)$.
+\item Find the arc length of $r=2$ for $0\le\theta\le\pi$.
+\item Set up the arc length integral for $r=1+\cos\theta$ over $0\le\theta\le2\pi$.
+\item Set up the arc length integral for $r=\theta$ over $0\le\theta\le2\pi$.
+\item For $r=e^\theta$, set up the polar arc length integral on $0\le\theta\le1$.
+\end{multicols}
+\end{enumerate}
+
+\subsection*{Theory and proof exercises}
+\begin{enumerate}[resume]
+\item Derive the formula $dy/dx=(dy/dt)/(dx/dt)$ using the chain rule.
+\item Derive the formula for $d^2y/dx^2$ for a parametric curve.
+\item Prove the parametric arc length formula by approximating the curve with line segments.
+\item Show that the line segment formula $\vect r(t)=(1-t)P+tQ$ traces the segment from $P$ to $Q$.
+\item Show that $x=a\cos t$, $y=b\sin t$ lies on the ellipse $x^2/a^2+y^2/b^2=1$.
+\item Prove that the speed of uniform circular motion is constant.
+\item Prove that the acceleration in uniform circular motion points toward the center.
+\item Show that the curvature of a circle of radius $R$ is $1/R$.
+\item Derive the polar conversion formulas $x=r\cos\theta$ and $y=r\sin\theta$ from right-triangle trigonometry.
+\item Derive the polar slope formula.
+\item Derive the polar area formula using sector approximations.
+\item Derive the polar arc length formula from the parametric arc length formula.
+\item Explain why the polar area formula may overcount area if the curve is traced more than once.
+\item Give an example where solving $f(\theta)=g(\theta)$ misses a polar intersection.
+\item Prove that reversing a parametrization does not change arc length.
+\end{enumerate}
+
+\subsection*{Modeling and applied exercises}
+\begin{enumerate}[resume]
+\item A drone moves according to $x(t)=t$, $y(t)=2\sin t$ for $0\le t\le10$. Find its velocity and speed.
+\item For the drone in Exercise 71, set up an integral for total distance traveled.
+\item A robot follows $x(t)=2\cos t$, $y(t)=\sin t$. Find where the robot has horizontal tangent direction.
+\item A particle follows $x(t)=t^2-1$, $y(t)=t^3-t$. Find its position and velocity at $t=2$.
+\item A camera path is given by $x(t)=\cos t+0.2\cos(5t)$, $y(t)=\sin t+0.2\sin(5t)$. Explain what the high-frequency terms do geometrically.
+\item A wheel of radius $0.4$ meters rolls along the ground. Write equations for one cycloid arch.
+\item A lidar scan gives $r(\theta)=5+0.5\cos(6\theta)$. Set up an integral for the enclosed area.
+\item A radar detects an object at polar coordinate $(100,30^\circ)$. Convert the location to rectangular coordinates.
+\item A spiral walkway is modeled by $r=0.5\theta$ for $0\le\theta\le4\pi$. Set up the length integral.
+\item A flower-like design is modeled by $r=2\cos(5\theta)$. How many petals do you expect? Explain.
+\item A sensor boundary is $r=3+0.4\sin(8\theta)$. What does the sine term represent qualitatively?
+\item A training process in machine learning produces two monitored quantities, training loss and validation loss, over epoch $t$. Explain how plotting one against the other creates a parametric curve.
+\item A car path has high curvature at several turns. Explain why speed may need to decrease at those points.
+\item In a graphics animation, why might a constant-speed parametrization be preferable to an arbitrary parametrization?
+\item Explain how polar coordinates appear in medical imaging, radar, or astronomy.
+\end{enumerate}
+
+\subsection*{Python exercises}
+\begin{enumerate}[resume]
+\item Use Python to plot $x=t^2-1$, $y=t^3-t$ for $-2\le t\le2$.
+\item Use Python to plot the ellipse $x=3\cos t$, $y=\sin t$.
+\item Use Python to plot one arch of the cycloid $x=t-\sin t$, $y=1-\cos t$.
+\item Estimate numerically the arc length of the curve in Exercise 88.
+\item Use Python to plot several Lissajous curves $x=\sin(at)$, $y=\sin(bt)$ for different integers $a$ and $b$.
+\item Use Python to estimate the length of $x=\cos t$, $y=\sin t$ from $0$ to $2\pi$ using polyline approximations with increasing sample size.
+\item Use Python to plot $r=1+\cos\theta$.
+\item Use Python to plot $r=\cos(3\theta)$.
+\item Use Python to estimate the area inside one petal of $r=\cos(3\theta)$.
+\item Use Python to estimate the area inside $r=2+0.5\sin(6\theta)$.
+\item Use Python to estimate the arc length of $r=\theta$ for $0\le\theta\le4\pi$.
+\item Generate noisy samples from a circle and estimate its circumference by sorting points by angle and computing polyline length.
+\item Generate synthetic polar sensor data $r=2+0.2\sin(5\theta)+\epsilon$ and estimate enclosed area.
+\item Color a parametric curve by speed using a scatter plot.
+\item Color a polar curve by radius using a scatter plot.
+\item Numerically compare the arc length of $r=1+\cos\theta$ using different sample sizes.
+\item Animate, or simulate frame by frame, a point moving along $x=\cos t$, $y=\sin t$.
+\item For a curve of your choice, compute numerical velocity vectors and draw them using \texttt{plt.quiver}.
+\item For a curve of your choice, compute numerical curvature and identify where it is largest.
+\item Create a short computational report comparing two parametrizations of the same trace.
+\end{enumerate}
+
+\subsection*{Challenge exercises}
+\begin{enumerate}[resume]
+\item Find a parametrization of the circle $(x-2)^2+(y+1)^2=9$ and compute its speed.
+\item Find a parametrization of the parabola $y=x^2$ that traces it from left to right.
+\item Find a parametrization of the parabola $y=x^2$ that traces it from right to left.
+\item Find all points on $x=t^3-3t$, $y=t^2$ where the tangent is horizontal or vertical.
+\item For $r=a(1+\cos\theta)$, derive the total area enclosed by the cardioid.
+\item For $r=a\sin(2\theta)$, derive the area of one petal.
+\item For $r=e^\theta$, show that the polar arc length from $0$ to $b$ is proportional to $e^b-1$.
+\item Investigate how the curve $r=1+c\cos\theta$ changes as $c$ moves from $0$ to $2$.
+\item Investigate how the number of petals of $r=\cos(k\theta)$ depends on whether $k$ is even or odd.
+\item Design a smooth parametric path from $(0,0)$ to $(1,1)$ with zero initial and final velocity.
+\end{enumerate}
+
+\end{document}

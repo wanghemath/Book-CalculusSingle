@@ -1,0 +1,17 @@
+\contentsline {chapter}{\numberline {16}Applications of Integration}{1}{chapter.16}%
+\contentsline {section}{Learning goals}{1}{section*.2}%
+\contentsline {section}{\numberline {16.1}The slice-and-sum method}{2}{section.16.1}%
+\contentsline {section}{\numberline {16.2}Area between curves}{3}{section.16.2}%
+\contentsline {section}{\numberline {16.3}Volumes by cross-sections}{5}{section.16.3}%
+\contentsline {section}{\numberline {16.4}Cylindrical shells}{7}{section.16.4}%
+\contentsline {section}{\numberline {16.5}Arc length}{8}{section.16.5}%
+\contentsline {section}{\numberline {16.6}Surface area of revolution}{9}{section.16.6}%
+\contentsline {section}{\numberline {16.7}Work}{10}{section.16.7}%
+\contentsline {section}{\numberline {16.8}Mass, density, and center of mass}{11}{section.16.8}%
+\contentsline {section}{\numberline {16.9}Hydrostatic force}{13}{section.16.9}%
+\contentsline {section}{\numberline {16.10}Average value and data summaries}{14}{section.16.10}%
+\contentsline {section}{\numberline {16.11}Integration from sampled data}{15}{section.16.11}%
+\contentsline {section}{\numberline {16.12}Integration and AI: continuous summaries}{16}{section.16.12}%
+\contentsline {section}{\numberline {16.13}Modeling checklist}{17}{section.16.13}%
+\contentsline {section}{Chapter summary}{18}{section*.20}%
+\contentsline {section}{Exercises}{18}{section*.21}%

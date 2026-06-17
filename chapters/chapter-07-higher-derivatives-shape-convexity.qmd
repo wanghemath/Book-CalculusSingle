@@ -1,0 +1,1117 @@
+---
+title: "Chapter 7: Higher Derivatives, Shape, and Convexity"
+---
+
+# Higher Derivatives, Shape, and Convexity {#sec-higher-derivatives-shape-convexity}
+
+In the previous chapter we learned that the first derivative gives a local linear model. Near a point $a$, a differentiable function behaves approximately like
+
+$$
+f(a)+f'(a)(x-a).
+$$
+
+This is a powerful first approximation, but it does not tell the whole story. Two functions can have the same value and the same slope at a point while bending in completely different ways. The next layer of information comes from **higher derivatives**.
+
+The second derivative measures how the first derivative changes. In motion, if position has derivative velocity, then velocity has derivative acceleration. In graphing, the second derivative describes concavity: whether a curve bends upward or downward. In optimization, the second derivative helps distinguish minima from maxima. In numerical methods, higher derivatives control approximation error. In statistics and machine learning, the second derivative measures curvature of a loss function, which influences stability, uncertainty, and the behavior of optimization algorithms.
+
+::: {.callout-note}
+## Chapter theme
+The first derivative describes **local direction**. The second derivative describes **local bending**. Higher derivatives describe increasingly refined local structure.
+
+For one-variable functions:
+
+- $f'(x)$ measures increasing or decreasing behavior;
+- $f''(x)$ measures concavity and curvature of the slope;
+- convexity gives a global language for functions whose graphs bend upward;
+- higher derivatives prepare us for Taylor polynomials and numerical error analysis.
+:::
+
+This chapter develops higher derivatives, monotonicity, concavity, inflection points, convexity, second-derivative tests, curvature intuition, and Python-based exploration of shape.
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. compute second and higher derivatives using derivative rules;
+2. interpret $f'$, $f''$, and higher derivatives in context;
+3. use $f'$ to determine where a function is increasing or decreasing;
+4. use $f''$ to determine where a function is concave up or concave down;
+5. identify inflection points and explain what they mean;
+6. state and use the first derivative test;
+7. state and use the second derivative test;
+8. define convexity and connect it to the second derivative;
+9. explain why convex functions are central in optimization and machine learning;
+10. use Python to visualize derivative signs, concavity, and curvature;
+11. analyze the shape of a graph using derivatives rather than plotting alone.
+
+## 7.1 Higher derivatives
+
+Suppose $f$ is differentiable on an interval. Then $f'$ is itself a function. If $f'$ is differentiable, we can differentiate again.
+
+::: {.callout-important}
+## Definition: second derivative
+Let $f$ be differentiable on an interval, and suppose $f'$ is differentiable at $x$. The derivative of $f'$ at $x$ is called the **second derivative** of $f$ at $x$ and is denoted by
+
+$$
+f''(x), \qquad \frac{d^2y}{dx^2}, \qquad \frac{d^2}{dx^2}f(x).
+$$
+
+Thus
+
+$$
+f''(x)=(f')'(x).
+$$
+:::
+
+The notation $d^2y/dx^2$ should be read as "the second derivative of $y$ with respect to $x$." It does not mean $(dy)^2/(dx)^2$. It is a compact notation for applying the derivative operator twice.
+
+If $f''$ is differentiable, we can differentiate again to obtain $f'''$. Continuing in this way gives higher-order derivatives.
+
+::: {.callout-important}
+## Definition: higher derivatives
+The **third derivative** is
+
+$$
+f'''(x)=(f'')'(x).
+$$
+
+For a positive integer $n$, the **$n$th derivative** of $f$ is denoted by
+
+$$
+f^{(n)}(x), \qquad \frac{d^n y}{dx^n}, \qquad \frac{d^n}{dx^n}f(x).
+$$
+
+The notation $f^{(0)}(x)$ sometimes means $f(x)$ itself.
+:::
+
+### Example 7.1: higher derivatives of a polynomial
+
+Let
+
+$$
+f(x)=x^5-3x^4+2x^2-7.
+$$
+
+Then
+
+$$
+f'(x)=5x^4-12x^3+4x,
+$$
+
+$$
+f''(x)=20x^3-36x^2+4,
+$$
+
+$$
+f'''(x)=60x^2-72x,
+$$
+
+$$
+f^{(4)}(x)=120x-72,
+$$
+
+$$
+f^{(5)}(x)=120,
+$$
+
+and
+
+$$
+f^{(6)}(x)=0.
+$$
+
+Every polynomial eventually has derivative $0$ after enough differentiations. This is one reason polynomials are so computationally convenient.
+
+### Example 7.2: higher derivatives of sine and cosine
+
+Let $f(x)=\sin x$. Then
+
+$$
+f'(x)=\cos x,
+$$
+
+$$
+f''(x)=-\sin x,
+$$
+
+$$
+f'''(x)=-\cos x,
+$$
+
+$$
+f^{(4)}(x)=\sin x.
+$$
+
+The pattern repeats every four derivatives. Periodic functions often have derivative patterns that reflect their oscillatory structure.
+
+### Example 7.3: higher derivatives of $e^x$
+
+If $f(x)=e^x$, then
+
+$$
+f'(x)=f''(x)=f'''(x)=\cdots=e^x.
+$$
+
+This is one of the defining features of the exponential function. It is the reason exponentials appear naturally in growth, decay, differential equations, and continuous-time models.
+
+## 7.2 Meaning of the second derivative
+
+The first derivative measures the rate of change of $f$. The second derivative measures the rate of change of $f'$.
+
+If $f''(x)>0$, then $f'(x)$ is increasing near $x$. The slopes of tangent lines are getting larger. The graph bends upward.
+
+If $f''(x)<0$, then $f'(x)$ is decreasing near $x$. The slopes of tangent lines are getting smaller. The graph bends downward.
+
+::: {.callout-important}
+## Definition: concavity
+Let $f$ be differentiable on an interval $I$.
+
+- The graph of $f$ is **concave up** on $I$ if $f'$ is increasing on $I$.
+- The graph of $f$ is **concave down** on $I$ if $f'$ is decreasing on $I$.
+
+If $f''(x)>0$ for all $x$ in $I$, then $f$ is concave up on $I$.
+
+If $f''(x)<0$ for all $x$ in $I$, then $f$ is concave down on $I$.
+:::
+
+The phrases "concave up" and "concave down" describe the shape of the graph, not whether the graph is above or below the $x$-axis. A graph can be below the $x$-axis and still be concave up.
+
+### Example 7.4: interpreting signs of derivatives
+
+Consider
+
+$$
+f(x)=x^3-3x.
+$$
+
+Then
+
+$$
+f'(x)=3x^2-3=3(x-1)(x+1),
+$$
+
+and
+
+$$
+f''(x)=6x.
+$$
+
+The first derivative tells us whether $f$ is increasing or decreasing:
+
+- $f'(x)>0$ when $x<-1$ or $x>1$;
+- $f'(x)<0$ when $-1<x<1$.
+
+The second derivative tells us concavity:
+
+- $f''(x)<0$ when $x<0$, so the graph is concave down on $(-\infty,0)$;
+- $f''(x)>0$ when $x>0$, so the graph is concave up on $(0,\infty)$.
+
+Thus the graph rises, then falls, then rises again. It bends downward to the left of $0$ and upward to the right of $0$.
+
+```{python}
+#| label: fig-ch07-cubic-shape
+#| fig-cap: "The graph of f(x)=x^3-3x, with critical points and an inflection point."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-2.5, 2.5, 600)
+f = x**3 - 3*x
+
+plt.figure()
+plt.plot(x, f, label=r"$f(x)=x^3-3x$")
+plt.axhline(0, linewidth=0.8)
+plt.axvline(0, linewidth=0.8)
+plt.scatter([-1, 1, 0], [2, -2, 0], zorder=3)
+plt.text(-1, 2.2, "local max", ha="center")
+plt.text(1, -2.6, "local min", ha="center")
+plt.text(0.05, 0.3, "inflection")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Shape information from first and second derivatives")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 7.3 Increasing and decreasing functions
+
+Before we use derivatives to analyze concavity, we should sharpen the connection between the sign of $f'$ and the increasing or decreasing behavior of $f$.
+
+::: {.callout-important}
+## Definition: increasing and decreasing
+Let $f$ be defined on an interval $I$.
+
+- $f$ is **increasing** on $I$ if whenever $x_1<x_2$ in $I$, we have $f(x_1)<f(x_2)$.
+- $f$ is **decreasing** on $I$ if whenever $x_1<x_2$ in $I$, we have $f(x_1)>f(x_2)$.
+- $f$ is **nondecreasing** on $I$ if whenever $x_1<x_2$ in $I$, we have $f(x_1)\le f(x_2)$.
+- $f$ is **nonincreasing** on $I$ if whenever $x_1<x_2$ in $I$, we have $f(x_1)\ge f(x_2)$.
+:::
+
+Many calculus textbooks use "increasing" to mean what we call "nondecreasing." In this book, we will be explicit when the distinction matters.
+
+The main derivative test for monotonicity follows from the Mean Value Theorem.
+
+::: {.callout-important}
+## Theorem: derivative sign and monotonicity
+Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
+
+1. If $f'(x)>0$ for all $x$ in $(a,b)$, then $f$ is increasing on $[a,b]$.
+2. If $f'(x)<0$ for all $x$ in $(a,b)$, then $f$ is decreasing on $[a,b]$.
+3. If $f'(x)=0$ for all $x$ in $(a,b)$, then $f$ is constant on $[a,b]$.
+:::
+
+### Proof idea
+
+If $x_1<x_2$, the Mean Value Theorem gives a point $c$ between $x_1$ and $x_2$ such that
+
+$$
+\frac{f(x_2)-f(x_1)}{x_2-x_1}=f'(c).
+$$
+
+If $f'(c)>0$, then the left side is positive, so $f(x_2)>f(x_1)$. This proves increasing behavior. The decreasing case is similar.
+
+### Example 7.5: monotonicity of a rational function
+
+Let
+
+$$
+f(x)=\frac{x}{1+x^2}.
+$$
+
+Then
+
+$$
+f'(x)=\frac{(1+x^2)-2x^2}{(1+x^2)^2}=\frac{1-x^2}{(1+x^2)^2}.
+$$
+
+The denominator is always positive. Therefore the sign of $f'(x)$ is the sign of $1-x^2$.
+
+Thus:
+
+- $f'(x)<0$ on $(-\infty,-1)$;
+- $f'(x)>0$ on $(-1,1)$;
+- $f'(x)<0$ on $(1,\infty)$.
+
+So $f$ decreases, then increases, then decreases.
+
+## 7.4 Critical points and the first derivative test
+
+A point where the derivative is zero or undefined is a natural candidate for a local maximum or minimum.
+
+::: {.callout-important}
+## Definition: critical point
+Let $f$ be defined at $c$. We call $c$ a **critical point** of $f$ if either
+
+$$
+f'(c)=0
+$$
+
+or $f'(c)$ does not exist.
+
+A critical point is a candidate location for a local extremum, but it is not guaranteed to be one.
+:::
+
+A local maximum is a point where the function is at least as large as nearby values. A local minimum is a point where the function is at least as small as nearby values.
+
+::: {.callout-important}
+## Definition: local extrema
+Let $f$ be defined near $c$.
+
+- $f(c)$ is a **local maximum value** if $f(c)\ge f(x)$ for all $x$ sufficiently close to $c$.
+- $f(c)$ is a **local minimum value** if $f(c)\le f(x)$ for all $x$ sufficiently close to $c$.
+
+A local maximum or local minimum is called a **local extremum**.
+:::
+
+::: {.callout-important}
+## Theorem: first derivative test
+Suppose $c$ is a critical point of $f$, and suppose $f$ is continuous near $c$ and differentiable on both sides of $c$.
+
+1. If $f'$ changes from positive to negative at $c$, then $f(c)$ is a local maximum.
+2. If $f'$ changes from negative to positive at $c$, then $f(c)$ is a local minimum.
+3. If $f'$ does not change sign at $c$, then $f(c)$ is not a local maximum or local minimum.
+:::
+
+The first derivative test is often the most reliable way to classify critical points because it directly studies whether the function is increasing or decreasing on each side.
+
+### Example 7.6: a critical point that is not an extremum
+
+Let
+
+$$
+f(x)=x^3.
+$$
+
+Then $f'(x)=3x^2$, so $f'(0)=0$. Thus $0$ is a critical point. However, $f'(x)>0$ for $x<0$ and $x>0$. The function is increasing on both sides of $0$, so there is no local maximum or local minimum at $0$.
+
+This example is important: a derivative equal to zero does not by itself mean a peak or valley. It only means a horizontal tangent.
+
+## 7.5 Concavity and the second derivative
+
+The first derivative tells us the direction of movement. The second derivative tells us how the direction is changing.
+
+::: {.callout-important}
+## Theorem: second derivative and concavity
+Let $f$ be twice differentiable on an interval $I$.
+
+1. If $f''(x)>0$ for all $x$ in $I$, then $f$ is concave up on $I$.
+2. If $f''(x)<0$ for all $x$ in $I$, then $f$ is concave down on $I$.
+:::
+
+A helpful visual test is this:
+
+- A concave-up graph looks like a cup opening upward.
+- A concave-down graph looks like a cap opening downward.
+
+A more mathematical test is this:
+
+- On a concave-up interval, tangent lines tend to lie below the graph.
+- On a concave-down interval, tangent lines tend to lie above the graph.
+
+This tangent-line viewpoint is central in optimization and convex analysis.
+
+### Example 7.7: concavity of $\ln x$
+
+Let
+
+$$
+f(x)=\ln x, \qquad x>0.
+$$
+
+Then
+
+$$
+f'(x)=\frac1x,
+$$
+
+and
+
+$$
+f''(x)=-\frac1{x^2}<0.
+$$
+
+Therefore $\ln x$ is concave down on $(0,\infty)$. Its slope is positive but decreasing. The function increases, but it increases more slowly as $x$ becomes large.
+
+This is why logarithms compress large values. A jump from $1$ to $10$ is large on a log scale, while a jump from $101$ to $110$ is much smaller, even though both are increases of $9$.
+
+### Example 7.8: concavity of $e^x$
+
+Let
+
+$$
+f(x)=e^x.
+$$
+
+Then
+
+$$
+f''(x)=e^x>0.
+$$
+
+Thus $e^x$ is concave up everywhere. The function is increasing and its slope is also increasing. This captures accelerating growth.
+
+```{python}
+#| label: fig-ch07-exp-log-concavity
+#| fig-cap: "The exponential function is concave up, while the logarithm is concave down."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x1 = np.linspace(-2, 2, 400)
+x2 = np.linspace(0.1, 6, 400)
+
+plt.figure()
+plt.plot(x1, np.exp(x1), label=r"$e^x$")
+plt.plot(x2, np.log(x2), label=r"$\ln x$")
+plt.axhline(0, linewidth=0.8)
+plt.axvline(0, linewidth=0.8)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Opposite concavity patterns")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 7.6 Inflection points
+
+A graph may change from concave down to concave up, or from concave up to concave down. Such a point is called an inflection point.
+
+::: {.callout-important}
+## Definition: inflection point
+A point $(c,f(c))$ is an **inflection point** of the graph of $f$ if the concavity of $f$ changes at $c$.
+
+In many examples, inflection points occur where $f''(c)=0$ or where $f''(c)$ does not exist. However, the true requirement is a change in concavity.
+:::
+
+::: {.callout-warning}
+## Common mistake
+The equation $f''(c)=0$ does not automatically mean that $c$ is an inflection point.
+
+To confirm an inflection point, check that $f''$ changes sign or that the graph changes concavity.
+:::
+
+### Example 7.9: a true inflection point
+
+Let
+
+$$
+f(x)=x^3.
+$$
+
+Then
+
+$$
+f''(x)=6x.
+$$
+
+Since $f''(x)<0$ for $x<0$ and $f''(x)>0$ for $x>0$, the graph changes from concave down to concave up at $x=0$. Therefore $(0,0)$ is an inflection point.
+
+### Example 7.10: $f''(c)=0$ but no inflection point
+
+Let
+
+$$
+f(x)=x^4.
+$$
+
+Then
+
+$$
+f''(x)=12x^2.
+$$
+
+At $x=0$, $f''(0)=0$. However, $f''(x)>0$ for $x<0$ and $x>0$. The graph is concave up on both sides of $0$. Therefore $(0,0)$ is not an inflection point.
+
+This example is a useful warning: solving $f''(x)=0$ gives candidates for inflection points, not guaranteed inflection points.
+
+## 7.7 The second derivative test for local extrema
+
+Suppose $f'(c)=0$. Near $c$, the tangent line is horizontal. The second derivative tells us whether the function bends upward or downward.
+
+::: {.callout-important}
+## Theorem: second derivative test
+Suppose $f'(c)=0$ and $f''(c)$ exists.
+
+1. If $f''(c)>0$, then $f(c)$ is a local minimum.
+2. If $f''(c)<0$, then $f(c)$ is a local maximum.
+3. If $f''(c)=0$, the test is inconclusive.
+:::
+
+The second derivative test is fast, but it has limits. If $f''(c)=0$, the function might have a local minimum, a local maximum, or neither.
+
+### Example 7.11: applying the second derivative test
+
+Let
+
+$$
+f(x)=x^4-4x^2.
+$$
+
+Then
+
+$$
+f'(x)=4x^3-8x=4x(x^2-2),
+$$
+
+so the critical points are
+
+$$
+x=0, \qquad x=\sqrt2, \qquad x=-\sqrt2.
+$$
+
+Also
+
+$$
+f''(x)=12x^2-8.
+$$
+
+At $x=0$,
+
+$$
+f''(0)=-8<0,
+$$
+
+so $f(0)$ is a local maximum.
+
+At $x=\pm\sqrt2$,
+
+$$
+f''(\pm\sqrt2)=12(2)-8=16>0,
+$$
+
+so $f(\sqrt2)$ and $f(-\sqrt2)$ are local minima.
+
+```{python}
+#| label: fig-ch07-second-derivative-test
+#| fig-cap: "The second derivative test classifies the critical points of f(x)=x^4-4x^2."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-2.5, 2.5, 600)
+f = x**4 - 4*x**2
+crit_x = np.array([-np.sqrt(2), 0, np.sqrt(2)])
+crit_y = crit_x**4 - 4*crit_x**2
+
+plt.figure()
+plt.plot(x, f)
+plt.scatter(crit_x, crit_y, zorder=3)
+plt.axhline(0, linewidth=0.8)
+plt.axvline(0, linewidth=0.8)
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.title("Local maximum and local minima")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 7.8 Shape summaries
+
+A full derivative-based graph analysis usually follows this sequence:
+
+1. Identify the domain.
+2. Compute $f'(x)$ and find critical points.
+3. Use the sign of $f'$ to find increasing and decreasing intervals.
+4. Compute $f''(x)$ and find possible inflection points.
+5. Use the sign of $f''$ to find concavity intervals.
+6. Classify local extrema.
+7. Check intercepts, asymptotes, and end behavior when relevant.
+8. Sketch the graph using derivative information.
+
+The point is not to replace plotting. The point is to understand the graph. A plot can be misleading if the window is poorly chosen or if important features occur at small scale. Derivative analysis explains why the graph has the shape it has.
+
+### Example 7.12: complete shape analysis
+
+Analyze the shape of
+
+$$
+f(x)=xe^{-x}.
+$$
+
+The domain is all real numbers. We compute
+
+$$
+f'(x)=e^{-x}-xe^{-x}=e^{-x}(1-x).
+$$
+
+Since $e^{-x}>0$, the sign of $f'(x)$ is the sign of $1-x$. Therefore:
+
+- $f$ is increasing on $(-\infty,1)$;
+- $f$ is decreasing on $(1,\infty)$;
+- $x=1$ gives a local maximum.
+
+Now compute
+
+$$
+f''(x)=\frac{d}{dx}\left(e^{-x}(1-x)\right)=e^{-x}(x-2).
+$$
+
+Again $e^{-x}>0$, so the sign of $f''(x)$ is the sign of $x-2$. Therefore:
+
+- $f$ is concave down on $(-\infty,2)$;
+- $f$ is concave up on $(2,\infty)$;
+- $x=2$ gives an inflection point.
+
+The local maximum value is
+
+$$
+f(1)=\frac1e.
+$$
+
+The inflection point is
+
+$$
+\left(2,\frac{2}{e^2}\right).
+$$
+
+This function rises until $x=1$, then falls. Its slope is decreasing until $x=2$, then increasing afterward. The graph eventually approaches $0$ from above as $x\to\infty$.
+
+## 7.9 Convexity
+
+Concavity is a geometric word from calculus. Convexity is a closely related word used throughout optimization, statistics, economics, and machine learning.
+
+There are several equivalent ways to define convexity. The most intuitive is based on line segments.
+
+::: {.callout-important}
+## Definition: convex function
+A function $f$ defined on an interval $I$ is **convex** if for every $x_1,x_2$ in $I$ and every $t$ with $0\le t\le 1$,
+
+$$
+f(tx_1+(1-t)x_2)\le t f(x_1)+(1-t)f(x_2).
+$$
+
+Geometrically, the graph of a convex function lies below or on the secant line connecting any two points on the graph.
+:::
+
+A twice differentiable function is convex exactly when its second derivative is nonnegative everywhere on the interval.
+
+::: {.callout-important}
+## Theorem: second derivative test for convexity
+Let $f$ be twice differentiable on an interval $I$.
+
+If
+
+$$
+f''(x)\ge 0
+$$
+
+for all $x$ in $I$, then $f$ is convex on $I$.
+
+If
+
+$$
+f''(x)>0
+$$
+
+for all $x$ in $I$, then $f$ is strictly convex on $I$.
+:::
+
+Strict convexity usually means that the graph bends upward without containing any straight-line segment. Strict convexity is important because it often guarantees uniqueness of a minimizer.
+
+### Example 7.13: quadratic loss is convex
+
+The basic squared-error loss for one observation is
+
+$$
+L(\theta)=(\theta-y)^2,
+$$
+
+where $y$ is a fixed observed value and $\theta$ is a model prediction or parameter. Then
+
+$$
+L'(\theta)=2(\theta-y),
+$$
+
+and
+
+$$
+L''(\theta)=2>0.
+$$
+
+Therefore squared-error loss is strictly convex. It has one global minimum at $\theta=y$.
+
+More generally, convexity is one reason least-squares methods are mathematically stable and computationally attractive.
+
+### Example 7.14: logistic loss is convex
+
+In binary classification, a common loss for a label $y\in\{-1,1\}$ and score $z$ is
+
+$$
+L(z)=\ln(1+e^{-yz}).
+$$
+
+Differentiating gives
+
+$$
+L'(z)=\frac{-y e^{-yz}}{1+e^{-yz}},
+$$
+
+and one can show that
+
+$$
+L''(z)=\frac{e^{yz}}{(1+e^{yz})^2}>0.
+$$
+
+Thus logistic loss is convex in the score $z$. This curvature property is part of why logistic regression is a reliable foundational model.
+
+```{python}
+#| label: fig-ch07-convex-losses
+#| fig-cap: "Squared-error loss and logistic loss are convex functions."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+z = np.linspace(-5, 5, 600)
+squared = z**2
+logistic = np.log1p(np.exp(-z))
+
+plt.figure()
+plt.plot(z, squared, label="squared loss")
+plt.plot(z, logistic, label="logistic loss with y=1")
+plt.xlabel("input")
+plt.ylabel("loss")
+plt.title("Convex loss functions")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 7.10 Convexity and optimization
+
+Convex functions are special because local information has global consequences.
+
+::: {.callout-important}
+## Theorem: local minimum of a convex function is global
+If $f$ is convex on an interval $I$, then any local minimum of $f$ on $I$ is also a global minimum on $I$.
+:::
+
+This theorem is one reason convex optimization is so central. For a nonconvex function, an optimization algorithm may find a local minimum that is not the best possible solution. For a convex function, any local minimum is globally optimal.
+
+In one variable, the idea is easy to see. A convex function bends upward. It cannot have two separated valleys with a hill between them, because that would violate the condition that secant lines lie above the graph.
+
+### Example 7.15: convex versus nonconvex loss
+
+Consider
+
+$$
+L_1(x)=x^2
+$$
+
+and
+
+$$
+L_2(x)=x^4-4x^2.
+$$
+
+The first is convex because $L_1''(x)=2>0$. It has one local minimum, which is also global.
+
+The second has
+
+$$
+L_2''(x)=12x^2-8.
+$$
+
+This is negative for $|x|<\sqrt{2/3}$ and positive for larger $|x|$. The function is not convex on the real line. It has a local maximum at $0$ and two local minima at $\pm\sqrt2$.
+
+Nonconvexity is common in modern machine learning. Neural network loss surfaces often have complicated geometry. Even so, one-variable convexity remains an essential model case for understanding stability and optimization.
+
+## 7.11 Curvature intuition
+
+The second derivative measures how fast the slope changes with respect to $x$. This is related to curvature, but curvature is not exactly the same as $f''(x)$. The geometric curvature of the graph $y=f(x)$ is
+
+$$
+\kappa(x)=\frac{|f''(x)|}{\left(1+(f'(x))^2\right)^{3/2}}.
+$$
+
+You do not need to master this formula yet, but it is useful to know the distinction:
+
+- $f''(x)$ measures change in slope per unit change in $x$;
+- $\kappa(x)$ measures bending per unit arc length along the curve.
+
+When $|f'(x)|$ is small, the denominator is close to $1$, so curvature is close to $|f''(x)|$. When the graph is very steep, curvature can be small even if $|f''(x)|$ is not.
+
+### Example 7.16: curvature of a parabola
+
+Let
+
+$$
+f(x)=x^2.
+$$
+
+Then
+
+$$
+f'(x)=2x,
+$$
+
+and
+
+$$
+f''(x)=2.
+$$
+
+The second derivative is constant. However, the curvature is
+
+$$
+\kappa(x)=\frac{2}{(1+4x^2)^{3/2}}.
+$$
+
+The graph bends most strongly near the vertex $x=0$ and becomes visually flatter far away, even though $f''(x)$ remains equal to $2$.
+
+```{python}
+#| label: fig-ch07-curvature-parabola
+#| fig-cap: "For y=x^2, the second derivative is constant, but geometric curvature is largest near the vertex."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-4, 4, 600)
+kappa = 2 / (1 + 4*x**2)**1.5
+
+plt.figure()
+plt.plot(x, kappa)
+plt.xlabel("x")
+plt.ylabel("curvature")
+plt.title(r"Curvature of $y=x^2$")
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## 7.12 Numerical detection of shape
+
+When a function is given by data rather than a formula, we may estimate derivatives numerically. Suppose we have values $f(x_i)$ on an evenly spaced grid with spacing $h$.
+
+A central difference approximation for the first derivative is
+
+$$
+f'(x_i)\approx \frac{f(x_{i+1})-f(x_{i-1})}{2h}.
+$$
+
+A central difference approximation for the second derivative is
+
+$$
+f''(x_i)\approx \frac{f(x_{i+1})-2f(x_i)+f(x_{i-1})}{h^2}.
+$$
+
+The second formula has a useful interpretation. It compares a value to the average of its two neighbors. If $f(x_i)$ is below the line connecting nearby values, the second difference tends to be positive, suggesting concave-up behavior. If $f(x_i)$ is above that line, the second difference tends to be negative, suggesting concave-down behavior.
+
+```{python}
+#| label: fig-ch07-numerical-second-derivative
+#| fig-cap: "Numerically estimated second derivatives reveal concavity, but noise can make the estimate unstable."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(7)
+x = np.linspace(-3, 3, 121)
+h = x[1] - x[0]
+y_clean = np.sin(x)
+y_noisy = y_clean + 0.03 * rng.normal(size=len(x))
+
+second_clean = (y_clean[2:] - 2*y_clean[1:-1] + y_clean[:-2]) / h**2
+second_noisy = (y_noisy[2:] - 2*y_noisy[1:-1] + y_noisy[:-2]) / h**2
+x_mid = x[1:-1]
+
+plt.figure()
+plt.plot(x_mid, second_clean, label="from clean data")
+plt.plot(x_mid, second_noisy, label="from noisy data", alpha=0.75)
+plt.axhline(0, linewidth=0.8)
+plt.xlabel("x")
+plt.ylabel("estimated second derivative")
+plt.title("Second derivatives amplify noise")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+This figure illustrates an important computational fact: numerical differentiation amplifies noise, and second derivatives amplify noise more strongly than first derivatives. In data science, curvature estimation often requires smoothing, regularization, or model assumptions.
+
+## 7.13 Higher derivatives and local approximation
+
+Linear approximation uses $f(a)$ and $f'(a)$. If we also know $f''(a)$, we can build a better local approximation using a quadratic model:
+
+$$
+f(x)\approx f(a)+f'(a)(x-a)+\frac{f''(a)}{2}(x-a)^2.
+$$
+
+This is the beginning of Taylor approximation, which we will study in detail later. For now, the key idea is that the second derivative supplies the bending term.
+
+### Example 7.17: quadratic approximation to cosine
+
+At $a=0$,
+
+$$
+\cos 0=1,
+$$
+
+$$
+(\cos x)'\big|_{x=0}=0,
+$$
+
+and
+
+$$
+(\cos x)''\big|_{x=0}=-1.
+$$
+
+Therefore the quadratic approximation is
+
+$$
+\cos x\approx 1-\frac{x^2}{2}
+$$
+
+for $x$ close to $0$.
+
+This approximation is much better than the linear approximation $\cos x\approx 1$ because it captures the fact that cosine bends downward near $0$.
+
+## 7.14 The Hessian preview
+
+In one-variable calculus, the second derivative is a single number. In multivariable calculus, the analogue of the second derivative is a matrix called the **Hessian matrix**. It records second partial derivatives and describes curvature in many directions.
+
+For now, it is enough to remember the one-variable analogy:
+
+- $f''(x)>0$ suggests a local bowl shape;
+- $f''(x)<0$ suggests a local cap shape;
+- $f''(x)=0$ means more information is needed.
+
+In machine learning, the Hessian of a loss function helps describe local curvature of the training objective. Gradient descent uses first derivatives; Newton's method and second-order optimization methods use second derivatives.
+
+## 7.15 AI-age connection: curvature, stability, and learning
+
+Higher derivatives are not just graphing tools. They appear throughout modern computation.
+
+### Optimization
+
+In one dimension, a positive second derivative near a critical point means a local bowl. Gradient descent tends to move toward such a point if the learning rate is chosen well. A large positive second derivative means the bowl is steep and narrow, requiring smaller steps for stability.
+
+### Statistics
+
+In maximum likelihood estimation, the curvature of the negative log-likelihood near the optimum measures uncertainty. A sharply curved loss means the optimum is well determined. A flat loss means many nearby parameter values fit almost equally well.
+
+### Machine learning
+
+Loss functions are optimized using derivative information. Convex losses such as squared loss and logistic loss are mathematically easier to analyze. Nonconvex losses, such as those in deep learning, may contain many regions with different curvature. Understanding first and second derivatives gives the simplest language for discussing these landscapes.
+
+### Numerical computing
+
+Second derivatives control approximation error. If $|f''|$ is small, tangent-line approximations remain accurate over larger intervals. If $|f''|$ is large, small input changes can produce rapidly changing slopes, and numerical methods require caution.
+
+## 7.16 Chapter summary
+
+The derivative is more than a tool for slopes. The first derivative describes direction; the second derivative describes bending; higher derivatives describe deeper local structure.
+
+Key ideas from this chapter:
+
+- $f'(x)>0$ means $f$ is increasing; $f'(x)<0$ means $f$ is decreasing.
+- A critical point occurs where $f'(x)=0$ or $f'(x)$ does not exist.
+- The first derivative test classifies local extrema by sign changes in $f'$.
+- $f''(x)>0$ means concave up; $f''(x)<0$ means concave down.
+- Inflection points require a change in concavity, not merely $f''(x)=0$.
+- The second derivative test classifies many critical points quickly.
+- Convexity is the global version of upward bending and is central in optimization.
+- Higher derivatives lead naturally to Taylor approximation.
+- Numerical estimates of second derivatives can be sensitive to noise.
+
+The next chapter extends differentiation to implicit equations, inverse functions, and related rates. These topics show how derivatives can be used even when a function is not given explicitly as $y=f(x)$.
+
+## Exercises
+
+### Conceptual exercises
+
+1. Explain in your own words the difference between $f'(x)$ and $f''(x)$.
+2. If $f'(x)>0$ and $f''(x)>0$ on an interval, describe the behavior of $f$.
+3. If $f'(x)>0$ and $f''(x)<0$ on an interval, describe the behavior of $f$.
+4. If $f'(x)<0$ and $f''(x)>0$ on an interval, describe the behavior of $f$.
+5. If $f'(x)<0$ and $f''(x)<0$ on an interval, describe the behavior of $f$.
+6. Give an example of a function with $f'(0)=0$ but no local extremum at $0$.
+7. Give an example of a function with $f''(0)=0$ but no inflection point at $0$.
+8. Explain why $f''(c)=0$ is not enough to prove that $c$ is an inflection point.
+9. Explain why the second derivative test is inconclusive when $f''(c)=0$.
+10. Explain the relationship between concavity and the behavior of slopes of tangent lines.
+11. What does it mean geometrically for a function to be convex?
+12. Why are convex functions important in optimization?
+13. Explain why a local minimum of a convex function is global.
+14. Explain why numerical second derivatives are more sensitive to noise than numerical first derivatives.
+15. Describe the difference between $f''(x)$ and geometric curvature.
+
+### Basic derivative practice
+
+Find $f'$, $f''$, and $f'''$.
+
+16. $f(x)=x^4-2x^2+5$.
+17. $f(x)=3x^5-x^3+7x$.
+18. $f(x)=\sqrt{x}$, with $x>0$.
+19. $f(x)=1/x$, with $x\ne 0$.
+20. $f(x)=e^{2x}$.
+21. $f(x)=\ln x$, with $x>0$.
+22. $f(x)=\sin(3x)$.
+23. $f(x)=\cos(x^2)$.
+24. $f(x)=xe^x$.
+25. $f(x)=x\ln x$, with $x>0$.
+26. $f(x)=\frac{x}{1+x}$, with $x\ne -1$.
+27. $f(x)=\frac{1}{1+x^2}$.
+28. $f(x)=e^{-x^2}$.
+29. $f(x)=\tan^{-1}x$.
+30. $f(x)=\ln(1+x^2)$.
+
+### Increasing and decreasing intervals
+
+For each function, find the critical points and determine where the function is increasing or decreasing.
+
+31. $f(x)=x^2-4x+1$.
+32. $f(x)=x^3-6x^2+9x$.
+33. $f(x)=x^4-4x^2$.
+34. $f(x)=x+1/x$, with $x\ne 0$.
+35. $f(x)=\frac{x}{1+x^2}$.
+36. $f(x)=e^{-x}(x+1)$.
+37. $f(x)=\ln x-x$, with $x>0$.
+38. $f(x)=x^2e^{-x}$.
+39. $f(x)=\sin x$ on $[0,2\pi]$.
+40. $f(x)=\cos x+x$ on $[0,2\pi]$.
+
+### Concavity and inflection points
+
+For each function, determine intervals of concavity and identify inflection points.
+
+41. $f(x)=x^3-3x$.
+42. $f(x)=x^4-4x^2$.
+43. $f(x)=x^5-5x^3$.
+44. $f(x)=xe^{-x}$.
+45. $f(x)=x^2\ln x$, with $x>0$.
+46. $f(x)=\ln(1+x^2)$.
+47. $f(x)=e^{-x^2}$.
+48. $f(x)=\sin x$ on $[0,2\pi]$.
+49. $f(x)=\tan^{-1}x$.
+50. $f(x)=\frac{1}{1+x^2}$.
+
+### Local extrema
+
+Use the first derivative test or the second derivative test to classify the critical points.
+
+51. $f(x)=x^2-6x+5$.
+52. $f(x)=x^3-3x^2-9x+1$.
+53. $f(x)=x^4-8x^2+3$.
+54. $f(x)=x^3-3x+2$.
+55. $f(x)=x^4$.
+56. $f(x)=x^6-x^4$.
+57. $f(x)=xe^{-x}$.
+58. $f(x)=x^2e^{-x}$.
+59. $f(x)=\ln x/x$, with $x>0$.
+60. $f(x)=x-\ln x$, with $x>0$.
+
+### Convexity and optimization
+
+61. Prove that $f(x)=x^2$ is convex using the second derivative test.
+62. Prove that $f(x)=e^x$ is convex on the real line.
+63. Prove that $f(x)=-\ln x$ is convex on $(0,\infty)$.
+64. Determine where $f(x)=x^4-4x^2$ is convex and where it is concave.
+65. Determine whether $f(x)=\ln(1+e^x)$ is convex.
+66. Let $L(\theta)=(\theta-y)^2$. Find its unique minimizer.
+67. Let $L(\theta)=\sum_{i=1}^n(\theta-y_i)^2$. Show that $L$ is convex and find its minimizer.
+68. Let $L(\theta)=a\theta^2+b\theta+c$, where $a>0$. Show that $L$ has one global minimum and find it.
+69. Give an example of a nonconvex function with two local minima.
+70. Explain why convexity is helpful for gradient descent.
+
+### Python exercises
+
+71. Use Python to plot $f(x)=x^3-3x$, $f'(x)$, and $f''(x)$ on the same interval. Mark the zeros of $f'$ and $f''$.
+72. Use Python to create a sign chart for $f'(x)$ when $f(x)=x^4-4x^2$.
+73. Use Python to approximate the first and second derivatives of $f(x)=\sin x$ using finite differences. Compare with the exact derivatives.
+74. Add random noise to samples of $\sin x$ and estimate the second derivative numerically. Describe what happens.
+75. Use Python to plot $L(\theta)=\sum_{i=1}^n(\theta-y_i)^2$ for a small data set. Verify graphically that the minimum occurs at the sample mean.
+76. Use Python to plot the logistic loss $L(z)=\ln(1+e^{-z})$ and its second derivative.
+77. Use Python to compare the graphs of $x^2$, $x^4$, and $|x|$ near $0$. Discuss differentiability and convexity.
+78. Use Python to estimate the inflection point of $f(x)=xe^{-x}$ from sampled data.
+79. Use Python to plot the curvature of $y=x^2$ and $y=\sin x$.
+80. Use Python to investigate how changing the step size $h$ affects numerical estimates of $f''(x)$ for $f(x)=e^x$.
+
+### Challenge problems
+
+81. Suppose $f''(x)>0$ for all $x$ in an interval. Prove that $f'$ is increasing on that interval.
+82. Suppose $f$ is twice differentiable and convex on an interval. Show that every tangent line lies below the graph.
+83. Give an example of a function that is convex but not differentiable at one point.
+84. Suppose $f'(c)=0$, $f''(c)=0$, and $f'''(c)\ne 0$. What can you say about the behavior near $c$? Test your claim on $f(x)=x^3$.
+85. Suppose $f'(c)=0$, $f''(c)=0$, and $f^{(4)}(c)>0$. What behavior do you expect near $c$? Test your claim on $f(x)=x^4$.
+86. Prove that if $f''(x)=0$ for all $x$ on an interval, then $f$ is linear on that interval.
+87. Let $f$ be twice differentiable. If $f''(x)>0$ and $f'(a)=0$, prove that $f(a)$ is the unique global minimum on any interval where $f''>0$.
+88. Let $f(x)=x^4+ax^2$. Determine all values of $a$ for which $f$ is convex on the real line.
+89. Let $f(x)=\ln(1+e^x)$. Show directly that $0<f''(x)\le 1/4$.
+90. Let $f$ be convex and differentiable. Prove that for any $a$ and $x$ in the interval,
+
+$$
+f(x)\ge f(a)+f'(a)(x-a).
+$$

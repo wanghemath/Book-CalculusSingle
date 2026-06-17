@@ -1,0 +1,1056 @@
+---
+title: "Chapter 3: The Derivative as Local Change"
+---
+
+# The Derivative as Local Change {#sec-derivative-local-change}
+
+In Chapter 1, functions were introduced as models. In Chapter 2, limits gave us a language for describing what a function is forced toward near a point. We now combine these ideas to create the central object of differential calculus: the **derivative**.
+
+A derivative measures how a function changes at a single input. It is the mathematical version of instantaneous velocity, marginal cost, sensitivity, local slope, and the first-order behavior of a model. In modern applied mathematics, statistics, data science, and machine learning, derivatives are the language of optimization and learning. A model is adjusted by asking how a loss function changes when a parameter is changed slightly. That question is a derivative question.
+
+::: {.callout-note}
+## Chapter theme
+The derivative is the limit of average rates of change over shorter and shorter intervals. It converts nearby behavior into a precise local measurement of change.
+:::
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. compute and interpret average rates of change and secant slopes;
+2. explain how instantaneous rate of change arises as a limit of average rates of change;
+3. define the derivative of a function at a point using a difference quotient;
+4. interpret the derivative as slope, velocity, marginal change, sensitivity, and local linear rate;
+5. find tangent line equations from derivative values;
+6. distinguish differentiability from continuity and identify common ways differentiability can fail;
+7. understand the derivative as a new function $f'$;
+8. estimate derivatives numerically using finite differences;
+9. use Python to visualize secant lines, tangent lines, derivative functions, and local linear behavior;
+10. connect one-variable derivatives to gradient-based learning in statistics, data science, and AI.
+
+## 3.1 Average rate of change
+
+Before studying instantaneous change, we begin with average change. Suppose $y=f(x)$ and the input changes from $x=a$ to $x=b$, where $a\neq b$. The corresponding output changes from $f(a)$ to $f(b)$. The **average rate of change** of $f$ from $a$ to $b$ is
+
+$$
+\frac{f(b)-f(a)}{b-a}.
+$$
+
+This is the change in output divided by the change in input. It is also the slope of the secant line through the two points $(a,f(a))$ and $(b,f(b))$.
+
+::: {.callout-tip}
+## Definition 3.1: Average rate of change
+Let $f$ be a function and suppose $a$ and $b$ are distinct inputs in the domain of $f$. The **average rate of change** of $f$ on the interval from $a$ to $b$ is
+
+$$
+\frac{\Delta y}{\Delta x}=\frac{f(b)-f(a)}{b-a}.
+$$
+
+The units are the units of $f(x)$ divided by the units of $x$.
+:::
+
+The notation $\Delta x$ means change in $x$, and $\Delta y$ means change in $y$. If $b=a+h$, then $\Delta x=h$ and the average rate of change becomes
+
+$$
+\frac{f(a+h)-f(a)}{h}.
+$$
+
+This expression is called a **difference quotient**. It is one of the most important expressions in calculus.
+
+### Example 3.1: Average velocity
+
+Suppose a car moves along a straight road and its position after $t$ seconds is
+
+$$
+s(t)=t^2+2t
+$$
+
+meters from a starting point. The average velocity from $t=1$ to $t=4$ is
+
+$$
+\frac{s(4)-s(1)}{4-1}
+=\frac{(16+8)-(1+2)}{3}
+=\frac{21}{3}=7.
+$$
+
+The average velocity is $7$ meters per second.
+
+Notice that this does not say the car was moving at exactly $7$ meters per second at every instant. It says that, over the whole interval, the net displacement divided by elapsed time was $7$ meters per second.
+
+### Example 3.2: Average growth rate of a model
+
+The function
+
+$$
+P(t)=100e^{0.08t}
+$$
+
+could model a population, amount of money, or number of active users after $t$ years. The average rate of change from $t=0$ to $t=5$ is
+
+$$
+\frac{P(5)-P(0)}{5-0}
+=\frac{100e^{0.4}-100}{5}.
+$$
+
+Using $e^{0.4}\approx 1.4918$, this is approximately
+
+$$
+9.836
+$$
+
+units per year. The rate is an average over five years, not the exact rate at the beginning or at the end.
+
+::: {.callout-warning}
+## Common mistake
+The average rate of change from $a$ to $b$ is not the average of $f(a)$ and $f(b)$. It is the average change in output per unit change in input:
+
+$$
+\frac{f(b)-f(a)}{b-a}.
+$$
+:::
+
+## 3.2 Secant lines and the geometry of change
+
+The average rate of change has a geometric interpretation. It is the slope of a line connecting two points on the graph. This line is called a **secant line**.
+
+::: {.callout-tip}
+## Definition 3.2: Secant line
+Let $y=f(x)$ and let $a\neq b$. The **secant line** through $x=a$ and $x=b$ is the line passing through
+
+$$
+(a,f(a)) \quad \text{and} \quad (b,f(b)).
+$$
+
+Its slope is
+
+$$
+\frac{f(b)-f(a)}{b-a}.
+$$
+:::
+
+If $b$ moves closer to $a$, the secant line often approaches a limiting line. That limiting line is the **tangent line**. Its slope is the derivative.
+
+### Python exploration: Secant lines approaching a tangent line
+
+The following code plots secant lines for $f(x)=x^2$ through the fixed point $x=1$ and nearby points $x=1+h$. As $h$ becomes smaller, the secant line approaches the tangent line at $x=1$.
+
+```{python}
+#| label: fig-ch03-secant-lines
+#| fig-cap: 'Secant lines approaching a tangent line for f(x)=x^2 at x=1.'
+#| fig-width: 6
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: x**2
+x = np.linspace(-0.2, 2.4, 400)
+a = 1.0
+h_values = [1.0, 0.5, 0.2]
+
+plt.figure()
+plt.plot(x, f(x), linewidth=2, label="f(x)=x^2")
+plt.scatter([a], [f(a)], s=70, zorder=5)
+
+for h in h_values:
+    b = a + h
+    m = (f(b) - f(a)) / (b - a)
+    y_line = f(a) + m * (x - a)
+    plt.plot(x, y_line, linestyle="--", linewidth=1.5, label=f"h={h}")
+
+m_tan = 2*a
+plt.plot(x, f(a) + m_tan*(x-a), linewidth=2, label="tangent")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Secant slopes approach a tangent slope")
+plt.grid(True)
+plt.legend()
+plt.show()
+```
+
+This picture is one of the key images of calculus. The derivative is not invented from nowhere; it is the limiting slope suggested by a sequence of secant lines.
+
+## 3.3 Instantaneous rate of change
+
+Average rate of change depends on an interval. Instantaneous rate of change should depend on a single input. To pass from interval information to point information, we let the interval shrink.
+
+Fix an input $a$. Compare $f(a)$ with $f(a+h)$ for a small nonzero number $h$. The average rate of change over this short interval is
+
+$$
+\frac{f(a+h)-f(a)}{h}.
+$$
+
+If this quantity approaches a limiting value as $h\to 0$, that limiting value is the derivative of $f$ at $a$.
+
+::: {.callout-important}
+## Definition 3.3: Derivative at a point
+Let $f$ be a function and let $a$ be an input in its domain. The **derivative of $f$ at $a$** is
+
+$$
+f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h},
+$$
+
+provided the limit exists.
+
+When the limit exists, we say that $f$ is **differentiable at $a$**.
+:::
+
+The expression
+
+$$
+\frac{f(a+h)-f(a)}{h}
+$$
+
+is the average rate of change over the interval from $a$ to $a+h$. The derivative is the limiting value of this average rate as the interval length $h$ approaches zero.
+
+### Example 3.3: Derivative of $f(x)=x^2$ at $x=3$
+
+Let $f(x)=x^2$ and $a=3$. Then
+
+$$
+f'(3)=\lim_{h\to 0}\frac{f(3+h)-f(3)}{h}.
+$$
+
+Compute the difference quotient:
+
+$$
+\frac{f(3+h)-f(3)}{h}
+=\frac{(3+h)^2-9}{h}
+=\frac{9+6h+h^2-9}{h}
+=\frac{6h+h^2}{h}
+=6+h,
+$$
+
+for $h\neq 0$. Therefore,
+
+$$
+f'(3)=\lim_{h\to 0}(6+h)=6.
+$$
+
+So the instantaneous rate of change of $x^2$ at $x=3$ is $6$.
+
+### Example 3.4: Derivative of $f(x)=x^2$ at a general point
+
+Let $f(x)=x^2$ and let $a$ be any real number. Then
+
+$$
+\frac{f(a+h)-f(a)}{h}
+=\frac{(a+h)^2-a^2}{h}
+=\frac{2ah+h^2}{h}
+=2a+h.
+$$
+
+Taking the limit as $h\to 0$ gives
+
+$$
+f'(a)=2a.
+$$
+
+Since $a$ was arbitrary, we usually write
+
+$$
+f'(x)=2x.
+$$
+
+This tells us the derivative at every input $x$.
+
+::: {.callout-note}
+## Interpretation
+The function $f(x)=x^2$ changes faster when $|x|$ is larger. At $x=0$, the derivative is $0$. At $x=3$, the derivative is $6$. At $x=-3$, the derivative is $-6$. The sign gives the direction of change; the magnitude gives the local steepness.
+:::
+
+## 3.4 The derivative as slope of the tangent line
+
+The derivative gives a slope. If $f'(a)$ exists, the **tangent line** to $y=f(x)$ at $x=a$ is the line through $(a,f(a))$ with slope $f'(a)$.
+
+::: {.callout-tip}
+## Definition 3.4: Tangent line
+If $f$ is differentiable at $a$, the tangent line to $y=f(x)$ at $x=a$ is
+
+$$
+y=f(a)+f'(a)(x-a).
+$$
+:::
+
+This equation is also called the **local linear approximation** to $f$ at $a$. Near $x=a$, the function often behaves approximately like its tangent line.
+
+### Example 3.5: Tangent line to a parabola
+
+Find the tangent line to
+
+$$
+f(x)=x^2
+$$
+
+at $x=3$.
+
+We know $f(3)=9$ and $f'(3)=6$. Therefore the tangent line is
+
+$$
+y=9+6(x-3).
+$$
+
+Equivalently,
+
+$$
+y=6x-9.
+$$
+
+The tangent line is the best linear description of the curve near $x=3$.
+
+### Example 3.6: A tangent line as a local prediction
+
+Suppose $R(q)$ denotes revenue in dollars from selling $q$ units of a product, and suppose
+
+$$
+R(100)=2500, \qquad R'(100)=18.
+$$
+
+The tangent line approximation at $q=100$ is
+
+$$
+R(q)\approx 2500+18(q-100).
+$$
+
+This means that near $100$ units, each additional unit is expected to increase revenue by about $18$ dollars. For example,
+
+$$
+R(103)\approx 2500+18(3)=2554.
+$$
+
+The derivative $R'(100)=18$ is a **marginal revenue**. It is local, not global. It describes behavior near $q=100$.
+
+::: {.callout-warning}
+## Local does not mean global
+The tangent line is usually accurate near the point of tangency, but it may be poor far away. A derivative is a local measurement, not a complete description of the entire function.
+:::
+
+## 3.5 Units and interpretations
+
+The derivative inherits units from the difference quotient. Since
+
+$$
+f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h},
+$$
+
+the units of $f'(a)$ are
+
+$$
+\frac{\text{units of output}}{\text{units of input}}.
+$$
+
+This simple rule is essential in applications.
+
+| Function | Input unit | Output unit | Derivative unit | Interpretation |
+|---|---:|---:|---:|---|
+| $s(t)$ | seconds | meters | meters/second | velocity |
+| $v(t)$ | seconds | meters/second | meters/second$^2$ | acceleration |
+| $C(q)$ | items | dollars | dollars/item | marginal cost |
+| $T(t)$ | minutes | degrees Celsius | degrees Celsius/minute | warming or cooling rate |
+| $L(\theta)$ | parameter units | loss units | loss/parameter | sensitivity of loss |
+
+### Example 3.7: Temperature sensitivity
+
+A device has temperature model
+
+$$
+T(t)=20+15(1-e^{-0.4t}),
+$$
+
+where $t$ is measured in minutes and $T(t)$ in degrees Celsius. If $T'(3)=1.807$, then the temperature is increasing at about
+
+$$
+1.807^\circ \mathrm{C}/\text{minute}
+$$
+
+at $t=3$. This does not mean the temperature will increase by exactly $1.807$ degrees every minute forever. It means the instantaneous rate at that time is approximately $1.807$ degrees per minute.
+
+## 3.6 Alternative notation for derivatives
+
+Several notations are commonly used for derivatives. If $y=f(x)$, then the derivative may be written as
+
+$$
+f'(x), \qquad y', \qquad \frac{dy}{dx}, \qquad \frac{d}{dx}f(x).
+$$
+
+Each notation emphasizes something different.
+
+| Notation | Emphasis |
+|---|---|
+| $f'(x)$ | derivative as a function built from $f$ |
+| $y'$ | compact notation when $y$ depends on $x$ |
+| $dy/dx$ | rate of change of $y$ with respect to $x$ |
+| $d f/dx$ | operator applied to a function |
+| $d/dx$ | differentiation as an operation |
+
+The notation $dy/dx$ should be read as one symbol at this stage: the derivative of $y$ with respect to $x$. Later, differentials will make the notation even more meaningful.
+
+::: {.callout-important}
+## Respect the variable
+The derivative depends on the input variable. If $s$ is a function of $t$, then its velocity is $ds/dt$. If $C$ is a function of $q$, then its marginal cost is $dC/dq$. The variable after $d$ in the denominator tells us what is being changed.
+:::
+
+## 3.7 The derivative as a function
+
+So far, $f'(a)$ is a number: the derivative at one point. If we compute the derivative at every point where it exists, we obtain a new function.
+
+::: {.callout-tip}
+## Definition 3.5: Derivative function
+The **derivative function** of $f$ is the function $f'$ defined by
+
+$$
+f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h},
+$$
+
+for all inputs $x$ where this limit exists.
+:::
+
+The derivative function tells us how the slope of the original function changes from point to point.
+
+### Example 3.8: Derivative of a quadratic
+
+Let
+
+$$
+f(x)=x^2-4x+5.
+$$
+
+Using the definition,
+
+$$
+\frac{f(x+h)-f(x)}{h}
+=\frac{(x+h)^2-4(x+h)+5-(x^2-4x+5)}{h}.
+$$
+
+Simplifying,
+
+$$
+\frac{f(x+h)-f(x)}{h}
+=\frac{2xh+h^2-4h}{h}
+=2x+h-4.
+$$
+
+Therefore,
+
+$$
+f'(x)=\lim_{h\to 0}(2x+h-4)=2x-4.
+$$
+
+The derivative is zero when
+
+$$
+2x-4=0,
+$$
+
+so $x=2$. This matches the vertex of the parabola. The function decreases before $x=2$ and increases after $x=2$.
+
+### Python exploration: A function and its derivative
+
+```{python}
+#| label: fig-ch03-function-derivative
+#| fig-cap: 'The function f(x)=x^2-4x+5 and its derivative f prime(x)=2x-4.'
+#| fig-width: 6
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-1, 5, 400)
+f = x**2 - 4*x + 5
+fp = 2*x - 4
+
+plt.figure()
+plt.plot(x, f, linewidth=2, label="f(x)")
+plt.plot(x, fp, linewidth=2, linestyle="--", label="f'(x)")
+plt.axhline(0, linewidth=1)
+plt.axvline(2, linestyle=":", linewidth=1)
+plt.xlabel("x")
+plt.ylabel("value")
+plt.title("A function and its derivative")
+plt.grid(True)
+plt.legend()
+plt.show()
+```
+
+The derivative graph is not another copy of the original graph. It is a graph of slopes. Where $f'$ is negative, $f$ is decreasing. Where $f'$ is positive, $f$ is increasing. Where $f'=0$, the graph of $f$ has a horizontal tangent.
+
+## 3.8 Differentiability and continuity
+
+A derivative is a limit. Therefore, it may fail to exist. A function can fail to be differentiable at a point because of a corner, cusp, vertical tangent, discontinuity, or violent oscillation.
+
+A fundamental theorem connects differentiability and continuity.
+
+::: {.callout-important}
+## Theorem 3.1: Differentiability implies continuity
+If $f$ is differentiable at $a$, then $f$ is continuous at $a$.
+:::
+
+### Proof idea
+
+If $f$ is differentiable at $a$, then
+
+$$
+\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}=f'(a).
+$$
+
+For $h\neq 0$, write
+
+$$
+f(a+h)-f(a)=\left(\frac{f(a+h)-f(a)}{h}\right)h.
+$$
+
+Taking $h\to 0$, the factor in parentheses approaches $f'(a)$ and the factor $h$ approaches $0$. Therefore
+
+$$
+\lim_{h\to 0}(f(a+h)-f(a))=0.
+$$
+
+So
+
+$$
+\lim_{h\to 0}f(a+h)=f(a),
+$$
+
+which is continuity at $a$.
+
+::: {.callout-warning}
+## Converse is false
+Differentiability implies continuity, but continuity does not imply differentiability. A graph can be unbroken and still have a sharp corner.
+:::
+
+### Example 3.9: A continuous function that is not differentiable
+
+Let
+
+$$
+f(x)=|x|.
+$$
+
+The function is continuous at $0$. But the derivative at $0$ does not exist. For $h>0$,
+
+$$
+\frac{f(0+h)-f(0)}{h}=\frac{|h|}{h}=1.
+$$
+
+For $h<0$,
+
+$$
+\frac{f(0+h)-f(0)}{h}=\frac{|h|}{h}=-1.
+$$
+
+The right-hand limit is $1$ and the left-hand limit is $-1$. Since they do not agree, $f'(0)$ does not exist.
+
+Geometrically, the graph has a corner at $0$.
+
+### Example 3.10: A discontinuity prevents differentiability
+
+Let
+
+$$
+g(x)=\begin{cases}
+0, & x<0,\\
+1, & x\geq 0.
+\end{cases}
+$$
+
+This function has a jump discontinuity at $0$. Since differentiability implies continuity, $g$ cannot be differentiable at $0$.
+
+## 3.9 One-sided derivatives
+
+At endpoints or corners, one-sided derivatives are useful.
+
+::: {.callout-tip}
+## Definition 3.6: One-sided derivatives
+The **right-hand derivative** of $f$ at $a$ is
+
+$$
+f'_+(a)=\lim_{h\to 0^+}\frac{f(a+h)-f(a)}{h},
+$$
+
+provided the limit exists.
+
+The **left-hand derivative** of $f$ at $a$ is
+
+$$
+f'_-(a)=\lim_{h\to 0^-}\frac{f(a+h)-f(a)}{h},
+$$
+
+provided the limit exists.
+:::
+
+A function is differentiable at $a$ exactly when both one-sided derivatives exist and are equal:
+
+$$
+f'_-(a)=f'_+(a).
+$$
+
+For $f(x)=|x|$, we have
+
+$$
+f'_-(0)=-1, \qquad f'_+(0)=1.
+$$
+
+So $f'(0)$ does not exist.
+
+## 3.10 Numerical derivatives and finite differences
+
+In applications, we often do not know an exact formula for a function. We may have measured data or an expensive simulation. In such cases, we estimate derivatives numerically.
+
+Three common finite difference approximations are:
+
+$$
+\text{forward difference:} \qquad \frac{f(a+h)-f(a)}{h},
+$$
+
+$$
+\text{backward difference:} \qquad \frac{f(a)-f(a-h)}{h},
+$$
+
+and
+
+$$
+\text{central difference:} \qquad \frac{f(a+h)-f(a-h)}{2h}.
+$$
+
+The central difference usually gives a better approximation for smooth functions because it uses information from both sides of the point.
+
+### Example 3.11: Estimating the derivative of $\sin x$
+
+We know from later derivative rules that the derivative of $\sin x$ is $\cos x$. At $x=1$, the exact value is $\cos(1)\approx 0.540302$. Let us compare finite difference estimates.
+
+```{python}
+#| label: tbl-ch03-finite-differences
+
+import numpy as np
+import pandas as pd
+
+f = np.sin
+a = 1.0
+exact = np.cos(a)
+rows = []
+
+for h in [1e-1, 1e-2, 1e-3, 1e-4, 1e-5]:
+    forward = (f(a+h)-f(a))/h
+    backward = (f(a)-f(a-h))/h
+    central = (f(a+h)-f(a-h))/(2*h)
+    rows.append({
+        "h": h,
+        "forward": forward,
+        "backward": backward,
+        "central": central,
+        "central error": abs(central-exact)
+    })
+
+pd.DataFrame(rows)
+```
+
+Finite differences are powerful, but they require care. If $h$ is too large, the approximation is crude. If $h$ is too small, floating-point roundoff can dominate. Numerical differentiation is often less stable than numerical integration.
+
+::: {.callout-warning}
+## Computational warning
+A smaller step size $h$ is not always better on a computer. When $h$ is extremely small, subtracting nearly equal numbers can cause loss of significant digits.
+:::
+
+## 3.11 Data, noise, and derivative estimation
+
+Derivatives are sensitive to noise. If a function is measured with error, then nearby differences can amplify that error.
+
+Suppose we observe noisy measurements
+
+$$
+y_i=f(x_i)+\epsilon_i,
+$$
+
+where $\epsilon_i$ represents measurement error. The difference
+
+$$
+\frac{y_{i+1}-y_i}{x_{i+1}-x_i}
+$$
+
+contains the noise difference $\epsilon_{i+1}-\epsilon_i$ divided by the spacing. When the spacing is small, this error can become large.
+
+### Python exploration: Noise and derivative estimates
+
+```{python}
+#| label: fig-ch03-noisy-derivative
+#| fig-cap: 'Derivative estimates from noisy data can fluctuate strongly.'
+#| fig-width: 6
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(7)
+x = np.linspace(0, 6, 80)
+y_true = np.sin(x)
+y_noisy = y_true + 0.08*rng.normal(size=len(x))
+
+# Central finite differences for interior points
+x_mid = x[1:-1]
+dy_est = (y_noisy[2:] - y_noisy[:-2]) / (x[2:] - x[:-2])
+dy_true = np.cos(x_mid)
+
+plt.figure()
+plt.plot(x_mid, dy_true, linewidth=2, label="true derivative")
+plt.plot(x_mid, dy_est, linewidth=1, linestyle="--", label="estimated from noisy data")
+plt.xlabel("x")
+plt.ylabel("derivative")
+plt.title("Noise is amplified by differentiation")
+plt.grid(True)
+plt.legend()
+plt.show()
+```
+
+This is one reason smoothing, regularization, and model fitting are important in data science. A derivative asks for local change, and local measurements can be noisy.
+
+## 3.12 Local linearity
+
+Differentiability means more than the existence of a slope. It means the function is well approximated by a linear function near the point.
+
+If $f$ is differentiable at $a$, then for $x$ near $a$,
+
+$$
+f(x)\approx f(a)+f'(a)(x-a).
+$$
+
+Equivalently, if $h$ is small,
+
+$$
+f(a+h)\approx f(a)+f'(a)h.
+$$
+
+This is called **linear approximation** or **first-order approximation**.
+
+::: {.callout-important}
+## Local linear model
+At a differentiable point $a$, the simplest local model for $f$ is
+
+$$
+L(x)=f(a)+f'(a)(x-a).
+$$
+
+The derivative is the coefficient of the first-order change.
+:::
+
+### Example 3.12: Approximating a square root
+
+Estimate $\sqrt{4.1}$ using local linearity.
+
+Let
+
+$$
+f(x)=\sqrt{x}, \qquad a=4.
+$$
+
+We know
+
+$$
+f(4)=2.
+$$
+
+The derivative of $\sqrt{x}$ will later be shown to be
+
+$$
+f'(x)=\frac{1}{2\sqrt{x}}.
+$$
+
+Thus
+
+$$
+f'(4)=\frac{1}{4}.
+$$
+
+Using $x=4.1$,
+
+$$
+\sqrt{4.1}\approx 2+\frac{1}{4}(0.1)=2.025.
+$$
+
+The actual value is approximately $2.02485$, so the local linear estimate is quite good.
+
+## 3.13 Derivatives in optimization and learning
+
+One of the most important modern uses of derivatives is optimization. Suppose $L(\theta)$ is a loss function depending on one parameter $\theta$. A machine learning algorithm tries to choose $\theta$ so that $L(\theta)$ is small.
+
+If $L'(\theta)>0$, then increasing $\theta$ slightly increases the loss, so to reduce the loss we should move left. If $L'(\theta)<0$, then increasing $\theta$ slightly decreases the loss, so to reduce the loss we should move right.
+
+This leads to the one-dimensional gradient descent update
+
+$$
+\theta_{k+1}=\theta_k-\eta L'(\theta_k),
+$$
+
+where $\eta>0$ is the learning rate.
+
+### Example 3.13: Gradient descent in one dimension
+
+Let
+
+$$
+L(\theta)=(\theta-3)^2+1.
+$$
+
+Then
+
+$$
+L'(\theta)=2(\theta-3).
+$$
+
+The minimum occurs at $\theta=3$, where $L'(\theta)=0$. Starting from $\theta_0=-2$ and using a small learning rate, gradient descent moves toward $3$.
+
+```{python}
+#| label: fig-ch03-gradient-descent
+#| fig-cap: 'Gradient descent uses derivatives to move downhill on a loss function.'
+#| fig-width: 6
+#| fig-height: 4
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+L = lambda th: (th - 3)**2 + 1
+Lp = lambda th: 2*(th - 3)
+eta = 0.15
+theta = -2.0
+path = [theta]
+
+for _ in range(20):
+    theta = theta - eta * Lp(theta)
+    path.append(theta)
+
+xx = np.linspace(-3, 6, 400)
+plt.figure()
+plt.plot(xx, L(xx), linewidth=2, label="L(theta)")
+plt.scatter(path, [L(t) for t in path], s=35, zorder=5, label="iterations")
+plt.xlabel("theta")
+plt.ylabel("loss")
+plt.title("One-variable gradient descent")
+plt.grid(True)
+plt.legend()
+plt.show()
+```
+
+In higher dimensions, the derivative becomes the gradient. The same idea drives much of modern machine learning: compute how the loss changes with respect to parameters, then update the parameters to reduce the loss.
+
+## 3.14 Summary of core ideas
+
+The derivative is the central object of differential calculus. It has several equivalent interpretations.
+
+| Viewpoint | Meaning of $f'(a)$ |
+|---|---|
+| Numerical | limit of difference quotients near $a$ |
+| Graphical | slope of tangent line at $(a,f(a))$ |
+| Physical | instantaneous rate of change |
+| Economic | marginal change |
+| Statistical | sensitivity of model output |
+| Computational | local response to a small perturbation |
+| Machine learning | direction and size of loss change |
+
+The definition is
+
+$$
+f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}.
+$$
+
+From this definition, we obtain tangent lines, velocity, marginal analysis, local linear approximation, and the foundation of optimization.
+
+## Exercises
+
+### Conceptual exercises
+
+1. In your own words, explain the difference between average rate of change and instantaneous rate of change.
+
+2. What is the geometric meaning of the average rate of change of $f$ from $a$ to $b$?
+
+3. What is the geometric meaning of $f'(a)$?
+
+4. Why is the derivative defined using a limit?
+
+5. Explain why the difference quotient
+
+   $$
+   \frac{f(a+h)-f(a)}{h}
+   $$
+
+   requires $h\neq 0$ before taking the limit.
+
+6. Suppose $s(t)$ is measured in meters and $t$ is measured in seconds. What are the units of $s'(t)$?
+
+7. Suppose $C(q)$ is measured in dollars and $q$ is measured in items. What are the units of $C'(q)$?
+
+8. Explain why differentiability implies continuity.
+
+9. Give an example of a function that is continuous at a point but not differentiable there.
+
+10. Give an example of a function that is not continuous at a point and therefore not differentiable there.
+
+11. What does it mean for $f'(a)$ to be positive? Negative? Zero?
+
+12. Why can numerical derivative estimates be unreliable when data are noisy?
+
+### Average rates of change
+
+13. Find the average rate of change of $f(x)=x^2+3x$ from $x=1$ to $x=5$.
+
+14. Find the average rate of change of $g(t)=t^3-2t$ from $t=-1$ to $t=2$.
+
+15. Find the average rate of change of $p(x)=1/x$ from $x=1$ to $x=4$.
+
+16. Find the average rate of change of $T(t)=20+5t-0.2t^2$ from $t=0$ to $t=10$.
+
+17. A position function is $s(t)=4t^2+1$. Find the average velocity from $t=2$ to $t=2.5$.
+
+18. A revenue function is $R(q)=50q-0.1q^2$. Find the average revenue change from $q=100$ to $q=120$.
+
+19. Let $f(x)=\sqrt{x}$. Find the average rate of change from $x=4$ to $x=9$.
+
+20. Let $f(x)=e^x$. Find the average rate of change from $x=0$ to $x=1$.
+
+### Derivatives from the definition
+
+21. Use the definition of the derivative to find $f'(a)$ for $f(x)=3x+7$.
+
+22. Use the definition of the derivative to find $f'(a)$ for $f(x)=x^2+1$.
+
+23. Use the definition of the derivative to find $f'(a)$ for $f(x)=x^2-5x$.
+
+24. Use the definition of the derivative to find $f'(a)$ for $f(x)=2x^2+3x-1$.
+
+25. Use the definition of the derivative to find $f'(a)$ for $f(x)=x^3$.
+
+26. Use the definition of the derivative to find $f'(a)$ for $f(x)=1/x$, where $a\neq 0$.
+
+27. Use the definition of the derivative to find $f'(a)$ for $f(x)=\sqrt{x}$, where $a>0$. Hint: rationalize the numerator.
+
+28. Use the definition of the derivative to find $f'(a)$ for $f(x)=1/(x+1)$, where $a\neq -1$.
+
+### Tangent lines
+
+29. Find the tangent line to $f(x)=x^2$ at $x=2$.
+
+30. Find the tangent line to $f(x)=x^2-4x+5$ at $x=1$.
+
+31. Find the tangent line to $f(x)=x^3$ at $x=-1$.
+
+32. Find the tangent line to $f(x)=1/x$ at $x=2$.
+
+33. Suppose $f(4)=10$ and $f'(4)=3$. Write the tangent line approximation to $f$ at $x=4$.
+
+34. Suppose $P(20)=500$ and $P'(20)=12$. Interpret $P'(20)=12$ in context if $P(t)$ is a population measured in thousands and $t$ is measured in years.
+
+35. Suppose $C(100)=840$ and $C'(100)=6.5$. Estimate $C(103)$ using a tangent line approximation.
+
+36. Suppose $L(2)=7$ and $L'(2)=-4$. Estimate $L(1.9)$ using local linearity.
+
+### Differentiability
+
+37. Show directly from the definition that $f(x)=|x|$ is not differentiable at $x=0$.
+
+38. Determine whether $f(x)=|x-2|$ is differentiable at $x=2$.
+
+39. Determine whether the function
+
+   $$
+   f(x)=\begin{cases}
+   x, & x<1,\\
+   2x-1, & x\geq 1
+   \end{cases}
+   $$
+
+   is continuous at $x=1$. Is it differentiable at $x=1$?
+
+40. Determine whether the function
+
+   $$
+   g(x)=\begin{cases}
+   x^2, & x<0,\\
+   x, & x\geq 0
+   \end{cases}
+   $$
+
+   is differentiable at $x=0$.
+
+41. Give a formula for a function with a vertical tangent at $x=0$. Explain why the derivative does not exist as a finite number there.
+
+42. Give a formula for a function with a jump discontinuity at $x=0$. Explain why it is not differentiable there.
+
+### Numerical and computational exercises
+
+43. Use Python to plot $f(x)=x^3-x$ and estimate the slope of the tangent line at $x=1$ using central differences with $h=0.1$, $0.01$, and $0.001$.
+
+44. Use Python to compare forward, backward, and central difference estimates for the derivative of $f(x)=\cos x$ at $x=0.7$.
+
+45. Generate noisy data from $f(x)=\sin x$ on $0\leq x\leq 2\pi$. Estimate the derivative using finite differences and compare with $\cos x$.
+
+46. Write a Python function `central_difference(f, a, h)` that returns
+
+   $$
+   \frac{f(a+h)-f(a-h)}{2h}.
+   $$
+
+   Test it on $f(x)=x^2$ at $a=3$.
+
+47. For $f(x)=e^{-x^2}$, use Python to estimate $f'(1)$ numerically. Then plot $f$ and the tangent line at $x=1$.
+
+48. Use Python to create a table of difference quotients for $f(x)=\sqrt{x}$ at $a=4$ for $h=1$, $0.5$, $0.1$, $0.01$, and $0.001$.
+
+### Applications
+
+49. A particle has position $s(t)=t^3-6t^2+9t$ meters. Use the derivative definition or known polynomial derivative patterns to find its velocity function. What is the velocity at $t=2$?
+
+50. A cost function is $C(q)=100+8q+0.02q^2$. Find the marginal cost at $q=50$ and interpret it.
+
+51. A model for the probability of success is
+
+   $$
+   p(z)=\frac{1}{1+e^{-z}}.
+   $$
+
+   Numerically estimate $p'(0)$. Interpret the result as sensitivity near $z=0$.
+
+52. A loss function is $L(\theta)=(\theta-5)^2+3$. Compute $L'(\theta)$ and describe how gradient descent would move if $\theta=1$ and if $\theta=8$.
+
+53. The temperature of a cooling object is modeled by
+
+   $$
+   T(t)=22+60e^{-0.1t}.
+   $$
+
+   Estimate $T'(5)$ numerically and interpret the sign and units.
+
+54. The value of an investment is $A(t)=1000e^{0.06t}$. Estimate the instantaneous growth rate at $t=10$.
+
+### Challenge problems
+
+55. Suppose $f$ is differentiable at $a$ and $f'(a)>0$. Does this guarantee that $f$ is increasing on some interval around $a$? Discuss carefully.
+
+56. Suppose $f'(a)=0$. Does this guarantee that $f$ has a local maximum or minimum at $a$? Give examples.
+
+57. Let $f(x)=x^2\sin(1/x)$ for $x\neq 0$ and $f(0)=0$. Show that $f$ is differentiable at $0$ and find $f'(0)$.
+
+58. Let $g(x)=x\sin(1/x)$ for $x\neq 0$ and $g(0)=0$. Show that $g$ is continuous at $0$ but not differentiable at $0$.
+
+59. Suppose $f$ and $g$ are differentiable at $a$ and $f(a)=g(a)$. Is it necessarily true that $f'(a)=g'(a)$? Give a proof or counterexample.
+
+60. Suppose $f'(a)$ exists. Prove that
+
+   $$
+   \lim_{x\to a}\frac{f(x)-f(a)}{x-a}=f'(a).
+   $$
+
+   Explain why this is the same derivative definition written with $x$ instead of $h$.
+
+61. Let $f(x)=x^2$. The secant slope from $a$ to $b$ is
+
+   $$
+   \frac{b^2-a^2}{b-a}.
+   $$
+
+   Simplify this expression and explain what happens as $b\to a$.
+
+62. In one-variable gradient descent, consider $L(\theta)=\theta^2$. The update is
+
+   $$
+   \theta_{k+1}=\theta_k-2\eta\theta_k.
+   $$
+
+   For which values of $\eta$ does the sequence $\theta_k$ converge to $0$? Hint: rewrite the update as $\theta_{k+1}=(1-2\eta)\theta_k$.

@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Roadmap – Single Variable Calculus in the Age of AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./latex_pdf.html" rel="next">
+<link href="./introduction.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5c702c1d4c67f5f7726e5b262aaef482.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d38ce88f60dfc55048d8b2eb2947ea0b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5c702c1d4c67f5f7726e5b262aaef482.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Single Variable Calculus in the Age of AI</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Book</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./labs-summary.html"> 
+<span class="menu-text">Python Labs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./htmls-summary.html"> 
+<span class="menu-text">Interactive HTMLs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./references.html"> 
+<span class="menu-text">References</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/wanghemath/Book-CalculusSingle"> 
+<span class="menu-text">GitHub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/wanghemath/Book-CalculusSingle" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./Single-Variable-Calculus-in-the-Age-of-AI.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+    <div class="dropdown">
+      <a href="" title="Share" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://twitter.com/intent/tweet?url=|url|">
+              <i class="bi bi-twitter pe-1"></i>
+            Twitter
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://www.linkedin.com/sharing/share-offsite/?url=|url|">
+              <i class="bi bi-linkedin pe-1"></i>
+            LinkedIn
+            </a>
+          </li>
+      </ul>
+    </div>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./roadmap.html">Roadmap</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Single Variable Calculus in the Age of AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction: Calculus as a Language of Change, Accumulation, and Approximation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./roadmap.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Roadmap</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latex_pdf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter File Index</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part I. Functions, Limits, and Local Change</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-01-functions-as-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1: Functions as Models: From Formulas to Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-02-limits-and-continuity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2: Limits and Continuity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-03-derivative-as-local-change.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3: The Derivative as Local Change</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-04-differentiation-rules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4: Differentiation Rules and Computational Differentiation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-05-transcendental-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5: Exponential, Logarithmic, and Trigonometric Functions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-06-linear-approximation-error.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6: Linear Approximation and Error</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part II. Shape, Inverses, Optimization, and Learning</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-07-higher-derivatives-shape-convexity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7: Higher Derivatives, Shape, and Convexity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-08-implicit-inverse-related-rates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8: Implicit Differentiation, Inverse Functions, and Related Rates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-09-optimization-one-variable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9: Optimization in One Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-10-newtons-method-root-finding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10: Newton’s Method and Root-Finding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-11-calculus-for-data-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11: Differential Calculus for Data and Learning</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part III. Antiderivatives, Definite Integrals, and Accumulation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-12-antiderivatives-indefinite-integrals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12: Antiderivatives and Indefinite Integrals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-13-riemann-sums-definite-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13: Riemann Sums and the Definite Integral</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-14-fundamental-theorem-calculus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14: The Fundamental Theorem of Calculus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-15-numerical-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15: Numerical Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-16-applications-of-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16: Applications of Integration</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part IV. Probability, Improper Integrals, and Differential Equations</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-17-probability-densities-expected-value.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17: Probability Densities and Expected Value</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-18-techniques-of-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18: Techniques of Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-19-improper-integrals-tail-behavior.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 19: Improper Integrals and Tail Behavior</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-20-first-order-differential-equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 20: First-Order Differential Equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-21-modeling-with-differential-equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 21: Modeling with Differential Equations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part V. Sequences, Series, and Computational Approximation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-22-sequences-and-recursion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 22: Sequences and Recursion</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-23-infinite-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 23: Infinite Series</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-24-power-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 24: Power Series</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-25-taylor-polynomials-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 25: Taylor Polynomials and Taylor Series</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-26-series-methods-computation-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Chapter 26: Series Methods for Computation and AI</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Part VI. Curves, Coordinates, and the Bridge to Several Variables</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-27-parametric-and-polar-curves.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Chapter 27: Parametric and Polar Curves</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-28-from-one-variable-to-many.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Chapter 28: From One Variable to Many Variables</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Course Resources</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./labs-summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Python Computer Labs</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./htmls-summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Interactive HTML Pages</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/formula-sheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formula Sheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/python-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Python Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/proof-techniques.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Proof Techniques for Calculus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/projects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Projects and Capstones</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">References</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-main-arc-of-the-book" id="toc-the-main-arc-of-the-book" class="nav-link active" data-scroll-target="#the-main-arc-of-the-book">The main arc of the book</a></li>
+  <li><a href="#part-i.-functions-limits-and-local-change" id="toc-part-i.-functions-limits-and-local-change" class="nav-link" data-scroll-target="#part-i.-functions-limits-and-local-change">Part I. Functions, Limits, and Local Change</a></li>
+  <li><a href="#part-ii.-shape-inverses-optimization-and-learning" id="toc-part-ii.-shape-inverses-optimization-and-learning" class="nav-link" data-scroll-target="#part-ii.-shape-inverses-optimization-and-learning">Part II. Shape, Inverses, Optimization, and Learning</a></li>
+  <li><a href="#part-iii.-antiderivatives-definite-integrals-and-accumulation" id="toc-part-iii.-antiderivatives-definite-integrals-and-accumulation" class="nav-link" data-scroll-target="#part-iii.-antiderivatives-definite-integrals-and-accumulation">Part III. Antiderivatives, Definite Integrals, and Accumulation</a></li>
+  <li><a href="#part-iv.-probability-improper-integrals-and-differential-equations" id="toc-part-iv.-probability-improper-integrals-and-differential-equations" class="nav-link" data-scroll-target="#part-iv.-probability-improper-integrals-and-differential-equations">Part IV. Probability, Improper Integrals, and Differential Equations</a></li>
+  <li><a href="#part-v.-sequences-series-and-computational-approximation" id="toc-part-v.-sequences-series-and-computational-approximation" class="nav-link" data-scroll-target="#part-v.-sequences-series-and-computational-approximation">Part V. Sequences, Series, and Computational Approximation</a></li>
+  <li><a href="#part-vi.-curves-coordinates-and-the-bridge-to-several-variables" id="toc-part-vi.-curves-coordinates-and-the-bridge-to-several-variables" class="nav-link" data-scroll-target="#part-vi.-curves-coordinates-and-the-bridge-to-several-variables">Part VI. Curves, Coordinates, and the Bridge to Several Variables</a></li>
+  <li><a href="#suggested-pathways-through-the-book" id="toc-suggested-pathways-through-the-book" class="nav-link" data-scroll-target="#suggested-pathways-through-the-book">Suggested pathways through the book</a>
+  <ul class="collapse">
+  <li><a href="#standard-full-sequence" id="toc-standard-full-sequence" class="nav-link" data-scroll-target="#standard-full-sequence">Standard full sequence</a></li>
+  <li><a href="#derivatives-first-modeling-path" id="toc-derivatives-first-modeling-path" class="nav-link" data-scroll-target="#derivatives-first-modeling-path">Derivatives-first modeling path</a></li>
+  <li><a href="#integral-modeling-path" id="toc-integral-modeling-path" class="nav-link" data-scroll-target="#integral-modeling-path">Integral modeling path</a></li>
+  <li><a href="#series-and-computation-path" id="toc-series-and-computation-path" class="nav-link" data-scroll-target="#series-and-computation-path">Series and computation path</a></li>
+  <li><a href="#review-path-before-multivariable-calculus" id="toc-review-path-before-multivariable-calculus" class="nav-link" data-scroll-target="#review-path-before-multivariable-calculus">Review path before multivariable calculus</a></li>
+  </ul></li>
+  <li><a href="#pacing-guide" id="toc-pacing-guide" class="nav-link" data-scroll-target="#pacing-guide">Pacing guide</a>
+  <ul class="collapse">
+  <li><a href="#fourteen-week-semester" id="toc-fourteen-week-semester" class="nav-link" data-scroll-target="#fourteen-week-semester">Fourteen-week semester</a></li>
+  <li><a href="#intensive-seven-week-module" id="toc-intensive-seven-week-module" class="nav-link" data-scroll-target="#intensive-seven-week-module">Intensive seven-week module</a></li>
+  </ul></li>
+  <li><a href="#concept-dependency-map" id="toc-concept-dependency-map" class="nav-link" data-scroll-target="#concept-dependency-map">Concept dependency map</a></li>
+  <li><a href="#python-and-interactive-resources" id="toc-python-and-interactive-resources" class="nav-link" data-scroll-target="#python-and-interactive-resources">Python and interactive resources</a></li>
+  <li><a href="#milestones-for-students" id="toc-milestones-for-students" class="nav-link" data-scroll-target="#milestones-for-students">Milestones for students</a></li>
+  <li><a href="#projects-and-larger-assignments" id="toc-projects-and-larger-assignments" class="nav-link" data-scroll-target="#projects-and-larger-assignments">Projects and larger assignments</a></li>
+  <li><a href="#appendices" id="toc-appendices" class="nav-link" data-scroll-target="#appendices">Appendices</a></li>
+  <li><a href="#final-orientation" id="toc-final-orientation" class="nav-link" data-scroll-target="#final-orientation">Final orientation</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/wanghemath/Book-CalculusSingle/edit/main/roadmap.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wanghemath/Book-CalculusSingle/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Roadmap</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This roadmap explains how the book is organized, what each chapter contributes, and how the chapters connect into a coherent single-variable calculus course for the age of computation, data, and artificial intelligence. The goal is not only to learn techniques, but also to understand how the central ideas of calculus support modeling, approximation, optimization, probability, differential equations, and numerical computation.</p>
+<div class="callout callout-style-simple callout-tip callout-titled" title="How to read this roadmap">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>How to read this roadmap
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Use this page in three ways.</p>
+<ol type="1">
+<li>As a <strong>course map</strong>: follow the chapters in order for a complete single-variable calculus sequence.</li>
+<li>As a <strong>skills map</strong>: locate the chapter that develops a particular method, such as Newton’s method, numerical integration, Taylor approximation, or differential-equation modeling.</li>
+<li>As a <strong>project map</strong>: connect textbook chapters to Python labs, interactive pages, and modeling projects.</li>
+</ol>
+</div>
+</div>
+<p>The book contains 28 chapters organized into six mathematical parts, followed by course resources and appendices. Each chapter is written to support three parallel forms of learning:</p>
+<ul>
+<li><strong>Conceptual learning</strong>: definitions, theorems, proof ideas, examples, warnings, and interpretation.</li>
+<li><strong>Computational learning</strong>: Python experiments, numerical algorithms, visualization, and model checking.</li>
+<li><strong>Modeling and AI-age learning</strong>: loss functions, approximation, uncertainty, optimization, simulation, and data-driven interpretation.</li>
+</ul>
+<div class="callout callout-style-simple callout-note callout-titled" title="Chapter PDF links">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Chapter PDF links
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The resource tables include individual chapter PDF links using the convention <code>pdfs/chapter-XX-topic-slug.pdf</code>. These links are intended for chapter-level PDF files generated separately from the Quarto or LaTeX workflow and placed in the <code>pdfs/</code> folder. The full-book PDF remains available through the book download menu when the Quarto PDF format is rendered.</p>
+</div>
+</div>
+<section id="the-main-arc-of-the-book" class="level2">
+<h2 class="anchored" data-anchor-id="the-main-arc-of-the-book">The main arc of the book</h2>
+<p>Single-variable calculus begins with a simple question: how does one quantity depend on another? From that question come three central ideas.</p>
+<p>First, the <strong>derivative</strong> measures local change. It explains slope, velocity, sensitivity, marginal cost, local linear approximation, and the direction in which a one-variable loss function improves. Derivatives also give algorithms: Newton’s method, gradient descent, and local stability analysis all come from derivative information.</p>
+<p>Second, the <strong>integral</strong> measures accumulation. It explains area, total change, probability, expected value, work, mass, volume, and cumulative loss. Integration also gives numerical methods for turning sampled data into meaningful quantities.</p>
+<p>Third, <strong>series</strong> represent functions by infinite algebraic objects. They explain approximation, error control, stable computation, feature construction, and the transition from exact formulas to efficient numerical algorithms.</p>
+<p>The final chapters connect these themes to parametric curves, polar coordinates, and the first ideas of multivariable calculus. The result is a bridge from elementary functions to the mathematical language used in modern modeling, statistics, machine learning, and scientific computing.</p>
+</section>
+<section id="part-i.-functions-limits-and-local-change" class="level2">
+<h2 class="anchored" data-anchor-id="part-i.-functions-limits-and-local-change">Part I. Functions, Limits, and Local Change</h2>
+<p>Part I builds the foundation: functions as models, limits as local behavior, and derivatives as the mathematics of local change. The main transition is from seeing functions as static graphs to seeing them as objects that can be approximated, differentiated, and interpreted.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Chapter</th>
+<th>Chapter link</th>
+<th>Main questions</th>
+<th>Core skills</th>
+<th>Resources</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td><a href="./chapters/chapter-01-functions-as-models.html">Functions as Models: From Formulas to Data</a></td>
+<td>What is a function? How do formulas, graphs, tables, and data describe relationships?</td>
+<td>Domains, ranges, units, transformations, model interpretation</td>
+<td><a href="labs/calculus-single-chapter-01-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-01-interactive.html">Interactive</a>, <a href="pdfs/chapter-01-functions-as-models.pdf">PDF</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td><a href="./chapters/chapter-02-limits-and-continuity.html">Limits and Continuity</a></td>
+<td>What does it mean for a function to approach a value? When is local behavior stable?</td>
+<td>One-sided limits, infinite limits, limits at infinity, continuity, IVT</td>
+<td><a href="labs/calculus-single-chapter-02-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-02-interactive.html">Interactive</a>, <a href="pdfs/chapter-02-limits-and-continuity.pdf">PDF</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td><a href="./chapters/chapter-03-derivative-as-local-change.html">The Derivative as Local Change</a></td>
+<td>How does average change become instantaneous change?</td>
+<td>Secant slopes, tangent lines, derivative definition, finite differences</td>
+<td><a href="labs/calculus-single-chapter-03-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-03-interactive.html">Interactive</a>, <a href="pdfs/chapter-03-derivative-as-local-change.pdf">PDF</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td><a href="./chapters/chapter-04-differentiation-rules.html">Differentiation Rules and Computational Differentiation</a></td>
+<td>How can complicated derivatives be computed efficiently?</td>
+<td>Power, product, quotient, chain rules; symbolic and numerical differentiation</td>
+<td><a href="labs/calculus-single-chapter-04-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-04-interactive.html">Interactive</a>, <a href="pdfs/chapter-04-differentiation-rules.pdf">PDF</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td><a href="./chapters/chapter-05-transcendental-functions.html">Exponential, Logarithmic, and Trigonometric Functions</a></td>
+<td>Which functions model growth, scale, periodicity, and oscillation?</td>
+<td>Exponential and logarithmic derivatives; trigonometric and inverse trigonometric derivatives</td>
+<td><a href="labs/calculus-single-chapter-05-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-05-interactive.html">Interactive</a>, <a href="pdfs/chapter-05-transcendental-functions.pdf">PDF</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td><a href="./chapters/chapter-06-linear-approximation-error.html">Linear Approximation and Error</a></td>
+<td>How well can a nonlinear function be replaced by a line near a point?</td>
+<td>Linearization, differentials, sensitivity, absolute and relative error</td>
+<td><a href="labs/calculus-single-chapter-06-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-06-interactive.html">Interactive</a>, <a href="pdfs/chapter-06-linear-approximation-error.pdf">PDF</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Checkpoint after Part I.</strong> A student should be able to read a function as a model, describe its local behavior using limits, compute and interpret derivatives, approximate nonlinear functions locally, and use Python to visualize rates of change and numerical derivative estimates.</p>
+</section>
+<section id="part-ii.-shape-inverses-optimization-and-learning" class="level2">
+<h2 class="anchored" data-anchor-id="part-ii.-shape-inverses-optimization-and-learning">Part II. Shape, Inverses, Optimization, and Learning</h2>
+<p>Part II uses derivatives to understand global behavior. The central question changes from “What is the slope here?” to “What does derivative information tell us about the entire model?” This part also introduces optimization and learning as natural consequences of differential calculus.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Chapter</th>
+<th>Chapter link</th>
+<th>Main questions</th>
+<th>Core skills</th>
+<th>Resources</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td><a href="./chapters/chapter-07-higher-derivatives-shape-convexity.html">Higher Derivatives, Shape, and Convexity</a></td>
+<td>How do derivatives reveal shape?</td>
+<td>Monotonicity, concavity, inflection, convexity, second-derivative reasoning</td>
+<td><a href="labs/calculus-single-chapter-07-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-07-interactive.html">Interactive</a>, <a href="pdfs/chapter-07-higher-derivatives-shape-convexity.pdf">PDF</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td><a href="./chapters/chapter-08-implicit-inverse-related-rates.html">Implicit Differentiation, Inverse Functions, and Related Rates</a></td>
+<td>How can we differentiate relationships that are not solved explicitly?</td>
+<td>Implicit differentiation, inverse derivative rule, related rates, logarithmic differentiation</td>
+<td><a href="labs/calculus-single-chapter-08-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-08-interactive.html">Interactive</a>, <a href="pdfs/chapter-08-implicit-inverse-related-rates.pdf">PDF</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td><a href="./chapters/chapter-09-optimization-one-variable.html">Optimization in One Variable</a></td>
+<td>Where are maximum and minimum values? How do constraints affect optimization?</td>
+<td>Critical points, endpoint analysis, first and second derivative tests, convex optimization</td>
+<td><a href="labs/calculus-single-chapter-09-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-09-interactive.html">Interactive</a>, <a href="pdfs/chapter-09-optimization-one-variable.pdf">PDF</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td><a href="./chapters/chapter-10-newtons-method-root-finding.html">Newton’s Method and Root-Finding</a></td>
+<td>How can tangent lines become algorithms?</td>
+<td>Bisection, Newton iteration, secant method, convergence and failure modes</td>
+<td><a href="labs/calculus-single-chapter-10-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-10-interactive.html">Interactive</a>, <a href="pdfs/chapter-10-newtons-method-root-finding.pdf">PDF</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td><a href="./chapters/chapter-11-calculus-for-data-learning.html">Differential Calculus for Data and Learning</a></td>
+<td>How do derivatives train one-parameter models?</td>
+<td>Loss functions, least squares, logistic loss, gradient descent, regularization</td>
+<td><a href="labs/calculus-single-chapter-11-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-11-interactive.html">Interactive</a>, <a href="pdfs/chapter-11-calculus-for-data-learning.pdf">PDF</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Checkpoint after Part II.</strong> A student should be able to analyze the shape of a curve, solve related-rate and inverse-function problems, optimize one-variable models, implement Newton’s method and gradient descent, and interpret derivatives as tools for learning from data.</p>
+</section>
+<section id="part-iii.-antiderivatives-definite-integrals-and-accumulation" class="level2">
+<h2 class="anchored" data-anchor-id="part-iii.-antiderivatives-definite-integrals-and-accumulation">Part III. Antiderivatives, Definite Integrals, and Accumulation</h2>
+<p>Part III moves from local change to accumulated change. The derivative asks for an instantaneous rate; the integral asks for a total amount. This part develops antiderivatives, Riemann sums, the Fundamental Theorem of Calculus, numerical integration, and the standard applications of integration.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Chapter</th>
+<th>Chapter link</th>
+<th>Main questions</th>
+<th>Core skills</th>
+<th>Resources</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">12</td>
+<td><a href="./chapters/chapter-12-antiderivatives-indefinite-integrals.html">Antiderivatives and Indefinite Integrals</a></td>
+<td>Given a rate, how can we recover a quantity?</td>
+<td>Antiderivatives, constants of integration, initial conditions, substitution</td>
+<td><a href="labs/calculus-single-chapter-12-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-12-interactive.html">Interactive</a>, <a href="pdfs/chapter-12-antiderivatives-indefinite-integrals.pdf">PDF</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">13</td>
+<td><a href="./chapters/chapter-13-riemann-sums-definite-integral.html">Riemann Sums and the Definite Integral</a></td>
+<td>How do sums become integrals?</td>
+<td>Sigma notation, partitions, sample points, definite integral, signed area</td>
+<td><a href="labs/calculus-single-chapter-13-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-13-interactive.html">Interactive</a>, <a href="pdfs/chapter-13-riemann-sums-definite-integral.pdf">PDF</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">14</td>
+<td><a href="./chapters/chapter-14-fundamental-theorem-calculus.html">The Fundamental Theorem of Calculus</a></td>
+<td>Why are differentiation and integration inverse processes?</td>
+<td>Accumulation functions, FTC Part I and II, net change, definite substitution</td>
+<td><a href="labs/calculus-single-chapter-14-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-14-interactive.html">Interactive</a>, <a href="pdfs/chapter-14-fundamental-theorem-calculus.pdf">PDF</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">15</td>
+<td><a href="./chapters/chapter-15-numerical-integration.html">Numerical Integration</a></td>
+<td>How do we approximate integrals when exact methods are unavailable?</td>
+<td>Midpoint, trapezoidal, Simpson rules, error bounds, adaptive quadrature</td>
+<td><a href="labs/calculus-single-chapter-15-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-15-interactive.html">Interactive</a>, <a href="pdfs/chapter-15-numerical-integration.pdf">PDF</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">16</td>
+<td><a href="./chapters/chapter-16-applications-of-integration.html">Applications of Integration</a></td>
+<td>What quantities are computed by accumulation?</td>
+<td>Area, volume, arc length, surface area, work, mass, center of mass, hydrostatic force</td>
+<td><a href="labs/calculus-single-chapter-16-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-16-interactive.html">Interactive</a>, <a href="pdfs/chapter-16-applications-of-integration.pdf">PDF</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Checkpoint after Part III.</strong> A student should be able to interpret integrals as limits of sums, use the Fundamental Theorem of Calculus, approximate integrals numerically, and apply integration to geometry, physics, data, and sampled measurements.</p>
+</section>
+<section id="part-iv.-probability-improper-integrals-and-differential-equations" class="level2">
+<h2 class="anchored" data-anchor-id="part-iv.-probability-improper-integrals-and-differential-equations">Part IV. Probability, Improper Integrals, and Differential Equations</h2>
+<p>Part IV expands the meaning of integration and rate equations. Probability densities and expected values use integrals to measure uncertainty. Improper integrals handle infinite domains and singularities. Differential equations use derivatives to model systems whose rates depend on the state of the system.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Chapter</th>
+<th>Chapter link</th>
+<th>Main questions</th>
+<th>Core skills</th>
+<th>Resources</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td><a href="./chapters/chapter-17-probability-densities-expected-value.html">Probability Densities and Expected Value</a></td>
+<td>How does integration describe uncertainty?</td>
+<td>PDFs, CDFs, quantiles, expected value, variance, normal density</td>
+<td><a href="labs/calculus-single-chapter-17-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-17-interactive.html">Interactive</a>, <a href="pdfs/chapter-17-probability-densities-expected-value.pdf">PDF</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td><a href="./chapters/chapter-18-techniques-of-integration.html">Techniques of Integration</a></td>
+<td>Which algebraic strategy makes an integral manageable?</td>
+<td>Integration by parts, trigonometric integrals, trigonometric substitution, partial fractions</td>
+<td><a href="labs/calculus-single-chapter-18-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-18-interactive.html">Interactive</a>, <a href="pdfs/chapter-18-techniques-of-integration.pdf">PDF</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19</td>
+<td><a href="./chapters/chapter-19-improper-integrals-tail-behavior.html">Improper Integrals and Tail Behavior</a></td>
+<td>What happens on infinite intervals or near singularities?</td>
+<td>Improper integrals, comparison tests, tail behavior, normalization, heavy tails</td>
+<td><a href="labs/calculus-single-chapter-19-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-19-interactive.html">Interactive</a>, <a href="pdfs/chapter-19-improper-integrals-tail-behavior.pdf">PDF</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td><a href="./chapters/chapter-20-first-order-differential-equations.html">First-Order Differential Equations</a></td>
+<td>How do equations involving derivatives describe dynamics?</td>
+<td>Slope fields, separable equations, logistic growth, linear equations, Euler’s method</td>
+<td><a href="labs/calculus-single-chapter-20-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-20-interactive.html">Interactive</a>, <a href="pdfs/chapter-20-first-order-differential-equations.pdf">PDF</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">21</td>
+<td><a href="./chapters/chapter-21-modeling-with-differential-equations.html">Modeling with Differential Equations</a></td>
+<td>How are real processes translated into rate equations?</td>
+<td>Cooling, mixing, finance, population, adoption, epidemics, parameter fitting</td>
+<td><a href="labs/calculus-single-chapter-21-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-21-interactive.html">Interactive</a>, <a href="pdfs/chapter-21-modeling-with-differential-equations.pdf">PDF</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Checkpoint after Part IV.</strong> A student should be able to work with continuous probability models, judge convergence of improper integrals, solve and interpret first-order differential equations, and use numerical simulations to evaluate model behavior.</p>
+</section>
+<section id="part-v.-sequences-series-and-computational-approximation" class="level2">
+<h2 class="anchored" data-anchor-id="part-v.-sequences-series-and-computational-approximation">Part V. Sequences, Series, and Computational Approximation</h2>
+<p>Part V develops infinite processes. Sequences describe iteration and recursion. Series describe infinite sums. Power series and Taylor series turn functions into polynomial approximations. These chapters are especially important for numerical analysis, machine learning, scientific computing, and approximation theory.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Chapter</th>
+<th>Chapter link</th>
+<th>Main questions</th>
+<th>Core skills</th>
+<th>Resources</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">22</td>
+<td><a href="./chapters/chapter-22-sequences-and-recursion.html">Sequences and Recursion</a></td>
+<td>What does it mean for an iterative process to converge?</td>
+<td>Sequence limits, monotonicity, boundedness, recurrences, fixed points</td>
+<td><a href="labs/calculus-single-chapter-22-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-22-interactive.html">Interactive</a>, <a href="pdfs/chapter-22-sequences-and-recursion.pdf">PDF</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">23</td>
+<td><a href="./chapters/chapter-23-infinite-series.html">Infinite Series</a></td>
+<td>When does an infinite sum have a finite value?</td>
+<td>Geometric series, telescoping series, <span class="math inline">\(p\)</span>-series, comparison, integral, ratio, root, alternating tests</td>
+<td><a href="labs/calculus-single-chapter-23-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-23-interactive.html">Interactive</a>, <a href="pdfs/chapter-23-infinite-series.pdf">PDF</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">24</td>
+<td><a href="./chapters/chapter-24-power-series.html">Power Series</a></td>
+<td>How can functions be represented by infinite polynomials?</td>
+<td>Radius and interval of convergence, endpoint tests, term-by-term operations</td>
+<td><a href="labs/calculus-single-chapter-24-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-24-interactive.html">Interactive</a>, <a href="pdfs/chapter-24-power-series.pdf">PDF</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">25</td>
+<td><a href="./chapters/chapter-25-taylor-polynomials-series.html">Taylor Polynomials and Taylor Series</a></td>
+<td>How do derivatives produce polynomial approximations?</td>
+<td>Maclaurin and Taylor polynomials, Taylor theorem, error estimates, standard series</td>
+<td><a href="labs/calculus-single-chapter-25-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-25-interactive.html">Interactive</a>, <a href="pdfs/chapter-25-taylor-polynomials-series.pdf">PDF</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">26</td>
+<td><a href="./chapters/chapter-26-series-methods-computation-ai.html">Series Methods for Computation and AI</a></td>
+<td>How do series become algorithms and features?</td>
+<td>Stable computation, polynomial features, activation approximation, series solutions of ODEs</td>
+<td><a href="labs/calculus-single-chapter-26-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-26-interactive.html">Interactive</a>, <a href="pdfs/chapter-26-series-methods-computation-ai.pdf">PDF</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Checkpoint after Part V.</strong> A student should be able to analyze iterative processes, determine convergence of series, use power series and Taylor series, estimate approximation error, and connect series methods to computational models.</p>
+</section>
+<section id="part-vi.-curves-coordinates-and-the-bridge-to-several-variables" class="level2">
+<h2 class="anchored" data-anchor-id="part-vi.-curves-coordinates-and-the-bridge-to-several-variables">Part VI. Curves, Coordinates, and the Bridge to Several Variables</h2>
+<p>Part VI prepares the transition from one input variable to many variables. Parametric and polar curves show that one-variable calculus can describe motion and geometry in the plane. The final chapter introduces surfaces, level curves, gradients, tangent planes, and double integrals as a preview of multivariable calculus.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Chapter</th>
+<th>Chapter link</th>
+<th>Main questions</th>
+<th>Core skills</th>
+<th>Resources</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">27</td>
+<td><a href="./chapters/chapter-27-parametric-and-polar-curves.html">Parametric and Polar Curves</a></td>
+<td>How can one parameter describe a curve in the plane?</td>
+<td>Parametric velocity, acceleration, arc length, curvature, polar slope, polar area</td>
+<td><a href="labs/calculus-single-chapter-27-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-27-interactive.html">Interactive</a>, <a href="pdfs/chapter-27-parametric-and-polar-curves.pdf">PDF</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">28</td>
+<td><a href="./chapters/chapter-28-from-one-variable-to-many.html">From One Variable to Many Variables</a></td>
+<td>What changes when a function has several inputs?</td>
+<td>Partial derivatives, gradients, directional derivatives, tangent planes, double integrals</td>
+<td><a href="labs/calculus-single-chapter-28-lab.ipynb">Lab</a>, <a href="htmls/calculus-single-chapter-28-interactive.html">Interactive</a>, <a href="pdfs/chapter-28-from-one-variable-to-many.pdf">PDF</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Checkpoint after Part VI.</strong> A student should be ready to begin multivariable calculus with an understanding of curves, coordinates, local linearization, gradients, and two-dimensional accumulation.</p>
+</section>
+<section id="suggested-pathways-through-the-book" class="level2">
+<h2 class="anchored" data-anchor-id="suggested-pathways-through-the-book">Suggested pathways through the book</h2>
+<p>The chapters are designed to be read in order, but different courses or self-study goals may emphasize different paths.</p>
+<section id="standard-full-sequence" class="level3">
+<h3 class="anchored" data-anchor-id="standard-full-sequence">Standard full sequence</h3>
+<p>A full single-variable calculus course can follow Chapters 1–28 in order. This path gives the most coherent development: functions, limits, derivatives, applications, integrals, probability, differential equations, sequences, series, curves, and the bridge to several variables.</p>
+</section>
+<section id="derivatives-first-modeling-path" class="level3">
+<h3 class="anchored" data-anchor-id="derivatives-first-modeling-path">Derivatives-first modeling path</h3>
+<p>For a course that emphasizes optimization, data, and learning, use:</p>
+<ul>
+<li>Chapters 1–6 for functions, limits, derivatives, and approximation.</li>
+<li>Chapters 7–11 for shape, optimization, Newton’s method, and learning.</li>
+<li>Chapters 12–15 for integration fundamentals and numerical integration.</li>
+<li>Chapters 22, 25, and 26 for iteration, Taylor approximation, and computation.</li>
+</ul>
+<p>This pathway is useful when students need calculus as a language for statistics, optimization, and machine learning.</p>
+</section>
+<section id="integral-modeling-path" class="level3">
+<h3 class="anchored" data-anchor-id="integral-modeling-path">Integral modeling path</h3>
+<p>For a course focused on accumulation, probability, physical modeling, and differential equations, use:</p>
+<ul>
+<li>Chapters 1–5 for function and derivative foundations.</li>
+<li>Chapters 12–19 for antiderivatives, definite integrals, applications, probability, integration techniques, and improper integrals.</li>
+<li>Chapters 20–21 for differential equations and modeling.</li>
+<li>Chapters 15 and 17 as computational anchors for numerical integration and probability.</li>
+</ul>
+<p>This pathway is useful for applied mathematics, engineering, statistics, and scientific modeling.</p>
+</section>
+<section id="series-and-computation-path" class="level3">
+<h3 class="anchored" data-anchor-id="series-and-computation-path">Series and computation path</h3>
+<p>For students preparing for numerical analysis, scientific computing, or approximation theory, use:</p>
+<ul>
+<li>Chapters 3–6 for local approximation and derivative-based error analysis.</li>
+<li>Chapters 15 and 19 for numerical integration and improper integral behavior.</li>
+<li>Chapters 22–26 for sequences, series, power series, Taylor series, and computational approximation.</li>
+<li>Chapter 28 to see how these ideas begin to generalize to several variables.</li>
+</ul>
+</section>
+<section id="review-path-before-multivariable-calculus" class="level3">
+<h3 class="anchored" data-anchor-id="review-path-before-multivariable-calculus">Review path before multivariable calculus</h3>
+<p>For students reviewing single-variable calculus before a course in several variables, focus on:</p>
+<ul>
+<li>Chapters 2–6 for limits, derivatives, and local approximation.</li>
+<li>Chapters 9–10 for optimization and Newton’s method.</li>
+<li>Chapters 13–16 for definite integrals and applications.</li>
+<li>Chapters 20–21 for differential equations and modeling.</li>
+<li>Chapters 22–25 for sequences and Taylor approximation.</li>
+<li>Chapters 27–28 for the transition to parametric curves, polar coordinates, surfaces, gradients, and double integrals.</li>
+</ul>
+</section>
+</section>
+<section id="pacing-guide" class="level2">
+<h2 class="anchored" data-anchor-id="pacing-guide">Pacing guide</h2>
+<p>The following pacing suggestions are starting points. A course with more computation can spend additional time on labs and projects; a more theoretical course can spend additional time on proofs and challenge exercises.</p>
+<section id="fourteen-week-semester" class="level3">
+<h3 class="anchored" data-anchor-id="fourteen-week-semester">Fourteen-week semester</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Weeks</th>
+<th>Chapters</th>
+<th>Main emphasis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>1–2</td>
+<td>Functions, models, limits, continuity</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>3–4</td>
+<td>Derivative definition and differentiation rules</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>5–6</td>
+<td>Transcendental functions, linear approximation, error</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>7–8</td>
+<td>Shape, convexity, implicit differentiation, inverse functions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>9–11</td>
+<td>Optimization, Newton’s method, data and learning</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td>12–14</td>
+<td>Antiderivatives, Riemann sums, FTC</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td>15–16</td>
+<td>Numerical integration and applications</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td>17–19</td>
+<td>Probability densities, integration techniques, improper integrals</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td>20–21</td>
+<td>Differential equations and modeling</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td>22–23</td>
+<td>Sequences and infinite series</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td>24–25</td>
+<td>Power series and Taylor series</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td>26</td>
+<td>Series methods for computation and AI</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td>27</td>
+<td>Parametric and polar curves</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td>28</td>
+<td>Bridge to several variables and review</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="intensive-seven-week-module" class="level3">
+<h3 class="anchored" data-anchor-id="intensive-seven-week-module">Intensive seven-week module</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Weeks</th>
+<th>Chapters</th>
+<th>Main emphasis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>1–4</td>
+<td>Functions, limits, derivatives, differentiation rules</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>5–9</td>
+<td>Transcendental functions, approximation, shape, optimization</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>10–14</td>
+<td>Newton’s method, data learning, antiderivatives, definite integrals, FTC</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>15–19</td>
+<td>Numerical integration, applications, probability, integration techniques, improper integrals</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>20–23</td>
+<td>Differential equations, modeling, sequences, series</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td>24–26</td>
+<td>Power series, Taylor series, computational series methods</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td>27–28</td>
+<td>Parametric/polar curves and bridge to several variables</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="concept-dependency-map" class="level2">
+<h2 class="anchored" data-anchor-id="concept-dependency-map">Concept dependency map</h2>
+<p>Some topics are best studied only after certain earlier ideas are secure. The following map gives practical dependencies.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Later topic</th>
+<th>Most important earlier topics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linear approximation</td>
+<td>Limits, derivative definition, tangent-line equation</td>
+</tr>
+<tr class="even">
+<td>Convexity and optimization</td>
+<td>First derivative, second derivative, monotonicity, critical points</td>
+</tr>
+<tr class="odd">
+<td>Newton’s method</td>
+<td>Linear approximation, derivative rules, root-finding, tangent lines</td>
+</tr>
+<tr class="even">
+<td>Gradient descent in one variable</td>
+<td>Derivatives, loss functions, convexity, numerical iteration</td>
+</tr>
+<tr class="odd">
+<td>Fundamental Theorem of Calculus</td>
+<td>Riemann sums, accumulation, antiderivatives, continuity</td>
+</tr>
+<tr class="even">
+<td>Numerical integration</td>
+<td>Definite integrals, error, concavity, sampled data</td>
+</tr>
+<tr class="odd">
+<td>Probability densities</td>
+<td>Definite integrals, improper integrals, numerical integration</td>
+</tr>
+<tr class="even">
+<td>Differential equations</td>
+<td>Derivatives, antiderivatives, exponential functions, numerical approximation</td>
+</tr>
+<tr class="odd">
+<td>Infinite series</td>
+<td>Sequences, partial sums, improper integrals, comparison ideas</td>
+</tr>
+<tr class="even">
+<td>Taylor series</td>
+<td>Derivatives of all orders, power series, error bounds</td>
+</tr>
+<tr class="odd">
+<td>Parametric and polar curves</td>
+<td>Derivatives, integrals, trigonometric functions, arc length</td>
+</tr>
+<tr class="even">
+<td>Multivariable preview</td>
+<td>Linear approximation, optimization, integration, vectors and coordinates</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="python-and-interactive-resources" class="level2">
+<h2 class="anchored" data-anchor-id="python-and-interactive-resources">Python and interactive resources</h2>
+<p>Every chapter has two companion resources.</p>
+<ul>
+<li><a href="./labs-summary.html">Python Labs</a> provide notebook-based computation, visualization, numerical experiments, and modeling exercises.</li>
+<li><a href="./htmls-summary.html">Interactive HTML Pages</a> provide browser-based explorations for quick conceptual checking and classroom demonstrations.</li>
+</ul>
+<p>The recommended pattern is:</p>
+<ol type="1">
+<li>Read the textbook section and work through several examples by hand.</li>
+<li>Run the corresponding Python lab to test the idea numerically.</li>
+<li>Use the interactive page to explore parameter changes and visual behavior.</li>
+<li>Return to exercises and write a short explanation of what changed, what stayed stable, and why.</li>
+</ol>
+</section>
+<section id="milestones-for-students" class="level2">
+<h2 class="anchored" data-anchor-id="milestones-for-students">Milestones for students</h2>
+<p>The following milestones can be used as self-checks or course checkpoints.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Milestone</th>
+<th>Student should be able to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>After Chapter 6</td>
+<td>Explain derivative as local change, compute standard derivatives, and use linear approximation with error interpretation.</td>
+</tr>
+<tr class="even">
+<td>After Chapter 11</td>
+<td>Analyze one-variable optimization problems and implement derivative-based algorithms for roots and simple learning problems.</td>
+</tr>
+<tr class="odd">
+<td>After Chapter 16</td>
+<td>Explain definite integrals as accumulation and compute areas, volumes, work, and quantities from sampled data.</td>
+</tr>
+<tr class="even">
+<td>After Chapter 21</td>
+<td>Build and simulate first-order differential-equation models from verbal descriptions.</td>
+</tr>
+<tr class="odd">
+<td>After Chapter 26</td>
+<td>Determine convergence of sequences and series, use Taylor approximation, and understand series as computational tools.</td>
+</tr>
+<tr class="even">
+<td>After Chapter 28</td>
+<td>Describe how one-variable ideas generalize to functions of several variables.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="projects-and-larger-assignments" class="level2">
+<h2 class="anchored" data-anchor-id="projects-and-larger-assignments">Projects and larger assignments</h2>
+<p>The project appendix gives longer assignments that combine mathematical reasoning, computation, and writing. Good project pairings include:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Project theme</th>
+<th>Useful chapters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fitting a one-parameter model by minimizing squared loss</td>
+<td>3, 6, 9, 11</td>
+</tr>
+<tr class="even">
+<td>Numerical integration from real or simulated sensor data</td>
+<td>13, 15, 16</td>
+</tr>
+<tr class="odd">
+<td>Probability density modeling and expected loss</td>
+<td>15, 17, 19</td>
+</tr>
+<tr class="even">
+<td>Cooling, mixing, or population dynamics</td>
+<td>20, 21</td>
+</tr>
+<tr class="odd">
+<td>Taylor approximation and stable computation</td>
+<td>24, 25, 26</td>
+</tr>
+<tr class="even">
+<td>Parametric motion or polar sensing</td>
+<td>27</td>
+</tr>
+<tr class="odd">
+<td>Bridge project toward multivariable calculus</td>
+<td>6, 9, 14, 28</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="./appendices/projects.html">Projects</a> for project prompts and suggested formats.</p>
+</section>
+<section id="appendices" class="level2">
+<h2 class="anchored" data-anchor-id="appendices">Appendices</h2>
+<p>The appendices support review, reference, and independent work.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Appendix</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="./appendices/formula-sheet.html">Formula Sheet</a></td>
+<td>Quick access to common derivative, integral, series, and approximation formulas.</td>
+</tr>
+<tr class="even">
+<td><a href="./appendices/python-reference.html">Python Reference</a></td>
+<td>A compact reference for the Python tools used throughout the labs.</td>
+</tr>
+<tr class="odd">
+<td><a href="./appendices/proof-techniques.html">Proof Techniques</a></td>
+<td>Guidance for reading and writing calculus proofs.</td>
+</tr>
+<tr class="even">
+<td><a href="./appendices/projects.html">Projects</a></td>
+<td>Larger modeling and computation assignments.</td>
+</tr>
+<tr class="odd">
+<td><a href="./references.html">References</a></td>
+<td>Books, articles, open resources, and documentation used for further reading.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="final-orientation" class="level2">
+<h2 class="anchored" data-anchor-id="final-orientation">Final orientation</h2>
+<p>The book is designed around a simple principle: calculus is a language for local change, accumulated change, and approximation. In classical applications, this language describes motion, area, volume, and physical systems. In modern applications, the same language describes loss functions, learning algorithms, probability models, numerical methods, signals, and approximations. The roadmap shows how these ideas grow chapter by chapter, from functions of one variable to the threshold of multivariable calculus.</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/wanghemath\.github\.io\/Book-CalculusSingle\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./introduction.html" class="pagination-link" aria-label="Introduction: Calculus as a Language of Change, Accumulation, and Approximation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Introduction: Calculus as a Language of Change, Accumulation, and Approximation</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./latex_pdf.html" class="pagination-link" aria-label="Chapter File Index">
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Chapter File Index</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Roadmap {-}</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>This roadmap explains how the book is organized, what each chapter contributes, and how the chapters connect into a coherent single-variable calculus course for the age of computation, data, and artificial intelligence. The goal is not only to learn techniques, but also to understand how the central ideas of calculus support modeling, approximation, optimization, probability, differential equations, and numerical computation.</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="How to read this roadmap"}</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>Use this page in three ways.</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>As a **course map**: follow the chapters in order for a complete single-variable calculus sequence.</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>As a **skills map**: locate the chapter that develops a particular method, such as Newton's method, numerical integration, Taylor approximation, or differential-equation modeling.</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>As a **project map**: connect textbook chapters to Python labs, interactive pages, and modeling projects.</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>The book contains 28 chapters organized into six mathematical parts, followed by course resources and appendices. Each chapter is written to support three parallel forms of learning:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Conceptual learning**: definitions, theorems, proof ideas, examples, warnings, and interpretation.</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Computational learning**: Python experiments, numerical algorithms, visualization, and model checking.</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Modeling and AI-age learning**: loss functions, approximation, uncertainty, optimization, simulation, and data-driven interpretation.</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="Chapter PDF links"}</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>The resource tables include individual chapter PDF links using the convention <span class="in">`pdfs/chapter-XX-topic-slug.pdf`</span>. These links are intended for chapter-level PDF files generated separately from the Quarto or LaTeX workflow and placed in the <span class="in">`pdfs/`</span> folder. The full-book PDF remains available through the book download menu when the Quarto PDF format is rendered.</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## The main arc of the book</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>Single-variable calculus begins with a simple question: how does one quantity depend on another? From that question come three central ideas.</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>First, the **derivative** measures local change. It explains slope, velocity, sensitivity, marginal cost, local linear approximation, and the direction in which a one-variable loss function improves. Derivatives also give algorithms: Newton's method, gradient descent, and local stability analysis all come from derivative information.</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>Second, the **integral** measures accumulation. It explains area, total change, probability, expected value, work, mass, volume, and cumulative loss. Integration also gives numerical methods for turning sampled data into meaningful quantities.</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>Third, **series** represent functions by infinite algebraic objects. They explain approximation, error control, stable computation, feature construction, and the transition from exact formulas to efficient numerical algorithms.</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>The final chapters connect these themes to parametric curves, polar coordinates, and the first ideas of multivariable calculus. The result is a bridge from elementary functions to the mathematical language used in modern modeling, statistics, machine learning, and scientific computing.</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part I. Functions, Limits, and Local Change</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>Part I builds the foundation: functions as models, limits as local behavior, and derivatives as the mathematics of local change. The main transition is from seeing functions as static graphs to seeing them as objects that can be approximated, differentiated, and interpreted.</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Chapter <span class="pp">|</span> Chapter link <span class="pp">|</span> Main questions <span class="pp">|</span> Core skills <span class="pp">|</span> Resources <span class="pp">|</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|---:|---|---|---|---|</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> <span class="co">[</span><span class="ot">Functions as Models: From Formulas to Data</span><span class="co">](chapters/chapter-01-functions-as-models.qmd)</span> <span class="pp">|</span> What is a function? How do formulas, graphs, tables, and data describe relationships? <span class="pp">|</span> Domains, ranges, units, transformations, model interpretation <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-01-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-01-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-01-functions-as-models.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> <span class="co">[</span><span class="ot">Limits and Continuity</span><span class="co">](chapters/chapter-02-limits-and-continuity.qmd)</span> <span class="pp">|</span> What does it mean for a function to approach a value? When is local behavior stable? <span class="pp">|</span> One-sided limits, infinite limits, limits at infinity, continuity, IVT <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-02-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-02-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-02-limits-and-continuity.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> <span class="co">[</span><span class="ot">The Derivative as Local Change</span><span class="co">](chapters/chapter-03-derivative-as-local-change.qmd)</span> <span class="pp">|</span> How does average change become instantaneous change? <span class="pp">|</span> Secant slopes, tangent lines, derivative definition, finite differences <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-03-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-03-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-03-derivative-as-local-change.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> <span class="co">[</span><span class="ot">Differentiation Rules and Computational Differentiation</span><span class="co">](chapters/chapter-04-differentiation-rules.qmd)</span> <span class="pp">|</span> How can complicated derivatives be computed efficiently? <span class="pp">|</span> Power, product, quotient, chain rules; symbolic and numerical differentiation <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-04-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-04-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-04-differentiation-rules.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 5 <span class="pp">|</span> <span class="co">[</span><span class="ot">Exponential, Logarithmic, and Trigonometric Functions</span><span class="co">](chapters/chapter-05-transcendental-functions.qmd)</span> <span class="pp">|</span> Which functions model growth, scale, periodicity, and oscillation? <span class="pp">|</span> Exponential and logarithmic derivatives; trigonometric and inverse trigonometric derivatives <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-05-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-05-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-05-transcendental-functions.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 6 <span class="pp">|</span> <span class="co">[</span><span class="ot">Linear Approximation and Error</span><span class="co">](chapters/chapter-06-linear-approximation-error.qmd)</span> <span class="pp">|</span> How well can a nonlinear function be replaced by a line near a point? <span class="pp">|</span> Linearization, differentials, sensitivity, absolute and relative error <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-06-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-06-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-06-linear-approximation-error.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>**Checkpoint after Part I.** A student should be able to read a function as a model, describe its local behavior using limits, compute and interpret derivatives, approximate nonlinear functions locally, and use Python to visualize rates of change and numerical derivative estimates.</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part II. Shape, Inverses, Optimization, and Learning</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>Part II uses derivatives to understand global behavior. The central question changes from "What is the slope here?" to "What does derivative information tell us about the entire model?" This part also introduces optimization and learning as natural consequences of differential calculus.</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Chapter <span class="pp">|</span> Chapter link <span class="pp">|</span> Main questions <span class="pp">|</span> Core skills <span class="pp">|</span> Resources <span class="pp">|</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|---:|---|---|---|---|</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 7 <span class="pp">|</span> <span class="co">[</span><span class="ot">Higher Derivatives, Shape, and Convexity</span><span class="co">](chapters/chapter-07-higher-derivatives-shape-convexity.qmd)</span> <span class="pp">|</span> How do derivatives reveal shape? <span class="pp">|</span> Monotonicity, concavity, inflection, convexity, second-derivative reasoning <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-07-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-07-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-07-higher-derivatives-shape-convexity.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 8 <span class="pp">|</span> <span class="co">[</span><span class="ot">Implicit Differentiation, Inverse Functions, and Related Rates</span><span class="co">](chapters/chapter-08-implicit-inverse-related-rates.qmd)</span> <span class="pp">|</span> How can we differentiate relationships that are not solved explicitly? <span class="pp">|</span> Implicit differentiation, inverse derivative rule, related rates, logarithmic differentiation <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-08-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-08-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-08-implicit-inverse-related-rates.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 9 <span class="pp">|</span> <span class="co">[</span><span class="ot">Optimization in One Variable</span><span class="co">](chapters/chapter-09-optimization-one-variable.qmd)</span> <span class="pp">|</span> Where are maximum and minimum values? How do constraints affect optimization? <span class="pp">|</span> Critical points, endpoint analysis, first and second derivative tests, convex optimization <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-09-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-09-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-09-optimization-one-variable.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 10 <span class="pp">|</span> <span class="co">[</span><span class="ot">Newton's Method and Root-Finding</span><span class="co">](chapters/chapter-10-newtons-method-root-finding.qmd)</span> <span class="pp">|</span> How can tangent lines become algorithms? <span class="pp">|</span> Bisection, Newton iteration, secant method, convergence and failure modes <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-10-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-10-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-10-newtons-method-root-finding.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 11 <span class="pp">|</span> <span class="co">[</span><span class="ot">Differential Calculus for Data and Learning</span><span class="co">](chapters/chapter-11-calculus-for-data-learning.qmd)</span> <span class="pp">|</span> How do derivatives train one-parameter models? <span class="pp">|</span> Loss functions, least squares, logistic loss, gradient descent, regularization <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-11-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-11-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-11-calculus-for-data-learning.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>**Checkpoint after Part II.** A student should be able to analyze the shape of a curve, solve related-rate and inverse-function problems, optimize one-variable models, implement Newton's method and gradient descent, and interpret derivatives as tools for learning from data.</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part III. Antiderivatives, Definite Integrals, and Accumulation</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>Part III moves from local change to accumulated change. The derivative asks for an instantaneous rate; the integral asks for a total amount. This part develops antiderivatives, Riemann sums, the Fundamental Theorem of Calculus, numerical integration, and the standard applications of integration.</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Chapter <span class="pp">|</span> Chapter link <span class="pp">|</span> Main questions <span class="pp">|</span> Core skills <span class="pp">|</span> Resources <span class="pp">|</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="pp">|---:|---|---|---|---|</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 12 <span class="pp">|</span> <span class="co">[</span><span class="ot">Antiderivatives and Indefinite Integrals</span><span class="co">](chapters/chapter-12-antiderivatives-indefinite-integrals.qmd)</span> <span class="pp">|</span> Given a rate, how can we recover a quantity? <span class="pp">|</span> Antiderivatives, constants of integration, initial conditions, substitution <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-12-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-12-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-12-antiderivatives-indefinite-integrals.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 13 <span class="pp">|</span> <span class="co">[</span><span class="ot">Riemann Sums and the Definite Integral</span><span class="co">](chapters/chapter-13-riemann-sums-definite-integral.qmd)</span> <span class="pp">|</span> How do sums become integrals? <span class="pp">|</span> Sigma notation, partitions, sample points, definite integral, signed area <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-13-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-13-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-13-riemann-sums-definite-integral.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 14 <span class="pp">|</span> <span class="co">[</span><span class="ot">The Fundamental Theorem of Calculus</span><span class="co">](chapters/chapter-14-fundamental-theorem-calculus.qmd)</span> <span class="pp">|</span> Why are differentiation and integration inverse processes? <span class="pp">|</span> Accumulation functions, FTC Part I and II, net change, definite substitution <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-14-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-14-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-14-fundamental-theorem-calculus.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 15 <span class="pp">|</span> <span class="co">[</span><span class="ot">Numerical Integration</span><span class="co">](chapters/chapter-15-numerical-integration.qmd)</span> <span class="pp">|</span> How do we approximate integrals when exact methods are unavailable? <span class="pp">|</span> Midpoint, trapezoidal, Simpson rules, error bounds, adaptive quadrature <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-15-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-15-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-15-numerical-integration.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 16 <span class="pp">|</span> <span class="co">[</span><span class="ot">Applications of Integration</span><span class="co">](chapters/chapter-16-applications-of-integration.qmd)</span> <span class="pp">|</span> What quantities are computed by accumulation? <span class="pp">|</span> Area, volume, arc length, surface area, work, mass, center of mass, hydrostatic force <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-16-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-16-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-16-applications-of-integration.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>**Checkpoint after Part III.** A student should be able to interpret integrals as limits of sums, use the Fundamental Theorem of Calculus, approximate integrals numerically, and apply integration to geometry, physics, data, and sampled measurements.</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part IV. Probability, Improper Integrals, and Differential Equations</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>Part IV expands the meaning of integration and rate equations. Probability densities and expected values use integrals to measure uncertainty. Improper integrals handle infinite domains and singularities. Differential equations use derivatives to model systems whose rates depend on the state of the system.</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Chapter <span class="pp">|</span> Chapter link <span class="pp">|</span> Main questions <span class="pp">|</span> Core skills <span class="pp">|</span> Resources <span class="pp">|</span></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a><span class="pp">|---:|---|---|---|---|</span></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 17 <span class="pp">|</span> <span class="co">[</span><span class="ot">Probability Densities and Expected Value</span><span class="co">](chapters/chapter-17-probability-densities-expected-value.qmd)</span> <span class="pp">|</span> How does integration describe uncertainty? <span class="pp">|</span> PDFs, CDFs, quantiles, expected value, variance, normal density <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-17-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-17-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-17-probability-densities-expected-value.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 18 <span class="pp">|</span> <span class="co">[</span><span class="ot">Techniques of Integration</span><span class="co">](chapters/chapter-18-techniques-of-integration.qmd)</span> <span class="pp">|</span> Which algebraic strategy makes an integral manageable? <span class="pp">|</span> Integration by parts, trigonometric integrals, trigonometric substitution, partial fractions <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-18-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-18-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-18-techniques-of-integration.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 19 <span class="pp">|</span> <span class="co">[</span><span class="ot">Improper Integrals and Tail Behavior</span><span class="co">](chapters/chapter-19-improper-integrals-tail-behavior.qmd)</span> <span class="pp">|</span> What happens on infinite intervals or near singularities? <span class="pp">|</span> Improper integrals, comparison tests, tail behavior, normalization, heavy tails <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-19-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-19-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-19-improper-integrals-tail-behavior.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 20 <span class="pp">|</span> <span class="co">[</span><span class="ot">First-Order Differential Equations</span><span class="co">](chapters/chapter-20-first-order-differential-equations.qmd)</span> <span class="pp">|</span> How do equations involving derivatives describe dynamics? <span class="pp">|</span> Slope fields, separable equations, logistic growth, linear equations, Euler's method <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-20-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-20-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-20-first-order-differential-equations.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 21 <span class="pp">|</span> <span class="co">[</span><span class="ot">Modeling with Differential Equations</span><span class="co">](chapters/chapter-21-modeling-with-differential-equations.qmd)</span> <span class="pp">|</span> How are real processes translated into rate equations? <span class="pp">|</span> Cooling, mixing, finance, population, adoption, epidemics, parameter fitting <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-21-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-21-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-21-modeling-with-differential-equations.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>**Checkpoint after Part IV.** A student should be able to work with continuous probability models, judge convergence of improper integrals, solve and interpret first-order differential equations, and use numerical simulations to evaluate model behavior.</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part V. Sequences, Series, and Computational Approximation</span></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>Part V develops infinite processes. Sequences describe iteration and recursion. Series describe infinite sums. Power series and Taylor series turn functions into polynomial approximations. These chapters are especially important for numerical analysis, machine learning, scientific computing, and approximation theory.</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Chapter <span class="pp">|</span> Chapter link <span class="pp">|</span> Main questions <span class="pp">|</span> Core skills <span class="pp">|</span> Resources <span class="pp">|</span></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a><span class="pp">|---:|---|---|---|---|</span></span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 22 <span class="pp">|</span> <span class="co">[</span><span class="ot">Sequences and Recursion</span><span class="co">](chapters/chapter-22-sequences-and-recursion.qmd)</span> <span class="pp">|</span> What does it mean for an iterative process to converge? <span class="pp">|</span> Sequence limits, monotonicity, boundedness, recurrences, fixed points <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-22-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-22-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-22-sequences-and-recursion.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 23 <span class="pp">|</span> <span class="co">[</span><span class="ot">Infinite Series</span><span class="co">](chapters/chapter-23-infinite-series.qmd)</span> <span class="pp">|</span> When does an infinite sum have a finite value? <span class="pp">|</span> Geometric series, telescoping series, $p$-series, comparison, integral, ratio, root, alternating tests <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-23-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-23-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-23-infinite-series.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 24 <span class="pp">|</span> <span class="co">[</span><span class="ot">Power Series</span><span class="co">](chapters/chapter-24-power-series.qmd)</span> <span class="pp">|</span> How can functions be represented by infinite polynomials? <span class="pp">|</span> Radius and interval of convergence, endpoint tests, term-by-term operations <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-24-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-24-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-24-power-series.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 25 <span class="pp">|</span> <span class="co">[</span><span class="ot">Taylor Polynomials and Taylor Series</span><span class="co">](chapters/chapter-25-taylor-polynomials-series.qmd)</span> <span class="pp">|</span> How do derivatives produce polynomial approximations? <span class="pp">|</span> Maclaurin and Taylor polynomials, Taylor theorem, error estimates, standard series <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-25-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-25-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-25-taylor-polynomials-series.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 26 <span class="pp">|</span> <span class="co">[</span><span class="ot">Series Methods for Computation and AI</span><span class="co">](chapters/chapter-26-series-methods-computation-ai.qmd)</span> <span class="pp">|</span> How do series become algorithms and features? <span class="pp">|</span> Stable computation, polynomial features, activation approximation, series solutions of ODEs <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-26-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-26-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-26-series-methods-computation-ai.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>**Checkpoint after Part V.** A student should be able to analyze iterative processes, determine convergence of series, use power series and Taylor series, estimate approximation error, and connect series methods to computational models.</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part VI. Curves, Coordinates, and the Bridge to Several Variables</span></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>Part VI prepares the transition from one input variable to many variables. Parametric and polar curves show that one-variable calculus can describe motion and geometry in the plane. The final chapter introduces surfaces, level curves, gradients, tangent planes, and double integrals as a preview of multivariable calculus.</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Chapter <span class="pp">|</span> Chapter link <span class="pp">|</span> Main questions <span class="pp">|</span> Core skills <span class="pp">|</span> Resources <span class="pp">|</span></span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a><span class="pp">|---:|---|---|---|---|</span></span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 27 <span class="pp">|</span> <span class="co">[</span><span class="ot">Parametric and Polar Curves</span><span class="co">](chapters/chapter-27-parametric-and-polar-curves.qmd)</span> <span class="pp">|</span> How can one parameter describe a curve in the plane? <span class="pp">|</span> Parametric velocity, acceleration, arc length, curvature, polar slope, polar area <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-27-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-27-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-27-parametric-and-polar-curves.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 28 <span class="pp">|</span> <span class="co">[</span><span class="ot">From One Variable to Many Variables</span><span class="co">](chapters/chapter-28-from-one-variable-to-many.qmd)</span> <span class="pp">|</span> What changes when a function has several inputs? <span class="pp">|</span> Partial derivatives, gradients, directional derivatives, tangent planes, double integrals <span class="pp">|</span> <span class="co">[</span><span class="ot">Lab</span><span class="co">](labs/calculus-single-chapter-28-lab.ipynb)</span>, <span class="co">[</span><span class="ot">Interactive</span><span class="co">](htmls/calculus-single-chapter-28-interactive.html)</span>, <span class="co">[</span><span class="ot">PDF</span><span class="co">](pdfs/chapter-28-from-one-variable-to-many.pdf)</span> <span class="pp">|</span></span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>**Checkpoint after Part VI.** A student should be ready to begin multivariable calculus with an understanding of curves, coordinates, local linearization, gradients, and two-dimensional accumulation.</span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a><span class="fu">## Suggested pathways through the book</span></span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>The chapters are designed to be read in order, but different courses or self-study goals may emphasize different paths.</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a><span class="fu">### Standard full sequence</span></span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>A full single-variable calculus course can follow Chapters 1--28 in order. This path gives the most coherent development: functions, limits, derivatives, applications, integrals, probability, differential equations, sequences, series, curves, and the bridge to several variables.</span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a><span class="fu">### Derivatives-first modeling path</span></span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>For a course that emphasizes optimization, data, and learning, use:</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 1--6 for functions, limits, derivatives, and approximation.</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 7--11 for shape, optimization, Newton's method, and learning.</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 12--15 for integration fundamentals and numerical integration.</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 22, 25, and 26 for iteration, Taylor approximation, and computation.</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>This pathway is useful when students need calculus as a language for statistics, optimization, and machine learning.</span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a><span class="fu">### Integral modeling path</span></span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>For a course focused on accumulation, probability, physical modeling, and differential equations, use:</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 1--5 for function and derivative foundations.</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 12--19 for antiderivatives, definite integrals, applications, probability, integration techniques, and improper integrals.</span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 20--21 for differential equations and modeling.</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 15 and 17 as computational anchors for numerical integration and probability.</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>This pathway is useful for applied mathematics, engineering, statistics, and scientific modeling.</span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a><span class="fu">### Series and computation path</span></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>For students preparing for numerical analysis, scientific computing, or approximation theory, use:</span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 3--6 for local approximation and derivative-based error analysis.</span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 15 and 19 for numerical integration and improper integral behavior.</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 22--26 for sequences, series, power series, Taylor series, and computational approximation.</span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapter 28 to see how these ideas begin to generalize to several variables.</span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a><span class="fu">### Review path before multivariable calculus</span></span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>For students reviewing single-variable calculus before a course in several variables, focus on:</span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 2--6 for limits, derivatives, and local approximation.</span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 9--10 for optimization and Newton's method.</span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 13--16 for definite integrals and applications.</span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 20--21 for differential equations and modeling.</span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 22--25 for sequences and Taylor approximation.</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Chapters 27--28 for the transition to parametric curves, polar coordinates, surfaces, gradients, and double integrals.</span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pacing guide</span></span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>The following pacing suggestions are starting points. A course with more computation can spend additional time on labs and projects; a more theoretical course can spend additional time on proofs and challenge exercises.</span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a><span class="fu">### Fourteen-week semester</span></span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Weeks <span class="pp">|</span> Chapters <span class="pp">|</span> Main emphasis <span class="pp">|</span></span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a><span class="pp">|---:|---|---|</span></span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> 1--2 <span class="pp">|</span> Functions, models, limits, continuity <span class="pp">|</span></span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> 3--4 <span class="pp">|</span> Derivative definition and differentiation rules <span class="pp">|</span></span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> 5--6 <span class="pp">|</span> Transcendental functions, linear approximation, error <span class="pp">|</span></span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> 7--8 <span class="pp">|</span> Shape, convexity, implicit differentiation, inverse functions <span class="pp">|</span></span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 5 <span class="pp">|</span> 9--11 <span class="pp">|</span> Optimization, Newton's method, data and learning <span class="pp">|</span></span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 6 <span class="pp">|</span> 12--14 <span class="pp">|</span> Antiderivatives, Riemann sums, FTC <span class="pp">|</span></span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 7 <span class="pp">|</span> 15--16 <span class="pp">|</span> Numerical integration and applications <span class="pp">|</span></span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 8 <span class="pp">|</span> 17--19 <span class="pp">|</span> Probability densities, integration techniques, improper integrals <span class="pp">|</span></span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 9 <span class="pp">|</span> 20--21 <span class="pp">|</span> Differential equations and modeling <span class="pp">|</span></span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 10 <span class="pp">|</span> 22--23 <span class="pp">|</span> Sequences and infinite series <span class="pp">|</span></span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 11 <span class="pp">|</span> 24--25 <span class="pp">|</span> Power series and Taylor series <span class="pp">|</span></span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 12 <span class="pp">|</span> 26 <span class="pp">|</span> Series methods for computation and AI <span class="pp">|</span></span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 13 <span class="pp">|</span> 27 <span class="pp">|</span> Parametric and polar curves <span class="pp">|</span></span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 14 <span class="pp">|</span> 28 <span class="pp">|</span> Bridge to several variables and review <span class="pp">|</span></span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a><span class="fu">### Intensive seven-week module</span></span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Weeks <span class="pp">|</span> Chapters <span class="pp">|</span> Main emphasis <span class="pp">|</span></span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a><span class="pp">|---:|---|---|</span></span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> 1--4 <span class="pp">|</span> Functions, limits, derivatives, differentiation rules <span class="pp">|</span></span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> 5--9 <span class="pp">|</span> Transcendental functions, approximation, shape, optimization <span class="pp">|</span></span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> 10--14 <span class="pp">|</span> Newton's method, data learning, antiderivatives, definite integrals, FTC <span class="pp">|</span></span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> 15--19 <span class="pp">|</span> Numerical integration, applications, probability, integration techniques, improper integrals <span class="pp">|</span></span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 5 <span class="pp">|</span> 20--23 <span class="pp">|</span> Differential equations, modeling, sequences, series <span class="pp">|</span></span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 6 <span class="pp">|</span> 24--26 <span class="pp">|</span> Power series, Taylor series, computational series methods <span class="pp">|</span></span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 7 <span class="pp">|</span> 27--28 <span class="pp">|</span> Parametric/polar curves and bridge to several variables <span class="pp">|</span></span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a><span class="fu">## Concept dependency map</span></span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>Some topics are best studied only after certain earlier ideas are secure. The following map gives practical dependencies.</span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Later topic <span class="pp">|</span> Most important earlier topics <span class="pp">|</span></span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Linear approximation <span class="pp">|</span> Limits, derivative definition, tangent-line equation <span class="pp">|</span></span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Convexity and optimization <span class="pp">|</span> First derivative, second derivative, monotonicity, critical points <span class="pp">|</span></span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Newton's method <span class="pp">|</span> Linear approximation, derivative rules, root-finding, tangent lines <span class="pp">|</span></span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Gradient descent in one variable <span class="pp">|</span> Derivatives, loss functions, convexity, numerical iteration <span class="pp">|</span></span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Fundamental Theorem of Calculus <span class="pp">|</span> Riemann sums, accumulation, antiderivatives, continuity <span class="pp">|</span></span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Numerical integration <span class="pp">|</span> Definite integrals, error, concavity, sampled data <span class="pp">|</span></span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Probability densities <span class="pp">|</span> Definite integrals, improper integrals, numerical integration <span class="pp">|</span></span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Differential equations <span class="pp">|</span> Derivatives, antiderivatives, exponential functions, numerical approximation <span class="pp">|</span></span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Infinite series <span class="pp">|</span> Sequences, partial sums, improper integrals, comparison ideas <span class="pp">|</span></span>
+<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Taylor series <span class="pp">|</span> Derivatives of all orders, power series, error bounds <span class="pp">|</span></span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Parametric and polar curves <span class="pp">|</span> Derivatives, integrals, trigonometric functions, arc length <span class="pp">|</span></span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Multivariable preview <span class="pp">|</span> Linear approximation, optimization, integration, vectors and coordinates <span class="pp">|</span></span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a><span class="fu">## Python and interactive resources</span></span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a>Every chapter has two companion resources.</span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Python Labs</span><span class="co">](labs-summary.qmd)</span> provide notebook-based computation, visualization, numerical experiments, and modeling exercises.</span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Interactive HTML Pages</span><span class="co">](htmls-summary.qmd)</span> provide browser-based explorations for quick conceptual checking and classroom demonstrations.</span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a>The recommended pattern is:</span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Read the textbook section and work through several examples by hand.</span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Run the corresponding Python lab to test the idea numerically.</span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Use the interactive page to explore parameter changes and visual behavior.</span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Return to exercises and write a short explanation of what changed, what stayed stable, and why.</span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a><span class="fu">## Milestones for students</span></span>
+<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a>The following milestones can be used as self-checks or course checkpoints.</span>
+<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Milestone <span class="pp">|</span> Student should be able to do <span class="pp">|</span></span>
+<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> After Chapter 6 <span class="pp">|</span> Explain derivative as local change, compute standard derivatives, and use linear approximation with error interpretation. <span class="pp">|</span></span>
+<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> After Chapter 11 <span class="pp">|</span> Analyze one-variable optimization problems and implement derivative-based algorithms for roots and simple learning problems. <span class="pp">|</span></span>
+<span id="cb1-243"><a href="#cb1-243" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> After Chapter 16 <span class="pp">|</span> Explain definite integrals as accumulation and compute areas, volumes, work, and quantities from sampled data. <span class="pp">|</span></span>
+<span id="cb1-244"><a href="#cb1-244" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> After Chapter 21 <span class="pp">|</span> Build and simulate first-order differential-equation models from verbal descriptions. <span class="pp">|</span></span>
+<span id="cb1-245"><a href="#cb1-245" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> After Chapter 26 <span class="pp">|</span> Determine convergence of sequences and series, use Taylor approximation, and understand series as computational tools. <span class="pp">|</span></span>
+<span id="cb1-246"><a href="#cb1-246" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> After Chapter 28 <span class="pp">|</span> Describe how one-variable ideas generalize to functions of several variables. <span class="pp">|</span></span>
+<span id="cb1-247"><a href="#cb1-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-248"><a href="#cb1-248" aria-hidden="true" tabindex="-1"></a><span class="fu">## Projects and larger assignments</span></span>
+<span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a>The project appendix gives longer assignments that combine mathematical reasoning, computation, and writing. Good project pairings include:</span>
+<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Project theme <span class="pp">|</span> Useful chapters <span class="pp">|</span></span>
+<span id="cb1-253"><a href="#cb1-253" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb1-254"><a href="#cb1-254" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Fitting a one-parameter model by minimizing squared loss <span class="pp">|</span> 3, 6, 9, 11 <span class="pp">|</span></span>
+<span id="cb1-255"><a href="#cb1-255" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Numerical integration from real or simulated sensor data <span class="pp">|</span> 13, 15, 16 <span class="pp">|</span></span>
+<span id="cb1-256"><a href="#cb1-256" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Probability density modeling and expected loss <span class="pp">|</span> 15, 17, 19 <span class="pp">|</span></span>
+<span id="cb1-257"><a href="#cb1-257" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cooling, mixing, or population dynamics <span class="pp">|</span> 20, 21 <span class="pp">|</span></span>
+<span id="cb1-258"><a href="#cb1-258" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Taylor approximation and stable computation <span class="pp">|</span> 24, 25, 26 <span class="pp">|</span></span>
+<span id="cb1-259"><a href="#cb1-259" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Parametric motion or polar sensing <span class="pp">|</span> 27 <span class="pp">|</span></span>
+<span id="cb1-260"><a href="#cb1-260" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Bridge project toward multivariable calculus <span class="pp">|</span> 6, 9, 14, 28 <span class="pp">|</span></span>
+<span id="cb1-261"><a href="#cb1-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-262"><a href="#cb1-262" aria-hidden="true" tabindex="-1"></a>See <span class="co">[</span><span class="ot">Projects</span><span class="co">](appendices/projects.qmd)</span> for project prompts and suggested formats.</span>
+<span id="cb1-263"><a href="#cb1-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-264"><a href="#cb1-264" aria-hidden="true" tabindex="-1"></a><span class="fu">## Appendices</span></span>
+<span id="cb1-265"><a href="#cb1-265" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-266"><a href="#cb1-266" aria-hidden="true" tabindex="-1"></a>The appendices support review, reference, and independent work.</span>
+<span id="cb1-267"><a href="#cb1-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-268"><a href="#cb1-268" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Appendix <span class="pp">|</span> Purpose <span class="pp">|</span></span>
+<span id="cb1-269"><a href="#cb1-269" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb1-270"><a href="#cb1-270" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">Formula Sheet</span><span class="co">](appendices/formula-sheet.qmd)</span> <span class="pp">|</span> Quick access to common derivative, integral, series, and approximation formulas. <span class="pp">|</span></span>
+<span id="cb1-271"><a href="#cb1-271" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">Python Reference</span><span class="co">](appendices/python-reference.qmd)</span> <span class="pp">|</span> A compact reference for the Python tools used throughout the labs. <span class="pp">|</span></span>
+<span id="cb1-272"><a href="#cb1-272" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">Proof Techniques</span><span class="co">](appendices/proof-techniques.qmd)</span> <span class="pp">|</span> Guidance for reading and writing calculus proofs. <span class="pp">|</span></span>
+<span id="cb1-273"><a href="#cb1-273" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">Projects</span><span class="co">](appendices/projects.qmd)</span> <span class="pp">|</span> Larger modeling and computation assignments. <span class="pp">|</span></span>
+<span id="cb1-274"><a href="#cb1-274" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">References</span><span class="co">](references.qmd)</span> <span class="pp">|</span> Books, articles, open resources, and documentation used for further reading. <span class="pp">|</span></span>
+<span id="cb1-275"><a href="#cb1-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-276"><a href="#cb1-276" aria-hidden="true" tabindex="-1"></a><span class="fu">## Final orientation</span></span>
+<span id="cb1-277"><a href="#cb1-277" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-278"><a href="#cb1-278" aria-hidden="true" tabindex="-1"></a>The book is designed around a simple principle: calculus is a language for local change, accumulated change, and approximation. In classical applications, this language describes motion, area, volume, and physical systems. In modern applications, the same language describes loss functions, learning algorithms, probability models, numerical methods, signals, and approximations. The roadmap shows how these ideas grow chapter by chapter, from functions of one variable to the threshold of multivariable calculus.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Single Variable Calculus in the Age of AI</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/wanghemath/Book-CalculusSingle/edit/main/roadmap.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/wanghemath/Book-CalculusSingle/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/wanghemath/Book-CalculusSingle">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./labs-summary.html">
+<p>Python Labs</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./htmls-summary.html">
+<p>Interactive HTMLs</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

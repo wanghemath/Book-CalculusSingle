@@ -1,0 +1,1160 @@
+% Chapter 15 LaTeX source generated from chapter-15-numerical-integration.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+\usepackage{makecell}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 15: Numerical Integration}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinny/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\dx}{\,dx}
+\newcommand{\ph}{\varphi}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.08in}
+{\Huge\bfseries Numerical Integration\par}
+\vspace{0.15in}
+{\Large Chapter 15\par}
+\vspace{0.22in}
+
+\begin{tikzpicture}[scale=1.0]
+  \node[process, minimum width=3.0cm] (integral) at (-5.0,2.3) {continuous sum\\$\displaystyle \int_a^b f(x)\,dx$};
+  \node[goodnode, minimum width=3.2cm] (samples) at (0,2.3) {sample values\\$f(x_0),\ldots,f(x_n)$};
+  \node[ainode, minimum width=3.5cm] (quad) at (5.1,2.3) {weighted finite sum\\$\displaystyle \sum_i w_i f(x_i)$};
+  \draw[arrow] (integral) -- (samples) node[midway, above, smalllabel] {discretize};
+  \draw[arrow] (samples) -- (quad) node[midway, below, smalllabel] {weight and add};
+  \begin{axis}[
+      at={(-4.85,-4.6)}, anchor=south west,
+      width=10.0cm,height=3.3cm,
+      xmin=0,xmax=4.2,ymin=0,ymax=4.2,
+      axis lines=middle, ticks=none,
+      xlabel={$x$}, ylabel={$f(x)$},
+      xlabel style={below}, ylabel style={left}
+    ]
+    \addplot[draw=none,fill=chapterblue!17,domain=0.45:3.75,samples=120] {1.1+0.7*sin(1.7*x)+0.18*x^2} \closedcycle;
+    \addplot[domain=0.25:4.0,samples=160,very thick,chapterblue] {1.1+0.7*sin(1.7*x)+0.18*x^2};
+    \draw[chapterorange!90!black, fill=chapterorange!24, thick] (axis cs:0.4500,0) rectangle (axis cs:1.0000,1.8549);
+    \draw[chapterorange!90!black, fill=chapterorange!24, thick] (axis cs:1.0000,0) rectangle (axis cs:1.5500,1.9716);
+    \draw[chapterorange!90!black, fill=chapterorange!24, thick] (axis cs:1.5500,0) rectangle (axis cs:2.1000,1.7269);
+    \draw[chapterorange!90!black, fill=chapterorange!24, thick] (axis cs:2.1000,0) rectangle (axis cs:2.6500,1.5688);
+    \draw[chapterorange!90!black, fill=chapterorange!24, thick] (axis cs:2.6500,0) rectangle (axis cs:3.2000,1.9636);
+    \draw[chapterorange!90!black, fill=chapterorange!24, thick] (axis cs:3.2000,0) rectangle (axis cs:3.7500,3.0168);
+    \node[smalllabel, chapterblue] at (axis cs:2.4,3.0) {area};
+    \node[smalllabel, chapterorange!85!black] at (axis cs:1.35,0.55) {finite sum};
+  \end{axis}
+\end{tikzpicture}
+
+\vfill
+{\large Single Variable Calculus}\par
+\vspace{0.08in}
+{\small Standalone LaTeX chapter with TikZ/PGFPlots figures}\par
+\end{titlepage}
+
+\tableofcontents
+\mainmatter
+\setcounter{chapter}{14}
+\chapter{Numerical Integration}
+
+The Fundamental Theorem of Calculus gives an exact method for computing many definite integrals: find an antiderivative and subtract endpoint values. But in modern applied mathematics, statistics, data science, and machine learning, the integrals that matter are often not available in closed form. Sometimes the integrand is too complicated. Sometimes the function is known only through data. Sometimes the integral represents an expectation, a likelihood normalization constant, a physical measurement, or a performance metric that can only be approximated.
+
+\textbf{Numerical integration}, also called \textbf{quadrature}, approximates integrals by finite computations. The basic idea is simple: a definite integral is a continuous sum, and numerical integration replaces that continuous sum by a carefully chosen finite sum.
+
+Numerical integration is not merely a backup method for when symbolic integration fails. It is a central computational tool in probability, Bayesian statistics, numerical differential equations, signal processing, physics, economics, and machine learning. It also teaches a general lesson that will appear throughout applied mathematics: a mathematical object may be defined by a limit, but computation requires a finite approximation and an error analysis.
+
+\begin{chaptertheme}
+Numerical integration replaces
+\[
+\int_a^b f(x)\,dx
+\]
+by a finite weighted sum
+\[
+\sum_{i=0}^n w_i f(x_i).
+\]
+The central questions are: how should the sample points $x_i$ and weights $w_i$ be chosen, how accurate is the result, and how much computation is required?
+\end{chaptertheme}
+
+\section*{Learning goals}
+\addcontentsline{toc}{section}{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{multicols}{2}
+\begin{enumerate}
+  \item explain why numerical integration is needed even after learning the Fundamental Theorem of Calculus;
+  \item approximate definite integrals using left, right, midpoint, trapezoidal, and Simpson rules;
+  \item implement composite numerical integration rules in Python;
+  \item distinguish discretization error from roundoff error;
+  \item state and use basic error bounds for midpoint, trapezoidal, and Simpson rules;
+  \item compare convergence rates by log-log plots;
+  \item approximate integrals from sampled data;
+  \item construct numerical accumulation functions;
+  \item explain adaptive quadrature and why it is useful for nonuniform behavior;
+  \item approximate expectations and probabilities by quadrature;
+  \item compare deterministic quadrature with Monte Carlo integration;
+  \item recognize where numerical integration appears in statistics, machine learning, and AI.
+\end{enumerate}
+\end{multicols}
+
+\section{Why exact antiderivatives are not enough}
+
+The definite integral
+\[
+I=\int_a^b f(x)\,dx
+\]
+can sometimes be computed exactly by finding an antiderivative $F$ and using
+\[
+I=F(b)-F(a).
+\]
+This is ideal when it works. But it often does not work in practice.
+
+There are several reasons. First, some elementary-looking functions have no elementary antiderivative. For example,
+\[
+\int_0^1 e^{-x^2}\,dx
+\]
+cannot be expressed using elementary functions. This integral is connected to the normal distribution, one of the most important objects in probability and statistics.
+
+Second, many applied functions are known only by samples. A sensor may report velocity at discrete times, a simulation may output force values on a grid, and a dataset may provide observations of a response curve. In those cases there may be no formula for $f$ at all.
+
+Third, exact formulas can be less useful than stable numerical approximations. A symbolic answer may be long, fragile, or numerically unstable, while a quadrature rule may provide an accurate answer with a clear error tolerance.
+
+Fourth, modern statistical and machine learning models often involve integrals such as
+\[
+\E[g(X)] = \int g(x)p(x)\,dx,
+\]
+where $p$ is a probability density. In Bayesian statistics, integrals appear in posterior normalization, marginal likelihoods, and predictive distributions. In machine learning, integrals appear in expected loss, kernel methods, uncertainty quantification, and continuous approximations to large finite sums.
+
+\begin{principlebox}{Core problem of numerical integration}
+Given a function $f$, an interval $[a,b]$, and a tolerance such as $10^{-6}$, compute a number $Q$ such that
+\[
+Q \approx \int_a^b f(x)\,dx.
+\]
+A strong numerical method should also tell us how reliable the approximation is.
+\end{principlebox}
+
+\begin{examplebox}{An integral without an elementary antiderivative}
+Consider
+\[
+I=\int_0^1 e^{-x^2}\,dx.
+\]
+There is no elementary antiderivative of $e^{-x^2}$, but the area under the curve is perfectly well-defined. Since $0<e^{-x^2}\leq 1$ on $[0,1]$, the integral is a positive number less than $1$. Numerical integration gives a systematic way to compute it.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.84\textwidth,height=6.2cm,
+    xmin=0,xmax=1.05,ymin=0,ymax=1.15,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$e^{-x^2}$},
+    xtick={0,1}, ytick={0,1},
+    legend style={at={(0.98,0.96)},anchor=north east,draw=none,fill=white}
+  ]
+  \addplot[draw=none,fill=chapterblue!22,domain=0:1,samples=160] {exp(-x^2)} \closedcycle;
+  \addlegendentry{area $I$}
+  \addplot[domain=0:1,samples=200,very thick,chapterblue] {exp(-x^2)};
+  \addlegendentry{$e^{-x^2}$}
+  \draw[dashed,chapterdark] (axis cs:1,0)--(axis cs:1,{exp(-1)});
+  \node[smalllabel,chapterblue] at (axis cs:0.53,0.45) {$\displaystyle \int_0^1 e^{-x^2}\,dx$};
+\end{axis}
+\end{tikzpicture}
+\caption{The integral of $e^{-x^2}$ from $0$ to $1$ is well-defined even though there is no elementary antiderivative.}
+\end{figure}
+
+\section{Rectangular rules}
+
+The simplest numerical integration rules come directly from Riemann sums. Divide $[a,b]$ into $n$ equal subintervals. Let
+\[
+\Delta x=h=\frac{b-a}{n},
+\qquad
+x_i=a+ih,\quad i=0,1,\ldots,n.
+\]
+Each subinterval has width $h$. To approximate the area over $[x_{i-1},x_i]$, use a rectangle. Different choices of height produce different rules.
+
+\begin{methodbox}{Left, right, and midpoint rules}
+For $n$ equal subintervals and $h=(b-a)/n$,
+\[
+L_n=h\sum_{i=0}^{n-1} f(x_i),
+\qquad
+R_n=h\sum_{i=1}^{n} f(x_i),
+\]
+and
+\[
+M_n=h\sum_{i=1}^{n} f\!\left(\frac{x_{i-1}+x_i}{2}\right).
+\]
+These are called the \textbf{left endpoint rule}, \textbf{right endpoint rule}, and \textbf{midpoint rule}.
+\end{methodbox}
+
+The left and right rules use endpoint heights. The midpoint rule uses the height at the center of each subinterval. In many situations, the midpoint rule is much more accurate because some overestimation and underestimation cancels within each subinterval.
+
+\begin{examplebox}{Approximating $\int_0^2 (1+x^2)\,dx$}
+The exact value is
+\[
+\int_0^2(1+x^2)\,dx=\left[x+\frac{x^3}{3}\right]_0^2=2+\frac{8}{3}=\frac{14}{3}\approx4.666667.
+\]
+With $n=4$, $h=1/2$. Thus
+\[
+L_4=\frac12\left(f(0)+f(0.5)+f(1)+f(1.5)\right)=3.750000,
+\]
+\[
+R_4=\frac12\left(f(0.5)+f(1)+f(1.5)+f(2)\right)=5.750000,
+\]
+and
+\[
+M_4=\frac12\left(f(0.25)+f(0.75)+f(1.25)+f(1.75)\right)=4.625000.
+\]
+For this increasing function, the left rule underestimates and the right rule overestimates. The midpoint rule is much closer for the same number of subintervals.
+\end{examplebox}
+
+\begin{table}[H]
+\centering
+\caption{Rectangle-rule approximations for $\int_0^2 (1+x^2)\,dx$.}
+\begin{tabular}{lrr}
+\toprule
+Method & Approximation & Error $Q-I$\\
+\midrule
+Left rule & 3.750000 & $-0.916667$\\
+Right rule & 5.750000 & $1.083333$\\
+Midpoint rule & 4.625000 & $-0.041667$\\
+Exact & 4.666667 & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth,height=6.2cm,
+    xmin=0,xmax=2.05,ymin=0,ymax=5.4,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$1+x^2$},
+    xtick={0,0.5,1,1.5,2}, ytick={1,2,3,4,5},
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white}
+  ]
+  \draw[fill=chapterorange!25,draw=chapterorange!90!black,thick] (axis cs:0.000000,0) rectangle (axis cs:0.333334,1.027778);
+  \draw[fill=chapterorange!25,draw=chapterorange!90!black,thick] (axis cs:0.333333,0) rectangle (axis cs:0.666667,1.250000);
+  \draw[fill=chapterorange!25,draw=chapterorange!90!black,thick] (axis cs:0.666666,0) rectangle (axis cs:1.000000,1.694444);
+  \draw[fill=chapterorange!25,draw=chapterorange!90!black,thick] (axis cs:1.000000,0) rectangle (axis cs:1.333334,2.361112);
+  \draw[fill=chapterorange!25,draw=chapterorange!90!black,thick] (axis cs:1.333333,0) rectangle (axis cs:1.666667,3.250000);
+  \draw[fill=chapterorange!25,draw=chapterorange!90!black,thick] (axis cs:1.666666,0) rectangle (axis cs:2.000000,4.361110);
+  \addplot[domain=0:2,samples=160,very thick,chapterblue] {1+x^2};
+  \addlegendentry{$f(x)=1+x^2$}
+  \node[smalllabel,chapterorange!85!black] at (axis cs:1.3,2.2) {midpoint rectangles};
+\end{axis}
+\end{tikzpicture}
+\caption{Midpoint rectangles for approximating an integral. Each height is sampled at the center of a subinterval.}
+\end{figure}
+
+\begin{warningbox}{A common misunderstanding}
+A numerical integration rule is not trying to find the antiderivative. It approximates the definite integral directly. For example, Simpson's rule can approximate $\int_0^1 e^{-x^2}\,dx$ even though $e^{-x^2}$ has no elementary antiderivative.
+\end{warningbox}
+
+\section{The trapezoidal rule}
+
+Rectangles are simple, but if the graph is slanted across a subinterval, a trapezoid may approximate the area better. On the subinterval $[x_{i-1},x_i]$, the trapezoidal rule connects the two endpoint values by a straight line. The area of the trapezoid is
+\[
+\frac{h}{2}\left(f(x_{i-1})+f(x_i)\right).
+\]
+Adding over all subintervals gives the composite trapezoidal rule.
+
+\begin{methodbox}{Composite trapezoidal rule}
+Let $x_i=a+ih$ for $i=0,1,\ldots,n$, where $h=(b-a)/n$. Then
+\[
+T_n=\frac{h}{2}\left[f(x_0)+2\sum_{i=1}^{n-1}f(x_i)+f(x_n)\right].
+\]
+Equivalently,
+\[
+T_n=h\left(\frac{f(x_0)}2+f(x_1)+\cdots+f(x_{n-1})+\frac{f(x_n)}2\right).
+\]
+\end{methodbox}
+
+The endpoints $x_0$ and $x_n$ appear once, while each interior point appears twice because it belongs to two neighboring trapezoids.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth,height=6.2cm,
+    xmin=0,xmax=3.25,ymin=0,ymax=3.05,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$f(x)$},
+    xtick={0,0.5236,1.0472,1.5708,2.0944,2.618,3.1416},
+    xticklabels={$0$,$$,$$,$\pi/2$,$$,$$,$\pi$},
+    ytick={0,1,2},
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white}
+  ]
+  \draw[fill=chapterteal!18,draw=chapterteal!75!black,thick] (axis cs:0.0000,0)--(axis cs:0.0000,1.2500)--(axis cs:0.5236,1.7500)--(axis cs:0.5236,0)--cycle;
+  \draw[fill=chapterteal!18,draw=chapterteal!75!black,thick] (axis cs:0.5236,0)--(axis cs:0.5236,1.7500)--(axis cs:1.0472,2.1160)--(axis cs:1.0472,0)--cycle;
+  \draw[fill=chapterteal!18,draw=chapterteal!75!black,thick] (axis cs:1.0472,0)--(axis cs:1.0472,2.1160)--(axis cs:1.5708,2.2500)--(axis cs:1.5708,0)--cycle;
+  \draw[fill=chapterteal!18,draw=chapterteal!75!black,thick] (axis cs:1.5708,0)--(axis cs:1.5708,2.2500)--(axis cs:2.0944,2.1160)--(axis cs:2.0944,0)--cycle;
+  \draw[fill=chapterteal!18,draw=chapterteal!75!black,thick] (axis cs:2.0944,0)--(axis cs:2.0944,2.1160)--(axis cs:2.6180,1.7500)--(axis cs:2.6180,0)--cycle;
+  \draw[fill=chapterteal!18,draw=chapterteal!75!black,thick] (axis cs:2.6180,0)--(axis cs:2.6180,1.7500)--(axis cs:3.1416,1.2500)--(axis cs:3.1416,0)--cycle;
+  \addplot[domain=0:pi,samples=200,very thick,chapterblue] {sin(x)+1.25};
+  \addlegendentry{function}
+  \addplot[mark=*,mark size=1.8pt,thick,chapterorange] coordinates {
+    (0,1.25) (0.5236,1.75) (1.0472,2.1160) (1.5708,2.25) (2.0944,2.1160) (2.618,1.75) (3.1416,1.25)};
+  \addlegendentry{piecewise linear approximation}
+\end{axis}
+\end{tikzpicture}
+\caption{The trapezoidal rule approximates the graph by straight line segments and integrates the piecewise linear approximation.}
+\end{figure}
+
+\begin{tipbox}{Shape and error}
+For a smooth function, if $f''(x)>0$ on $[a,b]$, the trapezoidal rule tends to overestimate; if $f''(x)<0$, it tends to underestimate. If the curvature changes sign, errors may partially cancel.
+\end{tipbox}
+
+\section{Simpson's rule}
+
+The midpoint and trapezoidal rules use constant or linear approximations. \textbf{Simpson's rule} uses quadratic approximation. Over two adjacent subintervals, it fits a parabola through three points and integrates that parabola exactly.
+
+For one pair of subintervals $[x_0,x_2]$ with midpoint $x_1$, where $h=x_1-x_0=x_2-x_1$, Simpson's rule is
+\[
+\int_{x_0}^{x_2} f(x)\,dx \approx \frac{h}{3}\left[f(x_0)+4f(x_1)+f(x_2)\right].
+\]
+The composite rule repeats this over pairs of subintervals. Therefore $n$ must be even.
+
+\begin{methodbox}{Composite Simpson's rule}
+Let $n$ be even, $h=(b-a)/n$, and $x_i=a+ih$. Then
+\[
+S_n=\frac{h}{3}\left[f(x_0)+4\sum_{i\text{ odd}}f(x_i)+2\sum_{\substack{i\text{ even}\\2\le i\le n-2}}f(x_i)+f(x_n)\right].
+\]
+Equivalently, the weights are
+\[
+1,4,2,4,2,\ldots,2,4,1.
+\]
+\end{methodbox}
+
+Simpson's rule is surprisingly accurate. Because it integrates quadratic interpolants exactly, one might expect it to be exact for quadratic functions. In fact, it is exact for all polynomials of degree at most $3$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.86\textwidth,height=6.2cm,
+    xmin=-1.15,xmax=1.15,ymin=0,ymax=2.45,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xtick={-1,0,1}, ytick={0,1,2},
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white}
+  ]
+  \addplot[draw=none,fill=chapterpurple!16,domain=-1:1,samples=100] {1.6 + 0.55*x - 0.45*x^2} \closedcycle;
+  \addplot[domain=-1:1,samples=100,very thick,chapterpurple] {1.6 + 0.55*x - 0.45*x^2};
+  \addlegendentry{quadratic interpolant}
+  \addplot[domain=-1:1,samples=200,very thick,chapterblue,dashed] {1.6 + sin(1.1*x)/2 - 0.35*x^2};
+  \addlegendentry{smooth function}
+  \addplot[only marks,mark=*,mark size=2.5pt,chapterorange] coordinates {(-1,0.6) (0,1.6) (1,1.7)};
+  \node[smalllabel,chapterorange!90!black] at (axis cs:-1,0.35) {$f(x_0)$};
+  \node[smalllabel,chapterorange!90!black] at (axis cs:0,1.34) {$4f(x_1)$};
+  \node[smalllabel,chapterorange!90!black] at (axis cs:1,1.45) {$f(x_2)$};
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt},chapterdark] (axis cs:-1,-0.15)--(axis cs:1,-0.15) node[midway,below=7pt,smalllabel] {two subintervals};
+\end{axis}
+\end{tikzpicture}
+\caption{Simpson's rule integrates the parabola through three equally spaced function values. The middle value receives weight $4$.}
+\end{figure}
+
+\begin{examplebox}{Comparing rules for $\int_0^\pi \sin x\,dx$}
+The exact value is $2$. With $n=10$ subintervals, the approximations are shown in Table~\ref{tab:compare-rules}. Simpson's rule has a much smaller error for this smooth function.
+\end{examplebox}
+
+\begin{table}[H]
+\centering
+\caption{Comparison of composite rules for $\int_0^\pi \sin x\,dx$ using $n=10$.}\label{tab:compare-rules}
+\begin{tabular}{lrr}
+\toprule
+Method & Approximation & Absolute error\\
+\midrule
+Left rule & 1.983524 & 0.016476\\
+Right rule & 1.983524 & 0.016476\\
+Midpoint rule & 2.008248 & 0.008248\\
+Trapezoidal rule & 1.983524 & 0.016476\\
+Simpson's rule & 2.000110 & 0.000110\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Error and convergence}
+
+A numerical approximation is only useful if we understand its error. If
+\[
+I=\int_a^b f(x)\,dx
+\]
+and $Q_n$ is a numerical approximation using $n$ subintervals, then the error is
+\[
+E_n=I-Q_n,
+\qquad
+\abs{E_n}=\abs{I-Q_n}.
+\]
+A method is useful if $\abs{E_n}\to0$ as $n\to\infty$. But the speed matters. A method whose error is proportional to $1/n^4$ is much faster than one whose error is proportional to $1/n$.
+
+\begin{theorembox}{Error bounds for composite rules}
+Let $h=(b-a)/n$.
+
+If $\abs{f''(x)}\le K_2$ on $[a,b]$, then the midpoint and trapezoidal errors satisfy
+\[
+\abs{E_M}\le \frac{(b-a)K_2}{24}h^2,
+\qquad
+\abs{E_T}\le \frac{(b-a)K_2}{12}h^2.
+\]
+If $n$ is even and $\abs{f^{(4)}(x)}\le K_4$ on $[a,b]$, then Simpson's rule satisfies
+\[
+\abs{E_S}\le \frac{(b-a)K_4}{180}h^4.
+\]
+\end{theorembox}
+
+These bounds are sometimes conservative. They give guaranteed worst-case control, not necessarily the exact observed error. Still, they reveal the most important fact: midpoint and trapezoidal rules are typically second-order methods, while Simpson's rule is fourth order for sufficiently smooth functions.
+
+\begin{definitionbox}{Order of convergence}
+If the error behaves like
+\[
+\abs{E_n}\approx Cn^{-p},
+\]
+then $p$ is called the \textbf{order of convergence}. Since $h=(b-a)/n$, an error proportional to $h^p$ is also proportional to $n^{-p}$.
+\end{definitionbox}
+
+For smooth functions, left and right rules are usually first order; midpoint and trapezoidal rules are usually second order; Simpson's rule is usually fourth order.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth,height=6.4cm,
+    xmode=log,ymode=log,
+    xmin=3.5,xmax=290,ymin=1e-12,ymax=2e-2,
+    xlabel={number of subintervals $n$},
+    ylabel={absolute error},
+    title={Convergence for $\int_0^1 e^x\,dx$},
+    grid=both,
+    legend style={at={(0.98,0.98)},anchor=north east,draw=none,fill=white},
+    log basis x=2, log basis y=10
+  ]
+  \addplot[mark=*,very thick,chaptergreen] coordinates {(4,4.4665e-3) (8,1.1182e-3) (16,2.7964e-4) (32,6.9915e-5) (64,1.7479e-5) (128,4.3698e-6) (256,1.0925e-6)};
+  \addlegendentry{midpoint}
+  \addplot[mark=square*,very thick,chapterorange] coordinates {(4,8.9401e-3) (8,2.2368e-3) (16,5.5930e-4) (32,1.3983e-4) (64,3.4958e-5) (128,8.7396e-6) (256,2.1849e-6)};
+  \addlegendentry{trapezoidal}
+  \addplot[mark=triangle*,very thick,chapterpurple] coordinates {(4,3.7013e-5) (8,2.3262e-6) (16,1.4559e-7) (32,9.1027e-9) (64,5.6897e-10) (128,3.5562e-11) (256,2.2227e-12)};
+  \addlegendentry{Simpson}
+\end{axis}
+\end{tikzpicture}
+\caption{On a log-log scale, straight-line behavior indicates a power law relationship between error and $n$.}
+\end{figure}
+
+\begin{tipbox}{Practical interpretation of order}
+If a method is second order, doubling $n$ usually reduces the error by a factor of about $2^2=4$. If a method is fourth order, doubling $n$ usually reduces the error by a factor of about $2^4=16$.
+\end{tipbox}
+
+\section{Discretization error and roundoff error}
+
+Numerical integration has two broad sources of error. The first is \textbf{discretization error}: the error caused by replacing a continuous integral by a finite sum. Increasing $n$ usually reduces discretization error.
+
+The second is \textbf{roundoff error}. Computers store numbers with finite precision. When $n$ is very large, the computation involves many arithmetic operations, and small rounding errors can accumulate.
+
+\begin{warningbox}{More subintervals is not always better}
+For most calculus examples, increasing $n$ improves the approximation. But in finite-precision computation, extremely large $n$ can eventually make roundoff error visible. Numerical analysis studies the balance between discretization error and roundoff error.
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.86\textwidth,height=6.0cm,
+    xmode=log,ymode=log,
+    xmin=1,xmax=1e8,ymin=1e-15,ymax=1e-1,
+    xlabel={number of subintervals $n$},
+    ylabel={error size},
+    grid=both,
+    legend style={at={(0.98,0.98)},anchor=north east,draw=none,fill=white}
+  ]
+  \addplot[domain=1:1e8,samples=100,very thick,chapterblue] {0.01/x^2};
+  \addlegendentry{discretization}
+  \addplot[domain=1:1e8,samples=100,very thick,chapterred] {1e-16*x};
+  \addlegendentry{roundoff accumulation}
+  \addplot[domain=1:1e8,samples=100,very thick,chapterpurple] {0.01/x^2 + 1e-16*x};
+  \addlegendentry{total error model}
+\end{axis}
+\end{tikzpicture}
+\caption{A conceptual error model: decreasing discretization error can eventually be balanced by increasing roundoff effects. The exact shape depends on the algorithm and hardware.}
+\end{figure}
+
+Stable summation methods can reduce roundoff error when adding many terms. For ordinary smooth one-dimensional integrals, roundoff error is often much smaller than discretization error until $n$ becomes very large. But the principle is important: numerical computation is not exact symbolic reasoning.
+
+\section{Integration from sampled data}
+
+In many applications, we do not know a formula for $f(x)$. Instead, we have data
+\[
+(x_0,y_0),(x_1,y_1),\ldots,(x_n,y_n),
+\qquad y_i\approx f(x_i).
+\]
+A common task is to estimate
+\[
+\int_{x_0}^{x_n} f(x)\,dx.
+\]
+If the sample points are equally spaced, the trapezoidal rule is especially natural. The same idea also works for unequally spaced data if each interval width is used separately.
+
+\begin{methodbox}{Trapezoidal rule for data}
+For data points $(x_i,y_i)$ with increasing $x_i$,
+\[
+Q=\sum_{i=1}^n \frac{x_i-x_{i-1}}{2}(y_{i-1}+y_i).
+\]
+This approximates the area under the curve by connecting neighboring data points with line segments.
+\end{methodbox}
+
+\begin{examplebox}{Distance from sampled velocity data}
+Suppose velocity is recorded at times $t=0,1,2,3,4$ seconds as
+\[
+2,\,4,\,5,\,7,\,8\quad\text{meters per second}.
+\]
+The distance traveled is approximately the area under the velocity-time graph. The trapezoidal estimate is
+\[
+\frac12(1)(2+4)+\frac12(1)(4+5)+\frac12(1)(5+7)+\frac12(1)(7+8)=21\text{ meters}.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth,height=6.2cm,
+    xmin=0,xmax=10,ymin=0,ymax=32,
+    axis lines=middle,
+    xlabel={time (seconds)}, ylabel={velocity (m/s)},
+    xtick={0,1,...,10}, ytick={0,10,20,30},
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white}
+  ]
+  \addplot[draw=none,fill=chapterteal!16] coordinates {(0,0) (0,20.1) (1,23.0) (2,25.2) (3,26.0) (4,25.1) (5,23.1) (6,21.7) (7,21.5) (8,23.0) (9,25.6) (10,28.1) (10,0)} \closedcycle;
+  \addplot[mark=*,mark size=2pt,very thick,chapterblue] coordinates {(0,20.1) (1,23.0) (2,25.2) (3,26.0) (4,25.1) (5,23.1) (6,21.7) (7,21.5) (8,23.0) (9,25.6) (10,28.1)};
+  \addlegendentry{sampled velocity}
+  \node[smalllabel,chapterteal!70!black] at (axis cs:5.4,12) {trapezoidal area $\approx$ distance};
+\end{axis}
+\end{tikzpicture}
+\caption{Distance from sampled velocity data by the trapezoidal rule. The estimate depends on sampling frequency and measurement noise.}
+\end{figure}
+
+This is a general lesson for data science: the quality of a numerical integral depends on the quality and resolution of the data.
+
+\section{Numerical accumulation functions}
+
+A definite integral over a fixed interval gives one number. An accumulation function gives many integrals at once:
+\[
+A(x)=\int_a^x f(t)\,dt.
+\]
+If we only know values of $f$ at grid points, we can approximate the accumulation function by cumulative trapezoidal sums.
+
+Suppose
+\[
+x_0=a<x_1<\cdots<x_n=b.
+\]
+Define
+\[
+A_0=0,
+\qquad
+A_i=A_{i-1}+\frac{x_i-x_{i-1}}{2}\left(f(x_{i-1})+f(x_i)\right).
+\]
+Then $A_i$ approximates $A(x_i)$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.88\textwidth,height=6.2cm,
+    xmin=0,xmax=6,ymin=0,ymax=8.5,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={accumulated value},
+    xtick={0,1,2,3,4,5,6}, ytick={0,2,4,6,8},
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white}
+  ]
+  \addplot[domain=0:6,samples=200,very thick,chapterblue] {sin(x)+1.2*x};
+  \addlegendentry{$A(x)=\sin x+1.2x$}
+  \addplot[mark=*,mark size=1.5pt,thick,chapterorange,dashed] coordinates {
+    (0,0) (0.5,1.0794) (1,2.0415) (1.5,2.7975) (2,3.3093) (2.5,3.5985) (3,3.7411) (3.5,3.8492) (4,4.0432) (4.5,4.5225) (5,5.4411) (5.5,6.7445) (6,7.9206)};
+  \addlegendentry{cumulative trapezoids}
+\end{axis}
+\end{tikzpicture}
+\caption{A numerical accumulation function built from cumulative trapezoidal sums for $f(x)=\cos x+1.2$.}
+\end{figure}
+
+This idea is common in practice. Given a sampled rate, cumulative numerical integration reconstructs a total: position from velocity, energy from power, total cost from marginal cost, and cumulative probability from a density estimate.
+
+\section{Adaptive quadrature}
+
+Composite rules divide the interval evenly. This is simple, but not always efficient. Some functions are smooth over most of the interval but change rapidly in a small region. A uniform grid wastes effort where the function is easy and may still miss behavior where the function is difficult.
+
+\textbf{Adaptive quadrature} uses more subintervals where the integrand is complicated and fewer where it is smooth.
+
+\begin{methodbox}{Adaptive principle}
+A numerical method should spend computational effort where it buys accuracy. For integration, this means using smaller intervals where the function bends, oscillates, spikes, or changes rapidly.
+\end{methodbox}
+
+A simple adaptive idea is:
+\begin{enumerate}
+  \item approximate the integral over an interval;
+  \item split the interval in half;
+  \item approximate over the two halves;
+  \item compare the one-piece and two-piece answers;
+  \item accept the answer if the difference is small;
+  \item otherwise subdivide again.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth,height=6.2cm,
+    xmin=0,xmax=1,ymin=0,ymax=1.1,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$f(x)$},
+    xtick={0,0.2,0.35,0.5,0.75,1}, ytick={0,0.5,1},
+    legend style={at={(0.98,0.98)},anchor=north east,draw=none,fill=white}
+  ]
+  \addplot[domain=0:1,samples=300,very thick,chapterblue] {1/(1+200*(x-0.35)^2)};
+  \addlegendentry{$1/(1+200(x-0.35)^2)$}
+  \draw[chapterorange!80!black,thick] (axis cs:0.0000,0) -- (axis cs:0.0000,0.0392);
+  \draw[chapterorange!80!black,thick] (axis cs:0.2000,0) -- (axis cs:0.2000,0.1818);
+  \draw[chapterorange!80!black,thick] (axis cs:0.2800,0) -- (axis cs:0.2800,0.5051);
+  \draw[chapterorange!80!black,thick] (axis cs:0.3200,0) -- (axis cs:0.3200,0.8475);
+  \draw[chapterorange!80!black,thick] (axis cs:0.3500,0) -- (axis cs:0.3500,1.0000);
+  \draw[chapterorange!80!black,thick] (axis cs:0.3800,0) -- (axis cs:0.3800,0.8475);
+  \draw[chapterorange!80!black,thick] (axis cs:0.4200,0) -- (axis cs:0.4200,0.5051);
+  \draw[chapterorange!80!black,thick] (axis cs:0.5000,0) -- (axis cs:0.5000,0.1818);
+  \draw[chapterorange!80!black,thick] (axis cs:0.7500,0) -- (axis cs:0.7500,0.0303);
+  \draw[chapterorange!80!black,thick] (axis cs:1.0000,0) -- (axis cs:1.0000,0.0117);
+  \node[smalllabel,chapterorange!90!black] at (axis cs:0.37,0.78) {many small pieces};
+  \node[smalllabel,chapterdark] at (axis cs:0.8,0.22) {few pieces};
+\end{axis}
+\end{tikzpicture}
+\caption{Adaptive quadrature uses shorter intervals near a sharp peak and longer intervals where the function changes slowly.}
+\end{figure}
+
+\begin{tipbox}{Adaptive Simpson idea}
+Let $S(a,b)$ be Simpson's approximation on $[a,b]$. Let $m=(a+b)/2$. Compare $S(a,b)$ with $S(a,m)+S(m,b)$. If these are close, accept the refined approximation. If they are not close, recursively subdivide.
+\end{tipbox}
+
+\section{Integrals in probability and statistics}
+
+Many statistical quantities are integrals. If $X$ has density $p(x)$, then
+\[
+\Prob(a\le X\le b)=\int_a^b p(x)\,dx.
+\]
+The expected value of $g(X)$ is
+\[
+\E[g(X)]=\int_{-\infty}^{\infty} g(x)p(x)\,dx.
+\]
+When the integral has no elementary antiderivative, numerical integration gives approximate probabilities and expectations.
+
+\begin{examplebox}{Normal probability}
+The standard normal density is
+\[
+\ph(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}.
+\]
+The probability $\Prob(-1\le Z\le1)$ is
+\[
+\int_{-1}^1 \frac{1}{\sqrt{2\pi}}e^{-x^2/2}\,dx.
+\]
+There is no elementary antiderivative, but quadrature works well. Simpson's rule with a moderately fine grid gives approximately $0.68269$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth,height=6.2cm,
+    xmin=-4,xmax=4,ymin=0,ymax=0.45,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={density},
+    xtick={-3,-2,-1,0,1,2,3}, ytick={0,0.2,0.4},
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white}
+  ]
+  \addplot[draw=none,fill=chapterblue!20,domain=-1:1,samples=120] {1/sqrt(2*pi)*exp(-x^2/2)} \closedcycle;
+  \addlegendentry{$\Prob(-1\le Z\le 1)$}
+  \addplot[domain=-4:4,samples=300,very thick,chapterblue] {1/sqrt(2*pi)*exp(-x^2/2)};
+  \addlegendentry{standard normal density}
+  \draw[dashed,chapterdark] (axis cs:-1,0)--(axis cs:-1,{1/sqrt(2*pi)*exp(-1/2)});
+  \draw[dashed,chapterdark] (axis cs:1,0)--(axis cs:1,{1/sqrt(2*pi)*exp(-1/2)});
+  \node[smalllabel,chapterblue] at (axis cs:0,0.13) {area $\approx0.68269$};
+\end{axis}
+\end{tikzpicture}
+\caption{A normal probability is an area under a density curve. Numerical integration is one way to compute it.}
+\end{figure}
+
+In statistics courses, tables or software are often used for this probability. Behind the scenes, numerical integration or specialized approximations are involved.
+
+\section{Deterministic quadrature versus Monte Carlo}
+
+The rules in this chapter are deterministic: the points are fixed once $n$ is chosen. Another approach is \textbf{Monte Carlo integration}, which uses random samples.
+
+Suppose $U$ is uniformly distributed on $[a,b]$. Then
+\[
+\E[f(U)]=\frac{1}{b-a}\int_a^b f(x)\,dx.
+\]
+Therefore,
+\[
+\int_a^b f(x)\,dx=(b-a)\E[f(U)].
+\]
+If $U_1,\ldots,U_N$ are random samples from the uniform distribution on $[a,b]$, then
+\[
+\int_a^b f(x)\,dx\approx (b-a)\frac1N\sum_{i=1}^N f(U_i).
+\]
+
+\begin{methodbox}{Monte Carlo integration}
+If $U_i$ are independent uniform samples on $[a,b]$, then
+\[
+Q_N=(b-a)\frac1N\sum_{i=1}^N f(U_i)
+\]
+is a Monte Carlo approximation to $\int_a^b f(x)\,dx$.
+\end{methodbox}
+
+In one dimension, deterministic quadrature is usually much more efficient for smooth functions. But Monte Carlo methods become important in high dimensions, where grid-based quadrature becomes extremely expensive.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth,height=6.2cm,
+    xmin=0,xmax=1,ymin=0,ymax=1.15,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$e^{-x^2}$},
+    xtick={0,0.25,0.5,0.75,1}, ytick={0,0.5,1},
+    legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white}
+  ]
+  \addplot[domain=0:1,samples=200,very thick,chapterblue] {exp(-x^2)};
+  \addlegendentry{$e^{-x^2}$}
+  \addplot[only marks,mark=*,mark size=1.8pt,chapterred] coordinates {
+    (0.05,0.9975) (0.13,0.9832) (0.22,0.9528) (0.29,0.9193) (0.37,0.8724) (0.41,0.8454) (0.58,0.7142) (0.63,0.6725) (0.77,0.5523) (0.92,0.4287)};
+  \addlegendentry{random samples}
+  \draw[chapterteal!80!black,thick] (axis cs:0.1,0) -- (axis cs:0.1,0.9900);
+  \draw[chapterteal!80!black,thick] (axis cs:0.2,0) -- (axis cs:0.2,0.9608);
+  \draw[chapterteal!80!black,thick] (axis cs:0.3,0) -- (axis cs:0.3,0.9139);
+  \draw[chapterteal!80!black,thick] (axis cs:0.4,0) -- (axis cs:0.4,0.8521);
+  \draw[chapterteal!80!black,thick] (axis cs:0.5,0) -- (axis cs:0.5,0.7788);
+  \draw[chapterteal!80!black,thick] (axis cs:0.6,0) -- (axis cs:0.6,0.6977);
+  \draw[chapterteal!80!black,thick] (axis cs:0.7,0) -- (axis cs:0.7,0.6126);
+  \draw[chapterteal!80!black,thick] (axis cs:0.8,0) -- (axis cs:0.8,0.5273);
+  \draw[chapterteal!80!black,thick] (axis cs:0.9,0) -- (axis cs:0.9,0.4449);
+  \node[smalllabel,chapterteal!80!black] at (axis cs:0.74,0.88) {deterministic grid};
+\end{axis}
+\end{tikzpicture}
+\caption{Monte Carlo uses random points, while deterministic quadrature uses structured points. In one dimension, smooth structure usually helps.}
+\end{figure}
+
+\begin{aibox}{Why Monte Carlo matters for AI}
+Training and evaluating machine learning models often involves expectations over data distributions. In simple one-dimensional problems, quadrature is attractive. In high-dimensional problems, Monte Carlo and stochastic gradient methods become essential because regular grids grow exponentially with dimension.
+\end{aibox}
+
+\section{Numerical integration in the age of AI}
+
+Numerical integration is part of the computational foundation behind modern data science. It appears whenever a continuous quantity must be aggregated.
+
+\subsection*{Expected loss}
+If a model prediction depends on a parameter $\theta$, an idealized expected loss may be written as
+\[
+L(\theta)=\int \ell(\theta,x)p(x)\,dx.
+\]
+In practice this is usually approximated by data averages or Monte Carlo samples. Conceptually, the objective is an integral: an average over a distribution.
+
+\subsection*{Probability and normalization}
+A probability density must satisfy
+\[
+\int_{-\infty}^{\infty}p(x)\,dx=1.
+\]
+In Bayesian statistics, a posterior density often has the form
+\[
+p(\theta\mid \text{data})=
+\frac{\text{likelihood}\times \text{prior}}{\text{normalizing constant}}.
+\]
+The normalizing constant is an integral. When this integral is hard, numerical approximation becomes central.
+
+\subsection*{Continuous features and kernels}
+Some models use integrals to define similarities, smoothers, or continuous transformations. Kernel smoothing, continuous embeddings, and uncertainty quantification all use weighted averages that can be viewed as integrals.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.3cm]
+  \node[process, minimum width=3.2cm] (calc) {calculus\\integral as total};
+  \node[process, minimum width=3.2cm, right=1.8cm of calc] (num) {numerical analysis\\finite algorithm};
+  \node[process, minimum width=3.2cm, right=1.8cm of num] (stats) {statistics / AI\\expectation and loss};
+  \draw[arrow] (calc) -- (num) node[midway,above,smalllabel] {approximate};
+  \draw[arrow] (num) -- (stats) node[midway,above,smalllabel] {compute};
+  \node[goodnode, below=1.2cm of num, minimum width=7.8cm] (q) {Design a rule $\rightarrow$ analyze error $\rightarrow$ test computationally $\rightarrow$ choose responsibly};
+  \draw[thinny] (calc.south) -- (q.west);
+  \draw[thinny] (num.south) -- (q.north);
+  \draw[thinny] (stats.south) -- (q.east);
+\end{tikzpicture}
+\caption{Numerical integration connects calculus, numerical analysis, statistics, and machine learning.}
+\end{figure}
+
+\section{Choosing a method}
+
+There is no single best numerical integration method for every problem. The choice depends on the function, the data, the required accuracy, and the computational budget.
+
+\begin{tipbox}{Practical guide}
+\begin{itemize}
+  \item If you have a smooth formula in one variable, Simpson's rule or adaptive quadrature is often very effective.
+  \item If you have sampled data, use the trapezoidal rule unless additional smoothness assumptions justify higher-order interpolation.
+  \item If the function has sharp peaks or local irregular behavior, use adaptive methods.
+  \item If the dimension is high, deterministic grids often become too expensive; Monte Carlo methods become more attractive.
+  \item If the integrand is noisy, higher-order methods may not help because they assume smoothness.
+\end{itemize}
+\end{tipbox}
+
+The most important habit is not to ask only, ``What number did the computer return?'' Ask also:
+\[
+\text{How accurate is it? What assumptions justify it? What could go wrong?}
+\]
+
+\section{Python implementation}
+
+The following reference implementation is intentionally short. It is designed for learning, testing, and experimentation.
+
+\begin{lstlisting}[style=pythonstyle,caption={Basic composite quadrature rules in Python.}]
+import numpy as np
+
+def left_rule(f, a, b, n):
+    x = np.linspace(a, b, n + 1)
+    h = (b - a) / n
+    return h * np.sum(f(x[:-1]))
+
+def right_rule(f, a, b, n):
+    x = np.linspace(a, b, n + 1)
+    h = (b - a) / n
+    return h * np.sum(f(x[1:]))
+
+def midpoint_rule(f, a, b, n):
+    x = np.linspace(a, b, n + 1)
+    h = (b - a) / n
+    m = (x[:-1] + x[1:]) / 2
+    return h * np.sum(f(m))
+
+def trapezoidal_rule(f, a, b, n):
+    x = np.linspace(a, b, n + 1)
+    h = (b - a) / n
+    y = f(x)
+    return h * (0.5*y[0] + np.sum(y[1:-1]) + 0.5*y[-1])
+
+def simpson_rule(f, a, b, n):
+    if n % 2 != 0:
+        raise ValueError("n must be even for Simpson's rule")
+    x = np.linspace(a, b, n + 1)
+    h = (b - a) / n
+    y = f(x)
+    return h/3 * (y[0] + 4*np.sum(y[1:-1:2])
+                  + 2*np.sum(y[2:-1:2]) + y[-1])
+\end{lstlisting}
+
+\section{Chapter summary}
+
+Numerical integration approximates definite integrals by finite weighted sums. The left, right, and midpoint rules approximate area using rectangles. The trapezoidal rule approximates the graph using line segments. Simpson's rule approximates the graph using quadratic pieces and is often much more accurate for smooth functions.
+
+The main mathematical idea is error control. Midpoint and trapezoidal rules typically have error of order $h^2$, while Simpson's rule typically has error of order $h^4$. Adaptive methods improve efficiency by using smaller subintervals where the function is difficult. Data-based integration uses the same ideas when values are known only at sample points. In probability and machine learning, many important quantities are integrals or expectations, so numerical integration is not an optional tool but a central computational language.
+
+\section{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}
+\item Explain why numerical integration is useful even when the Fundamental Theorem of Calculus is known.
+\item What is the difference between an antiderivative and a numerical approximation to a definite integral?
+\item Give one example of an integral from probability that cannot be computed using elementary antiderivatives.
+\item In your own words, explain why the midpoint rule often improves on the left and right rules.
+\item Why does the trapezoidal rule have weights $1,2,2,\ldots,2,1$?
+\item Why must the number of subintervals be even for composite Simpson's rule?
+\item Explain the difference between discretization error and roundoff error.
+\item What does it mean for a numerical method to be fourth order?
+\item If doubling $n$ reduces the error by approximately a factor of $16$, what is the likely order of the method?
+\item Explain why adaptive quadrature may be more efficient than uniform quadrature.
+\item Why can noisy data reduce the advantage of higher-order methods?
+\item Explain why Monte Carlo integration is usually not the best first choice for smooth one-dimensional integrals.
+\item Explain why Monte Carlo methods become attractive in high-dimensional problems.
+\item Why is the trapezoidal rule natural when a function is known only from data?
+\item Give an example where a left endpoint rule overestimates and a right endpoint rule underestimates.
+\end{enumerate}
+
+\subsection*{Basic computations}
+\begin{enumerate}[resume]
+\item Approximate $\int_0^1 x^2\,dx$ using $L_4$, $R_4$, and $M_4$.
+\item Approximate $\int_0^2 (1+x)\,dx$ using the trapezoidal rule with $n=4$. Compare with the exact value.
+\item Approximate $\int_0^2 x^3\,dx$ using Simpson's rule with $n=2$. Is the result exact?
+\item Approximate $\int_0^\pi \sin x\,dx$ using the midpoint rule with $n=4$.
+\item Approximate $\int_0^\pi \sin x\,dx$ using the trapezoidal rule with $n=4$.
+\item Approximate $\int_0^\pi \sin x\,dx$ using Simpson's rule with $n=4$.
+\item Compute the exact value of $\int_0^1(3x^2+2x+1)\,dx$ and compare with Simpson's rule using $n=2$.
+\item Use the trapezoidal rule with $n=3$ to approximate $\int_1^4 \sqrt{x}\,dx$.
+\item Use the midpoint rule with $n=5$ to approximate $\int_0^1 e^x\,dx$.
+\item Use Simpson's rule with $n=4$ to approximate $\int_0^1 \frac{1}{1+x^2}\,dx$.
+\end{enumerate}
+
+\subsection*{Error and convergence}
+\begin{enumerate}[resume]
+\item Let $f(x)=x^2$ on $[0,1]$. Determine whether the trapezoidal rule overestimates or underestimates the integral. Explain using concavity.
+\item Let $f(x)=\sqrt{x}$ on $[1,4]$. Determine whether the trapezoidal rule overestimates or underestimates the integral.
+\item Let $f(x)=\sin x$ on $[0,\pi]$. Determine whether the trapezoidal rule overestimates or underestimates the integral.
+\item Suppose a method has error approximately $Cn^{-2}$. If the error is $0.004$ when $n=50$, estimate the error when $n=100$.
+\item Suppose a method has error approximately $Cn^{-4}$. If the error is $0.0016$ when $n=20$, estimate the error when $n=40$.
+\item For $f(x)=e^x$ on $[0,1]$, use $K_2=e$ to find an upper bound for the trapezoidal error with $n=10$.
+\item For $f(x)=e^x$ on $[0,1]$, use $K_2=e$ to find an upper bound for the midpoint error with $n=10$.
+\item For $f(x)=e^x$ on $[0,1]$, use $K_4=e$ to find an upper bound for Simpson's error with $n=10$.
+\item How large should $n$ be to guarantee trapezoidal error at most $10^{-4}$ for $\int_0^1 e^x\,dx$ using $K_2=e$?
+\item How large should even $n$ be to guarantee Simpson error at most $10^{-8}$ for $\int_0^1 e^x\,dx$ using $K_4=e$?
+\item Explain why error bounds may be much larger than actual observed errors.
+\item Show that the trapezoidal rule is exact for every linear function $f(x)=mx+b$.
+\item Show that Simpson's rule with $n=2$ is exact for $f(x)=x^3$ on $[-1,1]$.
+\item Find an example of a nonzero function for which the midpoint rule with $n=1$ gives the exact integral on a symmetric interval.
+\item Find an example where the left and right rules have the same error magnitude but opposite signs.
+\end{enumerate}
+
+\subsection*{Data and modeling exercises}
+\begin{enumerate}[resume]
+\item The velocity of an object at times $0,1,2,3,4$ seconds is $2,4,5,7,8$ meters per second. Estimate the distance traveled using the trapezoidal rule.
+\item A sensor records power usage in kilowatts at hours $0,1,2,3,4,5$ as $1.2,1.5,1.7,1.4,1.3,1.1$. Estimate total energy used in kilowatt-hours.
+\item A marginal cost function is sampled at production levels $0,10,20,30$ with values $5,6,8,11$. Estimate the increase in total cost using trapezoidal integration.
+\item A probability density is sampled at $x=0,1,2,3$ with values $0.1,0.4,0.3,0.2$. Approximate the total area using the trapezoidal rule. Does this look normalized?
+\item A force is measured at positions $0,0.5,1.0,1.5,2.0$ meters with values $10,9,7,4,1$ newtons. Estimate the work done.
+\item Daily infection rates over seven days are $12,18,25,31,28,20,15$ cases per day. Estimate the total number of cases accumulated over the week.
+\item A car's velocity is sampled every $0.5$ seconds as $0,3,5,6,6,5,3,0$ meters per second. Estimate distance traveled.
+\item Suppose the data in Exercise 47 are noisy. Explain whether Simpson's rule is necessarily better than the trapezoidal rule.
+\item A density estimate is available only from a histogram. Explain how numerical integration appears when estimating probabilities from the histogram.
+\item In a machine learning setting, suppose loss values are measured at equally spaced parameter values. Explain how the trapezoidal rule could estimate the average loss over a parameter interval.
+\end{enumerate}
+
+\subsection*{Python exercises}
+\begin{enumerate}[resume]
+\item Write a Python function \texttt{left\_rule(f,a,b,n)}.
+\item Write a Python function \texttt{right\_rule(f,a,b,n)}.
+\item Write a Python function \texttt{midpoint\_rule(f,a,b,n)}.
+\item Write a Python function \texttt{trapezoidal\_rule(f,a,b,n)} without using \texttt{np.trapz}.
+\item Write a Python function \texttt{simpson\_rule(f,a,b,n)} that raises an error if $n$ is odd.
+\item Use your functions to approximate $\int_0^1 e^{-x^2}\,dx$ for $n=10,20,40,80$.
+\item Make a table of errors for midpoint, trapezoidal, and Simpson rules for $\int_0^1 e^x\,dx$.
+\item Make a log-log plot of error versus $n$ for the trapezoidal rule applied to $\int_0^1 e^x\,dx$.
+\item Numerically estimate the order of convergence for the trapezoidal rule.
+\item Numerically estimate the order of convergence for Simpson's rule.
+\item Use Python to approximate $\Prob(-2\le Z\le2)$ for a standard normal random variable.
+\item Use cumulative trapezoidal integration to approximate an accumulation function for $f(x)=\sin x+2$ on $[0,10]$.
+\item Generate noisy samples from $f(x)=\cos x+2$ and estimate the integral from $0$ to $2\pi$.
+\item Compare the trapezoidal estimates from noisy data with different noise levels.
+\item Implement a simple Monte Carlo estimate of $\int_0^1 x^2\,dx$ and compare it with the exact value.
+\item Run the Monte Carlo estimate in Exercise 65 several times. Explain why the result changes.
+\item Compare Monte Carlo and trapezoidal integration for $\int_0^1 e^{-x^2}\,dx$ using the same number of function evaluations.
+\item Implement the adaptive Simpson method described in this chapter.
+\item Test adaptive Simpson integration on $f(x)=1/(1+1000(x-0.4)^2)$ over $[0,1]$.
+\item Plot the function in Exercise 69 and explain why a uniform grid may be inefficient.
+\end{enumerate}
+
+\subsection*{Applied and AI-age exercises}
+\begin{enumerate}[resume]
+\item Let $p(x)=ce^{-x}$ on $[0,\infty)$. Use numerical integration over $[0,10]$ to estimate the value of $c$ that makes the density approximately integrate to $1$.
+\item Let $\ell(\theta,x)=(\theta x-1)^2$ and suppose $x$ is uniformly distributed on $[0,1]$. Use numerical integration to approximate $L(\theta)=\int_0^1(\theta x-1)^2\,dx$ for several values of $\theta$.
+\item For the loss in Exercise 72, find the exact minimizing $\theta$ and compare with a numerical search.
+\item The logistic sigmoid is $\sigma(x)=1/(1+e^{-x})$. Numerically approximate $\int_{-5}^5 \sigma(x)\,dx$.
+\item Explain why the integral in Exercise 74 can be checked using symmetry.
+\item A model assigns density proportional to $e^{-x^4}$ on $(-\infty,\infty)$. Approximate the normalizing constant by integrating over $[-4,4]$.
+\item Explain why choosing a finite interval in Exercise 76 introduces truncation error.
+\item Suppose an expected loss is defined over a data distribution, but you only have data samples. Explain the relationship between numerical integration and empirical risk minimization.
+\item In Bayesian statistics, the posterior normalizing constant may be difficult to compute. Explain why this is an integration problem.
+\item Explain why high-dimensional integrals are difficult for grid-based quadrature.
+\end{enumerate}
+
+\subsection*{Challenge problems}
+\begin{enumerate}[resume]
+\item Prove that the trapezoidal rule with one subinterval is exact for linear functions.
+\item Prove that Simpson's rule with two subintervals is exact for quadratic functions.
+\item Verify by direct calculation that Simpson's rule with two subintervals is exact for $f(x)=x^3$ on an arbitrary interval $[a,b]$.
+\item Use Taylor expansion about the midpoint of $[a,b]$ to explain why the midpoint rule has error involving $f''$.
+\item Use Taylor expansion to explain why Simpson's rule has higher order accuracy than the trapezoidal rule.
+\item Let $f$ be periodic with period $2\pi$. Investigate numerically why the trapezoidal rule can be extremely accurate for smooth periodic functions over a full period.
+\item Construct a function with a narrow spike where a coarse uniform quadrature rule gives a very poor answer.
+\item For $f(x)=\abs{x}$ on $[-1,1]$, compare midpoint, trapezoidal, and Simpson rules. Explain how nonsmoothness affects convergence.
+\item For $f(x)=\sqrt{x}$ on $[0,1]$, compare convergence rates of trapezoidal and Simpson rules. What happens near $x=0$?
+\item Write a short essay explaining how numerical integration connects calculus, probability, and machine learning.
+\end{enumerate}
+
+\end{document}

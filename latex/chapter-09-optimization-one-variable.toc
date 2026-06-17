@@ -1,0 +1,26 @@
+\contentsline {chapter}{\numberline {9}Optimization in One Variable}{1}{chapter.9}%
+\contentsline {section}{Learning goals}{1}{section*.2}%
+\contentsline {section}{\numberline {9.1}Optimization as a modeling problem}{2}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Local and global extrema}{3}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Existence of global extrema}{4}{section.9.3}%
+\contentsline {section}{\numberline {9.4}Fermat's theorem and critical points}{5}{section.9.4}%
+\contentsline {section}{\numberline {9.5}The closed-interval method}{6}{section.9.5}%
+\contentsline {section}{\numberline {9.6}The first derivative test}{8}{section.9.6}%
+\contentsline {section}{\numberline {9.7}The second derivative test}{10}{section.9.7}%
+\contentsline {section}{\numberline {9.8}Endpoint extrema and one-sided behavior}{11}{section.9.8}%
+\contentsline {section}{\numberline {9.9}Translating word problems into optimization problems}{11}{section.9.9}%
+\contentsline {section}{\numberline {9.10}Optimization and convexity}{13}{section.9.10}%
+\contentsline {section}{\numberline {9.11}Nonconvexity and false local minima}{15}{section.9.11}%
+\contentsline {section}{\numberline {9.12}Nonsmooth optimization}{16}{section.9.12}%
+\contentsline {section}{\numberline {9.13}Numerical optimization in one variable}{17}{section.9.13}%
+\contentsline {subsection}{Gradient descent in one dimension}{18}{section*.20}%
+\contentsline {section}{\numberline {9.14}Strategy summary}{19}{section.9.14}%
+\contentsline {section}{\numberline {9.15}Chapter summary}{19}{section.9.15}%
+\contentsline {section}{\numberline {9.16}Exercises}{20}{section.9.16}%
+\contentsline {subsection}{Conceptual exercises}{20}{section*.22}%
+\contentsline {subsection}{Critical points and closed intervals}{21}{section*.23}%
+\contentsline {subsection}{First derivative and second derivative tests}{21}{section*.24}%
+\contentsline {subsection}{Modeling problems}{22}{section*.25}%
+\contentsline {subsection}{Convexity and loss functions}{22}{section*.26}%
+\contentsline {subsection}{Python exercises}{23}{section*.27}%
+\contentsline {subsection}{Challenge exercises}{23}{section*.28}%

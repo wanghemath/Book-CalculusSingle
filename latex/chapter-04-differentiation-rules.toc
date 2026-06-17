@@ -1,0 +1,20 @@
+\contentsline {chapter}{\numberline {4}Differentiation Rules and Computational Differentiation}{1}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Why rules are necessary}{2}{section.4.1}%
+\contentsline {section}{\numberline {4.2}The most basic derivative rules}{3}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Linearity of the derivative}{3}{section.4.3}%
+\contentsline {section}{\numberline {4.4}The power rule}{4}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Differentiating polynomials and simple algebraic models}{6}{section.4.5}%
+\contentsline {section}{\numberline {4.6}The product rule}{7}{section.4.6}%
+\contentsline {section}{\numberline {4.7}The quotient rule}{9}{section.4.7}%
+\contentsline {section}{\numberline {4.8}The chain rule}{11}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Combining rules}{12}{section.4.9}%
+\contentsline {section}{\numberline {4.10}Symbolic differentiation with Python}{14}{section.4.10}%
+\contentsline {section}{\numberline {4.11}Numerical differentiation}{15}{section.4.11}%
+\contentsline {section}{\numberline {4.12}Truncation error and roundoff error}{17}{section.4.12}%
+\contentsline {section}{\numberline {4.13}Visualizing derivative rules}{18}{section.4.13}%
+\contentsline {section}{\numberline {4.14}Computational graphs and the chain rule}{20}{section.4.14}%
+\contentsline {section}{\numberline {4.15}Derivatives from data}{21}{section.4.15}%
+\contentsline {section}{\numberline {4.16}A derivative rule table}{22}{section.4.16}%
+\contentsline {section}{\numberline {4.17}Common mistakes}{23}{section.4.17}%
+\contentsline {section}{\numberline {4.18}Chapter summary}{24}{section.4.18}%
+\contentsline {section}{\numberline {4.19}Exercises}{24}{section.4.19}%

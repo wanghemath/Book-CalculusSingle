@@ -1,0 +1,1097 @@
+---
+title: "Chapter 15: Numerical Integration"
+---
+
+# Numerical Integration {#sec-numerical-integration}
+
+The Fundamental Theorem of Calculus gives an exact method for computing many definite integrals: find an antiderivative and subtract endpoint values. But in modern applied mathematics, statistics, data science, and machine learning, the integrals that matter are often not available in closed form. Sometimes the integrand is too complicated. Sometimes the function is known only through data. Sometimes the integral represents an expectation, a likelihood normalization constant, a physical measurement, or a performance metric that can only be approximated.
+
+This chapter develops **numerical integration**, also called **quadrature**: the art of approximating integrals by finite computations. The basic idea is simple. A definite integral is a continuous sum, and numerical integration replaces that continuous sum by a carefully chosen finite sum.
+
+Numerical integration is not merely a backup method for when symbolic integration fails. It is a central computational tool. It appears in probability, Bayesian statistics, numerical differential equations, signal processing, physics, economics, and machine learning. It also teaches a general lesson that will appear throughout applied mathematics: a mathematical object may be defined by a limit, but computation requires a finite approximation and an error analysis.
+
+::: {.callout-note}
+## Chapter theme
+Numerical integration replaces
+
+$$
+\int_a^b f(x)\,dx
+$$
+
+by a finite weighted sum
+
+$$
+\sum_{i=0}^n w_i f(x_i).
+$$
+
+The central questions are: how should the sample points $x_i$ and weights $w_i$ be chosen, how accurate is the result, and how much computation is required?
+:::
+
+Numerical integration is a standard part of single-variable calculus; classical texts usually introduce the midpoint, trapezoidal, Simpson, and approximate integration rules after the Fundamental Theorem and before more advanced integration techniques [@stewart2012single; @massey2014integral]. Our emphasis here is both classical and computational: we derive the rules geometrically, measure error experimentally, and connect the ideas to modern data and AI workflows.
+
+## Learning goals
+
+By the end of this chapter, you should be able to:
+
+1. explain why numerical integration is needed even after learning the Fundamental Theorem of Calculus;
+2. approximate definite integrals using left, right, midpoint, trapezoidal, and Simpson rules;
+3. implement composite numerical integration rules in Python;
+4. distinguish discretization error from roundoff error;
+5. state and use basic error bounds for midpoint, trapezoidal, and Simpson rules;
+6. compare convergence rates by log-log plots;
+7. approximate integrals from sampled data;
+8. construct numerical accumulation functions;
+9. explain adaptive quadrature and why it is useful for nonuniform behavior;
+10. approximate expectations and probabilities by quadrature;
+11. compare deterministic quadrature with Monte Carlo integration;
+12. recognize where numerical integration appears in statistics, machine learning, and AI.
+
+## 15.1 Why exact antiderivatives are not enough
+
+The definite integral
+
+$$
+I=\int_a^b f(x)\,dx
+$$
+
+can sometimes be computed exactly by finding an antiderivative $F$ and using
+
+$$
+I=F(b)-F(a).
+$$
+
+This is ideal when it works. But it often does not work in practice.
+
+There are several reasons.
+
+First, some elementary-looking functions have no elementary antiderivative. For example,
+
+$$
+\int_0^1 e^{-x^2}\,dx
+$$
+
+cannot be expressed using elementary functions. This integral is connected to the normal distribution, one of the most important objects in probability and statistics.
+
+Second, many applied functions are known only by samples. A sensor may report velocity at discrete times, a simulation may output force values on a grid, and a dataset may provide observations of a response curve. In those cases there may be no formula for $f$ at all.
+
+Third, exact formulas can be less useful than stable numerical approximations. A symbolic answer may be long, fragile, or numerically unstable, while a quadrature rule may provide an accurate answer with a clear error tolerance.
+
+Fourth, modern statistical and machine learning models often involve integrals such as
+
+$$
+\mathbb E[g(X)] = \int g(x)p(x)\,dx,
+$$
+
+where $p$ is a probability density. In Bayesian statistics, integrals appear in posterior normalization, marginal likelihoods, and predictive distributions. In machine learning, integrals appear in expected loss, kernel methods, uncertainty quantification, and continuous approximations to large finite sums.
+
+::: {.callout-important}
+## Core problem of numerical integration
+Given a function $f$, an interval $[a,b]$, and a tolerance such as $10^{-6}$, compute a number $Q$ such that
+
+$$
+Q \approx \int_a^b f(x)\,dx.
+$$
+
+A strong numerical method should also tell us how reliable the approximation is.
+:::
+
+### Example: an integral without an elementary antiderivative
+
+Consider
+
+$$
+I=\int_0^1 e^{-x^2}\,dx.
+$$
+
+There is no elementary antiderivative of $e^{-x^2}$, but the area under the curve is perfectly well-defined. We can approximate it by sampling the function and summing small contributions.
+
+```{python}
+#| label: fig-ch15-erf-integrand
+#| fig-cap: "The integral of exp(-x^2) from 0 to 1 is well-defined even though there is no elementary antiderivative."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: np.exp(-x**2)
+x = np.linspace(0, 1, 400)
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, f(x), linewidth=2, label=r"$e^{-x^2}$")
+plt.fill_between(x, f(x), alpha=0.25)
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.title(r"Area under $e^{-x^2}$ from 0 to 1")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+The graph makes it clear that the integral exists and should be a number between $0$ and $1$. Numerical integration gives a systematic way to compute it.
+
+## 15.2 Rectangular rules
+
+The simplest numerical integration rules come directly from Riemann sums. Divide $[a,b]$ into $n$ equal subintervals. Let
+
+$$
+\Delta x = h = \frac{b-a}{n}
+$$
+
+and let
+
+$$
+x_i=a+ih, \qquad i=0,1,\ldots,n.
+$$
+
+Each subinterval has width $h$. To approximate the area over the subinterval $[x_{i-1},x_i]$, we use a rectangle. Different choices of height produce different rules.
+
+::: {.callout-important}
+## Left, right, and midpoint rules
+For $n$ equal subintervals and $h=(b-a)/n$,
+
+$$
+L_n = h\sum_{i=0}^{n-1} f(x_i),
+$$
+
+$$
+R_n = h\sum_{i=1}^{n} f(x_i),
+$$
+
+and
+
+$$
+M_n = h\sum_{i=1}^{n} f\left(\frac{x_{i-1}+x_i}{2}\right).
+$$
+
+These are called the **left endpoint rule**, **right endpoint rule**, and **midpoint rule**.
+:::
+
+The left and right rules use endpoint heights. The midpoint rule uses the height at the center of each subinterval. In many situations, the midpoint rule is much more accurate than the left or right rule because some of the overestimation and underestimation cancels within each subinterval.
+
+### Example: approximate $\int_0^2 (1+x^2)\,dx$
+
+The exact value is
+
+$$
+\int_0^2 (1+x^2)\,dx = \left[x+\frac{x^3}{3}\right]_0^2 = 2+\frac{8}{3}=\frac{14}{3}.
+$$
+
+With $n=4$, we have $h=1/2$. The left rule gives
+
+$$
+L_4=\frac12\left(f(0)+f(0.5)+f(1)+f(1.5)\right).
+$$
+
+The right rule gives
+
+$$
+R_4=\frac12\left(f(0.5)+f(1)+f(1.5)+f(2)\right).
+$$
+
+The midpoint rule gives
+
+$$
+M_4=\frac12\left(f(0.25)+f(0.75)+f(1.25)+f(1.75)\right).
+$$
+
+```{python}
+#| label: tbl-ch15-rectangle-rules
+#| tbl-cap: "Rectangle-rule approximations for the integral of 1+x^2 from 0 to 2."
+
+import numpy as np
+import pandas as pd
+
+f = lambda x: 1 + x**2
+a, b, n = 0, 2, 4
+h = (b - a) / n
+x = np.linspace(a, b, n + 1)
+mid = (x[:-1] + x[1:]) / 2
+
+L = h * np.sum(f(x[:-1]))
+R = h * np.sum(f(x[1:]))
+M = h * np.sum(f(mid))
+exact = 14 / 3
+
+pd.DataFrame({
+    "method": ["left", "right", "midpoint", "exact"],
+    "value": [L, R, M, exact],
+    "error": [L - exact, R - exact, M - exact, 0]
+})
+```
+
+For this increasing function, the left rule underestimates and the right rule overestimates. The midpoint rule is more accurate for the same number of subintervals.
+
+```{python}
+#| label: fig-ch15-midpoint-rule
+#| fig-cap: "Midpoint rectangles for approximating an integral."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: 1 + x**2
+a, b, n = 0, 2, 6
+h = (b - a) / n
+xs = np.linspace(a, b, 500)
+edges = np.linspace(a, b, n + 1)
+midpoints = (edges[:-1] + edges[1:]) / 2
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(xs, f(xs), linewidth=2, label=r"$1+x^2$")
+for m in midpoints:
+    plt.bar(m, f(m), width=h, align="center", alpha=0.3, edgecolor="black")
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.title("Midpoint rule")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+::: {.callout-warning}
+## A common misunderstanding
+A numerical integration rule is not trying to find the antiderivative. It approximates the definite integral directly.
+
+For example, Simpson's rule can approximate $\int_0^1 e^{-x^2}\,dx$ even though $e^{-x^2}$ has no elementary antiderivative.
+:::
+
+## 15.3 The trapezoidal rule
+
+Rectangles are simple, but if the graph is slanted across a subinterval, a trapezoid may approximate the area better. On the subinterval $[x_{i-1},x_i]$, the trapezoidal rule connects the two endpoint values by a straight line. The area of the trapezoid is
+
+$$
+\frac{h}{2}\left(f(x_{i-1})+f(x_i)\right).
+$$
+
+Adding over all subintervals gives the composite trapezoidal rule.
+
+::: {.callout-important}
+## Composite trapezoidal rule
+Let $x_i=a+ih$ for $i=0,1,\ldots,n$, where $h=(b-a)/n$. Then
+
+$$
+T_n = \frac{h}{2}\left[f(x_0)+2\sum_{i=1}^{n-1}f(x_i)+f(x_n)\right].
+$$
+:::
+
+The weights are important. The endpoints $x_0$ and $x_n$ appear once, while each interior point appears twice because it belongs to two neighboring trapezoids.
+
+### Geometric interpretation
+
+The trapezoidal rule replaces $f$ by a piecewise linear interpolating function. Thus it integrates exactly any function that is linear on each subinterval. For a smooth nonlinear function, it approximates the graph by straight pieces.
+
+```{python}
+#| label: fig-ch15-trapezoidal-rule
+#| fig-cap: "The trapezoidal rule approximates the graph by straight line segments."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: np.sin(x) + 1.5
+a, b, n = 0, np.pi, 6
+x_nodes = np.linspace(a, b, n + 1)
+y_nodes = f(x_nodes)
+x = np.linspace(a, b, 500)
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, f(x), linewidth=2, label="function")
+plt.plot(x_nodes, y_nodes, marker="o", label="piecewise linear approximation")
+for i in range(n):
+    xx = [x_nodes[i], x_nodes[i], x_nodes[i+1], x_nodes[i+1]]
+    yy = [0, y_nodes[i], y_nodes[i+1], 0]
+    plt.fill(xx, yy, alpha=0.18, edgecolor="black")
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.title("Composite trapezoidal rule")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+### Example: one trapezoid
+
+Using one trapezoid on $[a,b]$ gives
+
+$$
+T_1 = \frac{b-a}{2}\left(f(a)+f(b)\right).
+$$
+
+This is exact for linear functions. If $f$ is convex upward, the secant line lies above the graph, so the trapezoidal rule overestimates. If $f$ is concave downward, it underestimates.
+
+::: {.callout-tip}
+## Shape and error
+For a smooth function:
+
+- if $f''(x)>0$ on $[a,b]$, the trapezoidal rule tends to overestimate;
+- if $f''(x)<0$ on $[a,b]$, the trapezoidal rule tends to underestimate;
+- if the curvature changes sign, errors may partially cancel.
+:::
+
+## 15.4 Simpson's rule
+
+The midpoint and trapezoidal rules use constant or linear approximations. Simpson's rule uses quadratic approximation. Over two adjacent subintervals, it fits a parabola through three points and integrates that parabola exactly.
+
+For one pair of subintervals $[x_0,x_2]$ with midpoint $x_1$, where $h=x_1-x_0=x_2-x_1$, Simpson's rule is
+
+$$
+\int_{x_0}^{x_2} f(x)\,dx \approx \frac{h}{3}\left[f(x_0)+4f(x_1)+f(x_2)\right].
+$$
+
+The composite rule repeats this over pairs of subintervals. Therefore $n$ must be even.
+
+::: {.callout-important}
+## Composite Simpson's rule
+Let $n$ be even, $h=(b-a)/n$, and $x_i=a+ih$. Then
+
+$$
+S_n = \frac{h}{3}\left[f(x_0)+4\sum_{i \text{ odd}} f(x_i)+2\sum_{i \text{ even},\ 2\le i\le n-2} f(x_i)+f(x_n)\right].
+$$
+
+Equivalently, the weights are
+
+$$
+1,4,2,4,2,\ldots,2,4,1.
+$$
+:::
+
+Simpson's rule is surprisingly accurate. Because it integrates quadratic interpolants exactly, one might expect it to be exact for quadratic functions. In fact, it is exact for all polynomials of degree at most $3$.
+
+### Why the weights are $1,4,1$
+
+Let the three nodes be $-h$, $0$, and $h$. The unique quadratic interpolating polynomial through these points can be integrated exactly. The result is
+
+$$
+\int_{-h}^{h} f(x)\,dx \approx \frac{h}{3}\left(f(-h)+4f(0)+f(h)\right).
+$$
+
+The midpoint receives weight $4$ because it strongly influences the curvature of the approximating parabola.
+
+### Example: compare rules
+
+Let
+
+$$
+I=\int_0^\pi \sin x\,dx = 2.
+$$
+
+Using the same number of subintervals, Simpson's rule typically beats the trapezoidal and midpoint rules for smooth functions.
+
+```{python}
+#| label: tbl-ch15-compare-rules
+#| tbl-cap: "Comparison of composite rules for the integral of sin(x) from 0 to pi."
+
+import numpy as np
+import pandas as pd
+
+def left_rule(f, a, b, n):
+    x = np.linspace(a, b, n + 1)
+    h = (b - a) / n
+    return h * np.sum(f(x[:-1]))
+
+def right_rule(f, a, b, n):
+    x = np.linspace(a, b, n + 1)
+    h = (b - a) / n
+    return h * np.sum(f(x[1:]))
+
+def midpoint_rule(f, a, b, n):
+    x = np.linspace(a, b, n + 1)
+    h = (b - a) / n
+    m = (x[:-1] + x[1:]) / 2
+    return h * np.sum(f(m))
+
+def trapezoidal_rule(f, a, b, n):
+    x = np.linspace(a, b, n + 1)
+    h = (b - a) / n
+    y = f(x)
+    return h * (0.5*y[0] + np.sum(y[1:-1]) + 0.5*y[-1])
+
+def simpson_rule(f, a, b, n):
+    if n % 2 != 0:
+        raise ValueError("n must be even for Simpson's rule")
+    x = np.linspace(a, b, n + 1)
+    h = (b - a) / n
+    y = f(x)
+    return h/3 * (y[0] + 4*np.sum(y[1:-1:2]) + 2*np.sum(y[2:-1:2]) + y[-1])
+
+f = np.sin
+a, b = 0, np.pi
+exact = 2.0
+n = 10
+values = {
+    "left": left_rule(f, a, b, n),
+    "right": right_rule(f, a, b, n),
+    "midpoint": midpoint_rule(f, a, b, n),
+    "trapezoidal": trapezoidal_rule(f, a, b, n),
+    "Simpson": simpson_rule(f, a, b, n),
+}
+
+pd.DataFrame({
+    "method": list(values.keys()),
+    "approximation": list(values.values()),
+    "absolute error": [abs(v - exact) for v in values.values()]
+})
+```
+
+## 15.5 Error and convergence
+
+A numerical approximation is only useful if we understand its error. If
+
+$$
+I=\int_a^b f(x)\,dx
+$$
+
+and $Q_n$ is a numerical approximation using $n$ subintervals, then the error is
+
+$$
+E_n = I-Q_n.
+$$
+
+The absolute error is
+
+$$
+|E_n| = |I-Q_n|.
+$$
+
+A method is useful if $|E_n|$ tends to $0$ as $n$ increases. But the speed matters. A method whose error is proportional to $1/n^4$ is much faster than one whose error is proportional to $1/n$.
+
+::: {.callout-important}
+## Error bounds for composite rules
+Let $h=(b-a)/n$.
+
+If $|f''(x)|\le K_2$ on $[a,b]$, then the midpoint and trapezoidal errors satisfy
+
+$$
+|E_M|\le \frac{(b-a)K_2}{24}h^2
+$$
+
+and
+
+$$
+|E_T|\le \frac{(b-a)K_2}{12}h^2.
+$$
+
+If $n$ is even and $|f^{(4)}(x)|\le K_4$ on $[a,b]$, then Simpson's rule satisfies
+
+$$
+|E_S|\le \frac{(b-a)K_4}{180}h^4.
+$$
+:::
+
+These bounds are sometimes conservative. They give guaranteed worst-case control, not necessarily the exact observed error. Still, they reveal the most important fact: midpoint and trapezoidal rules are typically second-order methods, while Simpson's rule is fourth-order for sufficiently smooth functions.
+
+### Convergence rates
+
+If the error behaves like
+
+$$
+|E_n| \approx Cn^{-p},
+$$
+
+then $p$ is called the **order of convergence**. A larger $p$ means faster convergence. Since $h=(b-a)/n$, an error proportional to $h^p$ is also proportional to $n^{-p}$.
+
+For smooth functions:
+
+- left and right rules are usually first order;
+- midpoint and trapezoidal rules are usually second order;
+- Simpson's rule is usually fourth order.
+
+```{python}
+#| label: fig-ch15-convergence-rates
+#| fig-cap: "Error decreases at different rates for different quadrature rules."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = np.exp
+a, b = 0, 1
+exact = np.e - 1
+ns = np.array([4, 8, 16, 32, 64, 128, 256])
+
+errors_mid = []
+errors_trap = []
+errors_simp = []
+for n in ns:
+    errors_mid.append(abs(midpoint_rule(f, a, b, n) - exact))
+    errors_trap.append(abs(trapezoidal_rule(f, a, b, n) - exact))
+    errors_simp.append(abs(simpson_rule(f, a, b, n if n % 2 == 0 else n + 1) - exact))
+
+plt.figure(figsize=(7, 4.5))
+plt.loglog(ns, errors_mid, marker="o", label="midpoint")
+plt.loglog(ns, errors_trap, marker="o", label="trapezoidal")
+plt.loglog(ns, errors_simp, marker="o", label="Simpson")
+plt.xlabel("number of subintervals n")
+plt.ylabel("absolute error")
+plt.title(r"Convergence for $\int_0^1 e^x dx$")
+plt.grid(True, which="both", alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+The graph is on a log-log scale. Straight-line behavior indicates a power law relationship between error and $n$.
+
+::: {.callout-tip}
+## Practical interpretation of order
+If a method is second order, doubling $n$ usually reduces the error by a factor of about $2^2=4$.
+
+If a method is fourth order, doubling $n$ usually reduces the error by a factor of about $2^4=16$.
+:::
+
+## 15.6 Discretization error and roundoff error
+
+Numerical integration has two broad sources of error.
+
+The first is **discretization error**. This is the error caused by replacing a continuous integral by a finite sum. Increasing $n$ usually reduces discretization error.
+
+The second is **roundoff error**. Computers store numbers with finite precision. When $n$ is very large, the computation involves many arithmetic operations, and small rounding errors can accumulate.
+
+::: {.callout-warning}
+## More subintervals is not always better
+For most calculus examples, increasing $n$ improves the approximation. But in finite-precision computation, extremely large $n$ can eventually make roundoff error visible. Numerical analysis studies the balance between discretization error and roundoff error.
+:::
+
+For ordinary smooth one-dimensional integrals, roundoff error is often much smaller than discretization error until $n$ becomes very large. But the principle is important: numerical computation is not exact symbolic reasoning.
+
+### Stable summation
+
+When adding many numbers, the order and method of summation can matter. Python and NumPy generally do a good job, but for high-accuracy scientific computing, stable summation algorithms may be used.
+
+```{python}
+#| label: fig-ch15-discretization-error
+#| fig-cap: "For ordinary n values, discretization error dominates and decreases as n increases."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: 1 / (1 + x**2)
+a, b = 0, 1
+exact = np.pi / 4
+ns = np.array([2**k for k in range(2, 15)])
+errs = np.array([abs(trapezoidal_rule(f, a, b, int(n)) - exact) for n in ns])
+
+plt.figure(figsize=(7, 4.5))
+plt.loglog(ns, errs, marker="o")
+plt.xlabel("n")
+plt.ylabel("absolute error")
+plt.title(r"Trapezoidal error for $\int_0^1 \frac{1}{1+x^2} dx$")
+plt.grid(True, which="both", alpha=0.3)
+plt.show()
+```
+
+## 15.7 Integration from sampled data
+
+In many applications, we do not know a formula for $f(x)$. Instead, we have data:
+
+$$
+(x_0,y_0), (x_1,y_1), \ldots, (x_n,y_n),
+$$
+
+where $y_i\approx f(x_i)$. A common task is to estimate
+
+$$
+\int_{x_0}^{x_n} f(x)\,dx.
+$$
+
+If the sample points are equally spaced, the trapezoidal rule is especially natural:
+
+$$
+\int_{x_0}^{x_n} f(x)\,dx \approx \sum_{i=1}^n \frac{x_i-x_{i-1}}{2}(y_{i-1}+y_i).
+$$
+
+This formula also works for unequally spaced data if each interval width $x_i-x_{i-1}$ is used separately.
+
+::: {.callout-important}
+## Trapezoidal rule for data
+For data points $(x_i,y_i)$ with increasing $x_i$,
+
+$$
+Q = \sum_{i=1}^n \frac{x_i-x_{i-1}}{2}(y_{i-1}+y_i).
+$$
+
+This approximates the area under the curve by connecting neighboring data points with line segments.
+:::
+
+### Example: distance from velocity samples
+
+Suppose we record the velocity of a vehicle every second. The distance traveled is approximately the area under the velocity-time graph:
+
+$$
+\text{distance} \approx \int v(t)\,dt.
+$$
+
+```{python}
+#| label: fig-ch15-velocity-samples
+#| fig-cap: "Distance from sampled velocity data by the trapezoidal rule."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(5)
+t = np.arange(0, 11, 1)
+v_true = 20 + 4*np.sin(0.5*t) + 0.7*t
+v_obs = v_true + rng.normal(0, 0.8, size=len(t))
+
+distance = np.trapz(v_obs, t)
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(t, v_obs, marker="o", label="sampled velocity")
+plt.fill_between(t, v_obs, alpha=0.2)
+plt.xlabel("time (seconds)")
+plt.ylabel("velocity (meters/second)")
+plt.title(f"Estimated distance = {distance:.2f} meters")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+The estimate depends on sampling frequency and measurement noise. If the velocity changes rapidly between sample times, the trapezoidal rule may miss important behavior. This is a general lesson for data science: the quality of a numerical integral depends on the quality and resolution of the data.
+
+## 15.8 Numerical accumulation functions
+
+A definite integral over a fixed interval gives one number. An accumulation function gives many integrals at once:
+
+$$
+A(x)=\int_a^x f(t)\,dt.
+$$
+
+If we only know values of $f$ at grid points, we can approximate the accumulation function by cumulative trapezoidal sums.
+
+Suppose $x_0=a<x_1<\cdots<x_n=b$. Define
+
+$$
+A_0=0
+$$
+
+and
+
+$$
+A_i=A_{i-1}+\frac{x_i-x_{i-1}}{2}\left(f(x_{i-1})+f(x_i)\right).
+$$
+
+Then $A_i$ approximates $A(x_i)$.
+
+```{python}
+#| label: fig-ch15-cumulative-trapezoid
+#| fig-cap: "A numerical accumulation function built from cumulative trapezoidal sums."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: np.cos(x) + 1.2
+a, b = 0, 6
+x = np.linspace(a, b, 80)
+y = f(x)
+
+increments = 0.5 * (x[1:] - x[:-1]) * (y[:-1] + y[1:])
+A_num = np.concatenate([[0], np.cumsum(increments)])
+A_exact = np.sin(x) + 1.2*x - (np.sin(a) + 1.2*a)
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, A_exact, linewidth=2, label="exact accumulation")
+plt.plot(x, A_num, linestyle="--", label="numerical accumulation")
+plt.xlabel("x")
+plt.ylabel("accumulated value")
+plt.title(r"Approximating $A(x)=\int_0^x (\cos t+1.2)dt$")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+This idea is common in practice. Given a sampled rate, cumulative numerical integration reconstructs a total. Examples include position from velocity, energy from power, total cost from marginal cost, and cumulative probability from a density estimate.
+
+## 15.9 Adaptive quadrature
+
+Composite rules divide the interval evenly. This is simple, but not always efficient. Some functions are smooth over most of the interval but change rapidly in a small region. A uniform grid wastes effort where the function is easy and may still miss behavior where the function is difficult.
+
+**Adaptive quadrature** uses more subintervals where the integrand is complicated and fewer where it is smooth.
+
+The basic idea is:
+
+1. approximate the integral over an interval;
+2. split the interval in half;
+3. approximate over the two halves;
+4. compare the one-piece and two-piece answers;
+5. if the difference is small, accept the answer;
+6. if the difference is large, subdivide again.
+
+::: {.callout-important}
+## Adaptive principle
+A numerical method should spend computational effort where it buys accuracy.
+
+For integration, this means using smaller intervals where the function bends, oscillates, spikes, or changes rapidly.
+:::
+
+### Adaptive Simpson idea
+
+Let $S(a,b)$ be Simpson's approximation on $[a,b]$. Let $m=(a+b)/2$. Compare
+
+$$
+S(a,b)
+$$
+
+with
+
+$$
+S(a,m)+S(m,b).
+$$
+
+If these are close, accept the refined approximation. If they are not close, recursively subdivide.
+
+```{python}
+#| label: tbl-ch15-adaptive-simpson
+#| tbl-cap: "Adaptive Simpson approximation for a function with a narrow peak."
+
+import numpy as np
+import pandas as pd
+
+def simpson_local(f, a, b):
+    m = (a + b) / 2
+    return (b - a) / 6 * (f(a) + 4*f(m) + f(b))
+
+def adaptive_simpson(f, a, b, tol=1e-8, depth=0, max_depth=20):
+    m = (a + b) / 2
+    whole = simpson_local(f, a, b)
+    left = simpson_local(f, a, m)
+    right = simpson_local(f, m, b)
+    refined = left + right
+    if depth >= max_depth or abs(refined - whole) < 15 * tol:
+        return refined + (refined - whole) / 15, 1
+    left_val, left_count = adaptive_simpson(f, a, m, tol/2, depth+1, max_depth)
+    right_val, right_count = adaptive_simpson(f, m, b, tol/2, depth+1, max_depth)
+    return left_val + right_val, left_count + right_count
+
+f = lambda x: 1 / (1 + 200*(x - 0.35)**2)
+a, b = 0, 1
+adaptive_value, pieces = adaptive_simpson(f, a, b, tol=1e-8)
+values = []
+for n in [10, 20, 40, 80, 160, 320]:
+    values.append([n, simpson_rule(f, a, b, n)])
+
+pd.DataFrame(values, columns=["uniform Simpson n", "approximation"]).assign(
+    adaptive_value=adaptive_value,
+    accepted_pieces=pieces
+)
+```
+
+Adaptive quadrature is important because real functions are often uneven. A probability density may have a sharp peak, a physical force may change rapidly near a boundary, or a loss landscape may have narrow regions of high curvature.
+
+## 15.10 Integrals in probability and statistics
+
+Many statistical quantities are integrals. If $X$ has density $p(x)$, then the probability that $X$ lies in $[a,b]$ is
+
+$$
+P(a\le X\le b)=\int_a^b p(x)\,dx.
+$$
+
+The expected value of $g(X)$ is
+
+$$
+\mathbb E[g(X)] = \int_{-\infty}^{\infty} g(x)p(x)\,dx.
+$$
+
+When the integral has no elementary antiderivative, numerical integration gives approximate probabilities and expectations.
+
+### Example: normal probability
+
+The standard normal density is
+
+$$
+\phi(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}.
+$$
+
+The probability $P(-1\le Z\le 1)$ is
+
+$$
+\int_{-1}^{1}\frac{1}{\sqrt{2\pi}}e^{-x^2/2}\,dx.
+$$
+
+There is no elementary antiderivative, but quadrature works well.
+
+```{python}
+#| label: fig-ch15-normal-probability
+#| fig-cap: "A normal probability is an area under a density curve."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+phi = lambda x: (1/np.sqrt(2*np.pi))*np.exp(-x**2/2)
+x = np.linspace(-4, 4, 800)
+xx = np.linspace(-1, 1, 300)
+prob = simpson_rule(phi, -1, 1, 200)
+
+plt.figure(figsize=(7, 4.5))
+plt.plot(x, phi(x), linewidth=2, label="standard normal density")
+plt.fill_between(xx, phi(xx), alpha=0.25, label=f"area ≈ {prob:.5f}")
+plt.xlabel("x")
+plt.ylabel("density")
+plt.title(r"Approximating $P(-1 \leq Z \leq 1)$")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+In statistics courses, tables or software are often used for this probability. Behind the scenes, numerical integration or specialized approximations are involved.
+
+## 15.11 Deterministic quadrature versus Monte Carlo
+
+The rules in this chapter are deterministic: the points are fixed once $n$ is chosen. Another approach is **Monte Carlo integration**, which uses random samples.
+
+For example, suppose $U$ is uniformly distributed on $[a,b]$. Then
+
+$$
+\mathbb E[f(U)] = \frac{1}{b-a}\int_a^b f(x)\,dx.
+$$
+
+Therefore,
+
+$$
+\int_a^b f(x)\,dx = (b-a)\mathbb E[f(U)].
+$$
+
+If $U_1,\ldots,U_N$ are random samples from the uniform distribution on $[a,b]$, then
+
+$$
+\int_a^b f(x)\,dx \approx (b-a)\frac{1}{N}\sum_{i=1}^N f(U_i).
+$$
+
+::: {.callout-important}
+## Monte Carlo integration
+If $U_i$ are independent uniform samples on $[a,b]$, then
+
+$$
+Q_N = (b-a)\frac{1}{N}\sum_{i=1}^N f(U_i)
+$$
+
+is a Monte Carlo approximation to $\int_a^b f(x)\,dx$.
+:::
+
+In one dimension, deterministic quadrature is usually much more efficient for smooth functions. But Monte Carlo methods become important in high dimensions, where grid-based quadrature becomes extremely expensive.
+
+```{python}
+#| label: fig-ch15-monte-carlo
+#| fig-cap: "Monte Carlo integration converges randomly, while deterministic quadrature is smoother in one dimension."
+#| fig-width: 7
+#| fig-height: 4.5
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(123)
+f = lambda x: np.exp(-x**2)
+a, b = 0, 1
+exact = simpson_rule(f, a, b, 1000)
+Ns = np.array([20, 50, 100, 200, 500, 1000, 2000, 5000, 10000])
+mc_errors = []
+trap_errors = []
+for N in Ns:
+    u = rng.uniform(a, b, int(N))
+    mc = (b - a) * np.mean(f(u))
+    mc_errors.append(abs(mc - exact))
+    trap_errors.append(abs(trapezoidal_rule(f, a, b, int(N)) - exact))
+
+plt.figure(figsize=(7, 4.5))
+plt.loglog(Ns, mc_errors, marker="o", label="Monte Carlo")
+plt.loglog(Ns, trap_errors, marker="o", label="trapezoidal")
+plt.xlabel("number of function evaluations")
+plt.ylabel("absolute error")
+plt.title(r"Approximating $\int_0^1 e^{-x^2}dx$")
+plt.grid(True, which="both", alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+::: {.callout-note}
+## Why Monte Carlo matters for AI
+Training and evaluating machine learning models often involves expectations over data distributions. In simple one-dimensional problems, quadrature is attractive. In high-dimensional problems, Monte Carlo and stochastic gradient methods become essential because regular grids grow exponentially with dimension.
+:::
+
+## 15.12 Numerical integration in the age of AI
+
+Numerical integration is part of the computational foundation behind modern data science. It appears whenever a continuous quantity must be aggregated.
+
+### Expected loss
+
+If a model prediction depends on a parameter $\theta$, an idealized expected loss may be written as
+
+$$
+L(\theta)=\int \ell(\theta,x)p(x)\,dx.
+$$
+
+In practice this is usually approximated by data averages or Monte Carlo samples. But conceptually, the objective is an integral: an average over a distribution.
+
+### Probability and normalization
+
+A probability density must satisfy
+
+$$
+\int_{-\infty}^{\infty}p(x)\,dx=1.
+$$
+
+In Bayesian statistics, a posterior density often has the form
+
+$$
+p(\theta\mid \text{data})=\frac{\text{likelihood}\times \text{prior}}{\text{normalizing constant}}.
+$$
+
+The normalizing constant is an integral. When this integral is hard, numerical approximation becomes central.
+
+### Continuous features and kernels
+
+Some models use integrals to define similarities, smoothers, or continuous transformations. For example, kernel smoothing may involve weighted averages of nearby data points, and continuous analogues involve integrals against kernel functions.
+
+### From calculus to numerical analysis
+
+This chapter gives a first view of numerical analysis: design an algorithm, analyze its error, test it computationally, and understand its limitations. The same pattern will reappear in differential equations, optimization, linear algebra, statistics, and machine learning.
+
+## 15.13 Choosing a method
+
+There is no single best numerical integration method for every problem. The choice depends on the function, the data, the required accuracy, and the computational budget.
+
+::: {.callout-tip}
+## Practical guide
+Use the following rough guide.
+
+- If you have a smooth formula in one variable, Simpson's rule or adaptive quadrature is often very effective.
+- If you have sampled data, use the trapezoidal rule unless additional smoothness assumptions justify higher-order interpolation.
+- If the function has sharp peaks or local irregular behavior, use adaptive methods.
+- If the dimension is high, deterministic grids often become too expensive; Monte Carlo methods become more attractive.
+- If the integrand is noisy, higher-order methods may not help because they assume smoothness.
+:::
+
+The most important habit is not to ask only, "What number did the computer return?" Ask also:
+
+$$
+\text{How accurate is it? What assumptions justify it? What could go wrong?}
+$$
+
+## Chapter summary
+
+Numerical integration approximates definite integrals by finite weighted sums. The left, right, and midpoint rules approximate area using rectangles. The trapezoidal rule approximates the graph using line segments. Simpson's rule approximates the graph using quadratic pieces and is often much more accurate for smooth functions.
+
+The main mathematical idea is error control. Midpoint and trapezoidal rules typically have error of order $h^2$, while Simpson's rule typically has error of order $h^4$. Adaptive methods improve efficiency by using smaller subintervals where the function is difficult. Data-based integration uses the same ideas when values are known only at sample points. In probability and machine learning, many important quantities are integrals or expectations, so numerical integration is not an optional tool but a central computational language.
+
+## Exercises
+
+### Conceptual exercises
+
+1. Explain why numerical integration is useful even when the Fundamental Theorem of Calculus is known.
+2. What is the difference between an antiderivative and a numerical approximation to a definite integral?
+3. Give one example of an integral from probability that cannot be computed using elementary antiderivatives.
+4. In your own words, explain why the midpoint rule often improves on the left and right rules.
+5. Why does the trapezoidal rule have weights $1,2,2,\ldots,2,1$?
+6. Why must the number of subintervals be even for composite Simpson's rule?
+7. Explain the difference between discretization error and roundoff error.
+8. What does it mean for a numerical method to be fourth order?
+9. If doubling $n$ reduces the error by approximately a factor of $16$, what is the likely order of the method?
+10. Explain why adaptive quadrature may be more efficient than uniform quadrature.
+11. Why can noisy data reduce the advantage of higher-order methods?
+12. Explain why Monte Carlo integration is usually not the best first choice for smooth one-dimensional integrals.
+13. Explain why Monte Carlo methods become attractive in high-dimensional problems.
+14. Why is the trapezoidal rule natural when a function is known only from data?
+15. Give an example where a left endpoint rule overestimates and a right endpoint rule underestimates.
+
+### Basic computations
+
+16. Approximate $\int_0^1 x^2\,dx$ using $L_4$, $R_4$, and $M_4$.
+17. Approximate $\int_0^2 (1+x)\,dx$ using the trapezoidal rule with $n=4$. Compare with the exact value.
+18. Approximate $\int_0^2 x^3\,dx$ using Simpson's rule with $n=2$. Is the result exact?
+19. Approximate $\int_0^\pi \sin x\,dx$ using the midpoint rule with $n=4$.
+20. Approximate $\int_0^\pi \sin x\,dx$ using the trapezoidal rule with $n=4$.
+21. Approximate $\int_0^\pi \sin x\,dx$ using Simpson's rule with $n=4$.
+22. Compute the exact value of $\int_0^1 (3x^2+2x+1)\,dx$ and compare with Simpson's rule using $n=2$.
+23. Use the trapezoidal rule with $n=3$ to approximate $\int_1^4 \sqrt{x}\,dx$.
+24. Use the midpoint rule with $n=5$ to approximate $\int_0^1 e^x\,dx$.
+25. Use Simpson's rule with $n=4$ to approximate $\int_0^1 \frac{1}{1+x^2}\,dx$.
+
+### Error and convergence
+
+26. Let $f(x)=x^2$ on $[0,1]$. Determine whether the trapezoidal rule overestimates or underestimates the integral. Explain using concavity.
+27. Let $f(x)=\sqrt{x}$ on $[1,4]$. Determine whether the trapezoidal rule overestimates or underestimates the integral.
+28. Let $f(x)=\sin x$ on $[0,\pi]$. Determine whether the trapezoidal rule overestimates or underestimates the integral.
+29. Suppose a method has error approximately $Cn^{-2}$. If the error is $0.004$ when $n=50$, estimate the error when $n=100$.
+30. Suppose a method has error approximately $Cn^{-4}$. If the error is $0.0016$ when $n=20$, estimate the error when $n=40$.
+31. For $f(x)=e^x$ on $[0,1]$, use $K_2=e$ to find an upper bound for the trapezoidal error with $n=10$.
+32. For $f(x)=e^x$ on $[0,1]$, use $K_2=e$ to find an upper bound for the midpoint error with $n=10$.
+33. For $f(x)=e^x$ on $[0,1]$, use $K_4=e$ to find an upper bound for Simpson's error with $n=10$.
+34. How large should $n$ be to guarantee trapezoidal error at most $10^{-4}$ for $\int_0^1 e^x\,dx$ using $K_2=e$?
+35. How large should even $n$ be to guarantee Simpson error at most $10^{-8}$ for $\int_0^1 e^x\,dx$ using $K_4=e$?
+36. Explain why error bounds may be much larger than actual observed errors.
+37. Show that the trapezoidal rule is exact for every linear function $f(x)=mx+b$.
+38. Show that Simpson's rule with $n=2$ is exact for $f(x)=x^3$ on $[-1,1]$.
+39. Find an example of a nonzero function for which the midpoint rule with $n=1$ gives the exact integral on a symmetric interval.
+40. Find an example where the left and right rules have the same error magnitude but opposite signs.
+
+### Data and modeling exercises
+
+41. The velocity of an object at times $0,1,2,3,4$ seconds is $2,4,5,7,8$ meters per second. Estimate the distance traveled using the trapezoidal rule.
+42. A sensor records power usage in kilowatts at hours $0,1,2,3,4,5$ as $1.2,1.5,1.7,1.4,1.3,1.1$. Estimate total energy used in kilowatt-hours.
+43. A marginal cost function is sampled at production levels $0,10,20,30$ with values $5,6,8,11$. Estimate the increase in total cost using trapezoidal integration.
+44. A probability density is sampled at $x=0,1,2,3$ with values $0.1,0.4,0.3,0.2$. Approximate the total area using the trapezoidal rule. Does this look normalized?
+45. A force is measured at positions $0,0.5,1.0,1.5,2.0$ meters with values $10,9,7,4,1$ newtons. Estimate the work done.
+46. Daily infection rates over seven days are $12,18,25,31,28,20,15$ cases per day. Estimate the total number of cases accumulated over the week.
+47. A car's velocity is sampled every $0.5$ seconds as $0,3,5,6,6,5,3,0$ meters per second. Estimate distance traveled.
+48. Suppose the data in Exercise 47 are noisy. Explain whether Simpson's rule is necessarily better than the trapezoidal rule.
+49. A density estimate is available only from a histogram. Explain how numerical integration appears when estimating probabilities from the histogram.
+50. In a machine learning setting, suppose loss values are measured at equally spaced parameter values. Explain how the trapezoidal rule could estimate the average loss over a parameter interval.
+
+### Python exercises
+
+51. Write a Python function `left_rule(f,a,b,n)`.
+52. Write a Python function `right_rule(f,a,b,n)`.
+53. Write a Python function `midpoint_rule(f,a,b,n)`.
+54. Write a Python function `trapezoidal_rule(f,a,b,n)` without using `np.trapz`.
+55. Write a Python function `simpson_rule(f,a,b,n)` that raises an error if $n$ is odd.
+56. Use your functions to approximate $\int_0^1 e^{-x^2}\,dx$ for $n=10,20,40,80$.
+57. Make a table of errors for midpoint, trapezoidal, and Simpson rules for $\int_0^1 e^x\,dx$.
+58. Make a log-log plot of error versus $n$ for the trapezoidal rule applied to $\int_0^1 e^x\,dx$.
+59. Numerically estimate the order of convergence for the trapezoidal rule.
+60. Numerically estimate the order of convergence for Simpson's rule.
+61. Use Python to approximate $P(-2\le Z\le 2)$ for a standard normal random variable.
+62. Use cumulative trapezoidal integration to approximate an accumulation function for $f(x)=\sin(x)+2$ on $[0,10]$.
+63. Generate noisy samples from $f(x)=\cos(x)+2$ and estimate the integral from $0$ to $2\pi$.
+64. Compare the trapezoidal estimates from noisy data with different noise levels.
+65. Implement a simple Monte Carlo estimate of $\int_0^1 x^2\,dx$ and compare it with the exact value.
+66. Run the Monte Carlo estimate in Exercise 65 several times. Explain why the result changes.
+67. Compare Monte Carlo and trapezoidal integration for $\int_0^1 e^{-x^2}\,dx$ using the same number of function evaluations.
+68. Implement the adaptive Simpson method described in this chapter.
+69. Test adaptive Simpson integration on $f(x)=1/(1+1000(x-0.4)^2)$ over $[0,1]$.
+70. Plot the function in Exercise 69 and explain why a uniform grid may be inefficient.
+
+### Applied and AI-age exercises
+
+71. Let $p(x)=ce^{-x}$ on $[0,\infty)$. Use numerical integration over $[0,10]$ to estimate the value of $c$ that makes the density approximately integrate to $1$.
+72. Let $\ell(\theta,x)=(\theta x-1)^2$ and suppose $x$ is uniformly distributed on $[0,1]$. Use numerical integration to approximate $L(\theta)=\int_0^1(\theta x-1)^2\,dx$ for several values of $\theta$.
+73. For the loss in Exercise 72, find the exact minimizing $\theta$ and compare with a numerical search.
+74. The logistic sigmoid is $\sigma(x)=1/(1+e^{-x})$. Numerically approximate $\int_{-5}^5 \sigma(x)\,dx$.
+75. Explain why the integral in Exercise 74 can be checked using symmetry.
+76. A model assigns density proportional to $e^{-x^4}$ on $[-\infty,\infty]$. Approximate the normalizing constant by integrating over $[-4,4]$.
+77. Explain why choosing a finite interval in Exercise 76 introduces truncation error.
+78. Suppose an expected loss is defined over a data distribution, but you only have data samples. Explain the relationship between numerical integration and empirical risk minimization.
+79. In Bayesian statistics, the posterior normalizing constant may be difficult to compute. Explain why this is an integration problem.
+80. Explain why high-dimensional integrals are difficult for grid-based quadrature.
+
+### Challenge problems
+
+81. Prove that the trapezoidal rule with one subinterval is exact for linear functions.
+82. Prove that Simpson's rule with two subintervals is exact for quadratic functions.
+83. Verify by direct calculation that Simpson's rule with two subintervals is exact for $f(x)=x^3$ on an arbitrary interval $[a,b]$.
+84. Use Taylor expansion about the midpoint of $[a,b]$ to explain why the midpoint rule has error involving $f''$.
+85. Use Taylor expansion to explain why Simpson's rule has higher order accuracy than the trapezoidal rule.
+86. Let $f$ be periodic with period $2\pi$. Investigate numerically why the trapezoidal rule can be extremely accurate for smooth periodic functions over a full period.
+87. Construct a function with a narrow spike where a coarse uniform quadrature rule gives a very poor answer.
+88. For $f(x)=|x|$ on $[-1,1]$, compare midpoint, trapezoidal, and Simpson rules. Explain how nonsmoothness affects convergence.
+89. For $f(x)=\sqrt{x}$ on $[0,1]$, compare convergence rates of trapezoidal and Simpson rules. What happens near $x=0$?
+90. Write a short essay explaining how numerical integration connects calculus, probability, and machine learning.

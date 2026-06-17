@@ -1,0 +1,18 @@
+\contentsline {chapter}{\numberline {6}Linear Approximation and Error}{1}{chapter.6}%
+\contentsline {section}{Learning goals}{1}{section*.2}%
+\contentsline {section}{\numberline {6.1}From tangent lines to local models}{2}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Why differentiability means local linearity}{4}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Visualizing a linear approximation}{5}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Exact change and approximate change}{6}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Absolute, relative, and percent error}{8}{section.6.5}%
+\contentsline {section}{\numberline {6.6}First-order error propagation}{9}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Sensitivity and condition numbers}{11}{section.6.7}%
+\contentsline {section}{\numberline {6.8}Bounding the error in a linear approximation}{12}{section.6.8}%
+\contentsline {section}{\numberline {6.9}When linear approximation fails}{14}{section.6.9}%
+\contentsline {section}{\numberline {6.10}Linear approximation and numerical computation}{15}{section.6.10}%
+\contentsline {section}{\numberline {6.11}Local explanations in data science and AI}{16}{section.6.11}%
+\contentsline {section}{\numberline {6.12}A systematic workflow for linear approximation}{17}{section.6.12}%
+\contentsline {section}{\numberline {6.13}Linear approximation versus a linear function}{17}{section.6.13}%
+\contentsline {section}{\numberline {6.14}Summary}{18}{section.6.14}%
+\contentsline {section}{Python lab and interactive page}{19}{section*.18}%
+\contentsline {section}{\numberline {6.15}Exercises}{19}{section.6.15}%

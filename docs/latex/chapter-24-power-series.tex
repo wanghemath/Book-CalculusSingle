@@ -1,0 +1,1328 @@
+
+
+% Chapter 24 LaTeX source generated from chapter-24-power-series.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol,makecell}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,patterns.meta,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings,matrix,shapes.misc}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 24: Power Series}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinarrow/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\dd}{\,d}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\limn}{\lim_{n\to\infty}}
+\newcommand{\sumzero}{\sum_{n=0}^{\infty}}
+\newcommand{\sumn}{\sum_{n=1}^{\infty}}
+\newcommand{\sumNzero}{\sum_{n=0}^{N}}
+\newcommand{\sumNone}{\sum_{n=1}^{N}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.05in}
+{\Huge\bfseries Power Series\par}
+\vspace{0.15in}
+{\Large Chapter 24\par}
+\vspace{0.25in}
+
+\begin{tikzpicture}[scale=1]
+  \node[process, minimum width=2.6cm] (coef) at (0,2.3) {coefficients\\$a_0,a_1,a_2,\ldots$};
+  \node[process, minimum width=2.8cm] (poly) at (4.0,2.3) {partial sums\\$p_N(x)=\sum_{n=0}^N a_n(x-c)^n$};
+  \node[goodnode, minimum width=2.8cm] (func) at (8.2,2.3) {function where\\the series converges};
+  \draw[arrow] (coef) -- (poly);
+  \draw[arrow] (poly) -- (func);
+
+  \begin{axis}[
+      at={(0,-3.5)}, anchor=south west,
+      width=10.5cm,height=5.0cm,
+      axis lines=middle,
+      xmin=-1.35,xmax=1.35,ymin=-0.4,ymax=6.3,
+      xtick={-1,0,1}, ytick={0,1,2,4,6},
+      xlabel={$x$}, ylabel={$y$},
+      samples=200,
+      legend style={at={(0.03,0.97)},anchor=north west,draw=none,fill=white,fill opacity=0.86,text opacity=1,font=\footnotesize},
+      grid=both, grid style={chaptergray}
+    ]
+    \addplot[chapterblue, very thick, domain=-0.92:0.85] {1/(1-x)};
+    \addlegendentry{$1/(1-x)$}
+    \addplot[chapterorange, thick, domain=-1.2:1.0] {1+x+x^2};
+    \addlegendentry{$1+x+x^2$}
+    \addplot[chaptergreen!70!black, thick, domain=-1.1:0.95] {1+x+x^2+x^3+x^4+x^5};
+    \addlegendentry{degree $5$ partial sum}
+    \draw[chapterred, dashed, thick] (axis cs:-1,-0.4)--(axis cs:-1,6.2);
+    \draw[chapterred, dashed, thick] (axis cs:1,-0.4)--(axis cs:1,6.2);
+  \end{axis}
+\end{tikzpicture}
+
+\vfill
+{\large A textbook-style chapter with TikZ/PGFPlots figures, examples, computational notes, and exercises.\par}
+\end{titlepage}
+
+\tableofcontents
+\mainmatter
+\setcounter{chapter}{23}
+\chapter{Power Series}
+
+\begin{chaptertheme}
+A power series is an infinite polynomial. It stores a function as a sequence of coefficients and turns questions about functions into questions about series. This idea is central to approximation, numerical computation, probability generating functions, signal processing, differential equations, and modern machine learning models that use polynomial and kernel features.
+\end{chaptertheme}
+
+\section*{Learning goals}
+\addcontentsline{toc}{section}{Learning goals}
+By the end of this chapter, students should be able to:
+\begin{itemize}
+  \item define a power series centered at a point and interpret its coefficients;
+  \item determine the radius and interval of convergence of a power series;
+  \item analyze endpoint convergence separately from interior convergence;
+  \item represent basic functions using power series built from the geometric series;
+  \item add, multiply, differentiate, and integrate power series term by term inside their intervals of convergence;
+  \item use power series to approximate functions and estimate approximation error;
+  \item connect power series to numerical approximation, generating functions, probability, and data modeling.
+\end{itemize}
+
+\section{From infinite sums to infinite polynomials}
+
+In Chapter 23, numerical series such as
+\[
+  \sumn \frac{1}{n^2}
+\]
+were sums of numbers. A \emph{power series} is similar, except that its terms contain powers of a variable. Instead of adding only numbers, we add functions:
+\[
+  \sumzero a_nx^n=a_0+a_1x+a_2x^2+a_3x^3+\cdots .
+\]
+For each fixed value of $x$, this becomes an ordinary numerical series. For some values of $x$ it converges; for others it diverges. Thus a power series has two lives at once: at a single input it is a numerical series, and on its convergence set it defines a function.
+
+\begin{definitionbox}{Power series centered at zero}
+A power series centered at $0$ is a series of the form
+\[
+  \sumzero a_nx^n,
+\]
+where $a_0,a_1,a_2,\ldots$ are constants called \emph{coefficients}. The $N$th partial sum is the polynomial
+\[
+  p_N(x)=\sum_{n=0}^{N}a_nx^n.
+\]
+Where the sequence of polynomials $p_N(x)$ converges as $N\to\infty$, the power series defines a function.
+\end{definitionbox}
+
+\begin{definitionbox}{Power series centered at $c$}
+A power series centered at $c$ is a series of the form
+\[
+  \sumzero a_n(x-c)^n.
+\]
+The number $c$ is the \emph{center}, and the coefficients $a_n$ describe the behavior of the series in powers of the displacement $x-c$.
+\end{definitionbox}
+
+A polynomial is a finite coefficient list. A power series is an infinite coefficient list. In computation, however, only finitely many coefficients can be used, so every practical use of a power series involves truncation:
+\[
+  \sumzero a_n(x-c)^n \approx \sum_{n=0}^{N}a_n(x-c)^n.
+\]
+The central questions are: for which $x$ does the infinite series converge, how fast do partial sums converge, and which algebraic or calculus operations are allowed on the series?
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.3cm]
+  \node[process, minimum width=2.35cm] (infinite) {infinite series\\$\sum a_n(x-c)^n$};
+  \node[process, minimum width=2.35cm, right=of infinite] (partial) {finite model\\$p_N(x)$};
+  \node[goodnode, minimum width=2.35cm, right=of partial] (error) {error\\$E_N=f-p_N$};
+  \node[warnnode, minimum width=2.35cm, below=of partial] (domain) {domain question\\where converge?};
+  \draw[arrow] (infinite) -- (partial);
+  \draw[arrow] (partial) -- (error);
+  \draw[arrow] (infinite) -- (domain);
+  \draw[arrow] (domain) -- (partial);
+\end{tikzpicture}
+\caption{A power series is useful only after two questions are answered: where it converges, and how much error remains after truncation.}
+\end{figure}
+
+\section{The geometric series as the model example}
+
+The geometric series is the starting point for almost every power-series calculation in a first calculus course.
+
+\begin{theorembox}{Geometric power series}
+For $\abs{x}<1$,
+\[
+  \frac{1}{1-x}=\sumzero x^n=1+x+x^2+x^3+\cdots .
+\]
+The series diverges when $x=1$ and also diverges when $x=-1$. Therefore its interval of convergence is $(-1,1)$.
+\end{theorembox}
+
+For $x\ne 1$, the finite geometric sum is
+\[
+  1+x+x^2+\cdots+x^N=\frac{1-x^{N+1}}{1-x}.
+\]
+If $\abs{x}<1$, then $x^{N+1}\to 0$, so the partial sums approach $1/(1-x)$. If $x=1$, the partial sums are $N+1$, which diverge. If $x=-1$, the partial sums alternate between $1$ and $0$, so no limit exists.
+
+\begin{examplebox}{A shifted geometric series}
+Find a power series for $1/(1+x^2)$.
+
+Since
+\[
+  \frac{1}{1+x^2}=\frac{1}{1-(-x^2)},
+\]
+we substitute $-x^2$ into the geometric series:
+\[
+  \frac{1}{1+x^2}=\sumzero(-x^2)^n=\sumzero(-1)^n x^{2n}.
+\]
+The geometric condition is $\abs{-x^2}<1$, so $x^2<1$ and therefore $-1<x<1$.
+\end{examplebox}
+
+\begin{examplebox}{A series centered away from zero}
+Find a power series centered at $2$ for $1/(3-x)$.
+
+Write the denominator using $x-2$:
+\[
+  3-x=1-(x-2).
+\]
+Therefore
+\[
+  \frac{1}{3-x}=\frac{1}{1-(x-2)}=\sumzero(x-2)^n,
+\]
+provided $\abs{x-2}<1$. The interval of convergence is $1<x<3$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth,height=7cm,
+  axis lines=middle,
+  xmin=-1.15,xmax=1.15,ymin=-2.0,ymax=8.2,
+  xtick={-1,-0.5,0,0.5,1}, ytick={-2,0,2,4,6,8},
+  xlabel={$x$}, ylabel={$y$},
+  samples=250,
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.02,0.98)},anchor=north west,draw=none,fill=white,fill opacity=0.88,text opacity=1,font=\footnotesize}
+]
+\addplot[chapterblue, very thick, domain=-0.95:0.88] {1/(1-x)}; \addlegendentry{$1/(1-x)$}
+\addplot[chapterorange, thick, domain=-1.05:1.05] {1+x}; \addlegendentry{$N=1$}
+\addplot[chaptergreen!70!black, thick, domain=-1.05:1.05] {1+x+x^2+x^3+x^4}; \addlegendentry{$N=4$}
+\addplot[chapterpurple, thick, domain=-1.02:0.98] {1+x+x^2+x^3+x^4+x^5+x^6+x^7+x^8}; \addlegendentry{$N=8$}
+\draw[chapterred, dashed, thick] (axis cs:-1,-2)--(axis cs:-1,8.1);
+\draw[chapterred, dashed, thick] (axis cs:1,-2)--(axis cs:1,8.1);
+\node[warnnode, font=\footnotesize] at (axis cs:0.77,7.2) {slow near\\$x=1$};
+\end{axis}
+\end{tikzpicture}
+\caption{Partial sums of the geometric series approximate $1/(1-x)$ well inside the convergence interval, but convergence slows near the endpoints.}
+\end{figure}
+
+\section{Radius and interval of convergence}
+
+A power series usually converges near its center and diverges far away from its center. The boundary between these regions is measured by the radius of convergence.
+
+\begin{theorembox}{Radius of convergence}
+For every power series
+\[
+  \sumzero a_n(x-c)^n,
+\]
+there is a number $R$ with $0\le R\le \infty$ such that:
+\begin{itemize}
+  \item the series converges absolutely when $\abs{x-c}<R$;
+  \item the series diverges when $\abs{x-c}>R$;
+  \item the endpoints $x=c-R$ and $x=c+R$, when finite, must be checked separately.
+\end{itemize}
+The number $R$ is called the \emph{radius of convergence}.
+\end{theorembox}
+
+The interval of convergence is the full set of real numbers $x$ for which the power series converges. It can have the form
+\[
+  (c-R,c+R),\quad [c-R,c+R),\quad (c-R,c+R],\quad [c-R,c+R],
+\]
+with modifications when $R=0$ or $R=\infty$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=1cm]
+  \draw[thick, -Latex] (-5.2,0)--(5.4,0) node[right] {$x$};
+  \draw[chaptergreen, line width=5pt] (-3,0)--(3,0);
+  \foreach \x/\lab in {-3/{$c-R$},0/{$c$},3/{$c+R$}}{
+    \draw[thick] (\x,-0.16)--(\x,0.16);
+    \node[below=7pt] at (\x,0) {\lab};
+  }
+  \fill[white, draw=chapterred, thick] (-3,0) circle (3pt);
+  \fill[white, draw=chapterred, thick] (3,0) circle (3pt);
+  \fill[chapterblue] (0,0) circle (3pt);
+  \draw[decorate, decoration={brace, amplitude=6pt}, chapterblue, thick] (0,0.55)--(3,0.55) node[midway,above=7pt] {$R$};
+  \draw[decorate, decoration={brace, amplitude=6pt, mirror}, chapterblue, thick] (-3,0.55)--(0,0.55) node[midway,above=7pt] {$R$};
+  \node[goodnode] at (0,-1.35) {absolute convergence guaranteed inside};
+  \node[warnnode] at (-4.1,0.9) {check};
+  \node[warnnode] at (4.1,0.9) {check};
+  \draw[thinarrow] (-4.1,0.55)--(-3.1,0.05);
+  \draw[thinarrow] (4.1,0.55)--(3.1,0.05);
+\end{tikzpicture}
+\caption{The radius controls the interior of convergence. Endpoints are separate numerical series problems.}
+\end{figure}
+
+\section{Finding the radius with the ratio test}
+
+For a power series $\sumzero a_n(x-c)^n$, apply the ratio test to the terms $u_n=a_n(x-c)^n$. If
+\[
+  \limn\abs{\frac{u_{n+1}}{u_n}}<1,
+\]
+then the series converges absolutely. But
+\[
+  \abs{\frac{u_{n+1}}{u_n}}=\abs{\frac{a_{n+1}}{a_n}}\abs{x-c}.
+\]
+Thus the ratio test usually produces an inequality involving $\abs{x-c}$.
+
+\begin{examplebox}{Factorial coefficients}
+Find the interval of convergence of $\sumzero x^n/n!$.
+
+Let $u_n=x^n/n!$. Then
+\[
+\abs{\frac{u_{n+1}}{u_n}}
+=\abs{\frac{x^{n+1}}{(n+1)!}\cdot\frac{n!}{x^n}}
+=\frac{\abs{x}}{n+1}.
+\]
+For every fixed $x$,
+\[
+\limn\frac{\abs{x}}{n+1}=0<1.
+\]
+The series converges for every real $x$, so $R=\infty$ and the interval is $(-\infty,\infty)$.
+\end{examplebox}
+
+\begin{examplebox}{A finite radius with endpoint testing}
+Find the interval of convergence of
+\[
+  \sumn \frac{(x-4)^n}{n2^n}.
+\]
+Let $u_n=(x-4)^n/(n2^n)$. Then
+\[
+\abs{\frac{u_{n+1}}{u_n}}
+=\abs{\frac{(x-4)^{n+1}}{(n+1)2^{n+1}}\cdot\frac{n2^n}{(x-4)^n}}
+=\frac{\abs{x-4}}{2}\cdot\frac{n}{n+1}.
+\]
+Taking the limit gives $\abs{x-4}/2$. Hence absolute convergence occurs when $\abs{x-4}<2$, or $2<x<6$.
+
+At $x=2$,
+\[
+  \sumn \frac{(2-4)^n}{n2^n}=\sumn \frac{(-1)^n}{n},
+\]
+which converges by the alternating series test. At $x=6$,
+\[
+  \sumn \frac{(6-4)^n}{n2^n}=\sumn\frac1n,
+\]
+which diverges. Therefore the interval of convergence is $[2,6)$.
+\end{examplebox}
+
+\begin{warningbox}{Endpoints are not optional}
+The ratio test often gives $\abs{x-c}<R$. It says nothing at $\abs{x-c}=R$. Always substitute each endpoint back into the original series and test it as an ordinary numerical series.
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth,height=6.5cm,
+  xmin=1,xmax=60,ymin=-0.85,ymax=4.8,
+  xlabel={number of terms}, ylabel={partial sum},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.03,0.97)},anchor=north west,draw=none,fill=white,fill opacity=0.88,text opacity=1,font=\footnotesize}
+]
+\addplot[chaptergreen!70!black, thick, mark=none] coordinates {(1,-1.000000) (2,-0.500000) (3,-0.833333) (4,-0.583333) (5,-0.783333) (6,-0.616667) (7,-0.759524) (8,-0.634524) (9,-0.745635) (10,-0.645635) (11,-0.736544) (12,-0.653211) (13,-0.730134) (14,-0.658705) (15,-0.725372) (16,-0.662872) (17,-0.721695) (18,-0.666140) (19,-0.718771) (20,-0.668771) (24,-0.672747) (28,-0.675609) (32,-0.677766) (36,-0.679451) (40,-0.680803) (44,-0.681913) (48,-0.682839) (52,-0.683624) (56,-0.684298) (60,-0.684883)};
+\addlegendentry{left endpoint: $\sum (-1)^n/n$}
+\addplot[chapterred, thick, mark=none] coordinates {(1,1.000000) (2,1.500000) (3,1.833333) (4,2.083333) (5,2.283333) (6,2.450000) (7,2.592857) (8,2.717857) (9,2.828968) (10,2.928968) (11,3.019877) (12,3.103211) (13,3.180134) (14,3.251562) (15,3.318229) (16,3.380729) (17,3.439553) (18,3.495108) (19,3.547740) (20,3.597740) (24,3.775958) (28,3.927171) (32,4.058495) (36,4.174559) (40,4.278543) (44,4.372726) (48,4.458797) (52,4.538044) (56,4.611469) (60,4.679870)};
+\addlegendentry{right endpoint: $\sum 1/n$}
+\end{axis}
+\end{tikzpicture}
+\caption{The same radius can lead to different behavior at the two endpoints.}
+\end{figure}
+
+\section{The root test and coefficient growth}
+
+For $\sumzero a_n(x-c)^n$, the root test examines
+\[
+  \sqrt[n]{\abs{a_n(x-c)^n}}=\sqrt[n]{\abs{a_n}}\abs{x-c}.
+\]
+If
+\[
+  L=\limn \sqrt[n]{\abs{a_n}},
+\]
+then the root test gives convergence when $L\abs{x-c}<1$. If $0<L<\infty$, the radius is $R=1/L$. If $L=0$, then $R=\infty$. If $L=\infty$, then $R=0$.
+
+\begin{examplebox}{Coefficients with exponential growth}
+Find the radius of convergence of $\sumzero 3^n x^n$.
+
+Here $a_n=3^n$, so $\sqrt[n]{\abs{a_n}}=3$. Therefore $R=1/3$. This agrees with the geometric form $\sumzero(3x)^n$, which converges when $\abs{3x}<1$.
+\end{examplebox}
+
+\begin{examplebox}{Coefficients with factorial decay}
+For $\sumzero x^n/n!$, the coefficients are $a_n=1/n!$. They decay faster than any geometric sequence. The radius of convergence is infinite.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+  width=0.9\textwidth,height=6.5cm,
+  xmin=1,xmax=15,ymin=1e-12,ymax=2e7,
+  xlabel={$n$}, ylabel={absolute coefficient},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.03,0.97)},anchor=north west,draw=none,fill=white,fill opacity=0.88,text opacity=1,font=\footnotesize}
+]
+\addplot[chapterred, thick, mark=*] coordinates {(1,3) (2,9) (3,27) (4,81) (5,243) (6,729) (7,2187) (8,6561) (9,19683) (10,59049) (11,177147) (12,531441) (13,1594323) (14,4782969) (15,14348907)}; \addlegendentry{$3^n$}
+\addplot[chapterblue, thick, mark=square*] coordinates {(1,1) (2,0.25) (3,0.11111111) (4,0.0625) (5,0.04) (6,0.027777778) (7,0.020408163) (8,0.015625) (9,0.012345679) (10,0.01) (11,0.0082644628) (12,0.0069444444) (13,0.0059171598) (14,0.0051020408) (15,0.0044444444)}; \addlegendentry{$1/n^2$}
+\addplot[chaptergreen!70!black, thick, mark=triangle*] coordinates {(1,1) (2,0.5) (3,0.16666667) (4,0.041666667) (5,0.0083333333) (6,0.0013888889) (7,0.0001984127) (8,2.4801587e-05) (9,2.7557319e-06) (10,2.7557319e-07) (11,2.5052108e-08) (12,2.0876757e-09) (13,1.6059044e-10) (14,1.1470746e-11) (15,7.6471637e-13)}; \addlegendentry{$1/n!$}
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{Coefficient growth controls the radius of convergence: rapid growth shrinks the radius, rapid decay expands it.}
+\end{figure}
+
+\section{Power series define functions inside the radius}
+
+Inside the interval of convergence, a power series behaves much like a polynomial. Let
+\[
+  f(x)=\sumzero a_n(x-c)^n,\qquad \abs{x-c}<R.
+\]
+The partial sums
+\[
+  p_N(x)=\sum_{n=0}^{N}a_n(x-c)^n
+\]
+are polynomials. If $N$ is large, $p_N(x)$ may approximate $f(x)$ very well.
+
+Approximation quality depends on distance from the center. Near $c$, powers $(x-c)^n$ are small. Near the boundary $\abs{x-c}=R$, the powers are less small, and convergence may be slow.
+
+\begin{examplebox}{Approximating a rational function}
+Use
+\[
+  \frac{1}{1+x}=1-x+x^2-x^3+\cdots,\qquad \abs{x}<1.
+\]
+At $x=0.2$, only a few terms give high accuracy. At $x=0.9$, convergence is much slower. This is not a failure of the series; it is a reminder that power series are local representations.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+  width=0.9\textwidth,height=6.5cm,
+  xmin=1,xmax=55,ymin=1e-12,ymax=1,
+  xlabel={$N$}, ylabel={absolute error},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.98,0.98)},anchor=north east,draw=none,fill=white,fill opacity=0.88,text opacity=1,font=\footnotesize}
+]
+\addplot[chapterblue, thick, domain=1:55, samples=55] {0.2^(x+1)/(1+0.2)}; \addlegendentry{$x=0.2$}
+\addplot[chapterorange, thick, domain=1:55, samples=55] {0.6^(x+1)/(1+0.6)}; \addlegendentry{$x=0.6$}
+\addplot[chapterred, thick, domain=1:55, samples=55] {0.9^(x+1)/(1+0.9)}; \addlegendentry{$x=0.9$}
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{For the series of $1/(1+x)$, convergence slows dramatically as $x$ approaches the boundary $x=1$.}
+\end{figure}
+
+\section{Term-by-term differentiation}
+
+Polynomials can be differentiated term by term. Power series can also be differentiated term by term inside their radius of convergence.
+
+\begin{theorembox}{Differentiating a power series}
+Suppose
+\[
+  f(x)=\sumzero a_n(x-c)^n
+\]
+has radius of convergence $R>0$. Then $f$ is differentiable for $\abs{x-c}<R$, and
+\[
+  f'(x)=\sum_{n=1}^{\infty}n a_n(x-c)^{n-1}.
+\]
+The differentiated series has the same radius of convergence $R$.
+\end{theorembox}
+
+The endpoints may change after differentiation. The radius stays the same, but endpoint convergence can be lost or gained depending on the new numerical series.
+
+\begin{examplebox}{Differentiating the geometric series}
+Start with
+\[
+  \frac{1}{1-x}=\sumzero x^n,\qquad \abs{x}<1.
+\]
+Differentiate both sides:
+\[
+  \frac{1}{(1-x)^2}=\sum_{n=1}^{\infty}n x^{n-1},\qquad \abs{x}<1.
+\]
+Multiplying by $x$ gives
+\[
+  \frac{x}{(1-x)^2}=\sumn n x^n,\qquad \abs{x}<1.
+\]
+\end{examplebox}
+
+\begin{examplebox}{A numerical sum}
+Find $\sumn n/2^n$.
+
+Use
+\[
+  \sumn n x^n=\frac{x}{(1-x)^2},\qquad \abs{x}<1.
+\]
+At $x=1/2$,
+\[
+  \sumn \frac{n}{2^n}=\frac{1/2}{(1-1/2)^2}=2.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth,height=6.5cm,
+  axis lines=middle,
+  xmin=-0.85,xmax=0.85,ymin=0,ymax=25,
+  xlabel={$x$}, ylabel={$y$},
+  samples=240,
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.03,0.97)},anchor=north west,draw=none,fill=white,fill opacity=0.88,text opacity=1,font=\footnotesize}
+]
+\addplot[chapterblue, very thick, domain=-0.78:0.78] {1/(1-x)^2}; \addlegendentry{$1/(1-x)^2$}
+\addplot[chapterorange, thick, domain=-0.82:0.82] {1+2*x+3*x^2+4*x^3}; \addlegendentry{$N=4$}
+\addplot[chaptergreen!70!black, thick, domain=-0.82:0.82] {1+2*x+3*x^2+4*x^3+5*x^4+6*x^5+7*x^6+8*x^7}; \addlegendentry{$N=8$}
+\addplot[chapterpurple, thick, domain=-0.82:0.82] {1+2*x+3*x^2+4*x^3+5*x^4+6*x^5+7*x^6+8*x^7+9*x^8+10*x^9+11*x^10+12*x^11}; \addlegendentry{$N=12$}
+\end{axis}
+\end{tikzpicture}
+\caption{Differentiating the geometric series gives a new power series for $1/(1-x)^2$.}
+\end{figure}
+
+\section{Term-by-term integration}
+
+Power series can also be integrated term by term inside their radius of convergence.
+
+\begin{theorembox}{Integrating a power series}
+Suppose
+\[
+  f(x)=\sumzero a_n(x-c)^n
+\]
+has radius of convergence $R>0$. Then, for $\abs{x-c}<R$,
+\[
+  \int f(x)\,\dd x=C+\sumzero a_n\frac{(x-c)^{n+1}}{n+1}.
+\]
+The integrated series has the same radius of convergence $R$.
+\end{theorembox}
+
+As with differentiation, the radius is unchanged, but endpoints must be checked separately.
+
+\begin{examplebox}{A series for the logarithm}
+Start with
+\[
+  \frac{1}{1+x}=\sumzero(-1)^n x^n,\qquad \abs{x}<1.
+\]
+Integrate from $0$ to $x$:
+\[
+  \int_0^x\frac{1}{1+t}\,\dd t=\sumzero(-1)^n\int_0^x t^n\,\dd t.
+\]
+The left side is $\ln(1+x)$, so
+\[
+  \ln(1+x)=\sumzero(-1)^n\frac{x^{n+1}}{n+1}=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots .
+\]
+The radius is $1$. At $x=1$ the series converges to $\ln 2$; at $x=-1$ it diverges. Thus the interval is $(-1,1]$.
+\end{examplebox}
+
+\begin{examplebox}{A series for arctangent}
+Start with
+\[
+  \frac{1}{1+x^2}=\sumzero(-1)^n x^{2n},\qquad \abs{x}<1.
+\]
+Integrating from $0$ to $x$ gives
+\[
+  \arctan x=\sumzero(-1)^n\frac{x^{2n+1}}{2n+1}.
+\]
+At $x=1$,
+\[
+  \frac{\pi}{4}=1-\frac13+\frac15-\frac17+\cdots .
+\]
+This formula is beautiful but inefficient for computing $\pi$, because convergence at $x=1$ is slow.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth,height=6.5cm,
+  axis lines=middle,
+  xmin=-0.95,xmax=1.02,ymin=-2.2,ymax=1.0,
+  xlabel={$x$}, ylabel={$y$},
+  samples=240,
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.03,0.05)},anchor=south west,draw=none,fill=white,fill opacity=0.88,text opacity=1,font=\footnotesize}
+]
+\addplot[chapterblue, very thick, domain=-0.9:1] {ln(1+x)}; \addlegendentry{$\ln(1+x)$}
+\addplot[chapterorange, thick, domain=-0.9:1] {x-x^2/2+x^3/3}; \addlegendentry{$N=2$}
+\addplot[chaptergreen!70!black, thick, domain=-0.9:1] {x-x^2/2+x^3/3-x^4/4+x^5/5-x^6/6+x^7/7-x^8/8}; \addlegendentry{$N=7$}
+\addplot[chapterpurple, thick, domain=-0.9:1] {x-x^2/2+x^3/3-x^4/4+x^5/5-x^6/6+x^7/7-x^8/8+x^9/9-x^10/10+x^11/11-x^12/12}; \addlegendentry{$N=11$}
+\draw[chapterred, dashed, thick] (axis cs:-1,-2.2)--(axis cs:-1,1.0);
+\end{axis}
+\end{tikzpicture}
+\caption{The logarithm series converges inside its interval and includes the right endpoint $x=1$.}
+\end{figure}
+
+\section{Building new series from old ones}
+
+A small number of known series can generate many others. The most important operations are substitution, multiplication by a polynomial, differentiation, and integration.
+
+\begin{methodbox}{Substitution}
+If
+\[
+  \frac{1}{1-x}=\sumzero x^n,
+\]
+then replacing $x$ with $g(x)$ gives
+\[
+  \frac{1}{1-g(x)}=\sumzero g(x)^n,
+\]
+where $\abs{g(x)}<1$.
+For example,
+\[
+  \frac{1}{1-4x^2}=\sumzero(4x^2)^n=\sumzero4^n x^{2n},
+\]
+with $\abs{x}<1/2$.
+\end{methodbox}
+
+\begin{methodbox}{Cauchy product}
+Suppose
+\[
+  A(x)=\sumzero a_nx^n,
+  \qquad
+  B(x)=\sumzero b_nx^n.
+\]
+Then their product has coefficients obtained by collecting powers:
+\[
+  A(x)B(x)=\sumzero c_nx^n,
+  \qquad
+  c_n=\sum_{k=0}^{n}a_k b_{n-k}.
+\]
+This coefficient formula is a \emph{convolution}. It appears throughout applied mathematics, signal processing, probability, and machine learning.
+\end{methodbox}
+
+\begin{examplebox}{Multiplying two geometric series}
+Since
+\[
+  \frac{1}{1-x}=1+x+x^2+x^3+\cdots,
+\]
+we have
+\[
+  \frac{1}{(1-x)^2}=(1+x+x^2+\cdots)^2.
+\]
+The coefficient of $x^n$ counts the number of pairs of nonnegative integers $(k,n-k)$, which is $n+1$. Therefore
+\[
+  \frac{1}{(1-x)^2}=\sumzero(n+1)x^n.
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.9\textwidth,height=6.5cm,
+  ymin=0,ymax=18,
+  xmin=-0.8,xmax=15.8,
+  xlabel={$n$}, ylabel={coefficient of $x^n$},
+  grid=both, grid style={chaptergray},
+  bar width=8pt,
+  xtick={0,1,...,15}
+]
+\addplot[fill=chapterblue!55, draw=chapterblue] coordinates {(0,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,9) (9,10) (10,11) (11,12) (12,13) (13,14) (14,15) (15,16)};
+\end{axis}
+\end{tikzpicture}
+\caption{Multiplying the geometric series by itself gives coefficients $1,2,3,\ldots$, a convolution of two constant coefficient sequences.}
+\end{figure}
+
+\section{Endpoint convergence after operations}
+
+Differentiation and integration preserve the radius of convergence, but they do not necessarily preserve endpoint behavior. Consider
+\[
+  \sumn \frac{x^n}{n^2}.
+\]
+The ratio test gives $R=1$. At $x=1$ the series is $\sum 1/n^2$, which converges. At $x=-1$ it is $\sum (-1)^n/n^2$, which converges absolutely. Thus the interval is $[-1,1]$.
+
+Differentiate term by term:
+\[
+  \sumn \frac{\dd}{\dd x}\left(\frac{x^n}{n^2}\right)=\sumn \frac{x^{n-1}}{n}.
+\]
+The radius is still $1$, but endpoints change. At $x=1$ this is the harmonic series and diverges. At $x=-1$ it becomes an alternating harmonic series and converges. The differentiated series has interval $[-1,1)$.
+
+Integrating instead gives
+\[
+  C+\sumn\frac{x^{n+1}}{n^2(n+1)},
+\]
+so the endpoints become more favorable because the denominator is larger.
+
+\begin{principlebox}{Radius versus endpoints}
+Term-by-term differentiation and integration preserve the radius of convergence. They do not automatically preserve the interval of convergence. After an operation, endpoints must be tested again.
+\end{principlebox}
+
+\section{Power series and approximation error}
+
+In computation, we use partial sums. If
+\[
+  f(x)=\sumzero a_n(x-c)^n,
+\]
+then the degree-$N$ approximation is
+\[
+  p_N(x)=\sum_{n=0}^{N}a_n(x-c)^n,
+\]
+and the truncation error is
+\[
+  E_N(x)=f(x)-p_N(x).
+\]
+
+\begin{methodbox}{Geometric error}
+For $\abs{x}<1$,
+\[
+  \frac{1}{1-x}=\sum_{n=0}^{N}x^n+\frac{x^{N+1}}{1-x}.
+\]
+Therefore
+\[
+  E_N(x)=\frac{x^{N+1}}{1-x},
+  \qquad
+  \abs{E_N(x)}=\frac{\abs{x}^{N+1}}{\abs{1-x}}.
+\]
+Near $x=1$, the numerator decays slowly and the denominator is small.
+\end{methodbox}
+
+\begin{methodbox}{Alternating series error}
+For an alternating series with decreasing terms, the error after stopping is no larger than the first omitted term. For example,
+\[
+  \ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots,
+\]
+for $0\le x\le 1$. If the partial sum stops before the next term, the error is at most the magnitude of that next term.
+\end{methodbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+  width=0.9\textwidth,height=6.5cm,
+  xmin=-0.95,xmax=0.95,ymin=1e-10,ymax=80,
+  xlabel={$x$}, ylabel={absolute error},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.03,0.97)},anchor=north west,draw=none,fill=white,fill opacity=0.88,text opacity=1,font=\footnotesize}
+]
+\addplot[chapterblue, thick, domain=-0.95:0.95, samples=200] {abs(x^4/(1-x))}; \addlegendentry{$N=3$}
+\addplot[chapterorange, thick, domain=-0.95:0.95, samples=200] {abs(x^7/(1-x))}; \addlegendentry{$N=6$}
+\addplot[chaptergreen!70!black, thick, domain=-0.95:0.95, samples=200] {abs(x^13/(1-x))}; \addlegendentry{$N=12$}
+\addplot[chapterpurple, thick, domain=-0.95:0.95, samples=200] {abs(x^25/(1-x))}; \addlegendentry{$N=24$}
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{The same number of terms gives much larger error near the boundary of convergence.}
+\end{figure}
+
+\section{Generating functions}
+
+A power series can be used not only to represent a function, but also to store a sequence. Given a sequence $a_0,a_1,a_2,\ldots$, the power series
+\[
+  G(x)=\sumzero a_nx^n
+\]
+is called a \emph{generating function} for the sequence.
+
+The function $G$ acts like a compressed representation of all coefficients. Algebraic operations on $G$ can reveal patterns in the sequence.
+
+\begin{examplebox}{Simple counting sequences}
+The sequence $1,1,1,1,\ldots$ has generating function
+\[
+  1+x+x^2+x^3+\cdots=\frac{1}{1-x}.
+\]
+The sequence $1,2,3,4,\ldots$ has generating function
+\[
+  1+2x+3x^2+4x^3+\cdots=\frac{1}{(1-x)^2}.
+\]
+Thus $1/(1-x)^2$ stores the entire sequence of positive integers.
+\end{examplebox}
+
+\begin{examplebox}{A probability generating function}
+Suppose a discrete random variable $X$ takes values $0,1,2,\ldots$ with probabilities $P(X=n)=p_n$. The probability generating function is
+\[
+  G(x)=\sumzero p_nx^n.
+\]
+Since probabilities sum to $1$, $G(1)=1$ whenever the series converges at $x=1$. Differentiation reveals moments:
+\[
+  G'(x)=\sum_{n=1}^{\infty}n p_nx^{n-1},
+  \qquad
+  G'(1)=\sum_{n=1}^{\infty}np_n=E[X],
+\]
+when the expected value exists.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.9cm]
+  \matrix (m) [matrix of nodes, nodes={minimum width=1.0cm, minimum height=0.65cm, draw=chapterblue!60, fill=softblue, anchor=center}, column sep=-\pgflinewidth] {
+    $p_0$ & $p_1$ & $p_2$ & $p_3$ & $\cdots$ & $p_n$ & $\cdots$ \\
+  };
+  \node[process, below=of m, minimum width=8.2cm] (series) {$G(x)=p_0+p_1x+p_2x^2+p_3x^3+\cdots$};
+  \node[goodnode, below left=0.9cm and 0.2cm of series] (norm) {$G(1)=1$};
+  \node[goodnode, below right=0.9cm and 0.2cm of series] (mean) {$G'(1)=E[X]$};
+  \draw[arrow] (m) -- (series);
+  \draw[arrow] (series) -- (norm);
+  \draw[arrow] (series) -- (mean);
+\end{tikzpicture}
+\caption{A probability generating function stores an entire probability mass function and recovers key quantities by evaluation and differentiation.}
+\end{figure}
+
+\section{Power series as features in data science}
+
+In data science and machine learning, a common modeling strategy transforms an input $x$ into a vector of features. Polynomial features use
+\[
+  1,x,x^2,x^3,\ldots,x^N.
+\]
+A linear model in these features has the form
+\[
+  \hat y=b_0+b_1x+b_2x^2+\cdots+b_Nx^N.
+\]
+This is a finite power series. It is linear in the coefficients $b_0,b_1,\ldots,b_N$, even though it may be nonlinear in $x$.
+
+\begin{aibox}{AI-era interpretation}
+Power series provide a conceptual bridge between calculus and modern approximation methods:
+\begin{itemize}
+  \item polynomial regression uses finite power-series features;
+  \item kernel methods can implicitly compare high-dimensional or infinite-dimensional feature vectors;
+  \item numerical libraries evaluate special functions using carefully designed series, rational approximations, and recurrences.
+\end{itemize}
+The lesson is not that every function should be approximated by a huge polynomial everywhere. The lesson is that local approximation and coefficient-based representation are fundamental tools.
+\end{aibox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1cm]
+  \node[process, minimum width=2.0cm] (x) {$x$};
+  \node[process, right=of x, minimum width=3.3cm] (phi) {$\phi_N(x)=(1,x,x^2,\ldots,x^N)$};
+  \node[process, right=of phi, minimum width=3.0cm] (linear) {$b\cdot\phi_N(x)$};
+  \node[goodnode, right=of linear, minimum width=2.0cm] (y) {$\hat y$};
+  \draw[arrow] (x) -- (phi);
+  \draw[arrow] (phi) -- (linear);
+  \draw[arrow] (linear) -- (y);
+  \node[warnnode, below=0.9cm of linear, minimum width=4.5cm] (overfit) {higher degree can overfit noisy data};
+  \draw[thinarrow] (overfit) -- (linear);
+\end{tikzpicture}
+\caption{Polynomial feature models are finite power-series models: nonlinear in $x$, linear in the learned coefficients.}
+\end{figure}
+
+\section{Numerical evaluation and stability}
+
+A power series is often evaluated by adding terms:
+\[
+  a_0+a_1x+a_2x^2+\cdots+a_Nx^N.
+\]
+Naively computing every power separately can be inefficient. A more stable and efficient method for polynomial evaluation is Horner's method.
+
+\begin{methodbox}{Horner's method}
+For
+\[
+  p(x)=a_0+a_1x+a_2x^2+\cdots+a_Nx^N,
+\]
+Horner's method rewrites
+\[
+  p(x)=a_0+x\bigl(a_1+x(a_2+\cdots+x a_N)\cdots\bigr).
+\]
+This reduces the number of multiplications and often improves numerical behavior.
+\end{methodbox}
+
+\begin{examplebox}{Evaluating a truncated exponential series}
+The polynomial
+\[
+  p_N(x)=\sum_{n=0}^{N}\frac{x^n}{n!}
+\]
+approximates $\e^x$. The corresponding power series has infinite radius of convergence, but convergence can require more terms when $\abs{x}$ is large. Infinite radius means eventual convergence for every fixed input, not instant convergence.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+  width=0.9\textwidth,height=6.5cm,
+  xmin=1,xmax=30,ymin=1e-16,ymax=1,
+  xlabel={$N$}, ylabel={relative error},
+  grid=both, grid style={chaptergray},
+  legend style={at={(0.98,0.98)},anchor=north east,draw=none,fill=white,fill opacity=0.88,text opacity=1,font=\footnotesize}
+]
+\addplot[chapterblue, thick, mark=none] coordinates {(1,0.26424112) (2,0.080301397) (3,0.018988157) (4,0.0036598468) (5,0.00059418482) (6,8.3241149e-05) (7,1.0249197e-05) (8,1.1252026e-06) (9,1.1142548e-07) (10,1.0047766e-08) (12,6.3597666e-11) (14,2.9994969e-13) (16,9.8022774e-16) (18,1e-16) (20,1e-16) (22,1e-16) (24,1e-16) (26,1e-16) (28,1e-16) (30,1e-16)}; \addlegendentry{$x=1$}
+\addplot[chapterorange, thick, mark=none] coordinates {(1,0.80085173) (2,0.57680992) (3,0.35276811) (4,0.18473676) (5,0.083917942) (6,0.033508535) (7,0.011904504) (8,0.0038029921) (9,0.0011024881) (10,0.00029233695) (12,1.6149049e-05) (14,6.7038591e-07) (16,2.1647845e-08) (18,5.5883621e-10) (20,1.1790414e-11) (22,2.0712554e-13) (24,3.0069464e-15) (26,1e-16) (28,1e-16) (30,1e-16)}; \addlegendentry{$x=3$}
+\addplot[chapterred, thick, mark=none] coordinates {(1,0.99698084) (2,0.98624603) (3,0.95761989) (4,0.9003676) (5,0.80876394) (6,0.68662572) (7,0.54703919) (8,0.40745266) (9,0.28337574) (10,0.18411421) (12,0.063797197) (14,0.01725699) (16,0.0037180213) (18,0.00065036815) (20,9.3967904e-05) (22,1.1385307e-05) (24,1.1721937e-06) (26,1.0374494e-07) (28,7.9736224e-09) (30,5.3697327e-10)}; \addlegendentry{$x=8$}
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{Even a globally convergent power series can require many terms for larger inputs.}
+\end{figure}
+
+\section{A strategy for power-series problems}
+
+\begin{tipbox}{Power-series workflow}
+When given a power series
+\[
+  \sumzero a_n(x-c)^n,
+\]
+use the following strategy.
+\begin{enumerate}
+  \item Identify the center $c$.
+  \item Use the ratio test or root test to find the radius $R$.
+  \item Write the open interval $c-R<x<c+R$.
+  \item Test endpoints separately.
+  \item State the interval of convergence clearly.
+  \item For function representation problems, start from a known series and use algebraic operations.
+  \item For approximation problems, choose a partial sum and estimate truncation error.
+\end{enumerate}
+\end{tipbox}
+
+\begin{examplebox}{Full interval of convergence}
+Find the interval of convergence of
+\[
+  \sumn \frac{n(x+1)^n}{5^n}.
+\]
+The center is $c=-1$. Use the ratio test:
+\[
+\abs{\frac{u_{n+1}}{u_n}}
+=\abs{\frac{(n+1)(x+1)^{n+1}}{5^{n+1}}\cdot\frac{5^n}{n(x+1)^n}}
+=\frac{\abs{x+1}}{5}\cdot\frac{n+1}{n}.
+\]
+The limit is $\abs{x+1}/5$. Thus the series converges absolutely when $\abs{x+1}<5$, or $-6<x<4$.
+
+At $x=-6$,
+\[
+  \sumn\frac{n(-5)^n}{5^n}=\sumn n(-1)^n,
+\]
+whose terms do not approach $0$. It diverges. At $x=4$,
+\[
+  \sumn\frac{n5^n}{5^n}=\sumn n,
+\]
+which diverges. Therefore the interval is $(-6,4)$.
+\end{examplebox}
+
+\begin{examplebox}{A representation problem}
+Find a power series for $x/(2+x)$ centered at $0$.
+
+Rewrite
+\[
+  \frac{x}{2+x}=\frac{x}{2}\cdot\frac{1}{1+x/2}.
+\]
+Use
+\[
+  \frac{1}{1+u}=\sumzero(-1)^n u^n,
+  \qquad \abs{u}<1.
+\]
+With $u=x/2$,
+\[
+  \frac{x}{2+x}=\frac{x}{2}\sumzero(-1)^n\left(\frac{x}{2}\right)^n
+  =\sumzero(-1)^n\frac{x^{n+1}}{2^{n+1}}.
+\]
+The condition is $\abs{x/2}<1$, so $\abs{x}<2$.
+\end{examplebox}
+
+\section{Core power-series identities}
+
+\begin{principlebox}{Core formulas from this chapter}
+For $\abs{x}<1$,
+\[
+  \frac{1}{1-x}=\sumzero x^n.
+\]
+For $\abs{x}<1$,
+\[
+  \frac{1}{1+x}=\sumzero(-1)^n x^n.
+\]
+For $-1<x\le 1$,
+\[
+  \ln(1+x)=\sumzero(-1)^n\frac{x^{n+1}}{n+1}.
+\]
+For $-1\le x\le 1$,
+\[
+  \arctan x=\sumzero(-1)^n\frac{x^{2n+1}}{2n+1}.
+\]
+For all real $x$,
+\[
+  \sumzero\frac{x^n}{n!}
+\]
+converges. In the next chapter, this series will be identified with $\e^x$ using Taylor's theorem.
+\end{principlebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.1cm]
+  \node[process, minimum width=2.9cm] (geom) {geometric series\\$1/(1-x)$};
+  \node[process, below left=of geom, minimum width=2.9cm] (sub) {substitute\\$x\mapsto g(x)$};
+  \node[process, below=of geom, minimum width=2.9cm] (diff) {differentiate};
+  \node[process, below right=of geom, minimum width=2.9cm] (int) {integrate};
+  \node[goodnode, below=1.3cm of diff, minimum width=7.6cm] (library) {series library: rational functions, logarithms, arctangent, sums};
+  \draw[arrow] (geom) -- (sub);
+  \draw[arrow] (geom) -- (diff);
+  \draw[arrow] (geom) -- (int);
+  \draw[arrow] (sub) -- (library);
+  \draw[arrow] (diff) -- (library);
+  \draw[arrow] (int) -- (library);
+\end{tikzpicture}
+\caption{Many useful power series are generated from the geometric series by algebra and calculus.}
+\end{figure}
+
+\section{Computational notes}
+
+The following Python snippet mirrors the numerical experiments in this chapter. It can be adapted to compare truncation error at different points and degrees.
+
+\begin{lstlisting}[style=pythonstyle, caption={Computing partial sums and geometric error.}]
+import numpy as np
+
+def geometric_partial_sum(x, N):
+    return sum(x**n for n in range(N + 1))
+
+def geometric_error(x, N):
+    return abs(x**(N + 1) / (1 - x))
+
+for x0 in [0.2, 0.6, 0.9]:
+    for N in [4, 8, 16, 32]:
+        approx = geometric_partial_sum(x0, N)
+        error = geometric_error(x0, N)
+        print(x0, N, approx, error)
+\end{lstlisting}
+
+\section{Summary}
+
+A power series is an infinite polynomial of the form
+\[
+  \sumzero a_n(x-c)^n.
+\]
+It converges near its center and may diverge far away. The radius of convergence $R$ describes the guaranteed interior region $\abs{x-c}<R$. The interval of convergence requires endpoint testing.
+
+The geometric series
+\[
+  \frac{1}{1-x}=\sumzero x^n
+\]
+is the foundational model. Through substitution, differentiation, integration, and multiplication, it generates many other series. Inside the radius of convergence, power series can be differentiated and integrated term by term, and the resulting series have the same radius. Endpoint behavior, however, must be checked again.
+
+Power series are also computational tools: they approximate functions, store coefficient sequences, encode probability distributions, and provide finite polynomial feature models for data. Their main limitation is local behavior: power series are strongest near their centers, and convergence can be slow near the boundary of the interval of convergence.
+
+\section{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Explain the difference between a numerical series and a power series.
+  \item What does it mean for a power series to define a function?
+  \item Why does the interval of convergence always center around the center $c$?
+  \item Explain why endpoints must be checked separately.
+  \item Give an example of a power series with radius $1$ and interval $(-1,1)$.
+  \item Give an example of a power series with radius $1$ and interval $[-1,1)$.
+  \item Give an example of a power series with radius $1$ and interval $[-1,1]$.
+  \item Why does term-by-term differentiation preserve the radius but not necessarily the endpoints?
+  \item Why is the geometric series the model for many power-series calculations?
+  \item Explain why a power series often approximates best near its center.
+  \item What is a generating function?
+  \item Explain how a finite polynomial model is related to a truncated power series.
+  \item Why does high degree not automatically imply a better data model?
+  \item What is the difference between convergence and fast convergence?
+  \item Why can a series with infinite radius still require many terms for large $x$?
+\end{enumerate}
+
+\subsection*{Radius and interval of convergence}
+Find the radius and interval of convergence.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=16]
+  \item $\displaystyle \sum_{n=0}^{\infty}x^n$
+  \item $\displaystyle \sum_{n=0}^{\infty}2^n x^n$
+  \item $\displaystyle \sum_{n=0}^{\infty}\frac{x^n}{3^n}$
+  \item $\displaystyle \sum_{n=1}^{\infty}\frac{x^n}{n}$
+  \item $\displaystyle \sum_{n=1}^{\infty}\frac{x^n}{n^2}$
+  \item $\displaystyle \sum_{n=1}^{\infty}n x^n$
+  \item $\displaystyle \sum_{n=1}^{\infty}\frac{(x-2)^n}{n}$
+  \item $\displaystyle \sum_{n=1}^{\infty}\frac{(x+3)^n}{n^2}$
+  \item $\displaystyle \sum_{n=0}^{\infty}\frac{(x-1)^n}{4^n}$
+  \item $\displaystyle \sum_{n=1}^{\infty}\frac{n(x+2)^n}{5^n}$
+  \item $\displaystyle \sum_{n=1}^{\infty}\frac{(x-4)^n}{n3^n}$
+  \item $\displaystyle \sum_{n=1}^{\infty}\frac{(-1)^n(x-1)^n}{n}$
+  \item $\displaystyle \sum_{n=0}^{\infty}\frac{x^n}{n!}$
+  \item $\displaystyle \sum_{n=1}^{\infty}\frac{n!x^n}{10^n}$
+  \item $\displaystyle \sum_{n=1}^{\infty}\frac{(2x-1)^n}{n}$
+  \item $\displaystyle \sum_{n=1}^{\infty}\frac{(3x+2)^n}{n^2}$
+  \item $\displaystyle \sum_{n=0}^{\infty}\frac{x^{2n}}{4^n}$
+  \item $\displaystyle \sum_{n=0}^{\infty}\frac{(x-5)^{2n}}{9^n}$
+  \item $\displaystyle \sum_{n=1}^{\infty}\frac{n^2(x+1)^n}{2^n}$
+  \item $\displaystyle \sum_{n=1}^{\infty}\frac{(x-2)^n}{\sqrt n}$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Representation problems}
+Find a power series centered at $0$ and state where it converges.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=36]
+  \item $\displaystyle \frac{1}{1+x}$
+  \item $\displaystyle \frac{1}{1-2x}$
+  \item $\displaystyle \frac{1}{3-x}$
+  \item $\displaystyle \frac{1}{2+x}$
+  \item $\displaystyle \frac{x}{1-x}$
+  \item $\displaystyle \frac{x^2}{1+x}$
+  \item $\displaystyle \frac{1}{1+x^2}$
+  \item $\displaystyle \frac{x}{1+x^2}$
+  \item $\displaystyle \frac{1}{1-4x^2}$
+  \item $\displaystyle \frac{x^3}{2-x}$
+\end{enumerate}
+\end{multicols}
+
+Find a power series centered at the indicated point.
+\begin{enumerate}[label=\textbf{\arabic*.}, start=46]
+  \item $\displaystyle \frac{1}{5-x}$ centered at $2$.
+  \item $\displaystyle \frac{1}{x}$ centered at $1$.
+  \item $\displaystyle \frac{1}{2+x}$ centered at $-1$.
+  \item $\displaystyle \frac{1}{4+x}$ centered at $0$ and at $1$; compare the radii.
+  \item $\displaystyle \frac{1}{x+3}$ centered at $-2$.
+\end{enumerate}
+
+\subsection*{Differentiation and integration}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=51]
+  \item Differentiate $\displaystyle \sum_{n=0}^{\infty}x^n$ term by term and identify the resulting function.
+  \item Differentiate $\displaystyle \sum_{n=1}^{\infty}\frac{x^n}{n}$ term by term.
+  \item Integrate $\displaystyle \sum_{n=0}^{\infty}x^n$ term by term from $0$ to $x$.
+  \item Integrate $\displaystyle \sum_{n=0}^{\infty}(-1)^n x^{2n}$ term by term from $0$ to $x$.
+  \item Use a differentiated geometric series to find $\displaystyle \sum_{n=1}^{\infty}\frac{n}{3^n}$.
+  \item Use a differentiated geometric series to find $\displaystyle \sum_{n=1}^{\infty}n\left(\frac14\right)^n$.
+  \item Use term-by-term integration to find a power series for $\displaystyle \ln(1-x)$.
+  \item Use term-by-term integration to find a power series for $\displaystyle \ln\left(\frac{1}{1-x}\right)$.
+  \item Find a power series for $\displaystyle \frac{1}{(1-x)^3}$ by differentiating twice.
+  \item Find a power series for $\displaystyle \frac{x^2}{(1-x)^2}$.
+  \item Starting from $\displaystyle \frac{1}{1+x^2}$, derive the arctangent series.
+  \item Determine the interval of convergence of the differentiated series from Exercise 52.
+  \item Determine the interval of convergence of the integrated series from Exercise 53.
+  \item Explain why integrating often improves endpoint convergence.
+  \item Give an example where differentiating changes endpoint convergence.
+\end{enumerate}
+
+\subsection*{Approximation and error}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=66]
+  \item Approximate $\displaystyle \frac{1}{1-0.2}$ using the first four terms of the geometric series.
+  \item Approximate $\displaystyle \frac{1}{1+0.3}$ using the first five terms.
+  \item Approximate $\ln(1.5)$ using the logarithm series with four nonzero terms.
+  \item Use the alternating series error bound to estimate the error in Exercise 68.
+  \item Approximate $\arctan(0.5)$ using the first four nonzero terms.
+  \item Use the geometric error formula to determine how many terms are needed to approximate $1/(1-x)$ at $x=0.5$ within $10^{-6}$.
+  \item Repeat Exercise 71 for $x=0.9$.
+  \item Explain why the answer to Exercise 72 is much larger.
+  \item Approximate $\sum_{n=1}^{\infty} n/2^n$ using partial sums and compare with the exact value.
+  \item Approximate $\pi/4$ using the arctangent series at $x=1$ and discuss why convergence is slow.
+\end{enumerate}
+
+\subsection*{Modeling and applications}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=76]
+  \item A probability distribution has $P(X=n)=C(1/2)^n$ for $n=0,1,2,\ldots$. Use a geometric series to find $C$.
+  \item For the distribution in Exercise 76, use a differentiated geometric series to compute $E[X]$.
+  \item A sequence has generating function $G(x)=1/(1-2x)$. Find the coefficient of $x^n$.
+  \item A sequence has generating function $G(x)=1/(1-x)^2$. Find the coefficient of $x^n$.
+  \item Explain how polynomial regression uses finite power-series features.
+  \item Suppose a model uses features $1,x,x^2,x^3$. Write the model as a truncated power series.
+  \item Discuss why high-degree polynomial features may overfit noisy data.
+  \item In numerical computation, why might a rational approximation be preferred to a power series near a singularity?
+  \item Explain how a power series can store all probabilities of a discrete distribution.
+  \item Describe one connection between power series and kernels in machine learning.
+\end{enumerate}
+
+\subsection*{Python exercises}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=86]
+  \item Write a Python function that computes the $N$th partial sum of the geometric series.
+  \item Plot partial sums of $\sum x^n$ for $N=1,2,5,10$ on $[-0.9,0.9]$.
+  \item Numerically estimate the error in approximating $1/(1-x)$ by its $N$th partial sum at $x=0.8$.
+  \item Write a function that estimates the smallest $N$ needed for a given geometric-series error tolerance.
+  \item Plot partial sums for $\ln(1+x)$ on $[-0.9,1]$.
+  \item Plot partial sums for $\arctan x$ on $[-1,1]$.
+  \item Use Python to compare convergence of the exponential series at $x=1$, $x=5$, and $x=10$.
+  \item Use NumPy convolution to multiply the coefficient lists for $1+x+x^2+\cdots$ by itself and verify the coefficients $1,2,3,\ldots$.
+  \item Generate noisy data from $1/(1+4x^2)$ and fit polynomial models of degrees $2$, $5$, and $12$.
+  \item Plot training error versus polynomial degree for the data in Exercise 94.
+  \item Create a coefficient sequence $a_n=1/n^2$ and investigate numerical convergence at $x=1$ and $x=-1$.
+  \item Create a coefficient sequence $a_n=n$ and investigate convergence at $x=0.5$, $x=0.9$, and $x=1$.
+  \item Implement Horner's method for evaluating a polynomial and compare it with direct evaluation.
+  \item For a Poisson distribution with parameter $\lambda=2$, compute partial sums of its probability generating function.
+  \item Use finite differences to estimate the derivative at $x=1$ of the probability generating function in Exercise 99 and compare it with $E[X]$.
+\end{enumerate}
+
+\subsection*{Challenge exercises}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=101]
+  \item Prove that if $\sum a_nx^n$ has radius $R$, then $\sum n a_n x^{n-1}$ has the same radius.
+  \item Prove the Cauchy product formula for finite polynomials and explain how it extends to power series under convergence assumptions.
+  \item Show that $\sum_{n=1}^{\infty}x^n/n$ converges at $x=-1$ but not at $x=1$.
+  \item Find a power series for $\displaystyle \frac{1}{(1+x)^2}$ and state its interval of convergence.
+  \item Find a power series for $\displaystyle \frac{x}{(1+x)^2}$ and state its interval of convergence.
+  \item Use a generating function to derive the formula for the sum $1+2+\cdots+n$.
+  \item Suppose $a_n$ grows like $5^n$. Predict the radius of convergence of $\sum a_nx^n$.
+  \item Suppose $a_n$ decays like $1/7^n$. Predict the radius of convergence of $\sum a_nx^n$.
+  \item Give an example of a power series with radius $0$ and justify your answer.
+  \item Give an example of a power series with infinite radius and justify your answer.
+\end{enumerate}
+
+\section{Python lab and interactive page}
+
+\begin{itemize}
+  \item \textbf{Lab file:} \texttt{calculus-single-chapter-24-lab.ipynb}. The lab theme is approximating functions with power series, testing convergence numerically, exploring endpoint behavior, and connecting finite polynomial features to data modeling.
+  \item \textbf{Interactive page:} \texttt{calculus-single-chapter-24-interactive.html}. The interactive page lets students change coefficients, centers, radii, and truncation degrees to see how power series behave as functions.
+\end{itemize}
+
+\end{document}

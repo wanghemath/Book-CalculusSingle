@@ -1,0 +1,1457 @@
+% Chapter 28 LaTeX source generated from chapter-28-from-one-variable-to-many.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol,makecell,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots,colormaps}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,patterns.meta,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings,matrix,shapes.misc,3d}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+\allowdisplaybreaks
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple,
+  pdftitle={Chapter 28: From One Variable to Many Variables},
+  pdfauthor={Single Variable Calculus}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 28: From One Variable to Many Variables}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{methodbox}[2][]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Method~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+\lstset{style=pythonstyle}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  axisline/.style={chapterdark,->,>=Latex,thick},
+  vector/.style={->,>=Latex,very thick,chapterblue},
+  downvector/.style={->,>=Latex,very thick,chapterred},
+  note/.style={draw=chapterblue!60,fill=softblue,rounded corners=2pt,align=center,inner sep=4pt,font=\small},
+  process/.style={draw=chapterblue!70!black,fill=softblue,rounded corners=2pt,align=center,minimum width=2.3cm,minimum height=0.85cm,font=\small\sffamily},
+  data/.style={draw=chaptergreen!70!black,fill=softgreen,rounded corners=2pt,align=center,minimum width=2.3cm,minimum height=0.85cm,font=\small\sffamily},
+  danger/.style={draw=chapterred!75!black,fill=softred,rounded corners=2pt,align=center,font=\small\sffamily},
+  arrow/.style={->,>=Latex,thick,chapterdark}
+}
+
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\grad}{\nabla}
+\newcommand{\ds}{\displaystyle}
+
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.8cm}
+{\Huge\bfseries Chapter 28\\[0.35em] From One Variable to Many Variables\par}
+\vspace{0.6cm}
+{\Large Single Variable Calculus\par}
+\vspace{1.0cm}
+\begin{tikzpicture}[scale=1.0]
+  \node[process,minimum width=2.8cm] (curve) at (-4,1.7) {curve\\$y=f(x)$};
+  \node[process,minimum width=2.8cm] (surface) at (0,1.7) {surface\\$z=f(x,y)$};
+  \node[process,minimum width=2.8cm] (loss) at (4,1.7) {loss surface\\$L(\theta_1,\ldots,\theta_n)$};
+  \node[data,minimum width=2.8cm] (deriv) at (-4,-0.3) {derivative\\$f'(a)$};
+  \node[data,minimum width=2.8cm] (grad) at (0,-0.3) {gradient\\$\grad f$};
+  \node[data,minimum width=2.8cm] (jac) at (4,-0.3) {Jacobian\\$J_{\mathbf F}$};
+  \draw[arrow] (curve)--(surface);
+  \draw[arrow] (surface)--(loss);
+  \draw[arrow] (deriv)--(grad);
+  \draw[arrow] (grad)--(jac);
+  \draw[arrow] (curve)--(deriv);
+  \draw[arrow] (surface)--(grad);
+  \draw[arrow] (loss)--(jac);
+  \begin{scope}[yshift=-3.4cm]
+  \begin{axis}[
+    width=12cm,height=5.2cm,
+    axis lines=center,
+    xlabel={$x$},ylabel={$y$},zlabel={$z$},
+    view={135}{27},
+    domain=-2:2,y domain=-2:2,
+    samples=12,samples y=12,
+    colormap/viridis,
+    xtick=\empty,ytick=\empty,ztick=\empty,
+    clip=false
+  ]
+    \addplot3[surf,shader=flat,opacity=0.88] {1.3*exp(-0.22*(x^2+y^2))*cos(deg(1.2*x))*sin(deg(1.1*y))};
+  \end{axis}
+  \end{scope}
+\end{tikzpicture}
+\vfill
+{\large A visual bridge from curves and slopes to surfaces, gradients, integrals, optimization, and AI.\par}
+\end{titlepage}
+
+\tableofcontents
+\mainmatter
+\setcounter{chapter}{27}
+\chapter{From One Variable to Many Variables}
+
+\begin{chaptertheme}
+Single-variable calculus studies a function $y=f(x)$ by asking how outputs change as one input changes. Modern science, statistics, engineering, and machine learning almost never depend on only one input. A prediction may depend on many features, a loss function may depend on thousands or millions of parameters, and a probability model may depend on several random quantities. This final chapter builds the bridge from one-variable calculus to multivariable calculus.
+\end{chaptertheme}
+
+\section{Why one variable is not enough}
+
+A one-variable function is a powerful model when one quantity dominates the behavior of a system. Position may be modeled as a function of time, cost as a function of production level, and a learning curve as a function of training epoch. But many realistic systems have more than one independent variable.
+
+The temperature in a room depends on position and time. The price of a house depends on size, location, age, interest rates, and market conditions. The accuracy of a machine learning model depends on hyperparameters, data quality, architecture, regularization, and optimization choices. Even a simple plane in space requires two independent coordinates.
+
+A function of several variables has the form
+\[
+  f(x_1,x_2,\ldots,x_n),
+\]
+where the input is no longer a number but a vector. In the simplest new case, a function of two variables has the form
+\[
+  z=f(x,y).
+\]
+The graph of $z=f(x,y)$ is usually a surface in three-dimensional space. The domain is a subset of the $xy$-plane, and the output is a height above or below that plane.
+
+\begin{tipbox}{From line to plane}
+Single-variable calculus studies curves $y=f(x)$ in the plane. Multivariable calculus begins by studying surfaces $z=f(x,y)$ in space. The main ideas remain familiar: limits, continuity, derivatives, linear approximation, optimization, accumulation, and approximation. What changes is geometry.
+\end{tipbox}
+
+\subsection*{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{enumerate}
+  \item explain how functions of several variables extend one-variable functions;
+  \item describe domains, graphs, level curves, and slices of functions $z=f(x,y)$;
+  \item compute and interpret partial derivatives;
+  \item understand the gradient as a multivariable derivative;
+  \item use tangent planes as linear approximations;
+  \item interpret directional change and gradient descent in two dimensions;
+  \item view double integrals as two-dimensional accumulation;
+  \item connect single-variable ideas to optimization, data fitting, probability, and machine learning.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ width=\linewidth,height=6.0cm,
+ axis lines=center,
+ xlabel={$x$},ylabel={$y$},zlabel={$f(x,y)$},
+ view={140}{28},
+ domain=-2.5:2.5,y domain=-2.5:2.5,
+ samples=13,samples y=13,
+ colormap/viridis,
+ xtick={-2,0,2},ytick={-2,0,2},ztick={-1,0,1},
+]
+\addplot3[surf,shader=flat,opacity=0.95] {exp(-0.25*(x^2+y^2))*cos(deg(1.5*x))*sin(deg(1.2*y))};
+\end{axis}
+\end{tikzpicture}
+\caption{Surface view.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.82]
+  \draw[axisline] (-3.2,0)--(3.3,0) node[right] {$x$};
+  \draw[axisline] (0,-3.2)--(0,3.3) node[above] {$y$};
+  \foreach \r/\lab in {0.7/{high},1.2/{},1.8/{},2.35/{low}}{
+    \draw[chapterblue!75,thick] (0,0) ellipse ({1.25*\r} and {0.72*\r});
+  }
+  \foreach \x in {-2.5,-1.5,-.5,.5,1.5,2.5}{
+    \draw[chapterorange!65,densely dashed] (\x,-2.5) .. controls (\x+0.6,-1.2) and (\x-0.5,1.2) .. (\x,2.5);
+  }
+  \node[note] at (0,-3.0) {contours: $f(x,y)=k$};
+  \fill[chapterpurple] (0.9,0.55) circle (2pt);
+  \node[right,chapterpurple] at (1.0,0.55) {same height on a curve};
+\end{tikzpicture}
+\caption{Contour view.}
+\end{subfigure}
+\caption{A two-variable function can be visualized as a surface or as contour curves.}
+\end{figure}
+
+\section{Functions of several variables}
+
+\begin{definitionbox}{Function of several variables}
+A function of $n$ variables is a rule that assigns an output number to each input vector in a domain $D\subseteq\R^n$:
+\[
+  f:D\to\R,\qquad (x_1,\ldots,x_n)\mapsto f(x_1,\ldots,x_n).
+\]
+For $n=2$, we often write $z=f(x,y)$. For $n=3$, we often write $w=f(x,y,z)$.
+\end{definitionbox}
+
+The domain matters. In one variable, a domain is usually an interval or a union of intervals. In two variables, the domain may be a disk, rectangle, triangle, annulus, half-plane, or much more complicated region.
+
+\begin{examplebox}{Natural domains}
+Consider
+\[
+  f(x,y)=\sqrt{9-x^2-y^2},\qquad
+  g(x,y)=\ln(x-y),\qquad
+  h(x,y)=\frac{1}{x^2+y^2-1}.
+\]
+For $f$, the expression under the square root must be nonnegative:
+\[
+  9-x^2-y^2\ge0.
+\]
+Thus the domain is the closed disk $x^2+y^2\le9$. The graph is the upper hemisphere of radius $3$.
+
+For $g$, the logarithm requires $x-y>0$, so the domain is the open half-plane $x>y$.
+
+For $h$, the denominator cannot be zero, so the domain is the entire plane except the circle $x^2+y^2=1$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  \begin{scope}[xshift=-5.4cm]
+    \draw[axisline] (-2.2,0)--(2.2,0) node[right] {$x$};
+    \draw[axisline] (0,-2.2)--(0,2.2) node[above] {$y$};
+    \fill[chaptergreen!18,draw=chaptergreen!70!black,thick] (0,0) circle (1.6);
+    \node at (0,-2.55) {$x^2+y^2\le 9$};
+    \node[chaptergreen!60!black] at (0,0) {disk};
+  \end{scope}
+  \begin{scope}
+    \draw[axisline] (-2.4,0)--(2.4,0) node[right] {$x$};
+    \draw[axisline] (0,-2.2)--(0,2.2) node[above] {$y$};
+    \fill[chapterblue!14] (-2.2,-2.2)--(2.2,-2.2)--(2.2,2.2)--cycle;
+    \draw[chapterred,very thick] (-2.0,-2.0)--(2.0,2.0) node[above right] {$x=y$};
+    \node at (0,-2.55) {$x>y$};
+    \node[chapterblue!70!black] at (1.05,-0.85) {half-plane};
+  \end{scope}
+  \begin{scope}[xshift=5.4cm]
+    \draw[axisline] (-2.2,0)--(2.2,0) node[right] {$x$};
+    \draw[axisline] (0,-2.2)--(0,2.2) node[above] {$y$};
+    \fill[chapterorange!10] (-2.05,-2.05) rectangle (2.05,2.05);
+    \draw[chapterred,very thick] (0,0) circle (1.0);
+    \node at (0,-2.55) {$\R^2\setminus\{x^2+y^2=1\}$};
+    \node[chapterred] at (0,1.35) {forbidden circle};
+  \end{scope}
+\end{tikzpicture}
+\caption{In two variables, domain restrictions become regions in the plane.}
+\end{figure}
+
+\begin{warningbox}{Domains become geometric}
+In one variable, domain restrictions often appear as isolated forbidden points or intervals. In two variables, restrictions become geometric regions. Before differentiating or integrating a multivariable function, always identify where it is defined.
+\end{warningbox}
+
+\section{Graphs, slices, and level curves}
+
+A graph in one-variable calculus is a set of points $(x,f(x))$. For a two-variable function $z=f(x,y)$, the graph is the set
+\[
+  \{(x,y,z): z=f(x,y),\ (x,y)\in D\}.
+\]
+Because drawing three-dimensional surfaces can be difficult on a flat page, multivariable calculus uses several complementary views.
+
+\begin{definitionbox}{Slices and level curves}
+A \textbf{slice} is obtained by fixing one variable. If $y=c$, then $z=f(x,c)$ is a one-variable function of $x$. If $x=c$, then $z=f(c,y)$ is a one-variable function of $y$.
+
+A \textbf{level curve} is the set of all points in the input plane where the output is constant:
+\[
+  f(x,y)=k.
+\]
+Level curves are also called contour curves. On a topographic map, they represent points of equal altitude. In statistics and machine learning, contours often represent points of equal loss or equal probability density.
+\end{definitionbox}
+
+\begin{examplebox}{A paraboloid}
+Let
+\[
+  f(x,y)=x^2+y^2.
+\]
+The graph is a bowl-shaped surface. Fixing $y=c$ gives
+\[
+  f(x,c)=x^2+c^2,
+\]
+which is a parabola shifted upward by $c^2$. The level curves are
+\[
+  x^2+y^2=k,
+\]
+which are circles centered at the origin.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=6.1cm,
+  axis lines=center,
+  xlabel={$x$},ylabel={$z$},
+  domain=-3:3,samples=160,
+  ymin=0,ymax=13,
+  legend style={font=\scriptsize,at={(0.03,0.97)},anchor=north west,draw=none,fill=white!80}
+]
+\addplot[very thick,chapterblue] {x^2+4}; \addlegendentry{$y=-2$}
+\addplot[very thick,chaptergreen] {x^2+1}; \addlegendentry{$y=-1$}
+\addplot[very thick,chapterred] {x^2}; \addlegendentry{$y=0$}
+\addplot[very thick,chapterorange] {x^2+1}; \addlegendentry{$y=1$}
+\addplot[very thick,chapterpurple] {x^2+4}; \addlegendentry{$y=2$}
+\end{axis}
+\end{tikzpicture}
+\caption{Slices $z=x^2+c^2$.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.82]
+  \draw[axisline] (-3.4,0)--(3.5,0) node[right] {$x$};
+  \draw[axisline] (0,-3.4)--(0,3.5) node[above] {$y$};
+  \foreach \r/\lab in {1/1,1.414/2,2/4,2.449/6,2.828/8}{
+    \draw[chapterblue,thick] (0,0) circle (\r);
+    \node[chapterblue!70!black,font=\scriptsize] at ({\r/sqrt(2)+0.18},{\r/sqrt(2)+0.18}) {$k=\lab$};
+  }
+  \fill[chapterorange] (0,0) circle (1.6pt);
+\end{tikzpicture}
+\caption{Level curves $x^2+y^2=k$.}
+\end{subfigure}
+\caption{Slices reduce a two-variable function to one-variable functions, while contours show equal-output sets.}
+\end{figure}
+
+\begin{principlebox}{One-variable calculus still appears inside multivariable calculus}
+A slice $f(x,c)$ or $f(c,y)$ is an ordinary one-variable function. This means that derivatives, integrals, Taylor approximations, and numerical methods from earlier chapters remain essential tools.
+\end{principlebox}
+
+\section{Limits and continuity in several variables}
+
+The one-variable limit
+\[
+  \lim_{x\to a}f(x)=L
+\]
+asks what happens as $x$ approaches $a$ from the left and right. In two variables, the limit
+\[
+  \lim_{(x,y)\to(a,b)}f(x,y)=L
+\]
+asks what happens as $(x,y)$ approaches $(a,b)$ from every possible direction and along every possible path. This is a major conceptual change.
+
+\begin{definitionbox}{Limit of a function of two variables}
+We write
+\[
+  \lim_{(x,y)\to(a,b)} f(x,y)=L
+\]
+if $f(x,y)$ becomes arbitrarily close to $L$ whenever $(x,y)$ is sufficiently close to $(a,b)$, regardless of the path by which $(x,y)$ approaches $(a,b)$.
+\end{definitionbox}
+
+\begin{examplebox}{Path dependence}
+Consider
+\[
+  f(x,y)=\frac{x^2-y^2}{x^2+y^2},\qquad (x,y)\ne(0,0).
+\]
+Along the path $y=0$,
+\[
+  f(x,0)=\frac{x^2}{x^2}=1.
+\]
+Along the path $x=0$,
+\[
+  f(0,y)=\frac{-y^2}{y^2}=-1.
+\]
+Because different paths give different limiting values, the limit as $(x,y)\to(0,0)$ does not exist.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,height=6.4cm,
+  axis lines=left,
+  xlabel={$t\to0^+$},ylabel={function value},
+  xmin=0,xmax=2.05,ymin=-1.25,ymax=1.25,
+  legend style={at={(1.02,0.97)},anchor=north west,font=\small}
+]
+\addplot[chapterblue,very thick,domain=0.05:2,samples=50] {1};\addlegendentry{$y=0$}
+\addplot[chapterred,very thick,domain=0.05:2,samples=50] {-1};\addlegendentry{$x=0$}
+\addplot[chaptergreen,very thick,domain=0.05:2,samples=50] {0};\addlegendentry{$y=x$}
+\addplot[chapterorange,very thick,domain=0.05:2,samples=50] {-3/5};\addlegendentry{$y=2x$}
+\end{axis}
+\end{tikzpicture}
+\caption{Different paths toward the same point can give different limiting behavior.}
+\end{figure}
+
+\begin{warningbox}{Checking only a few paths is not enough to prove a limit exists}
+Finding two paths with different limiting values proves that a multivariable limit does not exist. But finding several paths with the same limiting value does not prove that the limit exists. To prove existence, one needs an estimate that controls all paths at once.
+\end{warningbox}
+
+Continuity in several variables follows the same idea as in one variable: a function is continuous at a point if the limit equals the function value there. Polynomials in several variables are continuous everywhere. Rational functions are continuous wherever their denominators are nonzero. Compositions of continuous functions are continuous wherever they are defined.
+
+\section{Partial derivatives}
+
+In one-variable calculus, the derivative measures the instantaneous rate of change as the single input changes. For $z=f(x,y)$, there is no single way for the input to change. We may change $x$ while holding $y$ fixed, change $y$ while holding $x$ fixed, or move in some other direction. The first step is to measure change in coordinate directions.
+
+\begin{definitionbox}{Partial derivatives}
+The partial derivative of $f$ with respect to $x$ at $(a,b)$ is
+\[
+  f_x(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}{h},
+\]
+provided the limit exists. The partial derivative with respect to $y$ at $(a,b)$ is
+\[
+  f_y(a,b)=\lim_{h\to0}\frac{f(a,b+h)-f(a,b)}{h},
+\]
+provided the limit exists.
+\end{definitionbox}
+
+When computing $f_x$, treat $y$ as a constant. When computing $f_y$, treat $x$ as a constant.
+
+\begin{examplebox}{Partial derivatives of a surface}
+Let
+\[
+  f(x,y)=x^2y+3xy^2-e^x\sin y.
+\]
+Then
+\[
+  f_x(x,y)=2xy+3y^2-e^x\sin y,
+\]
+and
+\[
+  f_y(x,y)=x^2+6xy-e^x\cos y.
+\]
+At $(1,0)$,
+\[
+  f_x(1,0)=0,\qquad f_y(1,0)=1-e.
+\]
+The first value describes the slope of the slice in the $x$-direction. The second describes the slope of the slice in the $y$-direction.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth,height=7.0cm,
+  axis lines=center,
+  xlabel={$x$},ylabel={$y$},zlabel={$z$},
+  view={120}{28},
+  domain=-1.6:1.6,y domain=-1.6:1.6,
+  samples=12,samples y=12,
+  colormap/cool,
+  xtick={-1,0,1},ytick={-1,0,1},ztick={0,1,2,4},
+  clip=false
+]
+\addplot3[surf,shader=flat,opacity=0.45] {x^2+y^2};
+\addplot3[chapterblue,very thick,domain=-1.6:1.6,samples=80] (x,0.75,{x^2+0.75^2});
+\addplot3[chapterred,very thick,domain=-1.6:1.6,samples=80] (0.65,x,{0.65^2+x^2});
+\addplot3[only marks,mark=*,mark size=2.0pt,chapterpurple] coordinates {(0.65,0.75,0.985)};
+\end{axis}
+\end{tikzpicture}
+\caption{Partial derivatives are slopes of coordinate slices through a surface.}
+\end{figure}
+
+\begin{tipbox}{Notation}
+Partial derivatives have several common notations:
+\[
+  f_x=\frac{\partial f}{\partial x}=\partial_x f,
+  \qquad
+  f_y=\frac{\partial f}{\partial y}=\partial_y f.
+\]
+The symbol $\partial$ reminds us that we are differentiating with respect to one variable while holding the others fixed.
+\end{tipbox}
+
+\section{The gradient}
+
+Partial derivatives measure coordinate-direction slopes. The gradient packages all first partial derivatives into one vector.
+
+\begin{definitionbox}{Gradient}
+For a differentiable function $f(x,y)$, the gradient is
+\[
+  \grad f(x,y)=\langle f_x(x,y),f_y(x,y)\rangle.
+\]
+For a differentiable function $f(x_1,\ldots,x_n)$, the gradient is
+\[
+  \grad f(x_1,\ldots,x_n)
+  =\left\langle \frac{\partial f}{\partial x_1},\ldots,\frac{\partial f}{\partial x_n}\right\rangle.
+\]
+\end{definitionbox}
+
+The gradient is the multivariable version of the derivative. But it is not just a number. It is a vector pointing in the direction of steepest increase. Its length measures the greatest instantaneous rate of increase.
+
+\begin{examplebox}{Gradient of a quadratic loss}
+Let
+\[
+  L(a,b)=(a-2)^2+4(b+1)^2.
+\]
+Then
+\[
+  L_a(a,b)=2(a-2),\qquad L_b(a,b)=8(b+1),
+\]
+so
+\[
+  \grad L(a,b)=\langle 2(a-2),8(b+1)\rangle.
+\]
+The only point where the gradient is zero is $(2,-1)$. This is the global minimum.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[axisline] (-3.4,0)--(3.7,0) node[right] {$a$};
+  \draw[axisline] (0,-3.0)--(0,3.2) node[above] {$b$};
+  \foreach \rx/\ry/\lev in {0.5/0.25/{1},1.0/0.5/{4},1.5/0.75/{9},2.0/1.0/{16},2.6/1.3/{27}}{
+    \draw[chapterblue!70,thick] (1.2,-0.8) ellipse [x radius=\rx, y radius=\ry];
+    \node[font=\scriptsize,chapterblue!70!black] at ({1.2+\rx+0.25},{-0.8+\ry}) {$\lev$};
+  }
+  \fill[chapterpurple] (1.2,-0.8) circle (2pt) node[below right] {minimum};
+  \foreach \x in {-1.2,0,2.4,3.0}{
+  \foreach \y in {-2.2,-1.4,0.2,1.4}{
+    \pgfmathsetmacro{\gx}{-0.30*(2*(\x-1.2))}
+    \pgfmathsetmacro{\gy}{-0.30*(8*(\y+0.8))/6}
+    \draw[downvector] (\x,\y)--++(\gx,\gy);
+  }}
+  \node[note] at (-1.5,2.5) {arrows show $-\grad L$\\downhill directions};
+\end{tikzpicture}
+\caption{Negative gradients point downhill on a loss surface.}
+\end{figure}
+
+\begin{principlebox}{Stationary points in many variables}
+In one variable, candidates for interior extrema occur where $f'(x)=0$. In several variables, candidates occur where all first partial derivatives are zero:
+\[
+  \grad f=0.
+\]
+This condition is necessary for many interior extrema, but it is not sufficient. A point with $\grad f=0$ may be a local minimum, local maximum, or saddle point.
+\end{principlebox}
+
+\section{Directional derivatives}
+
+The partial derivatives $f_x$ and $f_y$ measure change in the coordinate directions $\langle1,0\rangle$ and $\langle0,1\rangle$. But we may want to know the rate of change in an arbitrary unit direction
+\[
+  \vect u=\langle u_1,u_2\rangle,
+  \qquad \norm{\vect u}=1.
+\]
+
+\begin{definitionbox}{Directional derivative}
+The directional derivative of $f$ at $(a,b)$ in the unit direction $\vect u$ is
+\[
+  D_{\vect u}f(a,b)=\lim_{h\to0}\frac{f((a,b)+h\vect u)-f(a,b)}{h},
+\]
+provided the limit exists.
+\end{definitionbox}
+
+\begin{theorembox}{Directional derivative by dot product}
+If $f$ is differentiable, then
+\[
+  D_{\vect u}f(a,b)=\grad f(a,b)\cdot\vect u.
+\]
+Equivalently,
+\[
+  D_{\vect u}f=\norm{\grad f}\cos\theta,
+\]
+where $\theta$ is the angle between $\grad f$ and $\vect u$.
+\end{theorembox}
+
+Consequently:
+\begin{itemize}
+  \item the maximum directional derivative is $\norm{\grad f}$;
+  \item the direction of maximum increase is $\grad f/\norm{\grad f}$ when $\grad f\ne0$;
+  \item the direction of steepest decrease is $-\grad f/\norm{\grad f}$;
+  \item directions perpendicular to $\grad f$ have zero first-order change.
+\end{itemize}
+This explains why gradients are perpendicular to level curves. Moving along a level curve does not change $f$, so the direction of motion is perpendicular to the gradient.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \draw[axisline] (-3.4,0)--(3.6,0) node[right] {$x$};
+  \draw[axisline] (0,-2.7)--(0,2.8) node[above] {$y$};
+  \draw[chapterblue,very thick] (0,0) ellipse (2.6 and 1.35);
+  \coordinate (P) at (2.0,0.87);
+  \fill[chapterpurple] (P) circle (2pt) node[below right] {$(2,1)$};
+  \draw[vector] (P)--++(1.05,1.05) node[above right] {$\grad f$};
+  \draw[chapterorange,very thick,->,>=Latex] (P)--++(-0.72,1.06) node[above left] {tangent to level curve};
+  \draw[densely dashed,chapterdark] (P)--++(-0.72,1.06);
+  \node[note] at (-1.6,-2.0) {$f(x,y)=x^2+2y^2$\\level curve through $(2,1)$};
+\end{tikzpicture}
+\caption{The gradient is perpendicular to a level curve at a regular point.}
+\end{figure}
+
+\section{Linear approximation and tangent planes}
+
+A central message of single-variable differential calculus is local linearity:
+\[
+  f(a+h)\approx f(a)+f'(a)h.
+\]
+In several variables, local linearity becomes
+\[
+  f(a+h,b+k)\approx f(a,b)+f_x(a,b)h+f_y(a,b)k.
+\]
+The right side is the equation of a plane when we write $z$ for the approximating output.
+
+\begin{definitionbox}{Tangent plane and linearization}
+If $f$ is differentiable near $(a,b)$, then the linearization of $f$ at $(a,b)$ is
+\[
+  L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b).
+\]
+The tangent plane to $z=f(x,y)$ at $(a,b,f(a,b))$ is
+\[
+  z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b).
+\]
+\end{definitionbox}
+
+\begin{examplebox}{Linearizing a nonlinear surface}
+Let
+\[
+  f(x,y)=\sqrt{x^2+y^2+1}.
+\]
+At $(0,0)$, $f(0,0)=1$, and
+\[
+  f_x(x,y)=\frac{x}{\sqrt{x^2+y^2+1}},\qquad
+  f_y(x,y)=\frac{y}{\sqrt{x^2+y^2+1}}.
+\]
+Thus $f_x(0,0)=0$ and $f_y(0,0)=0$, so the linearization is $L(x,y)=1$.
+
+At $(1,2)$, the linearization is
+\[
+  L(x,y)=\sqrt6+\frac{1}{\sqrt6}(x-1)+\frac{2}{\sqrt6}(y-2).
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.85\textwidth,height=7.3cm,
+  axis lines=center,
+  xlabel={$x$},ylabel={$y$},zlabel={$z$},
+  view={130}{28},
+  domain=0:2,y domain=1:3,
+  samples=12,samples y=12,
+  colormap/viridis,
+  xtick={0,1,2},ytick={1,2,3},ztick={2,2.5,3.0,3.5},
+  clip=false
+]
+\addplot3[surf,shader=flat,opacity=0.68] {sqrt(x^2+y^2+1)};
+\addplot3[surf,shader=faceted,draw=chapterorange!80!black,fill=chapterorange!25,opacity=0.55] {sqrt(6)+(1/sqrt(6))*(x-1)+(2/sqrt(6))*(y-2)};
+\addplot3[only marks,mark=*,mark size=2.5pt,chapterpurple] coordinates {(1,2,2.44949)};
+\end{axis}
+\end{tikzpicture}
+\caption{A tangent plane is the local linear approximation to a surface.}
+\end{figure}
+
+\begin{tipbox}{Differentials in several variables}
+The differential form of the linear approximation is
+\[
+  df=f_x\,dx+f_y\,dy.
+\]
+This says that a small change in output is approximately the sum of each partial derivative times the corresponding small input change.
+\end{tipbox}
+
+\section{The chain rule along paths}
+
+Suppose a point moves through the plane according to a parametric path
+\[
+  x=x(t),\qquad y=y(t).
+\]
+If the environment has value $f(x,y)$, then the moving point experiences the one-variable function
+\[
+  F(t)=f(x(t),y(t)).
+\]
+
+\begin{theorembox}{Chain rule for a path}
+If $F(t)=f(x(t),y(t))$, then
+\[
+  \frac{dF}{dt}=f_x(x(t),y(t))\frac{dx}{dt}+f_y(x(t),y(t))\frac{dy}{dt}.
+\]
+Equivalently,
+\[
+  \frac{dF}{dt}=\grad f(x(t),y(t))\cdot\vect r'(t),
+\]
+where $\vect r(t)=\langle x(t),y(t)\rangle$.
+\end{theorembox}
+
+\begin{examplebox}{Moving through a temperature field}
+Let
+\[
+  T(x,y)=40-3x^2-y^2
+\]
+represent temperature. A drone follows
+\[
+  x(t)=\cos t,
+  \qquad
+  y(t)=2\sin t.
+\]
+Then
+\[
+  \grad T(x,y)=\langle -6x,-2y\rangle,
+  \qquad
+  \vect r'(t)=\langle -\sin t,2\cos t\rangle.
+\]
+Thus
+\[
+  \frac{d}{dt}T(x(t),y(t))
+  =\langle -6\cos t,-4\sin t\rangle\cdot\langle -\sin t,2\cos t\rangle
+  =-2\sin t\cos t.
+\]
+The derivative describes how fast the measured temperature changes along the path, not how the whole field changes everywhere.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.47\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[axisline] (-3.4,0)--(3.5,0) node[right] {$x$};
+  \draw[axisline] (0,-3.0)--(0,3.1) node[above] {$y$};
+  \foreach \rx/\ry/\lab in {0.8/1.4/39,1.4/2.2/36,2.0/3.0/31}{
+    \draw[chapterblue!75,thick] (0,0) ellipse [x radius=\rx, y radius=\ry];
+  }
+  \draw[chapterorange,very thick,->,>=Latex,domain=0:340,samples=120] plot ({cos(\x)},{2*sin(\x)});
+  \node[note] at (0,-3.45) {path through temperature field};
+\end{tikzpicture}
+\caption{Path in the input plane.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=5.6cm,
+  axis lines=left,
+  xlabel={$t$},ylabel={value},
+  domain=0:6.283,samples=180,
+  legend style={font=\scriptsize,at={(0.03,0.03)},anchor=south west}
+]
+\addplot[chapterblue,very thick] {40-3*cos(x)^2-4*sin(x)^2};\addlegendentry{$T(x(t),y(t))$}
+\addplot[chapterred,very thick,dashed] {-2*sin(x)*cos(x)};\addlegendentry{$dT/dt$}
+\end{axis}
+\end{tikzpicture}
+\caption{The field becomes a one-variable function along the path.}
+\end{subfigure}
+\caption{The chain rule measures change along a path through a field.}
+\end{figure}
+
+\section{Optimization in several variables}
+
+Optimization was a major theme of earlier chapters. In one variable, we studied critical points, endpoints, second derivatives, Newton's method, and gradient descent. In several variables, optimization becomes the language of data fitting and machine learning.
+
+A typical machine learning problem chooses parameters $\theta_1,\ldots,\theta_n$ to minimize a loss function
+\[
+  L(\theta_1,\ldots,\theta_n).
+\]
+The derivative is the gradient
+\[
+  \grad L=\left\langle \frac{\partial L}{\partial\theta_1},\ldots,\frac{\partial L}{\partial\theta_n}\right\rangle.
+\]
+Gradient descent becomes
+\[
+  \boldsymbol\theta_{k+1}=\boldsymbol\theta_k-\eta\grad L(\boldsymbol\theta_k),
+\]
+where $\eta>0$ is the learning rate.
+
+\begin{examplebox}{Gradient descent in two variables}
+Let
+\[
+  L(a,b)=(a-3)^2+2(b+2)^2.
+\]
+Then
+\[
+  \grad L(a,b)=\langle 2(a-3),4(b+2)\rangle.
+\]
+The gradient descent update is
+\[
+  a_{k+1}=a_k-2\eta(a_k-3),
+  \qquad
+  b_{k+1}=b_k-4\eta(b_k+2).
+\]
+The two coordinates behave like two coupled-looking but actually separate one-variable iterations.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  \draw[axisline] (-3.6,0)--(5.2,0) node[right] {$a$};
+  \draw[axisline] (0,-4.0)--(0,3.3) node[above] {$b$};
+  \foreach \rx/\ry in {0.45/0.32,0.9/0.64,1.35/0.95,1.8/1.27,2.4/1.70,3.0/2.12,3.6/2.55}{
+    \draw[chapterblue!65,thick] (3,-2) ellipse [x radius=\rx, y radius=\ry];
+  }
+  \fill[chapterpurple] (3,-2) circle (2.2pt) node[below right] {minimum};
+  \coordinate (P0) at (-2.5,2.5);
+  \coordinate (P1) at (-0.52,-0.74);
+  \coordinate (P2) at (0.75,-1.48);
+  \coordinate (P3) at (1.56,-1.76);
+  \coordinate (P4) at (2.08,-1.90);
+  \coordinate (P5) at (2.41,-1.96);
+  \coordinate (P6) at (2.62,-1.98);
+  \draw[chapterorange,very thick,->,>=Latex] (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6);
+  \foreach \P in {P0,P1,P2,P3,P4,P5,P6}{\fill[chapterorange] (\P) circle (1.8pt);}
+  \node[note] at (-1.6,-3.25) {$\boldsymbol\theta_{k+1}=\boldsymbol\theta_k-\eta\grad L(\boldsymbol\theta_k)$};
+\end{tikzpicture}
+\caption{Gradient descent follows a sequence of parameter vectors toward a minimum.}
+\end{figure}
+
+\begin{warningbox}{Stationary does not always mean minimum}
+The function
+\[
+  f(x,y)=x^2-y^2
+\]
+has $\grad f(0,0)=\langle0,0\rangle$, but $(0,0)$ is not a local minimum or local maximum. Along the $x$-axis the function increases away from zero, while along the $y$-axis it decreases. Such a point is called a saddle point.
+\end{warningbox}
+
+\section{Data fitting with two parameters}
+
+A simple linear model with one input variable and two parameters is
+\[
+  \hat y=a+bx.
+\]
+The parameters are $a$ and $b$. For data points $(x_i,y_i)$, the mean squared error loss is
+\[
+  L(a,b)=\frac{1}{n}\sum_{i=1}^n(a+bx_i-y_i)^2.
+\]
+This is a function of two variables, even though the model predicts one output from one input. The calculus of training is multivariable because there is more than one parameter.
+
+The partial derivatives are
+\[
+  \frac{\partial L}{\partial a}=\frac{2}{n}\sum_{i=1}^n(a+bx_i-y_i),
+\]
+and
+\[
+  \frac{\partial L}{\partial b}=\frac{2}{n}\sum_{i=1}^n x_i(a+bx_i-y_i).
+\]
+Solving the equations $L_a=0$ and $L_b=0$ gives the least-squares line.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.82]
+  \draw[axisline] (-0.6,0)--(5.7,0) node[right] {$x$};
+  \draw[axisline] (0,-0.2)--(0,5.3) node[above] {$y$};
+  \draw[chapterorange,very thick] (0,0.8)--(5,4.55) node[right] {$\hat y=a+bx$};
+  \foreach \x/\y in {0.2/1.1,0.55/1.4,0.9/1.3,1.3/2.0,1.75/2.3,2.1/2.1,2.55/3.1,3.0/3.0,3.45/3.3,3.9/3.8,4.35/4.2,4.8/4.4}{
+    \fill[chapterblue] (\x,\y) circle (1.8pt);
+  }
+  \node[note] at (2.6,0.65) {fit data by choosing\\intercept $a$ and slope $b$};
+\end{tikzpicture}
+\caption{Data and fitted line.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.82]
+  \draw[axisline] (-3.2,0)--(3.3,0) node[right] {$a-a_*$};
+  \draw[axisline] (0,-2.7)--(0,2.9) node[above] {$b-b_*$};
+  \foreach \rx/\ry/\rot in {0.45/0.25/22,0.9/0.5/22,1.35/0.75/22,1.8/1.0/22,2.25/1.25/22,2.8/1.55/22}{
+    \draw[chapterblue!70,thick,rotate=\rot] (0,0) ellipse [x radius=\rx, y radius=\ry];
+  }
+  \fill[chapterpurple] (0,0) circle (2.2pt) node[below right] {least-squares parameters};
+  \draw[downvector] (-2.4,1.8)--(-1.55,1.15);
+  \draw[downvector] (1.9,1.6)--(1.15,0.9);
+  \node[note] at (0,-2.45) {loss contours $L(a,b)=k$};
+\end{tikzpicture}
+\caption{Optimization in parameter space.}
+\end{subfigure}
+\caption{Least squares for a line is optimization over a two-parameter loss surface.}
+\end{figure}
+
+This example shows why multivariable calculus is foundational for data science. Even a model that looks like a one-variable function may be trained by optimizing a function of many parameters.
+
+\section{Double integrals as two-dimensional accumulation}
+
+The definite integral
+\[
+  \int_a^b f(x)\,dx
+\]
+accumulates a quantity over an interval. A double integral accumulates a quantity over a region in the plane.
+
+If $R=[a,b]\times[c,d]$ is a rectangle, then
+\[
+  \iint_R f(x,y)\,dA
+\]
+is the limit of two-dimensional Riemann sums
+\[
+  \sum_{i=1}^m\sum_{j=1}^n f(x_i^*,y_j^*)\Delta A,
+\]
+where $\Delta A=\Delta x\Delta y$.
+
+If $f(x,y)$ is height, then $\iint_R f(x,y)\,dA$ is volume under a surface. If $f(x,y)$ is density, then the double integral is total mass. If $f(x,y)$ is probability density, then the double integral over a region is probability.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.84]
+  \begin{scope}[xshift=-4.9cm]
+    \draw[axisline] (-0.2,0)--(4.1,0) node[right] {$x$};
+    \draw[axisline] (0,-0.2)--(0,3.3) node[above] {$y$};
+    \fill[chapterblue!10] (0.5,0.5) rectangle (3.6,2.6);
+    \foreach \i in {0,...,6}{\draw[chapterblue!60] ({0.5+\i*0.5167},0.5)--({0.5+\i*0.5167},2.6);}
+    \foreach \j in {0,...,4}{\draw[chapterblue!60] (0.5,{0.5+\j*0.525})--(3.6,{0.5+\j*0.525});}
+    \foreach \i in {0,...,5}{\foreach \j in {0,...,3}{\fill[chapterorange] ({0.758+\i*0.5167},{0.762+\j*0.525}) circle (1.2pt);}}
+    \node[note] at (2.05,-0.65) {midpoints sample $f(x_i^*,y_j^*)$};
+  \end{scope}
+  \begin{scope}[xshift=2.0cm]
+  \begin{axis}[
+    width=7.2cm,height=5.9cm,
+    axis lines=center,
+    xlabel={$x$},ylabel={$y$},zlabel={$z$},
+    view={125}{25},
+    domain=0:3.1416,y domain=0:1.5708,
+    samples=12,samples y=9,
+    colormap/viridis,
+    xtick=\empty,ytick=\empty,ztick=\empty,
+    clip=false
+  ]
+    \addplot3[surf,shader=flat,opacity=0.85] {2+sin(x)*cos(y)};
+  \end{axis}
+  \end{scope}
+\end{tikzpicture}
+\caption{A double integral is the limit of two-dimensional Riemann sums.}
+\end{figure}
+
+\begin{tipbox}{The old idea in a new dimension}
+A single integral uses small lengths $dx$. A double integral uses small areas $dA$. A triple integral uses small volumes $dV$. The conceptual pattern is the same: multiply a local density by a small geometric piece, then add and pass to a limit.
+\end{tipbox}
+
+\section{From derivatives to Jacobians}
+
+For a function $f:\R^n\to\R$, the derivative is represented by the gradient. For a vector-valued function
+\[
+  \vect F(x,y)=\langle F_1(x,y),F_2(x,y)\rangle,
+\]
+the derivative is represented by a matrix of partial derivatives called the Jacobian:
+\[
+  J_{\vect F}(x,y)=
+  \begin{pmatrix}
+  \dfrac{\partial F_1}{\partial x} & \dfrac{\partial F_1}{\partial y} \\
+  \dfrac{\partial F_2}{\partial x} & \dfrac{\partial F_2}{\partial y}
+  \end{pmatrix}.
+\]
+This matrix is the best linear approximation to the vector function near a point. It is the multivariable counterpart of the one-variable derivative $f'(a)$.
+
+\begin{examplebox}{Polar coordinates}
+The polar-to-Cartesian map is
+\[
+  \vect F(r,\theta)=\langle r\cos\theta,r\sin\theta\rangle.
+\]
+Its Jacobian is
+\[
+  J_{\vect F}(r,\theta)=
+  \begin{pmatrix}
+  \cos\theta & -r\sin\theta \\
+  \sin\theta & r\cos\theta
+  \end{pmatrix}.
+\]
+The determinant is
+\[
+  \det J_{\vect F}(r,\theta)=r.
+\]
+This factor explains why area in polar coordinates satisfies
+\[
+  dA=r\,dr\,d\theta.
+\]
+The area element changes because the coordinate transformation stretches small rectangles in the $r\theta$-plane into curved sectors in the $xy$-plane.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \begin{scope}[xshift=-4.5cm]
+    \draw[axisline] (-0.2,0)--(3.8,0) node[right] {$r$};
+    \draw[axisline] (0,-0.2)--(0,2.7) node[above] {$\theta$};
+    \fill[chaptergreen!18,draw=chaptergreen!70!black,thick] (1.5,0.9) rectangle (2.35,1.5);
+    \node[note] at (2.0,-0.55) {small rectangle\\$dr\,d\theta$};
+  \end{scope}
+  \node[font=\Large,chapterdark] at (0,1.2) {$\longmapsto$};
+  \begin{scope}[xshift=3.0cm]
+    \draw[axisline] (-0.2,0)--(4.1,0) node[right] {$x$};
+    \draw[axisline] (0,-0.2)--(0,3.3) node[above] {$y$};
+    \fill[chapterorange!25,draw=chapterorange!80!black,thick]
+      (0.932,1.175) arc[start angle=52,end angle=86,radius=1.5] --
+      (0.165,2.344) arc[start angle=86,end angle=52,radius=2.35] -- cycle;
+    \draw[chapterblue,thick] (0,0) -- ({2.6*cos(52)},{2.6*sin(52)});
+    \draw[chapterblue,thick] (0,0) -- ({2.6*cos(86)},{2.6*sin(86)});
+    \node[note] at (2.35,0.65) {curved sector\\area $\approx r\,dr\,d\theta$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The Jacobian determinant measures how a coordinate map changes area.}
+\end{figure}
+
+\section{Probability, density, and higher-dimensional models}
+
+In Chapter 17, a probability density $f(x)$ satisfied
+\[
+  f(x)\ge0,\qquad \int_{-\infty}^{\infty}f(x)\,dx=1.
+\]
+For two continuous random variables, a joint density $f(x,y)$ satisfies
+\[
+  f(x,y)\ge0,\qquad \iint_{\R^2}f(x,y)\,dA=1.
+\]
+Probabilities are computed by integrating over regions:
+\[
+  P((X,Y)\in R)=\iint_R f(x,y)\,dA.
+\]
+Expected values become double integrals:
+\[
+  E[g(X,Y)]=\iint_{\R^2}g(x,y)f(x,y)\,dA.
+\]
+This is one reason multivariable calculus is required for statistics, machine learning, and data science. Real data are multivariate, and probability models must describe joint behavior.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.82]
+  \draw[axisline] (-3.3,0)--(3.4,0) node[right] {$x$};
+  \draw[axisline] (0,-3.1)--(0,3.2) node[above] {$y$};
+  \foreach \rx/\ry in {0.55/0.32,1.0/0.58,1.45/0.84,1.95/1.13,2.45/1.42,2.95/1.71}{
+    \draw[chapterblue!75,thick,rotate=38] (0,0) ellipse [x radius=\rx, y radius=\ry];
+  }
+  \fill[chapterorange!30,draw=chapterorange!90!black] (-1,-1) rectangle (1,1);
+  \node[note] at (0,-3.45) {integrate density over a region};
+\end{tikzpicture}
+\caption{Contours of a correlated bivariate density.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=6.1cm,
+  axis lines=center,
+  xlabel={$x$},ylabel={$y$},zlabel={$f(x,y)$},
+  view={135}{30},
+  domain=-2.8:2.8,y domain=-2.8:2.8,
+  samples=13,samples y=13,
+  colormap/viridis,
+  xtick=\empty,ytick=\empty,ztick=\empty,
+]
+\addplot3[surf,shader=flat,opacity=0.90] {0.16*exp(-((x^2-1.3*x*y+y^2)/1.15))};
+\end{axis}
+\end{tikzpicture}
+\caption{Surface view of a joint density.}
+\end{subfigure}
+\caption{A bivariate density describes joint behavior of two continuous variables.}
+\end{figure}
+
+\section{How the old themes evolve}
+
+The major themes of this book do not disappear in multivariable calculus. They expand.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}}
+\toprule
+\textbf{Theme} & \textbf{One variable} & \textbf{Many variables}\\
+\midrule
+Local change & $f'(a)$ & gradients, directional derivatives, Jacobians, tangent spaces\\
+Approximation & $f(a+h)\approx f(a)+f'(a)h$ & $f(\vect a+\vect h)\approx f(\vect a)+\grad f(\vect a)\cdot\vect h$\\
+Accumulation & integrals over intervals & integrals over regions, surfaces, and volumes\\
+Optimization & critical point $f'(x)=0$ & stationary point $\grad f=0$, Hessians, algorithms\\
+Change of variables & substitution in one integral & Jacobian determinants for area and volume distortion\\
+\bottomrule
+\end{longtable}
+
+Higher-order approximation uses Hessian matrices and multivariable Taylor polynomials. Change of variables uses determinants of Jacobian matrices to measure area and volume distortion. These are not disconnected new topics; they are the old ideas with vector geometry added.
+
+\section{The bridge to machine learning and AI}
+
+The connection between calculus and AI becomes clearest when one sees a model as a parameterized function.
+
+A model may have parameters
+\[
+  \boldsymbol\theta=\langle\theta_1,\ldots,\theta_n\rangle.
+\]
+Training means minimizing a loss function
+\[
+  L(\boldsymbol\theta).
+\]
+The gradient tells how to update parameters. The Hessian describes local curvature. Taylor approximation explains why second-order methods work. Integrals describe expected loss, probability densities, uncertainty, and continuous averages. Differential equations describe learning dynamics and continuous-time models.
+
+Thus, the path from this book to modern applied mathematics is natural:
+\[
+  \text{derivative}
+  \longrightarrow
+  \text{gradient}
+  \longrightarrow
+  \text{Jacobian and Hessian}
+  \longrightarrow
+  \text{optimization and learning}.
+\]
+Similarly,
+\[
+  \text{integral over an interval}
+  \longrightarrow
+  \text{integral over a region}
+  \longrightarrow
+  \text{probability, geometry, and physics}.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.25cm and 1.2cm]
+  \node[process] (d) {derivative\\$f'(a)$};
+  \node[process,right=of d] (g) {gradient\\$\grad f$};
+  \node[process,right=of g] (j) {Jacobian\\$J_{\mathbf F}$};
+  \node[process,right=of j] (h) {Hessian\\$H_f$};
+  \node[data,below=of g] (opt) {optimization\\gradient descent};
+  \node[data,below=of j] (prob) {probability\\expected loss};
+  \node[data,below=of h] (ai) {AI models\\many parameters};
+  \draw[arrow] (d)--(g);
+  \draw[arrow] (g)--(j);
+  \draw[arrow] (j)--(h);
+  \draw[arrow] (g)--(opt);
+  \draw[arrow] (j)--(prob);
+  \draw[arrow] (opt)--(ai);
+  \draw[arrow] (prob)--(ai);
+  \draw[arrow] (h)--(ai);
+\end{tikzpicture}
+\caption{Single-variable calculus is the first layer of a larger language for modeling, optimization, and learning.}
+\end{figure}
+
+\begin{principlebox}{The main lesson}
+Single-variable calculus is not a small subject that ends with one input. It is the first layer of a much larger language. Every major idea in this course has a multivariable version, and those versions form the mathematical foundation of optimization, statistics, probability, physics, engineering, data science, and AI.
+\end{principlebox}
+
+\section{Computational companion}
+
+The following short Python template mirrors the computations in this chapter: plotting surfaces, contours, gradients, and gradient descent paths.
+
+\begin{lstlisting}[caption={Python template for surfaces, contours, and gradient descent.}]
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Surface and contours
+x = np.linspace(-3, 3, 300)
+y = np.linspace(-3, 3, 300)
+X, Y = np.meshgrid(x, y)
+Z = X**2 + 2*Y**2
+
+plt.contour(X, Y, Z, levels=15)
+plt.axis("equal")
+plt.show()
+
+# Gradient descent for L(a,b) = (a-3)^2 + 2(b+2)^2
+def grad_L(p):
+    a, b = p
+    return np.array([2*(a-3), 4*(b+2)])
+
+eta = 0.18
+p = np.array([-2.5, 2.5])
+trajectory = [p.copy()]
+for k in range(25):
+    p = p - eta * grad_L(p)
+    trajectory.append(p.copy())
+trajectory = np.array(trajectory)
+\end{lstlisting}
+
+\section{Chapter summary}
+
+\begin{itemize}
+  \item A function of several variables takes a vector input and produces an output.
+  \item The graph of $z=f(x,y)$ is a surface, while level curves show constant-output contours in the input plane.
+  \item Slices reduce multivariable functions to one-variable functions.
+  \item Multivariable limits require agreement along all paths.
+  \item Partial derivatives measure change in coordinate directions.
+  \item The gradient collects partial derivatives and points in the direction of steepest increase.
+  \item Directional derivatives are computed by dot products with the gradient.
+  \item Tangent planes are local linear approximations to surfaces.
+  \item The multivariable chain rule measures change along a path.
+  \item Optimization in several variables uses gradients, stationary points, and iterative algorithms.
+  \item Double integrals accumulate quantities over regions.
+  \item Jacobians generalize derivatives for vector-valued maps and explain area distortion.
+  \item Multivariable calculus is essential for probability, statistics, data science, machine learning, and AI.
+\end{itemize}
+
+\section{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}
+\item Explain the difference between a function $f(x)$ and a function $f(x,y)$.
+\item Give three real-world examples of quantities that depend on at least two independent variables.
+\item What is the domain of a two-variable function? Why is it often geometric?
+\item Describe the difference between a surface plot and a contour plot.
+\item What is a slice of a two-variable function?
+\item Why are level curves useful when a surface is hard to visualize?
+\item Explain why multivariable limits are more subtle than one-variable limits.
+\item What does it mean for a two-variable limit to be path-dependent?
+\item Define $f_x(a,b)$ in words and with a limit formula.
+\item Define $f_y(a,b)$ in words and with a limit formula.
+\item Explain why $f_x$ and $f_y$ are not enough to describe every possible direction of change.
+\item What is the gradient of a function $f(x,y)$?
+\item Why is the gradient a vector rather than a number?
+\item What does the direction of the gradient represent?
+\item What does the length of the gradient represent?
+\item Why is the gradient perpendicular to level curves?
+\item What is a tangent plane?
+\item How is the tangent plane related to linear approximation?
+\item What does the multivariable chain rule measure?
+\item Why is gradient descent naturally a multivariable algorithm?
+\end{enumerate}
+
+\subsection*{Domains, graphs, and level curves}
+\begin{enumerate}[resume]
+\item Find the domain of $f(x,y)=\sqrt{4-x^2-y^2}$.
+\item Find the domain of $g(x,y)=\ln(y-x^2)$.
+\item Find the domain of $h(x,y)=1/(xy-1)$.
+\item Describe the graph of $f(x,y)=6-2x-3y$.
+\item Describe the level curves of $f(x,y)=x+y$.
+\item Describe the level curves of $f(x,y)=x^2+y^2$.
+\item Describe the level curves of $f(x,y)=x^2-y^2$.
+\item For $f(x,y)=x^2+4y^2$, sketch several level curves.
+\item For $f(x,y)=e^{-x^2-y^2}$, explain where the function is largest.
+\item For $f(x,y)=\sin x\cos y$, find the slice with $y=0$ and the slice with $x=0$.
+\end{enumerate}
+
+\subsection*{Limits and continuity}
+\begin{enumerate}[resume]
+\item Show that $f(x,y)=x^2+y^2$ is continuous everywhere.
+\item Show that $g(x,y)=1/(x^2+y^2)$ is continuous on its domain.
+\item Evaluate $\lim_{(x,y)\to(0,0)}(x^2+y^2)$.
+\item Evaluate $\lim_{(x,y)\to(1,2)}(3x-y)$.
+\item Show that $\lim_{(x,y)\to(0,0)}xy=0$.
+\item Show that $\lim_{(x,y)\to(0,0)}(x^2y)/(x^2+y^2)=0$.
+\item Show that $\lim_{(x,y)\to(0,0)}x/(x^2+y^2)$ does not exist.
+\item Show that $\lim_{(x,y)\to(0,0)}xy/(x^2+y^2)$ does not exist by comparing paths.
+\item Investigate $\lim_{(x,y)\to(0,0)}(x^2y^2)/(x^2+y^2)$.
+\item Explain why agreement along the paths $y=0$ and $x=0$ does not prove that a multivariable limit exists.
+\end{enumerate}
+
+\subsection*{Partial derivatives and gradients}
+\begin{enumerate}[resume]
+\item Find $f_x$ and $f_y$ for $f(x,y)=x^3+xy^2$.
+\item Find $f_x$ and $f_y$ for $f(x,y)=e^{xy}$.
+\item Find $f_x$ and $f_y$ for $f(x,y)=\ln(x^2+y^2)$.
+\item Find $f_x$ and $f_y$ for $f(x,y)=\sin(x+y)$.
+\item Find $f_x$ and $f_y$ for $f(x,y)=x^2e^y$.
+\item Compute $\grad f(1,2)$ for $f(x,y)=x^2+3xy+y^2$.
+\item Compute $\grad f(0,0)$ for $f(x,y)=e^{x-y}$.
+\item Compute $\grad f(2,1)$ for $f(x,y)=\sqrt{x^2+y^2}$.
+\item For $f(x,y)=x^2+y^2$, find all points where $\grad f=0$.
+\item For $f(x,y)=x^2-y^2$, find all points where $\grad f=0$ and classify the origin informally.
+\end{enumerate}
+
+\subsection*{Directional derivatives and tangent planes}
+\begin{enumerate}[resume]
+\item For $f(x,y)=x^2+y^2$, compute the directional derivative at $(1,1)$ in the direction $\vect u=\langle1/\sqrt2,1/\sqrt2\rangle$.
+\item For $f(x,y)=xy$, compute the directional derivative at $(2,3)$ in the direction $\vect u=\langle3/5,4/5\rangle$.
+\item Find the direction of steepest increase for $f(x,y)=x^2+4y^2$ at $(1,1)$.
+\item Find the maximum directional derivative for $f(x,y)=e^{xy}$ at $(1,0)$.
+\item Find the tangent plane to $z=x^2+y^2$ at $(1,2,5)$.
+\item Find the tangent plane to $z=e^{x+y}$ at $(0,0,1)$.
+\item Find the linearization of $f(x,y)=\sqrt{x+y}$ at $(1,3)$.
+\item Use linearization to approximate $\sqrt{4.05}$ by treating it as $f(x,y)=\sqrt{x+y}$ near $(1,3)$.
+\item Find the tangent plane to $z=\ln(x^2+y^2)$ at $(1,1,\ln2)$.
+\item Explain geometrically why a tangent plane is the best local linear model of a surface.
+\end{enumerate}
+
+\subsection*{Chain rule and paths}
+\begin{enumerate}[resume]
+\item Let $f(x,y)=x^2+y^2$, $x(t)=\cos t$, and $y(t)=\sin t$. Compute $d(f(x(t),y(t)))/dt$ directly and by the chain rule.
+\item Let $f(x,y)=xy$, $x(t)=t^2$, and $y(t)=e^t$. Compute $d(f(x(t),y(t)))/dt$.
+\item Let $T(x,y)=20-x^2-2y^2$ and $\vect r(t)=\langle t,1-t\rangle$. Compute the rate of change of temperature along the path.
+\item Let $f(x,y)=\sin(xy)$ and $x(t)=t$, $y(t)=t^2$. Compute $d(f(x(t),y(t)))/dt$.
+\item Explain why the chain rule along a path converts a multivariable problem into a one-variable problem.
+\item A particle moves through a height field $h(x,y)$. What does $dh/dt$ represent?
+\item Suppose $\grad f$ is perpendicular to $\vect r'(t)$ along a path. What can you say about $f(\vect r(t))$ locally?
+\item Suppose a moving object follows a level curve of $f$. What is the relationship between its velocity and the gradient?
+\item Construct an example where $f(x(t),y(t))$ is constant even though $x(t)$ and $y(t)$ change.
+\item Construct an example where $x(t)$ and $y(t)$ are periodic but $f(x(t),y(t))$ is not constant.
+\end{enumerate}
+
+\subsection*{Optimization and data fitting}
+\begin{enumerate}[resume]
+\item Find the stationary point of $L(a,b)=(a-1)^2+(b+2)^2$.
+\item Find the stationary point of $L(a,b)=3(a-4)^2+5(b+1)^2$.
+\item Explain why $L(a,b)=a^2+b^2$ has a global minimum at $(0,0)$.
+\item Explain why $f(x,y)=x^2-y^2$ has a saddle point at $(0,0)$.
+\item For $L(a,b)=(a-3)^2+2(b+2)^2$, write the gradient descent update.
+\item For the same $L$, determine whether $\eta=0.1$ gives stable one-step coordinate updates.
+\item Derive $\partial L/\partial a$ for $L(a,b)=\frac1n\sum_{i=1}^n(a+bx_i-y_i)^2$.
+\item Derive $\partial L/\partial b$ for the same least-squares loss.
+\item Explain why fitting a line with intercept and slope is a two-variable optimization problem.
+\item Explain how multivariable calculus appears in neural network training.
+\end{enumerate}
+
+\subsection*{Double integrals and accumulation}
+\begin{enumerate}[resume]
+\item Interpret $\iint_R f(x,y)\,dA$ when $f$ is height.
+\item Interpret $\iint_R \rho(x,y)\,dA$ when $\rho$ is density.
+\item Approximate $\iint_{[0,1]\times[0,1]}(x+y)\,dA$ using a $2$ by $2$ midpoint rule.
+\item Compute $\iint_{[0,1]\times[0,1]}(x+y)\,dA$ exactly by iterated integration.
+\item Compute $\iint_{[0,1]\times[0,2]}xy\,dA$ exactly.
+\item Explain why $dA$ plays the role that $dx$ played in one-variable integration.
+\item If $f(x,y)$ is a joint probability density, what must $\iint f(x,y)\,dA$ equal?
+\item If $f(x,y)$ is a joint density, express $P(0\le X\le1,0\le Y\le2)$ as a double integral.
+\item Explain how a double integral can compute expected loss.
+\item Describe one situation where a triple integral would be needed.
+\end{enumerate}
+
+\subsection*{Python and computational exercises}
+\begin{enumerate}[resume]
+\item Use Python to plot the surface $z=x^2+y^2$ over $[-2,2]\times[-2,2]$.
+\item Use Python to plot contour curves of $f(x,y)=x^2+4y^2$.
+\item Use finite differences to approximate $f_x(1,2)$ and $f_y(1,2)$ for $f(x,y)=e^{xy}$.
+\item Use Python to draw the gradient field of $f(x,y)=x^2+y^2$.
+\item Use Python to implement gradient descent for $L(a,b)=(a-2)^2+3(b+1)^2$.
+\item Experiment with different learning rates in the previous problem and describe what happens.
+\item Generate synthetic data from $y=1+2x+\varepsilon$ and fit a line by least squares using \texttt{np.linalg.lstsq}.
+\item Plot the least-squares loss contours for the previous problem.
+\item Approximate $\iint_{[0,1]\times[0,1]} e^{-(x^2+y^2)}\,dA$ using midpoint sums with increasing grid sizes.
+\item Use Python to estimate the probability inside the unit disk for a standard bivariate normal density by numerical integration over a square grid.
+\end{enumerate}
+
+\subsection*{Challenge and synthesis exercises}
+\begin{enumerate}[resume]
+\item Explain how the derivative, gradient, and Jacobian are different versions of the same local-linear idea.
+\item Explain how substitution in one-variable calculus becomes the Jacobian determinant in multivariable calculus.
+\item Compare the tangent line to a curve with the tangent plane to a surface.
+\item Compare the Mean Value Theorem in one variable with the directional derivative idea in several variables.
+\item Explain why the Hessian matrix should be viewed as the multivariable version of the second derivative.
+\item Give an example of a function of two variables that has a local minimum, and explain why.
+\item Give an example of a function of two variables that has a saddle point, and explain why.
+\item Describe how one-variable Taylor polynomials lead naturally to multivariable Taylor polynomials.
+\item Write a short paragraph explaining why single-variable calculus is necessary preparation for statistics and machine learning.
+\item Write a short paragraph explaining which topic from this book you expect to be most useful in multivariable calculus and why.
+\end{enumerate}
+
+\section*{Python lab and interactive page}
+\addcontentsline{toc}{section}{Python lab and interactive page}
+\textbf{Lab file:} \texttt{calculus-single-chapter-28-lab.ipynb}
+
+Lab theme: visualizing two-variable surfaces, contour plots, gradients, tangent planes, gradient descent paths, and double-integral Riemann sums as a bridge to multivariable calculus.
+
+\textbf{Interactive page:} \texttt{calculus-single-chapter-28-interactive.html}
+
+The interactive page should allow students to rotate surfaces, adjust contour levels, move a point on a surface, view the gradient vector, and compare one-dimensional slices with the full two-dimensional surface.
+
+\end{document}

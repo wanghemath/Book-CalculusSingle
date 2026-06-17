@@ -1,0 +1,27 @@
+---
+title: "Projects and Capstones"
+---
+
+# Projects and Capstones
+
+This appendix collects larger projects suitable for homework, group work, independent study, or final presentations.
+
+## Project 1. Numerical differentiation and noise
+
+Study how finite-difference derivatives behave when data include measurement noise.
+
+## Project 2. Gradient descent in one variable
+
+Fit a one-parameter model by minimizing a loss function.
+
+## Project 3. Numerical integration from sampled data
+
+Approximate distance, energy, probability, or average value from a data table.
+
+## Project 4. Logistic growth and model fitting
+
+Use a first-order differential equation to model population or adoption curves.
+
+## Project 5. Taylor approximation and activation functions
+
+Approximate functions such as $e^x$, $	anh x$, and the logistic sigmoid using polynomials.

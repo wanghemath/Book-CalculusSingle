@@ -1,0 +1,1541 @@
+
+% Chapter 8 LaTeX source generated from chapter-08-implicit-inverse-related-rates.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{amsthm}
+\usepackage{booktabs,array,tabularx,multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 8: Implicit, Inverse, and Related Rates}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinny/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\D}{\dfrac{d}{dx}}
+\newcommand{\Dt}{\dfrac{d}{dt}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\diff}{\,\mathrm d}
+\newcommand{\inv}{^{-1}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.25in}
+{\Huge\bfseries Implicit Differentiation,\\[0.08em] Inverse Functions,\\[0.08em] and Related Rates\par}
+\vspace{0.18in}
+{\Large Chapter 8\par}
+\vspace{0.28in}
+
+\begin{tikzpicture}[scale=1.0]
+  \node[process, minimum width=3.0cm, font=\small] (rel) at (-5.2,0.85) {Implicit relation\\$F(x,y)=0$};
+  \node[process, minimum width=3.0cm, font=\small] (inv) at (0,0.85) {Inverse function\\$f^{-1}$};
+  \node[process, minimum width=3.0cm, font=\small] (rates) at (5.2,0.85) {Related rates\\$\Dt$};
+  \node[goodnode, minimum width=3.0cm, font=\small] (slope) at (-5.2,-1.05) {Solve for\\$dy/dx$};
+  \node[goodnode, minimum width=3.0cm, font=\small] (recip) at (0,-1.05) {Reverse input-output\\reciprocal slopes};
+  \node[goodnode, minimum width=3.0cm, font=\small] (prop) at (5.2,-1.05) {Propagate rates\\through equations};
+  \draw[arrow] (rel) -- (slope);
+  \draw[arrow] (inv) -- (recip);
+  \draw[arrow] (rates) -- (prop);
+  \draw[arrow, chapterpurple] (slope) -- node[above, font=\scriptsize, fill=white, inner sep=1pt] {Chain Rule} (recip);
+  \draw[arrow, chapterpurple] (recip) -- node[above, font=\scriptsize, fill=white, inner sep=1pt] {Chain Rule} (prop);
+\end{tikzpicture}
+\vspace{0.25in}
+
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.2cm,height=6.1cm,
+    axis lines=middle,
+    xmin=-5.8,xmax=5.8,ymin=-5.8,ymax=5.8,
+    xlabel={$x$}, ylabel={$y$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    clip=false,
+    legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+  ]
+    \addplot[very thick, chapterblue, domain=0:2*pi, samples=260, variable=\t] ({5*cos(\t)},{5*sin(\t)});
+    \addlegendentry{$x^2+y^2=25$}
+    \addplot[very thick, chapterorange, domain=-1.2:5.5, samples=2] {4 - 0.75*(x-3)};
+    \addlegendentry{tangent at $(3,4)$}
+    \addplot[only marks, mark=*, mark size=2.5pt, chapterred] coordinates {(3,4)};
+    \draw[chaptergreen, very thick, -Latex] (axis cs:0,0) -- (axis cs:3,4) node[midway, left, font=\small] {radius};
+    \node[anchor=south west, text=chapterred, font=\small] at (axis cs:3,4) {$(3,4)$};
+  \end{axis}
+\end{tikzpicture}
+
+\vfill
+{\large Differentiating relationships, reversing functions, and tracking changing quantities\par}
+\end{titlepage}
+
+\tableofcontents
+
+\mainmatter
+\setcounter{chapter}{7}
+\chapter{Implicit Differentiation, Inverse Functions, and Related Rates}
+
+In the first chapters of this book, most functions were presented explicitly as $y=f(x)$. This notation is powerful because the input-output structure is visible. For example, if
+\[
+  y=x^2+3x-1,
+\]
+then each input $x$ determines one output $y$, and the derivative can be computed by differentiating the formula on the right.
+
+Many important relationships are not naturally written in explicit form. A circle is more naturally described by
+\[
+  x^2+y^2=25
+\]
+than by two separate functions $y=\sqrt{25-x^2}$ and $y=-\sqrt{25-x^2}$. A statistical contour, an engineering constraint, a level set of a loss function, and an equation of state in physics are often given by an equation involving several quantities at once. In such cases, calculus must work with relationships, not only with explicit formulas.
+
+This chapter develops three connected ideas. First, \textbf{implicit differentiation} allows us to differentiate an equation such as $F(x,y)=0$ even when solving for $y$ explicitly is inconvenient or impossible. Second, the derivative of an \textbf{inverse function} explains how rates of change transform when we reverse input and output. Third, \textbf{related rates} problems use equations among changing quantities to transfer information from one derivative to another.
+
+\begin{chaptertheme}
+An equation can describe a relationship even when it does not explicitly solve for one variable in terms of another.
+
+The central question of this chapter is:
+\[
+  \text{If two quantities are connected by an equation, how does a change in one force a change in the other?}
+\]
+\end{chaptertheme}
+
+\section*{Learning goals}
+\addcontentsline{toc}{section}{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{enumerate}
+  \item distinguish explicit and implicit descriptions of curves;
+  \item use implicit differentiation to compute $dy/dx$;
+  \item find tangent and normal lines to implicitly defined curves;
+  \item identify horizontal and vertical tangents on implicit curves;
+  \item compute second derivatives implicitly in simple examples;
+  \item state and use the derivative formula for inverse functions;
+  \item derive and use derivatives of inverse trigonometric functions;
+  \item use logarithmic differentiation for products, quotients, powers, and variable exponents;
+  \item solve related rates problems using a structured method;
+  \item interpret related rates geometrically and physically;
+  \item use Python to plot implicit curves and verify derivative formulas;
+  \item connect implicit differentiation to constrained models, inverse transformations, and sensitivity analysis.
+\end{enumerate}
+
+\section{Explicit and implicit descriptions}
+
+An \textbf{explicit} formula solves for the dependent variable directly. For example,
+\[
+  y=f(x)=x^3-2x+1
+\]
+is explicit because the value of $y$ is displayed as a function of $x$.
+
+An \textbf{implicit} equation describes a relationship among variables without necessarily solving for one of them. For example,
+\[
+  x^2+y^2=25
+\]
+describes a circle. It does not define $y$ as a single function of $x$ on the entire circle, because for many values of $x$ there are two corresponding values of $y$.
+
+\begin{definitionbox}{Implicitly defined curve}
+An equation of the form
+\[
+  F(x,y)=0
+\]
+defines an \textbf{implicit curve} in the plane. A point $(a,b)$ lies on the curve if
+\[
+  F(a,b)=0.
+\]
+Near some points, the equation may determine $y$ as a differentiable function of $x$. Near other points, it may determine $x$ as a differentiable function of $y$, or it may fail to behave like a function at all.
+\end{definitionbox}
+
+\begin{examplebox}{A circle as an implicit curve}
+The equation
+\[
+  x^2+y^2=25
+\]
+can be written as
+\[
+  F(x,y)=x^2+y^2-25=0.
+\]
+Solving explicitly for $y$ gives
+\[
+  y=\sqrt{25-x^2}\qquad\text{and}\qquad y=-\sqrt{25-x^2}.
+\]
+The single implicit equation contains two explicit branches, joined at the endpoints. The implicit form preserves symmetry; the explicit form forces us to choose a dependent variable.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.5cm,height=6.0cm,
+  axis lines=middle,
+  xmin=-6,xmax=6,ymin=-6,ymax=6,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  axis equal image,
+  legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west}
+]
+  \addplot[very thick, chapterblue, domain=0:2*pi, samples=280, variable=\t] ({5*cos(\t)},{5*sin(\t)});
+  \addlegendentry{implicit curve}
+  \addplot[very thick, chaptergreen, domain=-5:5, samples=200] {sqrt(25-x^2)};
+  \addlegendentry{upper branch}
+  \addplot[very thick, chapterorange, domain=-5:5, samples=200] {-sqrt(25-x^2)};
+  \addlegendentry{lower branch}
+\end{axis}
+\end{tikzpicture}
+\caption{The circle $x^2+y^2=25$ is one implicit curve but two explicit functions of $x$.}
+\end{figure}
+
+\begin{examplebox}{An ellipse and the level-set viewpoint}
+The equation
+\[
+  \frac{x^2}{9}+\frac{y^2}{4}=1
+\]
+describes an ellipse. Solving for $y$ gives
+\[
+  y=\pm 2\sqrt{1-\frac{x^2}{9}}.
+\]
+The implicit form is simpler and more geometric. It also makes clear that the ellipse is the level set $F(x,y)=1$ for
+\[
+  F(x,y)=\frac{x^2}{9}+\frac{y^2}{4}.
+\]
+\end{examplebox}
+
+\begin{tipbox}{Level-set viewpoint}
+An implicit curve can be viewed as a level set:
+\[
+  F(x,y)=c.
+\]
+In multivariable calculus, this viewpoint becomes central. Gradients are perpendicular to level curves, and constrained optimization studies extrema along such curves.
+\end{tipbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.5cm,height=6.0cm,
+  axis lines=middle,
+  xmin=-4.3,xmax=4.3,ymin=-3.2,ymax=3.2,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  axis equal image,
+  legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west}
+]
+  \addplot[very thick, chapterblue, domain=0:2*pi, samples=240, variable=\t] ({3*cos(\t)},{2*sin(\t)});
+  \addlegendentry{$F(x,y)=1$}
+  \addplot[thin, chapterblue!30, domain=0:2*pi, samples=180, variable=\t] ({1.5*cos(\t)},{1*sin(\t)});
+  \addplot[thin, chapterblue!30, domain=0:2*pi, samples=180, variable=\t] ({2.35*cos(\t)},{1.57*sin(\t)});
+  \addplot[thin, chapterblue!30, domain=0:2*pi, samples=180, variable=\t] ({3.65*cos(\t)},{2.43*sin(\t)});
+  \node[font=\small, text=chapterblue] at (axis cs:2.6,2.2) {level sets of $F$};
+\end{axis}
+\end{tikzpicture}
+\caption{The ellipse is one member of a family of level curves for $F(x,y)=x^2/9+y^2/4$.}
+\end{figure}
+
+\section{Implicit differentiation}
+
+Suppose $x$ and $y$ are related by an equation. If $y$ depends on $x$, then $y$ should be treated as a function of $x$, even if we do not write that function explicitly. Thus when differentiating an expression involving $y$, the Chain Rule must be used:
+\[
+  \D(y^2)=2y\frac{dy}{dx},\qquad
+  \D(\sin y)=\cos y\frac{dy}{dx},\qquad
+  \D(\e^y)=\e^y\frac{dy}{dx}.
+\]
+
+\begin{principlebox}{Implicit differentiation}
+When differentiating an equation involving $x$ and $y$, treat $y$ as a function of $x$.
+Every time a derivative lands on an expression involving $y$, multiply by $dy/dx$ according to the Chain Rule.
+\end{principlebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.0cm]
+  \node[process, minimum width=3.0cm] (eq) {Equation\\$F(x,y)=0$};
+  \node[process, right=1.35cm of eq, minimum width=3.0cm] (diff) {Differentiate\\with respect to $x$};
+  \node[process, right=1.35cm of diff, minimum width=3.0cm] (chain) {Use Chain Rule\\on every $y$};
+  \node[process, below=1.05cm of diff, minimum width=3.0cm] (solve) {Collect terms\\and solve for $dy/dx$};
+  \draw[arrow] (eq) -- (diff);
+  \draw[arrow] (diff) -- (chain);
+  \draw[arrow] (chain) |- (solve);
+  \draw[arrow] (solve) -| (eq.south);
+  \node[warnnode, below=1.05cm of eq, text width=3.4cm] {Do not treat $y$ as a constant.};
+\end{tikzpicture}
+\caption{Implicit differentiation is ordinary differentiation plus careful use of the Chain Rule.}
+\end{figure}
+
+\begin{examplebox}{The slope of a circle}
+Find $dy/dx$ for the circle
+\[
+  x^2+y^2=25.
+\]
+Differentiate both sides with respect to $x$:
+\[
+  2x+2y\frac{dy}{dx}=0.
+\]
+Solving for $dy/dx$ gives
+\[
+  \frac{dy}{dx}=-\frac{x}{y}.
+\]
+At $(3,4)$, the slope is $-3/4$, so the tangent line is
+\[
+  y-4=-\frac34(x-3).
+\]
+This agrees with geometry: the radius from the origin to $(3,4)$ has slope $4/3$, so the tangent line has negative reciprocal slope $-3/4$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.8cm,height=6.0cm,
+  axis lines=middle,
+  xmin=-5.8,xmax=5.8,ymin=-5.8,ymax=5.8,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  axis equal image,
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=0:2*pi, samples=260, variable=\t] ({5*cos(\t)},{5*sin(\t)});
+  \addplot[very thick, chapterorange, domain=-2:6, samples=2] {4 - 0.75*(x-3)};
+  \addplot[only marks, mark=*, mark size=2.4pt, chapterred] coordinates {(3,4)};
+  \draw[chaptergreen, very thick, -Latex] (axis cs:0,0) -- (axis cs:3,4);
+  \node[font=\small, text=chaptergreen, anchor=east] at (axis cs:1.7,2.4) {radius slope $4/3$};
+  \node[font=\small, text=chapterorange, anchor=west] at (axis cs:3.7,3.15) {tangent slope $-3/4$};
+\end{axis}
+\end{tikzpicture}
+\caption{For a circle centered at the origin, the tangent is perpendicular to the radius.}
+\end{figure}
+
+\begin{examplebox}{A curve that is difficult to solve explicitly}
+Find $dy/dx$ if
+\[
+  x^3+y^3=6xy.
+\]
+Differentiating both sides gives
+\[
+  3x^2+3y^2\frac{dy}{dx}=6\left(x\frac{dy}{dx}+y\right).
+\]
+Collecting terms involving $dy/dx$,
+\[
+  (3y^2-6x)\frac{dy}{dx}=6y-3x^2.
+\]
+Therefore
+\[
+  \frac{dy}{dx}=\frac{6y-3x^2}{3y^2-6x}=\frac{2y-x^2}{y^2-2x}.
+\]
+This curve is the folium of Descartes. Solving explicitly for $y$ would be much harder than differentiating implicitly.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.5cm,height=6.4cm,
+  axis lines=middle,
+  xmin=-5.5,xmax=5.5,ymin=-5.5,ymax=5.5,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  axis equal image,
+  clip=true,
+  restrict x to domain=-5.5:5.5,
+  restrict y to domain=-5.5:5.5,
+  unbounded coords=discard
+]
+  \addplot[very thick, chapterblue, domain=0:10, samples=260, variable=\t] ({6*\t/(1+\t^3)},{6*\t^2/(1+\t^3)});
+  \addplot[very thick, chapterblue, domain=-6:-1.08, samples=260, variable=\t] ({6*\t/(1+\t^3)},{6*\t^2/(1+\t^3)});
+  \addplot[very thick, chapterblue, domain=-0.92:-0.05, samples=220, variable=\t] ({6*\t/(1+\t^3)},{6*\t^2/(1+\t^3)});
+  \addplot[dashed, chapterpurple, domain=-5:5, samples=2] {-x-2};
+  \addplot[very thick, chapterorange, domain=0.5:5.1, samples=2] {-x+6};
+  \addplot[only marks, mark=*, mark size=2.2pt, chapterred] coordinates {(3,3)};
+  \node[font=\small, text=chapterred, anchor=west] at (axis cs:3.15,3.15) {$(3,3)$};
+  \node[font=\small, text=chapterpurple, anchor=west] at (axis cs:-4.9,2.7) {asymptote $x+y+2=0$};
+\end{axis}
+\end{tikzpicture}
+\caption{The folium $x^3+y^3=6xy$ and the tangent at $(3,3)$, whose slope is $-1$.}
+\end{figure}
+
+\section{General formula for implicit derivatives}
+
+Implicit differentiation can be summarized using partial derivative notation. Full partial derivatives belong to multivariable calculus, but the formula is simple enough to preview here.
+
+Suppose the curve is given by
+\[
+  F(x,y)=0.
+\]
+If $y=y(x)$, then differentiating both sides gives
+\[
+  \frac{d}{dx}F(x,y(x))=0.
+\]
+By the Chain Rule,
+\[
+  F_x(x,y)+F_y(x,y)\frac{dy}{dx}=0,
+\]
+where $F_x$ means the derivative of $F$ with respect to $x$ while holding $y$ fixed, and $F_y$ means the derivative with respect to $y$ while holding $x$ fixed.
+
+\begin{theorembox}{Implicit derivative formula}
+If $F(x,y)=0$ defines $y$ locally as a differentiable function of $x$, and if $F_y(x,y)\ne0$, then
+\[
+  \frac{dy}{dx}=-\frac{F_x(x,y)}{F_y(x,y)}.
+\]
+\end{theorembox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.8cm]
+  \node[process, text width=3.2cm] (F) {$F(x,y)=0$};
+  \node[process, right=1.1cm of F, text width=3.4cm] (chain) {$F_x+F_y\dfrac{dy}{dx}=0$};
+  \node[goodnode, right=1.1cm of chain, text width=3.4cm] (solve) {$\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}$};
+  \draw[arrow] (F) -- node[above, font=\scriptsize] {$d/dx$} (chain);
+  \draw[arrow] (chain) -- node[above, font=\scriptsize] {solve} (solve);
+  \node[warnnode, below=1.0cm of solve, text width=4.2cm] {$F_y=0$ signals a possible vertical tangent or singular behavior.};
+  \draw[thinny, chapterred] (solve.south) -- (solve.south |- 0,-1.1) -- (solve.south |- 0,-1.1);
+\end{tikzpicture}
+\caption{The compact formula $dy/dx=-F_x/F_y$ comes directly from the Chain Rule.}
+\end{figure}
+
+\begin{examplebox}{Using the formula}
+Let
+\[
+  F(x,y)=x^2+xy+y^2-7.
+\]
+Then
+\[
+  F_x=2x+y,\qquad F_y=x+2y.
+\]
+Therefore, on the curve $x^2+xy+y^2=7$,
+\[
+  \frac{dy}{dx}=-\frac{2x+y}{x+2y}.
+\]
+At $(2,1)$, which lies on the curve because $4+2+1=7$, the slope is $-5/4$.
+\end{examplebox}
+
+\begin{warningbox}{Common mistake}
+When differentiating implicitly, do not treat $y$ as a constant. For example,
+\[
+  \frac{d}{dx}(xy)=x\frac{dy}{dx}+y,
+\]
+not just $y$. The Product Rule and the Chain Rule both matter.
+\end{warningbox}
+
+\section{Tangent lines, normal lines, and special tangent directions}
+
+Once we know $dy/dx$, tangent lines are found exactly as before. If an implicit curve passes through $(a,b)$ and has slope $m$ there, then the tangent line is
+\[
+  y-b=m(x-a).
+\]
+The \textbf{normal line} is the line perpendicular to the tangent line. If $m\ne0$, its slope is $-1/m$.
+
+\begin{examplebox}{Tangent and normal lines}
+Find the tangent and normal lines to
+\[
+  x^2+xy+y^2=7
+\]
+at $(2,1)$.
+
+From the previous example,
+\[
+  \frac{dy}{dx}=-\frac{2x+y}{x+2y}.
+\]
+At $(2,1)$,
+\[
+  m_{\mathrm{tan}}=-\frac54.
+\]
+The tangent line is
+\[
+  y-1=-\frac54(x-2).
+\]
+The normal slope is $m_{\mathrm{normal}}=4/5$, so the normal line is
+\[
+  y-1=\frac45(x-2).
+\]
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[->] (-4.4,0)--(4.4,0) node[right] {$x$};
+  \draw[->] (0,-4.2)--(0,4.2) node[above] {$y$};
+  \draw[very thick, chapterblue, rotate=45] (0,0) ellipse (2.16 and 3.74);
+  \draw[very thick, chapterorange] (-0.3,3.875)--(4.2,-1.75) node[right, font=\small] {tangent};
+  \draw[very thick, chaptergreen] (-1.0,-1.4)--(4.0,2.6) node[right, font=\small] {normal};
+  \fill[chapterred] (2,1) circle (2.2pt) node[above right, font=\small] {$(2,1)$};
+  \node[font=\small, text=chapterblue] at (-2.9,2.8) {$x^2+xy+y^2=7$};
+  \node[font=\small, text=chapterorange] at (2.4,-0.2) {$m=-5/4$};
+  \node[font=\small, text=chaptergreen] at (2.8,1.9) {$m=4/5$};
+\end{tikzpicture}
+\caption{An implicit curve with tangent and normal lines at $(2,1)$.}
+\end{figure}
+
+For an explicitly given function, a horizontal tangent occurs when $dy/dx=0$. The same is true for implicit curves, but the formula
+\[
+  \frac{dy}{dx}=-\frac{F_x}{F_y}
+\]
+makes the condition more structural.
+
+\begin{theorembox}{Horizontal and vertical tangents}
+For an implicit curve $F(x,y)=0$:
+\begin{itemize}
+  \item a horizontal tangent may occur when $F_x=0$ and $F_y\ne0$;
+  \item a vertical tangent may occur when $F_y=0$ and $F_x\ne0$.
+\end{itemize}
+If both $F_x=0$ and $F_y=0$, the point is singular, and a separate analysis is needed.
+\end{theorembox}
+
+\begin{examplebox}{Horizontal and vertical tangents on an ellipse}
+Consider
+\[
+  \frac{x^2}{9}+\frac{y^2}{4}=1.
+\]
+Let
+\[
+  F(x,y)=\frac{x^2}{9}+\frac{y^2}{4}-1.
+\]
+Then
+\[
+  F_x=\frac{2x}{9},\qquad F_y=\frac{y}{2},
+\]
+so
+\[
+  \frac{dy}{dx}=-\frac{2x/9}{y/2}=-\frac{4x}{9y}.
+\]
+Horizontal tangents occur at $(0,2)$ and $(0,-2)$. Vertical tangents occur at $(3,0)$ and $(-3,0)$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.8cm,height=6.0cm,
+  axis lines=middle,
+  xmin=-4.2,xmax=4.2,ymin=-3.0,ymax=3.0,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  axis equal image,
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=0:2*pi, samples=260, variable=\t] ({3*cos(\t)},{2*sin(\t)});
+  \addplot[only marks, mark=*, mark size=2.2pt, chaptergreen] coordinates {(0,2) (0,-2)};
+  \addplot[only marks, mark=*, mark size=2.2pt, chapterorange] coordinates {(3,0) (-3,0)};
+  \addplot[thick, chaptergreen] coordinates {(-1.8,2) (1.8,2)};
+  \addplot[thick, chaptergreen] coordinates {(-1.8,-2) (1.8,-2)};
+  \addplot[thick, chapterorange] coordinates {(3,-1.5) (3,1.5)};
+  \addplot[thick, chapterorange] coordinates {(-3,-1.5) (-3,1.5)};
+  \node[font=\small, text=chaptergreen] at (axis cs:1.35,2.35) {horizontal};
+  \node[font=\small, text=chapterorange, rotate=90] at (axis cs:3.38,1.1) {vertical};
+\end{axis}
+\end{tikzpicture}
+\caption{Horizontal tangents occur where the numerator of $-F_x/F_y$ is zero; vertical tangents occur where the denominator is zero.}
+\end{figure}
+
+\section{Second derivatives from implicit equations}
+
+Implicit differentiation can be repeated. After computing $dy/dx$, differentiate again with respect to $x$, remembering that $y$ and $dy/dx$ both depend on $x$.
+
+\begin{examplebox}{Second derivative of a circle}
+For the circle
+\[
+  x^2+y^2=25,
+\]
+we found
+\[
+  \frac{dy}{dx}=-\frac{x}{y}.
+\]
+Differentiate again:
+\[
+  \frac{d^2y}{dx^2}=\frac{d}{dx}\left(-\frac{x}{y}\right).
+\]
+Using the Quotient Rule,
+\[
+  \frac{d^2y}{dx^2}=-\frac{y-x\frac{dy}{dx}}{y^2}.
+\]
+Substituting $dy/dx=-x/y$ gives
+\[
+  \frac{d^2y}{dx^2}=-\frac{y+x^2/y}{y^2}=-\frac{x^2+y^2}{y^3}=-\frac{25}{y^3}.
+\]
+On the upper semicircle, $y>0$, so $d^2y/dx^2<0$ and the graph is concave down. On the lower semicircle, $y<0$, so $d^2y/dx^2>0$ and the graph is concave up.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.5cm,height=5.7cm,
+  axis lines=middle,
+  xmin=-5.8,xmax=5.8,ymin=-5.8,ymax=5.8,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  axis equal image,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west}
+]
+  \addplot[very thick, chapterblue, domain=-5:5, samples=200] {sqrt(25-x^2)};
+  \addlegendentry{upper: $y>0$, $y''<0$}
+  \addplot[very thick, chapterorange, domain=-5:5, samples=200] {-sqrt(25-x^2)};
+  \addlegendentry{lower: $y<0$, $y''>0$}
+  \draw[chapterblue, thick, -Latex] (axis cs:-2.5,4.25) -- (axis cs:-1.6,4.72);
+  \draw[chapterorange, thick, -Latex] (axis cs:2.5,-4.25) -- (axis cs:1.6,-4.72);
+\end{axis}
+\end{tikzpicture}
+\caption{The sign of the implicit second derivative detects concavity on the two semicircles.}
+\end{figure}
+
+\begin{tipbox}{Strategy for second implicit derivatives}
+\begin{enumerate}
+  \item Differentiate the original equation to find $dy/dx$.
+  \item Differentiate the equation for $dy/dx$, or differentiate the first differentiated equation again.
+  \item Substitute the known expression for $dy/dx$.
+  \item Simplify only as much as needed for the problem.
+\end{enumerate}
+\end{tipbox}
+
+\section{Inverse functions}
+
+A function $f$ takes an input $x$ and produces an output $y=f(x)$. An inverse function reverses this process: it takes $y$ as input and returns the original $x$.
+
+\begin{definitionbox}{Inverse function}
+A function $f$ is \textbf{one-to-one} if different inputs always produce different outputs:
+\[
+  x_1\ne x_2 \quad \Longrightarrow \quad f(x_1)\ne f(x_2).
+\]
+If $f$ is one-to-one, then it has an \textbf{inverse function} $f^{-1}$ satisfying
+\[
+  f^{-1}(f(x))=x
+\]
+for every $x$ in the domain of $f$, and
+\[
+  f(f^{-1}(y))=y
+\]
+for every $y$ in the range of $f$.
+\end{definitionbox}
+
+The graph of $f^{-1}$ is obtained by reflecting the graph of $f$ across the line $y=x$. This swaps horizontal and vertical directions. Because slopes are rise over run, the slope of the inverse graph is the reciprocal of the slope of the original graph whenever both slopes exist and are nonzero.
+
+\begin{examplebox}{Inverse of a restricted square function}
+The function $f(x)=x^2$ is not one-to-one on $(-\infty,\infty)$ because $f(2)=f(-2)=4$. However, on $[0,\infty)$, it is one-to-one. Its inverse is
+\[
+  f^{-1}(x)=\sqrt{x}.
+\]
+At $x=3$, the original function has derivative $f'(3)=6$. The corresponding point on the inverse graph is $(9,3)$, and
+\[
+  (f^{-1})'(9)=\frac16.
+\]
+Indeed, $\frac{d}{dx}\sqrt{x}=1/(2\sqrt{x})$, so at $x=9$ the derivative is $1/6$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.5cm,height=7.0cm,
+  axis lines=middle,
+  xmin=0,xmax=10,ymin=0,ymax=10,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  axis equal image,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=0:sqrt(10), samples=200] {x^2};
+  \addlegendentry{$y=x^2$, $x\ge0$}
+  \addplot[very thick, chapterorange, domain=0:10, samples=200] {sqrt(x)};
+  \addlegendentry{$y=\sqrt{x}$}
+  \addplot[dashed, chapterpurple, domain=0:10, samples=2] {x};
+  \addlegendentry{$y=x$}
+  \addplot[only marks, mark=*, mark size=2.2pt, chapterred] coordinates {(3,9) (9,3)};
+  \draw[chaptergreen, very thick, -Latex] (axis cs:3,9) -- (axis cs:9,3);
+  \node[font=\small, text=chaptergreen, anchor=south] at (axis cs:6.0,6.2) {reflection};
+\end{axis}
+\end{tikzpicture}
+\caption{The graphs of a one-to-one function and its inverse reflect across the line $y=x$.}
+\end{figure}
+
+\section{Derivative of an inverse function}
+
+Suppose $f$ is one-to-one and differentiable, and suppose $f(a)=b$. Then $f^{-1}(b)=a$. If $f'(a)$ is not zero, the inverse function is differentiable at $b$, and its derivative is the reciprocal of $f'(a)$.
+
+\begin{theorembox}{Derivative of an inverse function}
+Suppose $f$ is one-to-one and differentiable near $a$, with $f(a)=b$ and $f'(a)\ne0$. If $f^{-1}$ is differentiable at $b$, then
+\[
+  (f^{-1})'(b)=\frac{1}{f'(a)}.
+\]
+Equivalently,
+\[
+  (f^{-1})'(x)=\frac{1}{f'(f^{-1}(x))}.
+\]
+\end{theorembox}
+
+\begin{proof}[Proof sketch]
+Start from the identity
+\[
+  f(f^{-1}(x))=x.
+\]
+Differentiate both sides with respect to $x$:
+\[
+  f'(f^{-1}(x))(f^{-1})'(x)=1.
+\]
+Solving for $(f^{-1})'(x)$ gives
+\[
+  (f^{-1})'(x)=\frac{1}{f'(f^{-1}(x))}.
+\]
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[->] (-0.2,0)--(8.5,0) node[right] {$x$};
+  \draw[->] (0,-0.2)--(0,5.8) node[above] {$y$};
+  \draw[very thick, chapterblue, domain=0.25:4.2, samples=120, variable=\x] plot ({\x},{0.25*\x*\x+0.55});
+  \draw[dashed, chapterpurple] (0,0)--(5.6,5.6) node[above right] {$y=x$};
+  \draw[very thick, chapterorange, domain=0.6:5.0, samples=120, variable=\x] plot ({\x},{2*sqrt(\x-0.55)});
+  \coordinate (P) at (3,2.8);
+  \coordinate (Q) at (2.8,3);
+  \fill[chapterred] (P) circle (2pt) node[above left, font=\small] {$(a,b)$};
+  \fill[chapterred] (Q) circle (2pt) node[right, font=\small] {$(b,a)$};
+  \draw[chapterblue, thick] (2.1,2.03)--(3.9,3.57) node[right, font=\small] {slope $m$};
+  \draw[chapterorange, thick] (2.05,2.33)--(3.55,3.17) node[above, font=\small] {slope $1/m$};
+  \node[text=chapterblue, font=\small] at (5.2,4.8) {$y=f(x)$};
+  \node[text=chapterorange, font=\small] at (5.7,2.2) {$y=f^{-1}(x)$};
+\end{tikzpicture}
+\caption{Reflection across $y=x$ swaps run and rise, so inverse slopes are reciprocal.}
+\end{figure}
+
+\begin{examplebox}{Derivative of $\ln x$}
+The natural logarithm is the inverse of the exponential function. Let
+\[
+  y=\ln x.
+\]
+Then
+\[
+  \e^y=x.
+\]
+Differentiate implicitly:
+\[
+  \e^y\frac{dy}{dx}=1.
+\]
+Since $\e^y=x$,
+\[
+  \frac{dy}{dx}=\frac1x.
+\]
+Thus
+\[
+  \frac{d}{dx}\ln x=\frac1x,\qquad x>0.
+\]
+\end{examplebox}
+
+\begin{examplebox}{Inverse derivative without finding the inverse}
+Let
+\[
+  f(x)=x^5+x+1.
+\]
+This function is strictly increasing because
+\[
+  f'(x)=5x^4+1>0
+\]
+for all $x$. Find $(f^{-1})'(1)$.
+
+We need $a$ such that $f(a)=1$:
+\[
+  a^5+a+1=1.
+\]
+Thus $a^5+a=0$, so $a=0$ is the relevant solution. Therefore
+\[
+  (f^{-1})'(1)=\frac{1}{f'(0)}=1.
+\]
+No explicit formula for $f^{-1}$ is needed.
+\end{examplebox}
+
+\section{Inverse trigonometric derivatives}
+
+Inverse trigonometric functions are defined by restricting trigonometric functions to intervals where they are one-to-one. Their derivatives follow from implicit differentiation.
+
+\subsection*{Derivative of $\sin^{-1}x$}
+Let
+\[
+  y=\sin^{-1}x.
+\]
+Then $\sin y=x$, where $-\pi/2\le y\le \pi/2$. Differentiating implicitly gives
+\[
+  \cos y\frac{dy}{dx}=1.
+\]
+Thus
+\[
+  \frac{dy}{dx}=\frac{1}{\cos y}.
+\]
+Since $\sin y=x$ and $y\in[-\pi/2,\pi/2]$, we have $\cos y\ge0$, so
+\[
+  \cos y=\sqrt{1-x^2}.
+\]
+Therefore
+\[
+  \frac{d}{dx}\sin^{-1}x=\frac{1}{\sqrt{1-x^2}},\qquad -1<x<1.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (3.5,0);
+  \coordinate (B) at (3.5,2.0);
+  \draw[very thick, chapterblue] (O)--(A)--(B)--cycle;
+  \draw (3.25,0)--(3.25,0.25)--(3.5,0.25);
+  \draw[chapterorange, thick] (0.8,0) arc (0:29.75:0.8);
+  \node[font=\small, text=chapterorange] at (1.15,0.32) {$y$};
+  \node[below, font=\small] at (1.75,0) {$\sqrt{1-x^2}$};
+  \node[right, font=\small] at (3.5,1.0) {$x$};
+  \node[above left, font=\small] at (1.75,1.0) {$1$};
+  \node[goodnode, right=1.1cm of B, text width=4.0cm] {$\sin y=x$ and $\cos y=\sqrt{1-x^2}$ on $[-\pi/2,\pi/2]$.};
+\end{tikzpicture}
+\caption{The right-triangle relation used to derive $d(\sin^{-1}x)/dx$.}
+\end{figure}
+
+\subsection*{Derivative of $\tan^{-1}x$}
+Let
+\[
+  y=\tan^{-1}x.
+\]
+Then $\tan y=x$. Differentiating implicitly gives
+\[
+  \sec^2 y\frac{dy}{dx}=1.
+\]
+Since $\sec^2 y=1+\tan^2 y=1+x^2$,
+\[
+  \frac{d}{dx}\tan^{-1}x=\frac{1}{1+x^2}.
+\]
+
+\begin{theorembox}{Basic inverse trigonometric derivatives}
+For $-1<x<1$,
+\[
+  \frac{d}{dx}\sin^{-1}x=\frac{1}{\sqrt{1-x^2}},\qquad
+  \frac{d}{dx}\cos^{-1}x=-\frac{1}{\sqrt{1-x^2}}.
+\]
+For all real $x$,
+\[
+  \frac{d}{dx}\tan^{-1}x=\frac{1}{1+x^2}.
+\]
+\end{theorembox}
+
+\section{Logarithmic differentiation}
+
+Some functions are difficult to differentiate directly but become simpler after taking logarithms. This is especially useful for products, quotients, powers, and functions with variable exponents.
+
+\begin{principlebox}{Logarithmic differentiation}
+If $y>0$ and $y=f(x)$, then
+\[
+  \ln y=\ln f(x).
+\]
+Differentiating both sides gives
+\[
+  \frac{1}{y}\frac{dy}{dx}=\frac{d}{dx}\ln f(x).
+\]
+After finding $y'/y$, multiply by $y$ to obtain $y'$.
+\end{principlebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1cm]
+  \node[process, text width=2.8cm] (start) {$y=f(x)$\\positive};
+  \node[process, right=1.1cm of start, text width=2.8cm] (log) {Take logs\\$\ln y=\ln f(x)$};
+  \node[process, right=1.1cm of log, text width=3.1cm] (diff) {Differentiate\\$y'/y=(\ln f)'$};
+  \node[goodnode, below=1.0cm of diff, text width=3.1cm] (finish) {Multiply by $y$\\$y'=y(\ln f)'$};
+  \draw[arrow] (start) -- (log);
+  \draw[arrow] (log) -- (diff);
+  \draw[arrow] (diff) -- (finish);
+\end{tikzpicture}
+\caption{Logarithmic differentiation converts multiplicative structure into additive structure.}
+\end{figure}
+
+\begin{examplebox}{Derivative of $x^x$}
+Let
+\[
+  y=x^x,\qquad x>0.
+\]
+Taking logarithms gives
+\[
+  \ln y=x\ln x.
+\]
+Differentiate:
+\[
+  \frac{1}{y}\frac{dy}{dx}=\ln x+1.
+\]
+Therefore
+\[
+  \frac{dy}{dx}=y(\ln x+1)=x^x(\ln x+1).
+\]
+This derivative is not obtained by the ordinary power rule because both the base and exponent vary.
+\end{examplebox}
+
+\begin{examplebox}{Product with powers}
+Differentiate
+\[
+  y=\frac{x^3\sqrt{x^2+1}}{(2x+5)^4},\qquad x>0.
+\]
+Taking logarithms,
+\[
+  \ln y=3\ln x+\frac12\ln(x^2+1)-4\ln(2x+5).
+\]
+Differentiate:
+\[
+  \frac{y'}{y}=\frac3x+\frac{x}{x^2+1}-\frac{8}{2x+5}.
+\]
+Thus
+\[
+  y'=\frac{x^3\sqrt{x^2+1}}{(2x+5)^4}\left(\frac3x+\frac{x}{x^2+1}-\frac{8}{2x+5}\right).
+\]
+\end{examplebox}
+
+The expression
+\[
+  \frac{f'(x)}{f(x)}
+\]
+is called the \textbf{logarithmic derivative} of $f$, because
+\[
+  \frac{d}{dx}\ln f(x)=\frac{f'(x)}{f(x)}.
+\]
+It measures relative rate of change. If $f$ is a population, a price, a probability density, or a likelihood, then $f'/f$ measures rate of change relative to the current size.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.5cm,height=5.8cm,
+  axis lines=middle,
+  xmin=-2,xmax=5,ymin=-0.15,ymax=1.1,
+  xlabel={$\theta$},ylabel={scaled value},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=-2:5, samples=240] {exp(-0.5*(x-1.5)^2)};
+  \addlegendentry{scaled likelihood}
+  \addplot[very thick, chapterorange, domain=-2:5, samples=240] {1 - ((x-1.5)^2)/24.5};
+  \addlegendentry{scaled log-likelihood}
+  \addplot[dashed, chapterpurple] coordinates {(1.5,-0.15) (1.5,1.05)};
+  \node[font=\small, text=chapterpurple, anchor=west] at (axis cs:1.6,0.25) {same maximizer};
+\end{axis}
+\end{tikzpicture}
+\caption{A likelihood and its log-likelihood have the same maximizing parameter.}
+\end{figure}
+
+\section{Related rates}
+
+In a related rates problem, several quantities vary with time and are connected by an equation. The goal is to use known rates to find an unknown rate.
+
+\begin{principlebox}{Related rates method}
+\begin{enumerate}
+  \item Identify the changing quantities.
+  \item Assign variables and units.
+  \item Write an equation relating the variables.
+  \item Differentiate the equation with respect to time.
+  \item Substitute known values and known rates.
+  \item Solve for the unknown rate.
+  \item Interpret the sign and units of the answer.
+\end{enumerate}
+\end{principlebox}
+
+\begin{warningbox}{Do not freeze a moving quantity}
+If the radius of a circle is changing, do not substitute a particular radius into
+\[
+  A=\pi r^2
+\]
+before differentiating. Differentiate first:
+\[
+  \frac{dA}{dt}=2\pi r\frac{dr}{dt}.
+\]
+Then substitute the radius at the instant of interest.
+\end{warningbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.95cm]
+  \node[process, text width=2.45cm] (vars) {variables\\with units};
+  \node[process, right=0.82cm of vars, text width=2.45cm] (eq) {equation\\among variables};
+  \node[process, right=0.82cm of eq, text width=2.45cm] (diff) {differentiate\\with $t$};
+  \node[process, right=0.82cm of diff, text width=2.45cm] (sub) {substitute\\instant data};
+  \node[goodnode, right=0.82cm of sub, text width=2.45cm] (ans) {rate with\\sign and units};
+  \draw[arrow] (vars)--(eq);
+  \draw[arrow] (eq)--(diff);
+  \draw[arrow] (diff)--(sub);
+  \draw[arrow] (sub)--(ans);
+\end{tikzpicture}
+\caption{A structured workflow prevents most related-rates mistakes.}
+\end{figure}
+
+\begin{examplebox}{Expanding circle}
+The radius of a circular oil spill is increasing at $0.4$ meters per minute. How fast is the area increasing when the radius is $10$ meters?
+
+The area is $A=\pi r^2$. Differentiating with respect to time,
+\[
+  \frac{dA}{dt}=2\pi r\frac{dr}{dt}.
+\]
+At the instant when $r=10$ and $dr/dt=0.4$,
+\[
+  \frac{dA}{dt}=2\pi(10)(0.4)=8\pi.
+\]
+The area is increasing at $8\pi$ square meters per minute.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.72]
+  \fill[chapterblue!10] (0,0) circle (3);
+  \draw[very thick, chapterblue] (0,0) circle (3);
+  \draw[chaptergreen, very thick, -Latex] (0,0) -- (3,0) node[midway, below] {$r$};
+  \draw[chapterorange, very thick, -Latex] (3,0) -- (3.9,0) node[right] {$dr/dt>0$};
+  \draw[chapterpurple, very thick, decorate, decoration={brace, amplitude=5pt}] (-3.3,-3.3)--(3.3,-3.3) node[midway, below=6pt] {$A=\pi r^2$};
+  \node[callnode, text width=3.8cm] at (6.7,1.8) {Differentiate before substituting: $A'=2\pi rr'$.};
+\end{tikzpicture}
+\caption{As the radius grows, the area growth rate is proportional to the current radius.}
+\end{figure}
+
+\begin{examplebox}{Ladder sliding down a wall}
+A $10$-foot ladder leans against a wall. Let $x$ be the distance from the bottom of the ladder to the wall, and let $y$ be the height of the top of the ladder. The bottom is sliding away at $2$ feet per second. How fast is the top sliding down when $x=6$?
+
+The relationship is
+\[
+  x^2+y^2=100.
+\]
+Differentiating,
+\[
+  2x\frac{dx}{dt}+2y\frac{dy}{dt}=0.
+\]
+Solving,
+\[
+  \frac{dy}{dt}=-\frac{x}{y}\frac{dx}{dt}.
+\]
+When $x=6$, the Pythagorean equation gives $y=8$. Therefore
+\[
+  \frac{dy}{dt}=-\frac68(2)=-\frac32.
+\]
+The top of the ladder is moving downward at $1.5$ feet per second.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.55]
+  \draw[very thick] (0,0)--(0,10.2);
+  \draw[very thick] (0,0)--(10.5,0);
+  \draw[very thick, chapterblue] (0,8)--(6,0);
+  \fill[chapterred] (6,0) circle (3pt);
+  \fill[chapterred] (0,8) circle (3pt);
+  \draw[chaptergreen, very thick, -Latex] (6,0)--(8,0) node[below] {$dx/dt=2$};
+  \draw[chapterorange, very thick, -Latex] (0,8)--(0,6.2) node[left] {$dy/dt<0$};
+  \draw[decorate, decoration={brace, amplitude=5pt}, chapterpurple, thick] (0,-0.55)--(6,-0.55) node[midway, below=5pt] {$x=6$};
+  \draw[decorate, decoration={brace, amplitude=5pt}, chapterpurple, thick] (-0.55,0)--(-0.55,8) node[midway, left=5pt] {$y=8$};
+  \node[font=\small, text=chapterblue] at (3.3,4.6) {ladder length $10$};
+\end{tikzpicture}
+\caption{The ladder problem is governed by the fixed-length constraint $x^2+y^2=100$.}
+\end{figure}
+
+\begin{examplebox}{Tracking distance}
+A drone flies horizontally at a height of $80$ meters. It passes directly above an observer and continues flying away at $12$ meters per second. How fast is the distance from the observer to the drone increasing when the drone is $150$ meters horizontally from the observer?
+
+Let $x$ be horizontal distance and $s$ be line-of-sight distance. Then
+\[
+  s^2=x^2+80^2.
+\]
+Differentiate:
+\[
+  2s\frac{ds}{dt}=2x\frac{dx}{dt}.
+\]
+Thus
+\[
+  \frac{ds}{dt}=\frac{x}{s}\frac{dx}{dt}.
+\]
+When $x=150$, $s=\sqrt{150^2+80^2}=170$. Therefore
+\[
+  \frac{ds}{dt}=\frac{150}{170}(12)=\frac{180}{17}\approx 10.59.
+\]
+The distance is increasing at approximately $10.59$ meters per second.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.052]
+  \draw[very thick] (-10,0)--(180,0);
+  \draw[very thick, chapterblue] (0,0)--(150,80)--(150,0)--cycle;
+  \fill[chapterred] (0,0) circle (4pt) node[below left, font=\small] {observer};
+  \fill[chapterred] (150,80) circle (4pt) node[above right, font=\small] {drone};
+  \draw[chaptergreen, very thick, -Latex] (150,80)--(178,80) node[right, font=\small] {$dx/dt=12$};
+  \node[font=\small] at (75,-12) {$x=150$};
+  \node[font=\small, rotate=90] at (158,40) {$80$};
+  \node[font=\small, rotate=28] at (74,48) {$s=170$};
+\end{tikzpicture}
+\caption{The tracking problem uses a right triangle whose hypotenuse is changing.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.2cm,height=5.6cm,
+  axis lines=middle,
+  xmin=0,xmax=300,ymin=0,ymax=13,
+  xlabel={$x$},ylabel={$ds/dt$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  clip=false
+]
+  \addplot[very thick, chapterblue, domain=0:300, samples=260] {12*x/sqrt(x^2+80^2)};
+  \addplot[only marks, mark=*, mark size=2.3pt, chapterred] coordinates {(150,10.588235)};
+  \node[font=\small, text=chapterred, anchor=south west] at (axis cs:150,10.588235) {$180/17$};
+\end{axis}
+\end{tikzpicture}
+\caption{For a fixed horizontal speed, the line-of-sight rate increases toward the drone speed as $x$ grows.}
+\end{figure}
+
+\begin{examplebox}{A conical tank}
+Water is poured into a conical tank at a rate of $3$ cubic meters per minute. The tank has height $6$ meters and top radius $2$ meters. How fast is the water level rising when the water depth is $4$ meters?
+
+Let $h$ be the water depth and $r$ be the radius of the water surface. Similar triangles give
+\[
+  \frac{r}{h}=\frac{2}{6}=\frac13,
+\]
+so $r=h/3$. The water volume is
+\[
+  V=\frac13\pi r^2h=\frac13\pi\left(\frac h3\right)^2h=\frac{\pi}{27}h^3.
+\]
+Differentiating,
+\[
+  \frac{dV}{dt}=\frac{\pi}{9}h^2\frac{dh}{dt}.
+\]
+Now substitute $dV/dt=3$ and $h=4$:
+\[
+  3=\frac{\pi}{9}(16)\frac{dh}{dt}.
+\]
+Therefore
+\[
+  \frac{dh}{dt}=\frac{27}{16\pi}\approx0.537.
+\]
+The water level is rising at approximately $0.537$ meters per minute.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88]
+  \draw[very thick, chapterdark] (-2,6)--(0,0)--(2,6);
+  \draw[very thick, chapterdark] (-2,6)--(2,6);
+  \fill[chapterblue!18] (-1.333,4)--(0,0)--(1.333,4)--cycle;
+  \draw[very thick, chapterblue] (-1.333,4)--(1.333,4);
+  \draw[dashed, chapterpurple] (0,0)--(0,6) node[midway, right] {$6$};
+  \draw[chaptergreen, very thick, -Latex] (0,0)--(0,4) node[midway, left] {$h=4$};
+  \draw[chapterorange, thick] (0,4)--(1.333,4) node[midway, above] {$r$};
+  \draw[chapterorange, thick] (0,6)--(2,6) node[midway, above] {$2$};
+  \node[callnode, text width=4.1cm] at (5.3,3.5) {Similar triangles give $r/h=2/6$, so $r=h/3$.};
+\end{tikzpicture}
+\caption{A conical tank problem needs both a volume equation and a similar-triangles equation.}
+\end{figure}
+
+\section{Python for implicit differentiation}
+
+Python can help us visualize implicit curves and verify derivative computations. Symbolic tools such as SymPy can perform implicit differentiation, while numerical tools can plot level curves.
+
+\begin{lstlisting}[style=pythonstyle, caption={Symbolic implicit differentiation with SymPy.}]
+import sympy as sp
+
+x = sp.symbols("x")
+y = sp.Function("y")(x)
+
+expr = x**3 + y**3 - 6*x*y
+implicit_derivative = sp.solve(sp.diff(expr, x), sp.diff(y, x))[0]
+sp.simplify(implicit_derivative)
+\end{lstlisting}
+
+For the folium equation $x^3+y^3=6xy$, SymPy returns the same derivative found by hand:
+\[
+  \frac{dy}{dx}=\frac{2y-x^2}{y^2-2x}.
+\]
+
+\begin{lstlisting}[style=pythonstyle, caption={Contour plot for an implicit curve.}]
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-4, 4, 500)
+y = np.linspace(-4, 4, 500)
+X, Y = np.meshgrid(x, y)
+F = X**2 + X*Y + Y**2 - 7
+
+plt.contour(X, Y, F, levels=[0], linewidths=2)
+plt.axhline(0, linewidth=1)
+plt.axvline(0, linewidth=1)
+plt.gca().set_aspect("equal", adjustable="box")
+plt.show()
+\end{lstlisting}
+
+\begin{warningbox}{Numerical caution}
+Implicit curves are not always graphs of functions. A numerical method that samples $y$ as a function of $x$ may accidentally jump from one branch to another or fail near vertical tangents.
+\end{warningbox}
+
+\section{AI-age connection: constraints, inverses, and sensitivity}
+
+Implicit differentiation is a bridge from elementary calculus to modern computational mathematics.
+
+In optimization, constraints are often written implicitly. For example, a model parameter may be required to satisfy an equation $F(x,y)=0$. If $x$ changes, implicit differentiation tells us how $y$ must change in response. This is the one-variable version of sensitivity analysis for constrained systems.
+
+In statistics, inverse transformations convert simple random variables into more complicated ones. If $Y=f(X)$ and $f$ is invertible, the derivative of $f^{-1}$ appears in probability density transformations. Thus inverse derivatives are part of the mathematical foundation of simulation, likelihood, and normalizing flows.
+
+In machine learning, logarithmic differentiation appears whenever products of probabilities are replaced by sums of log-probabilities. This is not merely algebraic convenience. It improves numerical stability and turns products into sums, which are easier to differentiate and optimize.
+
+Related rates are also a prototype for differentiating through a model. A system of equations connects variables; rates propagate through the system by the Chain Rule. Modern automatic differentiation scales this idea to thousands or millions of variables, but the conceptual foundation is already visible in the ladder, circle, and tank problems of single-variable calculus.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.9cm]
+  \node[ainode, text width=2.75cm] (constraint) {constraint\\$F(x,y)=0$};
+  \node[process, right=0.95cm of constraint, text width=2.75cm] (implicit) {implicit\\derivative};
+  \node[ainode, right=0.95cm of implicit, text width=2.75cm] (sensitivity) {sensitivity\\$dy/dx$};
+  \node[process, below=1.0cm of implicit, text width=2.75cm] (chain) {Chain Rule\\through model};
+  \node[goodnode, right=0.95cm of chain, text width=2.75cm] (opt) {optimization\\and learning};
+  \node[goodnode, left=0.95cm of chain, text width=2.75cm] (log) {log transforms\\and likelihoods};
+  \draw[arrow] (constraint)--(implicit);
+  \draw[arrow] (implicit)--(sensitivity);
+  \draw[arrow] (implicit)--(chain);
+  \draw[arrow] (log)--(chain);
+  \draw[arrow] (chain)--(opt);
+\end{tikzpicture}
+\caption{Implicit differentiation, inverse derivatives, and logarithmic differentiation are elementary forms of sensitivity analysis.}
+\end{figure}
+
+\section{Chapter summary}
+
+This chapter extended differentiation from explicit formulas to relationships.
+
+An implicit equation $F(x,y)=0$ may define $y$ as a function of $x$ locally, even if no convenient explicit formula exists. Implicit differentiation applies the Chain Rule to such equations and often leads to the formula
+\[
+  \frac{dy}{dx}=-\frac{F_x}{F_y}.
+\]
+Inverse functions reverse the direction of input and output. Their derivatives satisfy
+\[
+  (f^{-1})'(x)=\frac{1}{f'(f^{-1}(x))}.
+\]
+Logarithmic differentiation turns products, quotients, and powers into sums and simpler derivatives. Related rates use equations among changing quantities to transfer known rates into unknown rates.
+
+The unifying idea is that derivatives describe how change moves through relationships.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.24\textwidth}X}
+\toprule
+Idea & Core formula or method \\
+\midrule
+Implicit curve & $F(x,y)=0$ \\
+Implicit derivative & $dy/dx=-F_x/F_y$ when $F_y\ne0$ \\
+Tangent line & $y-b=m(x-a)$ with $m=dy/dx$ at $(a,b)$ \\
+Inverse derivative & $(f^{-1})'(x)=1/f'(f^{-1}(x))$ \\
+Logarithmic derivative & $(\ln f)'=f'/f$ \\
+Related rates & Differentiate the relation with respect to time before substituting values \\
+\bottomrule
+\end{tabularx}
+\caption{A compact summary of the main ideas in Chapter 8.}
+\end{table}
+
+\section{Exercises}
+
+\subsection*{Conceptual exercises}
+\begin{enumerate}
+\item Explain the difference between an explicit formula and an implicit equation.
+\item Why does $x^2+y^2=25$ not define $y$ as a single function of $x$ on the entire circle?
+\item What does it mean for an implicit equation $F(x,y)=0$ to define $y$ locally as a function of $x$?
+\item Explain why the Chain Rule is necessary in implicit differentiation.
+\item In your own words, explain why the tangent slope of a circle $x^2+y^2=r^2$ is $-x/y$.
+\item What is the geometric relationship between the graph of a function and the graph of its inverse?
+\item Why must a function be one-to-one in order to have an inverse function?
+\item Explain why inverse slopes are reciprocal slopes.
+\item Why is logarithmic differentiation useful for functions involving products and powers?
+\item In a related rates problem, why should numerical values usually be substituted after differentiating?
+\item What does a negative rate mean in a related rates problem?
+\item Give an example of a situation where two quantities are related but neither is naturally independent.
+\end{enumerate}
+
+\subsection*{Implicit differentiation practice}
+Find $dy/dx$.
+\begin{enumerate}[resume]
+\item $x^2+y^2=49$.
+\item $x^2+4y^2=20$.
+\item $xy=10$.
+\item $x^3+y^3=1$.
+\item $x^2+xy+y^2=12$.
+\item $\sin x+\sin y=1$.
+\item $\e^x+\e^y=5$.
+\item $\ln x+\ln y=3$, where $x>0$ and $y>0$.
+\item $x\sin y+y\cos x=2$.
+\item $x^2y+y^2x=6$.
+\item $\tan(xy)=x+y$.
+\item $\e^{xy}+x^2-y^2=4$.
+\end{enumerate}
+
+\subsection*{Tangent and normal lines}
+\begin{enumerate}[resume]
+\item Find the tangent line to $x^2+y^2=25$ at $(3,4)$.
+\item Find the tangent line to $x^2+y^2=25$ at $(-4,3)$.
+\item Find the tangent and normal lines to $x^2+xy+y^2=7$ at $(2,1)$.
+\item Find the tangent line to $x^3+y^3=6xy$ at $(3,3)$.
+\item Find the tangent line to $x^2+4y^2=20$ at $(2,2)$.
+\item Find the normal line to $xy=12$ at $(3,4)$.
+\item Find all points on $x^2+y^2=16$ where the tangent is horizontal.
+\item Find all points on $x^2+y^2=16$ where the tangent is vertical.
+\item Find all horizontal and vertical tangents to $x^2+4y^2=16$.
+\item Find all horizontal and vertical tangents to $x^3+y^3=6xy$ where the implicit derivative formula is defined.
+\end{enumerate}
+
+\subsection*{Second implicit derivatives}
+\begin{enumerate}[resume]
+\item For $x^2+y^2=36$, find $d^2y/dx^2$ in terms of $y$.
+\item For $x^2+4y^2=20$, find $d^2y/dx^2$.
+\item For $xy=1$, find $dy/dx$ and $d^2y/dx^2$.
+\item For $x^2+xy+y^2=7$, find $d^2y/dx^2$ at $(2,1)$.
+\item For $x^3+y^3=6xy$, find $d^2y/dx^2$ at $(3,3)$.
+\item Explain why implicit second derivatives often become algebraically more complicated than first derivatives.
+\end{enumerate}
+
+\subsection*{Inverse functions}
+\begin{enumerate}[resume]
+\item Determine whether $f(x)=x^3+x$ is one-to-one on $(-\infty,\infty)$.
+\item Determine whether $f(x)=x^2-4x+1$ is one-to-one on $(-\infty,\infty)$.
+\item Restrict the domain of $f(x)=x^2-4x+1$ so that it has an inverse.
+\item If $f(2)=7$ and $f'(2)=5$, find $(f^{-1})'(7)$.
+\item If $f(1)=3$ and $f'(1)=-4$, find $(f^{-1})'(3)$.
+\item Let $f(x)=x^3+2x+1$. Find $(f^{-1})'(1)$.
+\item Let $f(x)=\e^x+x$. Find $(f^{-1})'(1)$.
+\item Let $f(x)=x^5+x+2$. Find $(f^{-1})'(2)$.
+\item Let $f(x)=\ln x+x$. Find $(f^{-1})'(1)$.
+\item Explain why the derivative of an inverse function can often be found without finding an explicit formula for the inverse.
+\end{enumerate}
+
+\subsection*{Inverse trigonometric derivatives}
+Differentiate.
+\begin{enumerate}[resume]
+\item $\sin^{-1}(3x)$.
+\item $\cos^{-1}(x^2)$.
+\item $\tan^{-1}(5x)$.
+\item $x\tan^{-1}x$.
+\item $\sin^{-1}(\sqrt{x})$.
+\item $\tan^{-1}(\e^x)$.
+\item $\ln(\tan^{-1}x)$.
+\item $(\sin^{-1}x)^2$.
+\item $\tan^{-1}\left(\frac{x}{2}\right)$.
+\item $\sin^{-1}\left(\frac{x-1}{x+1}\right)$.
+\end{enumerate}
+
+\subsection*{Logarithmic differentiation}
+Use logarithmic differentiation where appropriate.
+\begin{enumerate}[resume]
+\item $y=x^x$, $x>0$.
+\item $y=(\sin x)^x$, where $\sin x>0$.
+\item $y=x^{\sin x}$, $x>0$.
+\item $y=(x^2+1)^{\tan x}$.
+\item $y=\dfrac{x^4\sqrt{x+1}}{(3x-2)^5}$.
+\item $y=\dfrac{(x^2+1)^3(x+4)^2}{\sqrt{x^2+5}}$.
+\item $y=\sqrt{\dfrac{x^2+1}{x^2-1}}$, for $x>1$.
+\item $y=(\ln x)^{x^2}$, for $x>1$.
+\item $y=(\cos x)^{\sin x}$, where $\cos x>0$.
+\item Find the logarithmic derivative of $f(x)=\e^{x^2}(x^2+1)^5$.
+\end{enumerate}
+
+\subsection*{Related rates}
+\begin{enumerate}[resume]
+\item The radius of a circle is increasing at $3$ cm/s. How fast is the area increasing when the radius is $8$ cm?
+\item The radius of a sphere is increasing at $2$ cm/s. How fast is the volume increasing when the radius is $5$ cm?
+\item The side length of a square is increasing at $0.5$ m/s. How fast is the area increasing when the side length is $12$ m?
+\item A ladder $13$ ft long leans against a wall. The bottom slides away at $2$ ft/s. How fast is the top sliding down when the bottom is $5$ ft from the wall?
+\item A balloon is spherical. Its volume is increasing at $100$ cm$^3$/s. How fast is the radius increasing when the radius is $10$ cm?
+\item A drone flies horizontally at height $60$ m and speed $15$ m/s. How fast is its distance from an observer increasing when it is $80$ m horizontally from the observer?
+\item A conical tank has height $12$ m and top radius $4$ m. Water enters at $5$ m$^3$/min. How fast is the water level rising when the water depth is $6$ m?
+\item Two cars leave an intersection at the same time. One travels east at $40$ mph and the other north at $30$ mph. How fast is the distance between them increasing after $2$ hours?
+\item A rectangle has length increasing at $3$ cm/s and width decreasing at $1$ cm/s. How fast is the area changing when the length is $10$ cm and the width is $6$ cm?
+\item A right circular cylinder has radius increasing at $1$ cm/s and height decreasing at $2$ cm/s. How fast is the volume changing when $r=5$ cm and $h=12$ cm?
+\end{enumerate}
+
+\subsection*{Python exercises}
+\begin{enumerate}[resume]
+\item Use Python to plot the implicit curve $x^2+y^2=25$ using a contour plot.
+\item Use Python to plot $x^2+xy+y^2=7$ and mark the point $(2,1)$.
+\item Use SymPy to implicitly differentiate $x^3+y^3=6xy$.
+\item Use Python to verify numerically that the tangent slope to $x^2+y^2=25$ at $(3,4)$ is approximately $-3/4$.
+\item Plot $f(x)=x^3+x$ and its inverse relation by reflecting across $y=x$.
+\item Use Python to compare the graphs of $x^x$ and its derivative $x^x(\ln x+1)$ on $(0,4]$.
+\item Simulate the ladder problem with $x(t)=2t$ and ladder length $10$. Plot $y(t)$ and $dy/dt$.
+\item For the drone example, plot $ds/dt$ as a function of horizontal distance $x$.
+\item Use Python to explore how the water level rate $dh/dt$ changes with $h$ in the conical tank example.
+\item Use SymPy to differentiate $y=(x^2+1)^{\tan x}$ by logarithmic differentiation and compare with direct symbolic differentiation.
+\end{enumerate}
+
+\subsection*{Challenge problems}
+\begin{enumerate}[resume]
+\item Suppose $F(x,y)=0$, $F_y\ne0$, and $dy/dx=-F_x/F_y$. Explain what goes wrong when $F_y=0$.
+\item Find all singular points of the curve $x^3+y^3=6xy$.
+\item Show that if $f$ is differentiable and strictly increasing with $f'(x)>0$, then $(f^{-1})'(x)>0$ wherever the inverse derivative exists.
+\item Show that if $f$ is differentiable and strictly decreasing with $f'(x)<0$, then $(f^{-1})'(x)<0$ wherever the inverse derivative exists.
+\item Derive the derivative of $\cos^{-1}x$ using implicit differentiation.
+\item Derive the derivative of $\sec^{-1}x$ on an appropriate domain.
+\item Suppose $y=y(x)$ is defined implicitly by $y+\e^y=x$. Find $dy/dx$ and explain why $y$ is an increasing function of $x$.
+\item Suppose $x^2+y^2=r^2$ and $r$ is constant. Show that the tangent line is perpendicular to the radius at every point with $y\ne0$.
+\item A likelihood has the form $L(\theta)=\prod_{i=1}^n p_i(\theta)$, where every $p_i(\theta)>0$. Show that maximizing $L$ is equivalent to maximizing $\ln L$.
+\item Explain how related rates problems are early examples of differentiating through a computational model.
+\end{enumerate}
+
+\end{document}

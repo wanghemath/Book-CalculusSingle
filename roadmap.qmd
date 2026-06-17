@@ -1,0 +1,278 @@
+# Roadmap {-}
+
+This roadmap explains how the book is organized, what each chapter contributes, and how the chapters connect into a coherent single-variable calculus course for the age of computation, data, and artificial intelligence. The goal is not only to learn techniques, but also to understand how the central ideas of calculus support modeling, approximation, optimization, probability, differential equations, and numerical computation.
+
+::: {.callout-tip title="How to read this roadmap"}
+Use this page in three ways.
+
+1. As a **course map**: follow the chapters in order for a complete single-variable calculus sequence.
+2. As a **skills map**: locate the chapter that develops a particular method, such as Newton's method, numerical integration, Taylor approximation, or differential-equation modeling.
+3. As a **project map**: connect textbook chapters to Python labs, interactive pages, and modeling projects.
+:::
+
+The book contains 28 chapters organized into six mathematical parts, followed by course resources and appendices. Each chapter is written to support three parallel forms of learning:
+
+- **Conceptual learning**: definitions, theorems, proof ideas, examples, warnings, and interpretation.
+- **Computational learning**: Python experiments, numerical algorithms, visualization, and model checking.
+- **Modeling and AI-age learning**: loss functions, approximation, uncertainty, optimization, simulation, and data-driven interpretation.
+
+::: {.callout-note title="Chapter PDF links"}
+The resource tables include individual chapter PDF links using the convention `pdfs/chapter-XX-topic-slug.pdf`. These links are intended for chapter-level PDF files generated separately from the Quarto or LaTeX workflow and placed in the `pdfs/` folder. The full-book PDF remains available through the book download menu when the Quarto PDF format is rendered.
+:::
+
+## The main arc of the book
+
+Single-variable calculus begins with a simple question: how does one quantity depend on another? From that question come three central ideas.
+
+First, the **derivative** measures local change. It explains slope, velocity, sensitivity, marginal cost, local linear approximation, and the direction in which a one-variable loss function improves. Derivatives also give algorithms: Newton's method, gradient descent, and local stability analysis all come from derivative information.
+
+Second, the **integral** measures accumulation. It explains area, total change, probability, expected value, work, mass, volume, and cumulative loss. Integration also gives numerical methods for turning sampled data into meaningful quantities.
+
+Third, **series** represent functions by infinite algebraic objects. They explain approximation, error control, stable computation, feature construction, and the transition from exact formulas to efficient numerical algorithms.
+
+The final chapters connect these themes to parametric curves, polar coordinates, and the first ideas of multivariable calculus. The result is a bridge from elementary functions to the mathematical language used in modern modeling, statistics, machine learning, and scientific computing.
+
+## Part I. Functions, Limits, and Local Change
+
+Part I builds the foundation: functions as models, limits as local behavior, and derivatives as the mathematics of local change. The main transition is from seeing functions as static graphs to seeing them as objects that can be approximated, differentiated, and interpreted.
+
+| Chapter | Chapter link | Main questions | Core skills | Resources |
+|---:|---|---|---|---|
+| 1 | [Functions as Models: From Formulas to Data](chapters/chapter-01-functions-as-models.qmd) | What is a function? How do formulas, graphs, tables, and data describe relationships? | Domains, ranges, units, transformations, model interpretation | [Lab](labs/calculus-single-chapter-01-lab.ipynb), [Interactive](htmls/calculus-single-chapter-01-interactive.html), [PDF](pdfs/chapter-01-functions-as-models.pdf) |
+| 2 | [Limits and Continuity](chapters/chapter-02-limits-and-continuity.qmd) | What does it mean for a function to approach a value? When is local behavior stable? | One-sided limits, infinite limits, limits at infinity, continuity, IVT | [Lab](labs/calculus-single-chapter-02-lab.ipynb), [Interactive](htmls/calculus-single-chapter-02-interactive.html), [PDF](pdfs/chapter-02-limits-and-continuity.pdf) |
+| 3 | [The Derivative as Local Change](chapters/chapter-03-derivative-as-local-change.qmd) | How does average change become instantaneous change? | Secant slopes, tangent lines, derivative definition, finite differences | [Lab](labs/calculus-single-chapter-03-lab.ipynb), [Interactive](htmls/calculus-single-chapter-03-interactive.html), [PDF](pdfs/chapter-03-derivative-as-local-change.pdf) |
+| 4 | [Differentiation Rules and Computational Differentiation](chapters/chapter-04-differentiation-rules.qmd) | How can complicated derivatives be computed efficiently? | Power, product, quotient, chain rules; symbolic and numerical differentiation | [Lab](labs/calculus-single-chapter-04-lab.ipynb), [Interactive](htmls/calculus-single-chapter-04-interactive.html), [PDF](pdfs/chapter-04-differentiation-rules.pdf) |
+| 5 | [Exponential, Logarithmic, and Trigonometric Functions](chapters/chapter-05-transcendental-functions.qmd) | Which functions model growth, scale, periodicity, and oscillation? | Exponential and logarithmic derivatives; trigonometric and inverse trigonometric derivatives | [Lab](labs/calculus-single-chapter-05-lab.ipynb), [Interactive](htmls/calculus-single-chapter-05-interactive.html), [PDF](pdfs/chapter-05-transcendental-functions.pdf) |
+| 6 | [Linear Approximation and Error](chapters/chapter-06-linear-approximation-error.qmd) | How well can a nonlinear function be replaced by a line near a point? | Linearization, differentials, sensitivity, absolute and relative error | [Lab](labs/calculus-single-chapter-06-lab.ipynb), [Interactive](htmls/calculus-single-chapter-06-interactive.html), [PDF](pdfs/chapter-06-linear-approximation-error.pdf) |
+
+**Checkpoint after Part I.** A student should be able to read a function as a model, describe its local behavior using limits, compute and interpret derivatives, approximate nonlinear functions locally, and use Python to visualize rates of change and numerical derivative estimates.
+
+## Part II. Shape, Inverses, Optimization, and Learning
+
+Part II uses derivatives to understand global behavior. The central question changes from "What is the slope here?" to "What does derivative information tell us about the entire model?" This part also introduces optimization and learning as natural consequences of differential calculus.
+
+| Chapter | Chapter link | Main questions | Core skills | Resources |
+|---:|---|---|---|---|
+| 7 | [Higher Derivatives, Shape, and Convexity](chapters/chapter-07-higher-derivatives-shape-convexity.qmd) | How do derivatives reveal shape? | Monotonicity, concavity, inflection, convexity, second-derivative reasoning | [Lab](labs/calculus-single-chapter-07-lab.ipynb), [Interactive](htmls/calculus-single-chapter-07-interactive.html), [PDF](pdfs/chapter-07-higher-derivatives-shape-convexity.pdf) |
+| 8 | [Implicit Differentiation, Inverse Functions, and Related Rates](chapters/chapter-08-implicit-inverse-related-rates.qmd) | How can we differentiate relationships that are not solved explicitly? | Implicit differentiation, inverse derivative rule, related rates, logarithmic differentiation | [Lab](labs/calculus-single-chapter-08-lab.ipynb), [Interactive](htmls/calculus-single-chapter-08-interactive.html), [PDF](pdfs/chapter-08-implicit-inverse-related-rates.pdf) |
+| 9 | [Optimization in One Variable](chapters/chapter-09-optimization-one-variable.qmd) | Where are maximum and minimum values? How do constraints affect optimization? | Critical points, endpoint analysis, first and second derivative tests, convex optimization | [Lab](labs/calculus-single-chapter-09-lab.ipynb), [Interactive](htmls/calculus-single-chapter-09-interactive.html), [PDF](pdfs/chapter-09-optimization-one-variable.pdf) |
+| 10 | [Newton's Method and Root-Finding](chapters/chapter-10-newtons-method-root-finding.qmd) | How can tangent lines become algorithms? | Bisection, Newton iteration, secant method, convergence and failure modes | [Lab](labs/calculus-single-chapter-10-lab.ipynb), [Interactive](htmls/calculus-single-chapter-10-interactive.html), [PDF](pdfs/chapter-10-newtons-method-root-finding.pdf) |
+| 11 | [Differential Calculus for Data and Learning](chapters/chapter-11-calculus-for-data-learning.qmd) | How do derivatives train one-parameter models? | Loss functions, least squares, logistic loss, gradient descent, regularization | [Lab](labs/calculus-single-chapter-11-lab.ipynb), [Interactive](htmls/calculus-single-chapter-11-interactive.html), [PDF](pdfs/chapter-11-calculus-for-data-learning.pdf) |
+
+**Checkpoint after Part II.** A student should be able to analyze the shape of a curve, solve related-rate and inverse-function problems, optimize one-variable models, implement Newton's method and gradient descent, and interpret derivatives as tools for learning from data.
+
+## Part III. Antiderivatives, Definite Integrals, and Accumulation
+
+Part III moves from local change to accumulated change. The derivative asks for an instantaneous rate; the integral asks for a total amount. This part develops antiderivatives, Riemann sums, the Fundamental Theorem of Calculus, numerical integration, and the standard applications of integration.
+
+| Chapter | Chapter link | Main questions | Core skills | Resources |
+|---:|---|---|---|---|
+| 12 | [Antiderivatives and Indefinite Integrals](chapters/chapter-12-antiderivatives-indefinite-integrals.qmd) | Given a rate, how can we recover a quantity? | Antiderivatives, constants of integration, initial conditions, substitution | [Lab](labs/calculus-single-chapter-12-lab.ipynb), [Interactive](htmls/calculus-single-chapter-12-interactive.html), [PDF](pdfs/chapter-12-antiderivatives-indefinite-integrals.pdf) |
+| 13 | [Riemann Sums and the Definite Integral](chapters/chapter-13-riemann-sums-definite-integral.qmd) | How do sums become integrals? | Sigma notation, partitions, sample points, definite integral, signed area | [Lab](labs/calculus-single-chapter-13-lab.ipynb), [Interactive](htmls/calculus-single-chapter-13-interactive.html), [PDF](pdfs/chapter-13-riemann-sums-definite-integral.pdf) |
+| 14 | [The Fundamental Theorem of Calculus](chapters/chapter-14-fundamental-theorem-calculus.qmd) | Why are differentiation and integration inverse processes? | Accumulation functions, FTC Part I and II, net change, definite substitution | [Lab](labs/calculus-single-chapter-14-lab.ipynb), [Interactive](htmls/calculus-single-chapter-14-interactive.html), [PDF](pdfs/chapter-14-fundamental-theorem-calculus.pdf) |
+| 15 | [Numerical Integration](chapters/chapter-15-numerical-integration.qmd) | How do we approximate integrals when exact methods are unavailable? | Midpoint, trapezoidal, Simpson rules, error bounds, adaptive quadrature | [Lab](labs/calculus-single-chapter-15-lab.ipynb), [Interactive](htmls/calculus-single-chapter-15-interactive.html), [PDF](pdfs/chapter-15-numerical-integration.pdf) |
+| 16 | [Applications of Integration](chapters/chapter-16-applications-of-integration.qmd) | What quantities are computed by accumulation? | Area, volume, arc length, surface area, work, mass, center of mass, hydrostatic force | [Lab](labs/calculus-single-chapter-16-lab.ipynb), [Interactive](htmls/calculus-single-chapter-16-interactive.html), [PDF](pdfs/chapter-16-applications-of-integration.pdf) |
+
+**Checkpoint after Part III.** A student should be able to interpret integrals as limits of sums, use the Fundamental Theorem of Calculus, approximate integrals numerically, and apply integration to geometry, physics, data, and sampled measurements.
+
+## Part IV. Probability, Improper Integrals, and Differential Equations
+
+Part IV expands the meaning of integration and rate equations. Probability densities and expected values use integrals to measure uncertainty. Improper integrals handle infinite domains and singularities. Differential equations use derivatives to model systems whose rates depend on the state of the system.
+
+| Chapter | Chapter link | Main questions | Core skills | Resources |
+|---:|---|---|---|---|
+| 17 | [Probability Densities and Expected Value](chapters/chapter-17-probability-densities-expected-value.qmd) | How does integration describe uncertainty? | PDFs, CDFs, quantiles, expected value, variance, normal density | [Lab](labs/calculus-single-chapter-17-lab.ipynb), [Interactive](htmls/calculus-single-chapter-17-interactive.html), [PDF](pdfs/chapter-17-probability-densities-expected-value.pdf) |
+| 18 | [Techniques of Integration](chapters/chapter-18-techniques-of-integration.qmd) | Which algebraic strategy makes an integral manageable? | Integration by parts, trigonometric integrals, trigonometric substitution, partial fractions | [Lab](labs/calculus-single-chapter-18-lab.ipynb), [Interactive](htmls/calculus-single-chapter-18-interactive.html), [PDF](pdfs/chapter-18-techniques-of-integration.pdf) |
+| 19 | [Improper Integrals and Tail Behavior](chapters/chapter-19-improper-integrals-tail-behavior.qmd) | What happens on infinite intervals or near singularities? | Improper integrals, comparison tests, tail behavior, normalization, heavy tails | [Lab](labs/calculus-single-chapter-19-lab.ipynb), [Interactive](htmls/calculus-single-chapter-19-interactive.html), [PDF](pdfs/chapter-19-improper-integrals-tail-behavior.pdf) |
+| 20 | [First-Order Differential Equations](chapters/chapter-20-first-order-differential-equations.qmd) | How do equations involving derivatives describe dynamics? | Slope fields, separable equations, logistic growth, linear equations, Euler's method | [Lab](labs/calculus-single-chapter-20-lab.ipynb), [Interactive](htmls/calculus-single-chapter-20-interactive.html), [PDF](pdfs/chapter-20-first-order-differential-equations.pdf) |
+| 21 | [Modeling with Differential Equations](chapters/chapter-21-modeling-with-differential-equations.qmd) | How are real processes translated into rate equations? | Cooling, mixing, finance, population, adoption, epidemics, parameter fitting | [Lab](labs/calculus-single-chapter-21-lab.ipynb), [Interactive](htmls/calculus-single-chapter-21-interactive.html), [PDF](pdfs/chapter-21-modeling-with-differential-equations.pdf) |
+
+**Checkpoint after Part IV.** A student should be able to work with continuous probability models, judge convergence of improper integrals, solve and interpret first-order differential equations, and use numerical simulations to evaluate model behavior.
+
+## Part V. Sequences, Series, and Computational Approximation
+
+Part V develops infinite processes. Sequences describe iteration and recursion. Series describe infinite sums. Power series and Taylor series turn functions into polynomial approximations. These chapters are especially important for numerical analysis, machine learning, scientific computing, and approximation theory.
+
+| Chapter | Chapter link | Main questions | Core skills | Resources |
+|---:|---|---|---|---|
+| 22 | [Sequences and Recursion](chapters/chapter-22-sequences-and-recursion.qmd) | What does it mean for an iterative process to converge? | Sequence limits, monotonicity, boundedness, recurrences, fixed points | [Lab](labs/calculus-single-chapter-22-lab.ipynb), [Interactive](htmls/calculus-single-chapter-22-interactive.html), [PDF](pdfs/chapter-22-sequences-and-recursion.pdf) |
+| 23 | [Infinite Series](chapters/chapter-23-infinite-series.qmd) | When does an infinite sum have a finite value? | Geometric series, telescoping series, $p$-series, comparison, integral, ratio, root, alternating tests | [Lab](labs/calculus-single-chapter-23-lab.ipynb), [Interactive](htmls/calculus-single-chapter-23-interactive.html), [PDF](pdfs/chapter-23-infinite-series.pdf) |
+| 24 | [Power Series](chapters/chapter-24-power-series.qmd) | How can functions be represented by infinite polynomials? | Radius and interval of convergence, endpoint tests, term-by-term operations | [Lab](labs/calculus-single-chapter-24-lab.ipynb), [Interactive](htmls/calculus-single-chapter-24-interactive.html), [PDF](pdfs/chapter-24-power-series.pdf) |
+| 25 | [Taylor Polynomials and Taylor Series](chapters/chapter-25-taylor-polynomials-series.qmd) | How do derivatives produce polynomial approximations? | Maclaurin and Taylor polynomials, Taylor theorem, error estimates, standard series | [Lab](labs/calculus-single-chapter-25-lab.ipynb), [Interactive](htmls/calculus-single-chapter-25-interactive.html), [PDF](pdfs/chapter-25-taylor-polynomials-series.pdf) |
+| 26 | [Series Methods for Computation and AI](chapters/chapter-26-series-methods-computation-ai.qmd) | How do series become algorithms and features? | Stable computation, polynomial features, activation approximation, series solutions of ODEs | [Lab](labs/calculus-single-chapter-26-lab.ipynb), [Interactive](htmls/calculus-single-chapter-26-interactive.html), [PDF](pdfs/chapter-26-series-methods-computation-ai.pdf) |
+
+**Checkpoint after Part V.** A student should be able to analyze iterative processes, determine convergence of series, use power series and Taylor series, estimate approximation error, and connect series methods to computational models.
+
+## Part VI. Curves, Coordinates, and the Bridge to Several Variables
+
+Part VI prepares the transition from one input variable to many variables. Parametric and polar curves show that one-variable calculus can describe motion and geometry in the plane. The final chapter introduces surfaces, level curves, gradients, tangent planes, and double integrals as a preview of multivariable calculus.
+
+| Chapter | Chapter link | Main questions | Core skills | Resources |
+|---:|---|---|---|---|
+| 27 | [Parametric and Polar Curves](chapters/chapter-27-parametric-and-polar-curves.qmd) | How can one parameter describe a curve in the plane? | Parametric velocity, acceleration, arc length, curvature, polar slope, polar area | [Lab](labs/calculus-single-chapter-27-lab.ipynb), [Interactive](htmls/calculus-single-chapter-27-interactive.html), [PDF](pdfs/chapter-27-parametric-and-polar-curves.pdf) |
+| 28 | [From One Variable to Many Variables](chapters/chapter-28-from-one-variable-to-many.qmd) | What changes when a function has several inputs? | Partial derivatives, gradients, directional derivatives, tangent planes, double integrals | [Lab](labs/calculus-single-chapter-28-lab.ipynb), [Interactive](htmls/calculus-single-chapter-28-interactive.html), [PDF](pdfs/chapter-28-from-one-variable-to-many.pdf) |
+
+**Checkpoint after Part VI.** A student should be ready to begin multivariable calculus with an understanding of curves, coordinates, local linearization, gradients, and two-dimensional accumulation.
+
+## Suggested pathways through the book
+
+The chapters are designed to be read in order, but different courses or self-study goals may emphasize different paths.
+
+### Standard full sequence
+
+A full single-variable calculus course can follow Chapters 1--28 in order. This path gives the most coherent development: functions, limits, derivatives, applications, integrals, probability, differential equations, sequences, series, curves, and the bridge to several variables.
+
+### Derivatives-first modeling path
+
+For a course that emphasizes optimization, data, and learning, use:
+
+- Chapters 1--6 for functions, limits, derivatives, and approximation.
+- Chapters 7--11 for shape, optimization, Newton's method, and learning.
+- Chapters 12--15 for integration fundamentals and numerical integration.
+- Chapters 22, 25, and 26 for iteration, Taylor approximation, and computation.
+
+This pathway is useful when students need calculus as a language for statistics, optimization, and machine learning.
+
+### Integral modeling path
+
+For a course focused on accumulation, probability, physical modeling, and differential equations, use:
+
+- Chapters 1--5 for function and derivative foundations.
+- Chapters 12--19 for antiderivatives, definite integrals, applications, probability, integration techniques, and improper integrals.
+- Chapters 20--21 for differential equations and modeling.
+- Chapters 15 and 17 as computational anchors for numerical integration and probability.
+
+This pathway is useful for applied mathematics, engineering, statistics, and scientific modeling.
+
+### Series and computation path
+
+For students preparing for numerical analysis, scientific computing, or approximation theory, use:
+
+- Chapters 3--6 for local approximation and derivative-based error analysis.
+- Chapters 15 and 19 for numerical integration and improper integral behavior.
+- Chapters 22--26 for sequences, series, power series, Taylor series, and computational approximation.
+- Chapter 28 to see how these ideas begin to generalize to several variables.
+
+### Review path before multivariable calculus
+
+For students reviewing single-variable calculus before a course in several variables, focus on:
+
+- Chapters 2--6 for limits, derivatives, and local approximation.
+- Chapters 9--10 for optimization and Newton's method.
+- Chapters 13--16 for definite integrals and applications.
+- Chapters 20--21 for differential equations and modeling.
+- Chapters 22--25 for sequences and Taylor approximation.
+- Chapters 27--28 for the transition to parametric curves, polar coordinates, surfaces, gradients, and double integrals.
+
+## Pacing guide
+
+The following pacing suggestions are starting points. A course with more computation can spend additional time on labs and projects; a more theoretical course can spend additional time on proofs and challenge exercises.
+
+### Fourteen-week semester
+
+| Weeks | Chapters | Main emphasis |
+|---:|---|---|
+| 1 | 1--2 | Functions, models, limits, continuity |
+| 2 | 3--4 | Derivative definition and differentiation rules |
+| 3 | 5--6 | Transcendental functions, linear approximation, error |
+| 4 | 7--8 | Shape, convexity, implicit differentiation, inverse functions |
+| 5 | 9--11 | Optimization, Newton's method, data and learning |
+| 6 | 12--14 | Antiderivatives, Riemann sums, FTC |
+| 7 | 15--16 | Numerical integration and applications |
+| 8 | 17--19 | Probability densities, integration techniques, improper integrals |
+| 9 | 20--21 | Differential equations and modeling |
+| 10 | 22--23 | Sequences and infinite series |
+| 11 | 24--25 | Power series and Taylor series |
+| 12 | 26 | Series methods for computation and AI |
+| 13 | 27 | Parametric and polar curves |
+| 14 | 28 | Bridge to several variables and review |
+
+### Intensive seven-week module
+
+| Weeks | Chapters | Main emphasis |
+|---:|---|---|
+| 1 | 1--4 | Functions, limits, derivatives, differentiation rules |
+| 2 | 5--9 | Transcendental functions, approximation, shape, optimization |
+| 3 | 10--14 | Newton's method, data learning, antiderivatives, definite integrals, FTC |
+| 4 | 15--19 | Numerical integration, applications, probability, integration techniques, improper integrals |
+| 5 | 20--23 | Differential equations, modeling, sequences, series |
+| 6 | 24--26 | Power series, Taylor series, computational series methods |
+| 7 | 27--28 | Parametric/polar curves and bridge to several variables |
+
+## Concept dependency map
+
+Some topics are best studied only after certain earlier ideas are secure. The following map gives practical dependencies.
+
+| Later topic | Most important earlier topics |
+|---|---|
+| Linear approximation | Limits, derivative definition, tangent-line equation |
+| Convexity and optimization | First derivative, second derivative, monotonicity, critical points |
+| Newton's method | Linear approximation, derivative rules, root-finding, tangent lines |
+| Gradient descent in one variable | Derivatives, loss functions, convexity, numerical iteration |
+| Fundamental Theorem of Calculus | Riemann sums, accumulation, antiderivatives, continuity |
+| Numerical integration | Definite integrals, error, concavity, sampled data |
+| Probability densities | Definite integrals, improper integrals, numerical integration |
+| Differential equations | Derivatives, antiderivatives, exponential functions, numerical approximation |
+| Infinite series | Sequences, partial sums, improper integrals, comparison ideas |
+| Taylor series | Derivatives of all orders, power series, error bounds |
+| Parametric and polar curves | Derivatives, integrals, trigonometric functions, arc length |
+| Multivariable preview | Linear approximation, optimization, integration, vectors and coordinates |
+
+## Python and interactive resources
+
+Every chapter has two companion resources.
+
+- [Python Labs](labs-summary.qmd) provide notebook-based computation, visualization, numerical experiments, and modeling exercises.
+- [Interactive HTML Pages](htmls-summary.qmd) provide browser-based explorations for quick conceptual checking and classroom demonstrations.
+
+The recommended pattern is:
+
+1. Read the textbook section and work through several examples by hand.
+2. Run the corresponding Python lab to test the idea numerically.
+3. Use the interactive page to explore parameter changes and visual behavior.
+4. Return to exercises and write a short explanation of what changed, what stayed stable, and why.
+
+## Milestones for students
+
+The following milestones can be used as self-checks or course checkpoints.
+
+| Milestone | Student should be able to do |
+|---|---|
+| After Chapter 6 | Explain derivative as local change, compute standard derivatives, and use linear approximation with error interpretation. |
+| After Chapter 11 | Analyze one-variable optimization problems and implement derivative-based algorithms for roots and simple learning problems. |
+| After Chapter 16 | Explain definite integrals as accumulation and compute areas, volumes, work, and quantities from sampled data. |
+| After Chapter 21 | Build and simulate first-order differential-equation models from verbal descriptions. |
+| After Chapter 26 | Determine convergence of sequences and series, use Taylor approximation, and understand series as computational tools. |
+| After Chapter 28 | Describe how one-variable ideas generalize to functions of several variables. |
+
+## Projects and larger assignments
+
+The project appendix gives longer assignments that combine mathematical reasoning, computation, and writing. Good project pairings include:
+
+| Project theme | Useful chapters |
+|---|---|
+| Fitting a one-parameter model by minimizing squared loss | 3, 6, 9, 11 |
+| Numerical integration from real or simulated sensor data | 13, 15, 16 |
+| Probability density modeling and expected loss | 15, 17, 19 |
+| Cooling, mixing, or population dynamics | 20, 21 |
+| Taylor approximation and stable computation | 24, 25, 26 |
+| Parametric motion or polar sensing | 27 |
+| Bridge project toward multivariable calculus | 6, 9, 14, 28 |
+
+See [Projects](appendices/projects.qmd) for project prompts and suggested formats.
+
+## Appendices
+
+The appendices support review, reference, and independent work.
+
+| Appendix | Purpose |
+|---|---|
+| [Formula Sheet](appendices/formula-sheet.qmd) | Quick access to common derivative, integral, series, and approximation formulas. |
+| [Python Reference](appendices/python-reference.qmd) | A compact reference for the Python tools used throughout the labs. |
+| [Proof Techniques](appendices/proof-techniques.qmd) | Guidance for reading and writing calculus proofs. |
+| [Projects](appendices/projects.qmd) | Larger modeling and computation assignments. |
+| [References](references.qmd) | Books, articles, open resources, and documentation used for further reading. |
+
+## Final orientation
+
+The book is designed around a simple principle: calculus is a language for local change, accumulated change, and approximation. In classical applications, this language describes motion, area, volume, and physical systems. In modern applications, the same language describes loss functions, learning algorithms, probability models, numerical methods, signals, and approximations. The roadmap shows how these ideas grow chapter by chapter, from functions of one variable to the threshold of multivariable calculus.

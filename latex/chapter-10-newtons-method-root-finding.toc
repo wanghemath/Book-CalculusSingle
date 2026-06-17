@@ -1,0 +1,18 @@
+\contentsline {chapter}{\numberline {10}Newton's Method and Root-Finding}{1}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Equations as root-finding problems}{2}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Existence before approximation}{3}{section.10.2}%
+\contentsline {section}{\numberline {10.3}The bisection method}{4}{section.10.3}%
+\contentsline {section}{\numberline {10.4}Deriving Newton's method from tangent lines}{6}{section.10.4}%
+\contentsline {section}{\numberline {10.5}Newton's method as local linearization}{8}{section.10.5}%
+\contentsline {section}{\numberline {10.6}Stopping criteria and numerical responsibility}{9}{section.10.6}%
+\contentsline {section}{\numberline {10.7}Why Newton's method can be fast}{10}{section.10.7}%
+\contentsline {section}{\numberline {10.8}Failure modes of Newton's method}{11}{section.10.8}%
+\contentsline {section}{\numberline {10.9}Bisection versus Newton}{13}{section.10.9}%
+\contentsline {section}{\numberline {10.10}The secant method}{14}{section.10.10}%
+\contentsline {section}{\numberline {10.11}Fixed-point iteration}{15}{section.10.11}%
+\contentsline {section}{\numberline {10.12}Root-finding and optimization}{16}{section.10.12}%
+\contentsline {section}{\numberline {10.13}Root-finding in statistics and machine learning}{17}{section.10.13}%
+\contentsline {section}{\numberline {10.14}Inverse problems}{18}{section.10.14}%
+\contentsline {section}{\numberline {10.15}Practical guidelines}{19}{section.10.15}%
+\contentsline {section}{\numberline {10.16}Summary}{20}{section.10.16}%
+\contentsline {section}{\numberline {10.17}Exercises}{21}{section.10.17}%

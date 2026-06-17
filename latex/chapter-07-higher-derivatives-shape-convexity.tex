@@ -1,0 +1,1586 @@
+% Chapter 7 LaTeX source generated from chapter-07-higher-derivatives-shape-convexity.qmd
+% Standalone chapter file with TikZ/PGFPlots figures.
+% It can be compiled by itself, or the chapter body can be copied into a larger book project.
+
+\documentclass[11pt,oneside]{book}
+
+% ------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{booktabs,array,tabularx,multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,shapes.geometric,fit,backgrounds,intersections,shadows.blur,decorations.markings}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{textcomp}
+
+\pgfplotsset{compat=1.18, trig format plots=rad}
+
+% ------------------------------------------------------------
+% Colors and style
+% ------------------------------------------------------------
+\definecolor{chapterblue}{HTML}{1F5AA6}
+\definecolor{chaptergreen}{HTML}{2E7D32}
+\definecolor{chapterorange}{HTML}{E07A1F}
+\definecolor{chapterred}{HTML}{B3261E}
+\definecolor{chapterpurple}{HTML}{6A3D9A}
+\definecolor{chapterteal}{HTML}{008C95}
+\definecolor{chaptergray}{HTML}{F4F6F8}
+\definecolor{chapterdark}{HTML}{1F2937}
+\definecolor{softblue}{HTML}{EAF2FF}
+\definecolor{softgreen}{HTML}{EAF7ED}
+\definecolor{softorange}{HTML}{FFF3E6}
+\definecolor{softred}{HTML}{FCEDEE}
+\definecolor{softpurple}{HTML}{F3EDFF}
+\definecolor{softteal}{HTML}{E6FAFA}
+\definecolor{softyellow}{HTML}{FFF9DB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chapterblue,
+  urlcolor=chapterteal,
+  citecolor=chapterpurple
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Chapter 7: Higher Derivatives, Shape, and Convexity}
+\rhead{Single Variable Calculus}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=0.25em,itemsep=0.15em}
+\setlist[enumerate]{topsep=0.25em,itemsep=0.25em}
+
+% ------------------------------------------------------------
+% Box environments
+% ------------------------------------------------------------
+\newtcolorbox{chaptertheme}{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title=Chapter theme
+}
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  enhanced, breakable,
+  colback=softgreen, colframe=chaptergreen,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Definition~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{theorembox}[2][]{
+  enhanced, breakable,
+  colback=softblue, colframe=chapterblue,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Theorem~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{examplebox}[2][]{
+  enhanced, breakable,
+  colback=white, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={Example~\thetcbcounter: #2},#1
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced, breakable,
+  colback=softred, colframe=chapterred,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{tipbox}[1]{
+  enhanced, breakable,
+  colback=softteal, colframe=chapterteal,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{aibox}[1]{
+  enhanced, breakable,
+  colback=softpurple, colframe=chapterpurple,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+\newtcolorbox{principlebox}[1]{
+  enhanced, breakable,
+  colback=softyellow, colframe=chapterorange,
+  sharp corners, boxrule=0.8pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,
+  fonttitle=\bfseries\sffamily,
+  title={#1}
+}
+
+% ------------------------------------------------------------
+% Listings
+% ------------------------------------------------------------
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{chapterblue}\bfseries,
+  commentstyle=\color{chaptergreen!70!black},
+  stringstyle=\color{chapterorange!80!black},
+  showstringspaces=false,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{chapterblue!50},
+  backgroundcolor=\color{chaptergray},
+  breaklines=true,
+  columns=fullflexible
+}
+
+% ------------------------------------------------------------
+% TikZ styles and macros
+% ------------------------------------------------------------
+\tikzset{
+  arrow/.style={-Latex, very thick, chapterdark},
+  thinny/.style={-Latex, thick, chapterdark},
+  smalllabel/.style={font=\footnotesize\sffamily, align=center},
+  axislabel/.style={font=\small\sffamily},
+  callnode/.style={draw=chaptergreen, fill=softgreen, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  process/.style={draw=chapterblue, fill=softblue, rounded corners=2pt, thick, align=center, minimum height=0.8cm},
+  warnnode/.style={draw=chapterred, fill=softred, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  goodnode/.style={draw=chapterteal, fill=softteal, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  ainode/.style={draw=chapterpurple, fill=softpurple, rounded corners=2pt, thick, align=center, inner sep=5pt},
+  opnode/.style={draw=chapterdark!70, fill=chaptergray, rounded corners=2pt, thick, align=center, inner sep=5pt, minimum width=1.05cm}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\D}{\dfrac{d}{dx}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\kappaC}{\kappa}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.35in}
+{\Huge\bfseries Higher Derivatives,\\[0.08em] Shape, and Convexity\par}
+\vspace{0.18in}
+{\Large Chapter 7\par}
+\vspace{0.32in}
+
+\begin{tikzpicture}[scale=1.0]
+  \node[process, minimum width=3.1cm, font=\small] (slope) at (-5.15,0.75) {First derivative\\$f'(x)$};
+  \node[process, minimum width=3.1cm, font=\small] (bend) at (0,0.75) {Second derivative\\$f''(x)$};
+  \node[process, minimum width=3.1cm, font=\small] (higher) at (5.15,0.75) {Higher derivatives\\$f^{(n)}(x)$};
+  \node[goodnode, minimum width=3.1cm, font=\small] (mono) at (-5.15,-1.05) {Increasing / decreasing};
+  \node[goodnode, minimum width=3.1cm, font=\small] (conc) at (0,-1.05) {Concavity / convexity};
+  \node[goodnode, minimum width=3.1cm, font=\small] (taylor) at (5.15,-1.05) {Taylor intuition / error};
+  \draw[arrow] (slope) -- (mono);
+  \draw[arrow] (bend) -- (conc);
+  \draw[arrow] (higher) -- (taylor);
+  \draw[arrow, chapterpurple] (slope) -- node[above, font=\scriptsize, fill=white, inner sep=1pt] {$d/dx$} (bend);
+  \draw[arrow, chapterpurple] (bend) -- node[above, font=\scriptsize, fill=white, inner sep=1pt] {repeat} (higher);
+\end{tikzpicture}
+\vspace{0.32in}
+
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.2cm,height=6.0cm,
+    axis lines=middle,
+    xmin=-2.35,xmax=2.35,ymin=-3.1,ymax=3.1,
+    xlabel={$x$}, ylabel={$y$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick, chapterblue, domain=-2.15:2.15, samples=250] {x^3-3*x};
+    \addlegendentry{$f(x)=x^3-3x$}
+    \addplot[only marks, mark=*, mark size=2.3pt, chapterred] coordinates {(-1,2) (1,-2) (0,0)};
+    \node[anchor=south, text=chapterred, font=\small] at (axis cs:-1,2.25) {local max};
+    \node[anchor=north, text=chapterred, font=\small] at (axis cs:1,-2.25) {local min};
+    \node[anchor=west, text=chapterpurple, font=\small] at (axis cs:0.08,0.42) {inflection};
+    \draw[chaptergreen, very thick, -Latex] (axis cs:-1.95,-1.55) -- (axis cs:-1.45,0.2) node[above, font=\small] {$f'>0$};
+    \draw[chapterorange, very thick, -Latex] (axis cs:-0.55,1.15) -- (axis cs:0.0,0.0) node[above right, font=\small] {$f'<0$};
+    \draw[chaptergreen, very thick, -Latex] (axis cs:1.3,-1.65) -- (axis cs:1.8,0.25) node[right, font=\small] {$f'>0$};
+  \end{axis}
+\end{tikzpicture}
+
+\vfill
+{\large From slope to bending, from local tests to global optimization\par}
+\end{titlepage}
+
+\tableofcontents
+
+\mainmatter
+\setcounter{chapter}{6}
+\chapter{Higher Derivatives, Shape, and Convexity}
+
+In the previous chapter we learned that the first derivative gives a local linear model. Near a point $a$, a differentiable function behaves approximately like
+\[
+  f(a)+f'(a)(x-a).
+\]
+This is a powerful first approximation, but it does not tell the whole story. Two functions can have the same value and the same slope at a point while bending in completely different ways. The next layer of information comes from \textbf{higher derivatives}.
+
+The second derivative measures how the first derivative changes. In motion, if position has derivative velocity, then velocity has derivative acceleration. In graphing, the second derivative describes concavity: whether a curve bends upward or downward. In optimization, the second derivative helps distinguish minima from maxima. In numerical methods, higher derivatives control approximation error. In statistics and machine learning, the second derivative measures curvature of a loss function, which influences stability, uncertainty, and the behavior of optimization algorithms.
+
+\begin{chaptertheme}
+The first derivative describes \textbf{local direction}. The second derivative describes \textbf{local bending}. Higher derivatives describe increasingly refined local structure.
+
+For one-variable functions:
+\begin{itemize}
+  \item $f'(x)$ measures increasing or decreasing behavior;
+  \item $f''(x)$ measures concavity and curvature of the slope;
+  \item convexity gives a global language for functions whose graphs bend upward;
+  \item higher derivatives prepare us for Taylor polynomials and numerical error analysis.
+\end{itemize}
+\end{chaptertheme}
+
+This chapter develops higher derivatives, monotonicity, concavity, inflection points, convexity, second-derivative tests, curvature intuition, and Python-based exploration of shape.
+
+\section*{Learning goals}
+\addcontentsline{toc}{section}{Learning goals}
+By the end of this chapter, you should be able to:
+\begin{enumerate}
+  \item compute second and higher derivatives using derivative rules;
+  \item interpret $f'$, $f''$, and higher derivatives in context;
+  \item use $f'$ to determine where a function is increasing or decreasing;
+  \item use $f''$ to determine where a function is concave up or concave down;
+  \item identify inflection points and explain what they mean;
+  \item state and use the first derivative test;
+  \item state and use the second derivative test;
+  \item define convexity and connect it to the second derivative;
+  \item explain why convex functions are central in optimization and machine learning;
+  \item use Python to visualize derivative signs, concavity, and curvature;
+  \item analyze the shape of a graph using derivatives rather than plotting alone.
+\end{enumerate}
+
+\section{Higher derivatives}
+Suppose $f$ is differentiable on an interval. Then $f'$ is itself a function. If $f'$ is differentiable, we can differentiate again.
+
+\begin{definitionbox}{Second derivative}
+Let $f$ be differentiable on an interval, and suppose $f'$ is differentiable at $x$. The derivative of $f'$ at $x$ is called the \textbf{second derivative} of $f$ at $x$ and is denoted by
+\[
+  f''(x), \qquad \frac{d^2y}{dx^2}, \qquad \frac{d^2}{dx^2}f(x).
+\]
+Thus
+\[
+  f''(x)=(f')'(x).
+\]
+\end{definitionbox}
+
+The notation $d^2y/dx^2$ should be read as ``the second derivative of $y$ with respect to $x$.'' It does not mean $(dy)^2/(dx)^2$. It is compact notation for applying the derivative operator twice.
+
+If $f''$ is differentiable, we can differentiate again to obtain $f'''$. Continuing in this way gives higher-order derivatives.
+
+\begin{definitionbox}{Higher derivatives}
+The \textbf{third derivative} is
+\[
+  f'''(x)=(f'')'(x).
+\]
+For a positive integer $n$, the \textbf{$n$th derivative} of $f$ is denoted by
+\[
+  f^{(n)}(x), \qquad \frac{d^n y}{dx^n}, \qquad \frac{d^n}{dx^n}f(x).
+\]
+The notation $f^{(0)}(x)$ sometimes means $f(x)$ itself.
+\end{definitionbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.2cm]
+  \node[process, minimum width=2.2cm] (f0) {$f$};
+  \node[process, right=of f0, minimum width=2.2cm] (f1) {$f'$};
+  \node[process, right=of f1, minimum width=2.2cm] (f2) {$f''$};
+  \node[process, right=of f2, minimum width=2.2cm] (f3) {$f'''$};
+  \node[process, right=of f3, minimum width=2.2cm] (fn) {$f^{(n)}$};
+  \draw[arrow] (f0) -- node[above, font=\footnotesize] {$d/dx$} (f1);
+  \draw[arrow] (f1) -- node[above, font=\footnotesize] {$d/dx$} (f2);
+  \draw[arrow] (f2) -- node[above, font=\footnotesize] {$d/dx$} (f3);
+  \draw[arrow] (f3) -- node[above, font=\footnotesize] {repeat} (fn);
+  \node[goodnode, below=0.65cm of f1, minimum width=2.45cm] {direction\\slope};
+  \node[goodnode, below=0.65cm of f2, minimum width=2.45cm] {bending\\concavity};
+  \node[goodnode, below=0.65cm of f3, minimum width=2.45cm] {change of\\curvature};
+\end{tikzpicture}
+\caption{Higher derivatives are obtained by repeatedly applying the derivative operator.}
+\end{figure}
+
+\begin{examplebox}{Higher derivatives of a polynomial}
+Let
+\[
+  f(x)=x^5-3x^4+2x^2-7.
+\]
+Then
+\[
+  f'(x)=5x^4-12x^3+4x,
+\]
+\[
+  f''(x)=20x^3-36x^2+4,
+\]
+\[
+  f'''(x)=60x^2-72x,
+\]
+\[
+  f^{(4)}(x)=120x-72,
+\]
+\[
+  f^{(5)}(x)=120,
+\]
+and
+\[
+  f^{(6)}(x)=0.
+\]
+Every polynomial eventually has derivative $0$ after enough differentiations. This is one reason polynomials are computationally convenient.
+\end{examplebox}
+
+\begin{examplebox}{Higher derivatives of sine and cosine}
+Let $f(x)=\sin x$. Then
+\[
+  f'(x)=\cos x, \qquad f''(x)=-\sin x,
+\]
+\[
+  f'''(x)=-\cos x, \qquad f^{(4)}(x)=\sin x.
+\]
+The pattern repeats every four derivatives. Periodic functions often have derivative patterns that reflect their oscillatory structure.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12cm,height=5.4cm,
+    axis lines=middle,
+    xmin=0,xmax=6.7,ymin=-1.4,ymax=1.55,
+    xlabel={$x$}, ylabel={},
+    xtick={0,1.5708,3.1416,4.7124,6.2832},
+    xticklabels={$0$, $\pi/2$, $\pi$, $3\pi/2$, $2\pi$},
+    ytick={-1,0,1},
+    grid=both, major grid style={draw=chaptergray},
+    legend style={draw=none, fill=white, at={(0.02,0.98)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick, chapterblue, domain=0:6.2832, samples=240] {sin(x)};
+    \addlegendentry{$\sin x$}
+    \addplot[very thick, chaptergreen, dashed, domain=0:6.2832, samples=240] {cos(x)};
+    \addlegendentry{$(\sin x)'=\cos x$}
+    \addplot[very thick, chapterorange, dash dot, domain=0:6.2832, samples=240] {-sin(x)};
+    \addlegendentry{$(\sin x)''=-\sin x$}
+  \end{axis}
+\end{tikzpicture}
+\caption{The derivatives of sine cycle through a four-step pattern.}
+\end{figure}
+
+\begin{examplebox}{Higher derivatives of $\e^x$}
+If $f(x)=\e^x$, then
+\[
+  f'(x)=f''(x)=f'''(x)=\cdots=\e^x.
+\]
+This is one of the defining features of the exponential function. It is the reason exponentials appear naturally in growth, decay, differential equations, and continuous-time models.
+\end{examplebox}
+
+\section{Meaning of the second derivative}
+The first derivative measures the rate of change of $f$. The second derivative measures the rate of change of $f'$.
+
+If $f''(x)>0$, then $f'(x)$ is increasing near $x$. The slopes of tangent lines are getting larger. The graph bends upward.
+
+If $f''(x)<0$, then $f'(x)$ is decreasing near $x$. The slopes of tangent lines are getting smaller. The graph bends downward.
+
+\begin{definitionbox}{Concavity}
+Let $f$ be differentiable on an interval $I$.
+\begin{itemize}
+  \item The graph of $f$ is \textbf{concave up} on $I$ if $f'$ is increasing on $I$.
+  \item The graph of $f$ is \textbf{concave down} on $I$ if $f'$ is decreasing on $I$.
+\end{itemize}
+If $f''(x)>0$ for all $x$ in $I$, then $f$ is concave up on $I$. If $f''(x)<0$ for all $x$ in $I$, then $f$ is concave down on $I$.
+\end{definitionbox}
+
+The phrases ``concave up'' and ``concave down'' describe the shape of the graph, not whether the graph is above or below the $x$-axis. A graph can be below the $x$-axis and still be concave up.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.4cm,height=5.7cm,
+  axis lines=middle,
+  xmin=-2.7,xmax=2.7,ymin=-1.1,ymax=3.9,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+  clip=false
+]
+\addplot[very thick, chapterblue, domain=-2.4:2.4, samples=200] {0.45*x^2+0.3};
+\addlegendentry{concave up: slopes increase}
+\addplot[very thick, chapterred, domain=-2.4:2.4, samples=200] {-0.45*x^2+3.2};
+\addlegendentry{concave down: slopes decrease}
+\foreach \a in {-1.7,-0.2,1.3}{
+  \addplot[chaptergreen, thick, domain=\a-0.35:\a+0.35, samples=2] {0.9*\a*(x-\a)+0.45*\a*\a+0.3};
+}
+\foreach \a in {-1.7,-0.2,1.3}{
+  \addplot[chapterorange, thick, domain=\a-0.35:\a+0.35, samples=2] {-0.9*\a*(x-\a)-0.45*\a*\a+3.2};
+}
+\end{axis}
+\end{tikzpicture}
+\caption{Concavity is about whether tangent slopes increase or decrease as $x$ moves to the right.}
+\end{figure}
+
+\begin{examplebox}{Interpreting signs of derivatives}
+Consider
+\[
+  f(x)=x^3-3x.
+\]
+Then
+\[
+  f'(x)=3x^2-3=3(x-1)(x+1), \qquad f''(x)=6x.
+\]
+The first derivative tells us whether $f$ is increasing or decreasing:
+\begin{itemize}
+  \item $f'(x)>0$ when $x<-1$ or $x>1$;
+  \item $f'(x)<0$ when $-1<x<1$.
+\end{itemize}
+The second derivative tells us concavity:
+\begin{itemize}
+  \item $f''(x)<0$ when $x<0$, so the graph is concave down on $(-\infty,0)$;
+  \item $f''(x)>0$ when $x>0$, so the graph is concave up on $(0,\infty)$.
+\end{itemize}
+Thus the graph rises, then falls, then rises again. It bends downward to the left of $0$ and upward to the right of $0$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.2cm,height=6.2cm,
+    axis lines=middle,
+    xmin=-2.6,xmax=2.6,ymin=-3.3,ymax=3.3,
+    xlabel={$x$}, ylabel={$y$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick, chapterblue, domain=-2.45:2.45, samples=250] {x^3-3*x};
+    \addlegendentry{$f(x)=x^3-3x$}
+    \addplot[only marks, mark=*, mark size=2.2pt, chapterred] coordinates {(-1,2) (1,-2) (0,0)};
+    \node[anchor=south, text=chapterred, font=\small] at (axis cs:-1,2.25) {local max};
+    \node[anchor=north, text=chapterred, font=\small] at (axis cs:1,-2.25) {local min};
+    \node[anchor=west, text=chapterpurple, font=\small] at (axis cs:0.08,0.35) {inflection};
+    \draw[chapterred, dashed, thick] (axis cs:-1,-3.1) -- (axis cs:-1,2);
+    \draw[chapterred, dashed, thick] (axis cs:1,-3.1) -- (axis cs:1,-2);
+    \draw[chapterpurple, dashed, thick] (axis cs:0,-3.1) -- (axis cs:0,3.1);
+  \end{axis}
+\end{tikzpicture}
+\caption{The graph of $f(x)=x^3-3x$ with critical points and an inflection point.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle,caption={Python code for visualizing a cubic shape.}]
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-2.5, 2.5, 600)
+f = x**3 - 3*x
+plt.plot(x, f, label=r"$f(x)=x^3-3x$")
+plt.scatter([-1, 1, 0], [2, -2, 0])
+plt.axhline(0, linewidth=0.8)
+plt.axvline(0, linewidth=0.8)
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+\end{lstlisting}
+
+\section{Increasing and decreasing functions}
+Before we use derivatives to analyze concavity, we should sharpen the connection between the sign of $f'$ and the increasing or decreasing behavior of $f$.
+
+\begin{definitionbox}{Increasing and decreasing}
+Let $f$ be defined on an interval $I$.
+\begin{itemize}
+  \item $f$ is \textbf{increasing} on $I$ if whenever $x_1<x_2$ in $I$, we have $f(x_1)<f(x_2)$.
+  \item $f$ is \textbf{decreasing} on $I$ if whenever $x_1<x_2$ in $I$, we have $f(x_1)>f(x_2)$.
+  \item $f$ is \textbf{nondecreasing} on $I$ if whenever $x_1<x_2$ in $I$, we have $f(x_1)\le f(x_2)$.
+  \item $f$ is \textbf{nonincreasing} on $I$ if whenever $x_1<x_2$ in $I$, we have $f(x_1)\ge f(x_2)$.
+\end{itemize}
+\end{definitionbox}
+
+Many calculus textbooks use ``increasing'' to mean what we call ``nondecreasing.'' In this book, we will be explicit when the distinction matters.
+
+\begin{theorembox}{Derivative sign and monotonicity}
+Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
+\begin{enumerate}
+  \item If $f'(x)>0$ for all $x$ in $(a,b)$, then $f$ is increasing on $[a,b]$.
+  \item If $f'(x)<0$ for all $x$ in $(a,b)$, then $f$ is decreasing on $[a,b]$.
+  \item If $f'(x)=0$ for all $x$ in $(a,b)$, then $f$ is constant on $[a,b]$.
+\end{enumerate}
+\end{theorembox}
+
+\begin{principlebox}{Proof idea}
+If $x_1<x_2$, the Mean Value Theorem gives a point $c$ between $x_1$ and $x_2$ such that
+\[
+  \frac{f(x_2)-f(x_1)}{x_2-x_1}=f'(c).
+\]
+If $f'(c)>0$, then the left side is positive, so $f(x_2)>f(x_1)$. This proves increasing behavior. The decreasing case is similar.
+\end{principlebox}
+
+\begin{examplebox}{Monotonicity of a rational function}
+Let
+\[
+  f(x)=\frac{x}{1+x^2}.
+\]
+Then
+\[
+  f'(x)=\frac{(1+x^2)-2x^2}{(1+x^2)^2}=\frac{1-x^2}{(1+x^2)^2}.
+\]
+The denominator is always positive. Therefore the sign of $f'(x)$ is the sign of $1-x^2$.
+Thus $f'(x)<0$ on $(-\infty,-1)$, $f'(x)>0$ on $(-1,1)$, and $f'(x)<0$ on $(1,\infty)$. So $f$ decreases, then increases, then decreases.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[smalllabel] at (-4.8,0.8) {$f'(x)<0$};
+  \node[smalllabel] at (0,0.8) {$f'(x)>0$};
+  \node[smalllabel] at (4.8,0.8) {$f'(x)<0$};
+  \draw[thick, chapterdark] (-6,0) -- (6,0);
+  \foreach \x/\lab in {-3.6/{$-1$},3.6/{$1$}}{
+    \draw[thick] (\x,0.12) -- (\x,-0.12) node[below] {\lab};
+    \fill[chapterred] (\x,0) circle (2pt);
+  }
+  \draw[very thick, chapterorange, -Latex] (-5.6,0.35) -- (-4.1,-0.35);
+  \draw[very thick, chaptergreen, -Latex] (-2.5,-0.35) -- (2.5,0.35);
+  \draw[very thick, chapterorange, -Latex] (4.1,0.35) -- (5.6,-0.35);
+  \node[smalllabel] at (-4.8,-0.75) {decreasing};
+  \node[smalllabel] at (0,-0.75) {increasing};
+  \node[smalllabel] at (4.8,-0.75) {decreasing};
+\end{tikzpicture}
+\caption{A sign chart for $f'(x)=(1-x^2)/(1+x^2)^2$.}
+\end{figure}
+
+\section{Critical points and the first derivative test}
+A point where the derivative is zero or undefined is a natural candidate for a local maximum or minimum.
+
+\begin{definitionbox}{Critical point}
+Let $f$ be defined at $c$. We call $c$ a \textbf{critical point} of $f$ if either
+\[
+  f'(c)=0
+\]
+or $f'(c)$ does not exist. A critical point is a candidate location for a local extremum, but it is not guaranteed to be one.
+\end{definitionbox}
+
+A local maximum is a point where the function is at least as large as nearby values. A local minimum is a point where the function is at least as small as nearby values.
+
+\begin{definitionbox}{Local extrema}
+Let $f$ be defined near $c$.
+\begin{itemize}
+  \item $f(c)$ is a \textbf{local maximum value} if $f(c)\ge f(x)$ for all $x$ sufficiently close to $c$.
+  \item $f(c)$ is a \textbf{local minimum value} if $f(c)\le f(x)$ for all $x$ sufficiently close to $c$.
+\end{itemize}
+A local maximum or local minimum is called a \textbf{local extremum}.
+\end{definitionbox}
+
+\begin{theorembox}{First derivative test}
+Suppose $c$ is a critical point of $f$, and suppose $f$ is continuous near $c$ and differentiable on both sides of $c$.
+\begin{enumerate}
+  \item If $f'$ changes from positive to negative at $c$, then $f(c)$ is a local maximum.
+  \item If $f'$ changes from negative to positive at $c$, then $f(c)$ is a local minimum.
+  \item If $f'$ does not change sign at $c$, then $f(c)$ is not a local maximum or local minimum.
+\end{enumerate}
+\end{theorembox}
+
+The first derivative test is often the most reliable way to classify critical points because it directly studies whether the function is increasing or decreasing on each side.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{scope}[xshift=-5.1cm]
+    \draw[thick, chapterdark] (-1.8,0) -- (1.8,0);
+    \fill[chapterred] (0,0) circle (2.5pt) node[below=5pt] {$c$};
+    \node[smalllabel] at (-1,0.55) {$f'>0$};
+    \node[smalllabel] at (1,0.55) {$f'<0$};
+    \draw[very thick, chaptergreen, -Latex] (-1.5,-0.35) -- (-0.35,0.35);
+    \draw[very thick, chapterorange, -Latex] (0.35,0.35) -- (1.5,-0.35);
+    \node[process, fill=softorange, draw=chapterorange, minimum width=3.5cm] at (0,-1.15) {local maximum};
+  \end{scope}
+  \begin{scope}[xshift=0cm]
+    \draw[thick, chapterdark] (-1.8,0) -- (1.8,0);
+    \fill[chapterred] (0,0) circle (2.5pt) node[below=5pt] {$c$};
+    \node[smalllabel] at (-1,0.55) {$f'<0$};
+    \node[smalllabel] at (1,0.55) {$f'>0$};
+    \draw[very thick, chapterorange, -Latex] (-1.5,0.35) -- (-0.35,-0.35);
+    \draw[very thick, chaptergreen, -Latex] (0.35,-0.35) -- (1.5,0.35);
+    \node[process, fill=softgreen, draw=chaptergreen, minimum width=3.5cm] at (0,-1.15) {local minimum};
+  \end{scope}
+  \begin{scope}[xshift=5.1cm]
+    \draw[thick, chapterdark] (-1.8,0) -- (1.8,0);
+    \fill[chapterred] (0,0) circle (2.5pt) node[below=5pt] {$c$};
+    \node[smalllabel] at (-1,0.55) {$f'>0$};
+    \node[smalllabel] at (1,0.55) {$f'>0$};
+    \draw[very thick, chaptergreen, -Latex] (-1.5,-0.35) -- (-0.35,0.2);
+    \draw[very thick, chaptergreen, -Latex] (0.35,0.2) -- (1.5,0.7);
+    \node[process, fill=chaptergray, draw=chapterdark!65, minimum width=3.5cm] at (0,-1.15) {no extremum};
+  \end{scope}
+\end{tikzpicture}
+\caption{The first derivative test classifies a critical point by how $f'$ changes sign.}
+\end{figure}
+
+\begin{examplebox}{A critical point that is not an extremum}
+Let
+\[
+  f(x)=x^3.
+\]
+Then $f'(x)=3x^2$, so $f'(0)=0$. Thus $0$ is a critical point. However, $f'(x)>0$ for $x<0$ and for $x>0$. The function is increasing on both sides of $0$, so there is no local maximum or local minimum at $0$.
+
+This example is important: a derivative equal to zero does not by itself mean a peak or valley. It only means a horizontal tangent.
+\end{examplebox}
+
+\section{Concavity and the second derivative}
+The first derivative tells us the direction of movement. The second derivative tells us how the direction is changing.
+
+\begin{theorembox}{Second derivative and concavity}
+Let $f$ be twice differentiable on an interval $I$.
+\begin{enumerate}
+  \item If $f''(x)>0$ for all $x$ in $I$, then $f$ is concave up on $I$.
+  \item If $f''(x)<0$ for all $x$ in $I$, then $f$ is concave down on $I$.
+\end{enumerate}
+\end{theorembox}
+
+A helpful visual test is this: a concave-up graph looks like a cup opening upward, while a concave-down graph looks like a cap opening downward.
+
+A more mathematical test is this: on a concave-up interval, tangent lines tend to lie below the graph; on a concave-down interval, tangent lines tend to lie above the graph. This tangent-line viewpoint is central in optimization and convex analysis.
+
+\begin{examplebox}{Concavity of $\ln x$}
+Let
+\[
+  f(x)=\ln x, \qquad x>0.
+\]
+Then
+\[
+  f'(x)=\frac1x, \qquad f''(x)=-\frac1{x^2}<0.
+\]
+Therefore $\ln x$ is concave down on $(0,\infty)$. Its slope is positive but decreasing. The function increases, but it increases more slowly as $x$ becomes large. This is why logarithms compress large values.
+\end{examplebox}
+
+\begin{examplebox}{Concavity of $\e^x$}
+Let $f(x)=\e^x$. Then
+\[
+  f''(x)=\e^x>0.
+\]
+Thus $\e^x$ is concave up everywhere. The function is increasing and its slope is also increasing. This captures accelerating growth.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.2cm,height=6.1cm,
+    axis lines=middle,
+    xmin=-2.2,xmax=6.2,ymin=-2.2,ymax=7.2,
+    xlabel={$x$}, ylabel={$y$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+    clip=false
+  ]
+    \addplot[very thick, chapterblue, domain=-2:1.92, samples=220] {exp(x)};
+    \addlegendentry{$\e^x$: concave up}
+    \addplot[very thick, chapterorange, domain=0.12:6, samples=220] {ln(x)};
+    \addlegendentry{$\ln x$: concave down}
+    \addplot[only marks, mark=*, mark size=2pt, chapterblue] coordinates {(0,1)};
+    \addplot[only marks, mark=*, mark size=2pt, chapterorange] coordinates {(1,0)};
+  \end{axis}
+\end{tikzpicture}
+\caption{The exponential function is concave up, while the logarithm is concave down.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle,caption={Python code for comparing exponential and logarithmic concavity.}]
+import numpy as np
+import matplotlib.pyplot as plt
+
+x1 = np.linspace(-2, 2, 400)
+x2 = np.linspace(0.1, 6, 400)
+plt.plot(x1, np.exp(x1), label=r"$e^x$")
+plt.plot(x2, np.log(x2), label=r"$\ln x$")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+\end{lstlisting}
+
+\section{Inflection points}
+A graph may change from concave down to concave up, or from concave up to concave down. Such a point is called an inflection point.
+
+\begin{definitionbox}{Inflection point}
+A point $(c,f(c))$ is an \textbf{inflection point} of the graph of $f$ if the concavity of $f$ changes at $c$.
+
+In many examples, inflection points occur where $f''(c)=0$ or where $f''(c)$ does not exist. However, the true requirement is a change in concavity.
+\end{definitionbox}
+
+\begin{warningbox}{Common mistake}
+The equation $f''(c)=0$ does not automatically mean that $c$ is an inflection point. To confirm an inflection point, check that $f''$ changes sign or that the graph changes concavity.
+\end{warningbox}
+
+\begin{examplebox}{A true inflection point}
+Let $f(x)=x^3$. Then $f''(x)=6x$. Since $f''(x)<0$ for $x<0$ and $f''(x)>0$ for $x>0$, the graph changes from concave down to concave up at $x=0$. Therefore $(0,0)$ is an inflection point.
+\end{examplebox}
+
+\begin{examplebox}{$f''(c)=0$ but no inflection point}
+Let $f(x)=x^4$. Then $f''(x)=12x^2$. At $x=0$, $f''(0)=0$. However, $f''(x)>0$ for $x<0$ and for $x>0$. The graph is concave up on both sides of $0$. Therefore $(0,0)$ is not an inflection point.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.2cm,height=5.1cm,
+  axis lines=middle,
+  xmin=-1.8,xmax=1.8,ymin=-2.2,ymax=2.2,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray},
+  title={$f(x)=x^3$},
+  clip=false]
+  \addplot[very thick, chapterblue, domain=-1.55:1.55, samples=180] {x^3};
+  \addplot[only marks, mark=*, chapterpurple] coordinates {(0,0)};
+  \node[anchor=west, font=\small, text=chapterpurple] at (axis cs:0.07,0.35) {inflection};
+\end{axis}
+\end{tikzpicture}
+\caption{$f''$ changes sign.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.2cm,height=5.1cm,
+  axis lines=middle,
+  xmin=-1.8,xmax=1.8,ymin=-0.4,ymax=5.0,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray},
+  title={$f(x)=x^4$},
+  clip=false]
+  \addplot[very thick, chapterorange, domain=-1.45:1.45, samples=180] {x^4};
+  \addplot[only marks, mark=*, chapterred] coordinates {(0,0)};
+  \node[anchor=west, font=\small, text=chapterred] at (axis cs:0.07,0.4) {not inflection};
+\end{axis}
+\end{tikzpicture}
+\caption{$f''=0$ but no sign change.}
+\end{subfigure}
+\caption{Solving $f''(x)=0$ gives candidates, not guarantees.}
+\end{figure}
+
+\section{The second derivative test for local extrema}
+Suppose $f'(c)=0$. Near $c$, the tangent line is horizontal. The second derivative tells us whether the function bends upward or downward.
+
+\begin{theorembox}{Second derivative test}
+Suppose $f'(c)=0$ and $f''(c)$ exists.
+\begin{enumerate}
+  \item If $f''(c)>0$, then $f(c)$ is a local minimum.
+  \item If $f''(c)<0$, then $f(c)$ is a local maximum.
+  \item If $f''(c)=0$, the test is inconclusive.
+\end{enumerate}
+\end{theorembox}
+
+The second derivative test is fast, but it has limits. If $f''(c)=0$, the function might have a local minimum, a local maximum, or neither.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{scope}[xshift=-4.6cm]
+    \draw[very thick, chapterblue, domain=-1.35:1.35, samples=120] plot (\x,{0.55*\x*\x});
+    \draw[thick, chapterdark] (-1.5,0)--(1.5,0);
+    \draw[thick, chapterdark] (0,-0.3)--(0,1.25);
+    \fill[chaptergreen] (0,0) circle (2.2pt);
+    \node[smalllabel] at (0,-0.62) {$f'(c)=0$, $f''(c)>0$};
+    \node[goodnode, minimum width=3.2cm] at (0,-1.42) {local minimum};
+  \end{scope}
+  \begin{scope}[xshift=0cm]
+    \draw[very thick, chapterorange, domain=-1.35:1.35, samples=120] plot (\x,{-0.55*\x*\x+0.8});
+    \draw[thick, chapterdark] (-1.5,0)--(1.5,0);
+    \draw[thick, chapterdark] (0,-0.3)--(0,1.25);
+    \fill[chapterred] (0,0.8) circle (2.2pt);
+    \node[smalllabel] at (0,-0.62) {$f'(c)=0$, $f''(c)<0$};
+    \node[process, fill=softorange, draw=chapterorange, minimum width=3.2cm] at (0,-1.42) {local maximum};
+  \end{scope}
+  \begin{scope}[xshift=4.6cm]
+    \draw[very thick, chapterpurple, domain=-1.25:1.25, samples=120] plot (\x,{0.5*\x*\x*\x+0.35});
+    \draw[thick, chapterdark] (-1.5,0)--(1.5,0);
+    \draw[thick, chapterdark] (0,-0.3)--(0,1.25);
+    \fill[chapterpurple] (0,0.35) circle (2.2pt);
+    \node[smalllabel] at (0,-0.62) {$f'(c)=0$, $f''(c)=0$};
+    \node[ainode, minimum width=3.2cm] at (0,-1.42) {inconclusive};
+  \end{scope}
+\end{tikzpicture}
+\caption{The second derivative test reads the local bowl-or-cap shape.}
+\end{figure}
+
+\begin{examplebox}{Applying the second derivative test}
+Let
+\[
+  f(x)=x^4-4x^2.
+\]
+Then
+\[
+  f'(x)=4x^3-8x=4x(x^2-2),
+\]
+so the critical points are
+\[
+  x=0, \qquad x=\sqrt2, \qquad x=-\sqrt2.
+\]
+Also
+\[
+  f''(x)=12x^2-8.
+\]
+At $x=0$, $f''(0)=-8<0$, so $f(0)$ is a local maximum. At $x=\pm\sqrt2$,
+\[
+  f''(\pm\sqrt2)=12(2)-8=16>0,
+\]
+so $f(\sqrt2)$ and $f(-\sqrt2)$ are local minima.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.2cm,height=6.2cm,
+    axis lines=middle,
+    xmin=-2.5,xmax=2.5,ymin=-4.8,ymax=2.1,
+    xlabel={$x$}, ylabel={$f(x)$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+    clip=false]
+    \addplot[very thick, chapterblue, domain=-2.25:2.25, samples=260] {x^4-4*x^2};
+    \addlegendentry{$f(x)=x^4-4x^2$}
+    \addplot[only marks, mark=*, mark size=2.3pt, chapterred] coordinates {(-1.41421356,-4) (0,0) (1.41421356,-4)};
+    \node[anchor=north, text=chapterred, font=\small] at (axis cs:-1.414,-4.1) {min};
+    \node[anchor=south, text=chapterred, font=\small] at (axis cs:0,0.18) {max};
+    \node[anchor=north, text=chapterred, font=\small] at (axis cs:1.414,-4.1) {min};
+  \end{axis}
+\end{tikzpicture}
+\caption{The second derivative test classifies the critical points of $f(x)=x^4-4x^2$.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle,caption={Python code for the second derivative test example.}]
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-2.5, 2.5, 600)
+f = x**4 - 4*x**2
+crit_x = np.array([-np.sqrt(2), 0, np.sqrt(2)])
+crit_y = crit_x**4 - 4*crit_x**2
+plt.plot(x, f)
+plt.scatter(crit_x, crit_y)
+plt.axhline(0, linewidth=0.8)
+plt.axvline(0, linewidth=0.8)
+plt.grid(True, alpha=0.3)
+plt.show()
+\end{lstlisting}
+
+\section{Shape summaries}
+A full derivative-based graph analysis usually follows this sequence:
+\begin{enumerate}
+  \item Identify the domain.
+  \item Compute $f'(x)$ and find critical points.
+  \item Use the sign of $f'$ to find increasing and decreasing intervals.
+  \item Compute $f''(x)$ and find possible inflection points.
+  \item Use the sign of $f''$ to find concavity intervals.
+  \item Classify local extrema.
+  \item Check intercepts, asymptotes, and end behavior when relevant.
+  \item Sketch the graph using derivative information.
+\end{enumerate}
+
+The point is not to replace plotting. The point is to understand the graph. A plot can be misleading if the window is poorly chosen or if important features occur at small scale. Derivative analysis explains why the graph has the shape it has.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.62cm and 0.8cm]
+  \node[process, minimum width=3.1cm] (domain) {1. Domain};
+  \node[process, right=of domain, minimum width=3.1cm] (fp) {2. $f'$ and critical points};
+  \node[process, right=of fp, minimum width=3.1cm] (signfp) {3. Sign of $f'$};
+  \node[process, below=of signfp, minimum width=3.1cm] (fpp) {4. $f''$ and candidates};
+  \node[process, left=of fpp, minimum width=3.1cm] (signfpp) {5. Sign of $f''$};
+  \node[process, left=of signfpp, minimum width=3.1cm] (classify) {6. Classify and sketch};
+  \draw[arrow] (domain) -- (fp);
+  \draw[arrow] (fp) -- (signfp);
+  \draw[arrow] (signfp) -- (fpp);
+  \draw[arrow] (fpp) -- (signfpp);
+  \draw[arrow] (signfpp) -- (classify);
+\end{tikzpicture}
+\caption{A derivative-based workflow for graph shape analysis.}
+\end{figure}
+
+\begin{examplebox}{Complete shape analysis}
+Analyze the shape of
+\[
+  f(x)=x\e^{-x}.
+\]
+The domain is all real numbers. We compute
+\[
+  f'(x)=\e^{-x}-x\e^{-x}=\e^{-x}(1-x).
+\]
+Since $\e^{-x}>0$, the sign of $f'(x)$ is the sign of $1-x$. Therefore $f$ is increasing on $(-\infty,1)$, decreasing on $(1,\infty)$, and $x=1$ gives a local maximum.
+
+Now compute
+\[
+  f''(x)=\frac{d}{dx}\left(\e^{-x}(1-x)\right)=\e^{-x}(x-2).
+\]
+Again $\e^{-x}>0$, so the sign of $f''(x)$ is the sign of $x-2$. Therefore $f$ is concave down on $(-\infty,2)$, concave up on $(2,\infty)$, and $x=2$ gives an inflection point.
+
+The local maximum value is $f(1)=1/\e$. The inflection point is
+\[
+  \left(2,\frac{2}{\e^2}\right).
+\]
+This function rises until $x=1$, then falls. Its slope is decreasing until $x=2$, then increasing afterward. The graph eventually approaches $0$ from above as $x\to\infty$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.2cm,height=6.1cm,
+    axis lines=middle,
+    xmin=-1.2,xmax=6.0,ymin=-2.1,ymax=1.05,
+    xlabel={$x$}, ylabel={$y$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+    clip=false]
+    \addplot[very thick, chapterblue, domain=-1:5.8, samples=260] {x*exp(-x)};
+    \addlegendentry{$x\e^{-x}$}
+    \addplot[only marks, mark=*, mark size=2.3pt, chapterred] coordinates {(1,0.367879) (2,0.270671)};
+    \node[anchor=south, text=chapterred, font=\small] at (axis cs:1,0.43) {max $(1,1/\e)$};
+    \node[anchor=south west, text=chapterpurple, font=\small] at (axis cs:2,0.29) {inflection $(2,2/\e^2)$};
+    \draw[chapterred, dashed, thick] (axis cs:1,-2.0) -- (axis cs:1,0.367879);
+    \draw[chapterpurple, dashed, thick] (axis cs:2,-2.0) -- (axis cs:2,0.270671);
+  \end{axis}
+\end{tikzpicture}
+\caption{A complete shape analysis for $f(x)=x\e^{-x}$.}
+\end{figure}
+
+\section{Convexity}
+Concavity is a geometric word from calculus. Convexity is a closely related word used throughout optimization, statistics, economics, and machine learning.
+
+There are several equivalent ways to define convexity. The most intuitive is based on line segments.
+
+\begin{definitionbox}{Convex function}
+A function $f$ defined on an interval $I$ is \textbf{convex} if for every $x_1,x_2$ in $I$ and every $t$ with $0\le t\le 1$,
+\[
+  f(tx_1+(1-t)x_2)\le t f(x_1)+(1-t)f(x_2).
+\]
+Geometrically, the graph of a convex function lies below or on the secant line connecting any two points on the graph.
+\end{definitionbox}
+
+A twice differentiable function is convex exactly when its second derivative is nonnegative everywhere on the interval.
+
+\begin{theorembox}{Second derivative test for convexity}
+Let $f$ be twice differentiable on an interval $I$.
+
+If
+\[
+  f''(x)\ge 0
+\]
+for all $x$ in $I$, then $f$ is convex on $I$.
+
+If
+\[
+  f''(x)>0
+\]
+for all $x$ in $I$, then $f$ is strictly convex on $I$.
+\end{theorembox}
+
+Strict convexity usually means that the graph bends upward without containing any straight-line segment. Strict convexity is important because it often guarantees uniqueness of a minimizer.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm,height=6.2cm,
+  axis lines=middle,
+  xmin=-2.4,xmax=2.4,ymin=-0.4,ymax=5.4,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+  clip=false]
+  \addplot[very thick, chapterblue, domain=-2.2:2.2, samples=220, name path=par] {x^2+0.4};
+  \addlegendentry{convex graph}
+  \addplot[very thick, chapterorange, domain=-1.55:1.65, samples=2, name path=sec] {0.1*x+2.86};
+  \addlegendentry{secant line}
+  \addplot[only marks, mark=*, chapterred, mark size=2.2pt] coordinates {(-1.55,2.8025) (1.65,3.1225)};
+  \node[anchor=south, font=\small, text=chapterred] at (axis cs:-1.55,2.95) {$(x_1,f(x_1))$};
+  \node[anchor=south west, font=\small, text=chapterred] at (axis cs:1.65,3.18) {$(x_2,f(x_2))$};
+  \addplot[very thick, dashed, chaptergreen, domain=-1.2:1.2, samples=2] {0};
+  \node[anchor=west, font=\small, text=chaptergreen!60!black] at (axis cs:1.25,0.08) {tangent at minimum};
+\end{axis}
+\end{tikzpicture}
+\caption{For a convex function, every secant line lies above the graph between its endpoints.}
+\end{figure}
+
+\begin{examplebox}{Quadratic loss is convex}
+The basic squared-error loss for one observation is
+\[
+  L(\theta)=(\theta-y)^2,
+\]
+where $y$ is a fixed observed value and $\theta$ is a model prediction or parameter. Then
+\[
+  L'(\theta)=2(\theta-y), \qquad L''(\theta)=2>0.
+\]
+Therefore squared-error loss is strictly convex. It has one global minimum at $\theta=y$.
+\end{examplebox}
+
+\begin{examplebox}{Logistic loss is convex}
+In binary classification, a common loss for a label $y\in\{-1,1\}$ and score $z$ is
+\[
+  L(z)=\ln(1+\e^{-yz}).
+\]
+Differentiating gives
+\[
+  L'(z)=\frac{-y\e^{-yz}}{1+\e^{-yz}},
+\]
+and one can show that
+\[
+  L''(z)=\frac{\e^{yz}}{(1+\e^{yz})^2}>0.
+\]
+Thus logistic loss is convex in the score $z$. This curvature property is part of why logistic regression is a reliable foundational model.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.2cm,height=6.1cm,
+    axis lines=middle,
+    xmin=-4.2,xmax=4.2,ymin=-0.5,ymax=8.0,
+    xlabel={input}, ylabel={loss},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+    clip=false]
+    \addplot[very thick, chapterblue, domain=-2.7:2.7, samples=220] {x^2};
+    \addlegendentry{squared loss $z^2$}
+    \addplot[very thick, chapterorange, domain=-4:4, samples=260] {ln(1+exp(-x))};
+    \addlegendentry{logistic loss $\ln(1+\e^{-z})$}
+  \end{axis}
+\end{tikzpicture}
+\caption{Squared-error loss and logistic loss are convex functions.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle,caption={Python code for convex loss functions.}]
+import numpy as np
+import matplotlib.pyplot as plt
+
+z = np.linspace(-5, 5, 600)
+squared = z**2
+logistic = np.log1p(np.exp(-z))
+plt.plot(z, squared, label="squared loss")
+plt.plot(z, logistic, label="logistic loss with y=1")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+\end{lstlisting}
+
+\section{Convexity and optimization}
+Convex functions are special because local information has global consequences.
+
+\begin{theorembox}{Local minimum of a convex function is global}
+If $f$ is convex on an interval $I$, then any local minimum of $f$ on $I$ is also a global minimum on $I$.
+\end{theorembox}
+
+This theorem is one reason convex optimization is so central. For a nonconvex function, an optimization algorithm may find a local minimum that is not the best possible solution. For a convex function, any local minimum is globally optimal.
+
+In one variable, the idea is easy to see. A convex function bends upward. It cannot have two separated valleys with a hill between them, because that would violate the condition that secant lines lie above the graph.
+
+\begin{examplebox}{Convex versus nonconvex loss}
+Consider
+\[
+  L_1(x)=x^2, \qquad L_2(x)=x^4-4x^2.
+\]
+The first is convex because $L_1''(x)=2>0$. It has one local minimum, which is also global.
+
+The second has
+\[
+  L_2''(x)=12x^2-8.
+\]
+This is negative for $\abs{x}<\sqrt{2/3}$ and positive for larger $\abs{x}$. The function is not convex on the real line. It has a local maximum at $0$ and two local minima at $\pm\sqrt2$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.2cm,height=5.1cm,
+  axis lines=middle,
+  xmin=-2.2,xmax=2.2,ymin=-0.3,ymax=4.8,
+  xlabel={$x$},ylabel={$L_1$},
+  grid=both, major grid style={draw=chaptergray},
+  title={Convex landscape},
+  clip=false]
+  \addplot[very thick, chapterblue, domain=-2.05:2.05, samples=180] {x^2};
+  \addplot[only marks, mark=*, chaptergreen] coordinates {(0,0)};
+  \node[font=\small, text=chaptergreen!60!black, anchor=west] at (axis cs:0.1,0.35) {global min};
+\end{axis}
+\end{tikzpicture}
+\caption{$L_1(x)=x^2$}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.2cm,height=5.1cm,
+  axis lines=middle,
+  xmin=-2.2,xmax=2.2,ymin=-4.6,ymax=1.5,
+  xlabel={$x$},ylabel={$L_2$},
+  grid=both, major grid style={draw=chaptergray},
+  title={Nonconvex landscape},
+  clip=false]
+  \addplot[very thick, chapterorange, domain=-2.05:2.05, samples=220] {x^4-4*x^2};
+  \addplot[only marks, mark=*, chapterred] coordinates {(-1.414,-4) (0,0) (1.414,-4)};
+  \node[font=\small, text=chapterred, anchor=south] at (axis cs:0,0.15) {local max};
+\end{axis}
+\end{tikzpicture}
+\caption{$L_2(x)=x^4-4x^2$}
+\end{subfigure}
+\caption{Convexity makes local minimization globally meaningful; nonconvexity can produce multiple valleys.}
+\end{figure}
+
+Nonconvexity is common in modern machine learning. Neural network loss surfaces often have complicated geometry. Even so, one-variable convexity remains an essential model case for understanding stability and optimization.
+
+\section{Curvature intuition}
+The second derivative measures how fast the slope changes with respect to $x$. This is related to curvature, but curvature is not exactly the same as $f''(x)$. The geometric curvature of the graph $y=f(x)$ is
+\[
+  \kappa(x)=\frac{\abs{f''(x)}}{\left(1+(f'(x))^2\right)^{3/2}}.
+\]
+You do not need to master this formula yet, but it is useful to know the distinction:
+\begin{itemize}
+  \item $f''(x)$ measures change in slope per unit change in $x$;
+  \item $\kappa(x)$ measures bending per unit arc length along the curve.
+\end{itemize}
+When $\abs{f'(x)}$ is small, the denominator is close to $1$, so curvature is close to $\abs{f''(x)}$. When the graph is very steep, curvature can be small even if $\abs{f''(x)}$ is not.
+
+\begin{examplebox}{Curvature of a parabola}
+Let $f(x)=x^2$. Then
+\[
+  f'(x)=2x, \qquad f''(x)=2.
+\]
+The second derivative is constant. However, the curvature is
+\[
+  \kappa(x)=\frac{2}{(1+4x^2)^{3/2}}.
+\]
+The graph bends most strongly near the vertex $x=0$ and becomes visually flatter far away, even though $f''(x)$ remains equal to $2$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.2cm,height=5.1cm,
+  axis lines=middle,
+  xmin=-3.3,xmax=3.3,ymin=-0.5,ymax=9.2,
+  xlabel={$x$},ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray},
+  title={$y=x^2$},
+  clip=false]
+  \addplot[very thick, chapterblue, domain=-3:3, samples=220] {x^2};
+  \addplot[only marks, mark=*, chapterred] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Parabola}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.2cm,height=5.1cm,
+  axis lines=middle,
+  xmin=-4.1,xmax=4.1,ymin=-0.05,ymax=2.15,
+  xlabel={$x$},ylabel={$\kappa(x)$},
+  grid=both, major grid style={draw=chaptergray},
+  title={Curvature},
+  clip=false]
+  \addplot[very thick, chapterpurple, domain=-4:4, samples=260] {2/(1+4*x^2)^(1.5)};
+  \addplot[only marks, mark=*, chapterred] coordinates {(0,2)};
+\end{axis}
+\end{tikzpicture}
+\caption{$\kappa(x)=2/(1+4x^2)^{3/2}$}
+\end{subfigure}
+\caption{For $y=x^2$, the second derivative is constant, but geometric curvature is largest near the vertex.}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle,caption={Python code for curvature of a parabola.}]
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-4, 4, 600)
+kappa = 2 / (1 + 4*x**2)**1.5
+plt.plot(x, kappa)
+plt.xlabel("x")
+plt.ylabel("curvature")
+plt.grid(True, alpha=0.3)
+plt.show()
+\end{lstlisting}
+
+\section{Numerical detection of shape}
+When a function is given by data rather than a formula, we may estimate derivatives numerically. Suppose we have values $f(x_i)$ on an evenly spaced grid with spacing $h$.
+
+A central difference approximation for the first derivative is
+\[
+  f'(x_i)\approx \frac{f(x_{i+1})-f(x_{i-1})}{2h}.
+\]
+A central difference approximation for the second derivative is
+\[
+  f''(x_i)\approx \frac{f(x_{i+1})-2f(x_i)+f(x_{i-1})}{h^2}.
+\]
+
+The second formula has a useful interpretation. It compares a value to the average of its two neighbors. If $f(x_i)$ is below the line connecting nearby values, the second difference tends to be positive, suggesting concave-up behavior. If $f(x_i)$ is above that line, the second difference tends to be negative, suggesting concave-down behavior.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[opnode] (left) at (-3,0) {$f_{i-1}$};
+  \node[opnode] (mid) at (0,0) {$f_i$};
+  \node[opnode] (right) at (3,0) {$f_{i+1}$};
+  \draw[thick, chapterdark] (-4.1,-0.75) -- (4.1,-0.75);
+  \foreach \x/\lab in {-3/{$x_i-h$},0/{$x_i$},3/{$x_i+h$}}{
+    \draw[thick] (\x,-0.62) -- (\x,-0.88) node[below, font=\small] {\lab};
+  }
+  \draw[arrow, chaptergreen] (left) to[bend left=16] node[above, font=\small] {difference} (mid);
+  \draw[arrow, chaptergreen] (mid) to[bend left=16] node[above, font=\small] {difference} (right);
+  \node[ainode, minimum width=8.2cm] at (0,-2.0)
+    {$\displaystyle f''(x_i)\approx \frac{f_{i+1}-2f_i+f_{i-1}}{h^2}$};
+\end{tikzpicture}
+\caption{A three-point stencil estimates the second derivative from neighboring data values.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=12.2cm,height=6.1cm,
+    axis lines=middle,
+    xmin=-3.2,xmax=3.2,ymin=-1.65,ymax=1.65,
+    xlabel={$x$}, ylabel={estimated $f''(x)$},
+    grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+    legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+    clip=false]
+    \addplot[very thick, chapterblue, domain=-3:3, samples=220] {-sin(x)};
+    \addlegendentry{exact $-\sin x$}
+    \addplot[very thick, chapterorange, domain=-3:3, samples=160] {-sin(x)+0.22*sin(30*x)+0.13*cos(47*x)};
+    \addlegendentry{noisy estimate}
+    \addplot[chapterdark, thin] coordinates {(-3,0) (3,0)};
+  \end{axis}
+\end{tikzpicture}
+\caption{Numerically estimated second derivatives reveal concavity, but noise can make the estimate unstable.}
+\end{figure}
+
+This figure illustrates an important computational fact: numerical differentiation amplifies noise, and second derivatives amplify noise more strongly than first derivatives. In data science, curvature estimation often requires smoothing, regularization, or model assumptions.
+
+\begin{lstlisting}[style=pythonstyle,caption={Python code for numerical second derivatives.}]
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(7)
+x = np.linspace(-3, 3, 121)
+h = x[1] - x[0]
+y_clean = np.sin(x)
+y_noisy = y_clean + 0.03 * rng.normal(size=len(x))
+
+second_clean = (y_clean[2:] - 2*y_clean[1:-1] + y_clean[:-2]) / h**2
+second_noisy = (y_noisy[2:] - 2*y_noisy[1:-1] + y_noisy[:-2]) / h**2
+x_mid = x[1:-1]
+plt.plot(x_mid, second_clean, label="from clean data")
+plt.plot(x_mid, second_noisy, label="from noisy data", alpha=0.75)
+plt.axhline(0, linewidth=0.8)
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+\end{lstlisting}
+
+\section{Higher derivatives and local approximation}
+Linear approximation uses $f(a)$ and $f'(a)$. If we also know $f''(a)$, we can build a better local approximation using a quadratic model:
+\[
+  f(x)\approx f(a)+f'(a)(x-a)+\frac{f''(a)}{2}(x-a)^2.
+\]
+This is the beginning of Taylor approximation, which we will study in detail later. For now, the key idea is that the second derivative supplies the bending term.
+
+\begin{examplebox}{Quadratic approximation to cosine}
+At $a=0$,
+\[
+  \cos 0=1, \qquad (\cos x)'\big|_{x=0}=0, \qquad (\cos x)''\big|_{x=0}=-1.
+\]
+Therefore the quadratic approximation is
+\[
+  \cos x\approx 1-\frac{x^2}{2}
+\]
+for $x$ close to $0$. This approximation is much better than the linear approximation $\cos x\approx 1$ because it captures the fact that cosine bends downward near $0$.
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.2cm,height=6.1cm,
+  axis lines=middle,
+  xmin=-2.2,xmax=2.2,ymin=-1.3,ymax=1.35,
+  xlabel={$x$}, ylabel={$y$},
+  grid=both, major grid style={draw=chaptergray}, minor tick num=1,
+  legend style={draw=none, fill=white, at={(0.03,0.97)}, anchor=north west},
+  clip=false]
+  \addplot[very thick, chapterblue, domain=-2.1:2.1, samples=260] {cos(x)};
+  \addlegendentry{$\cos x$}
+  \addplot[very thick, dashed, chapterorange, domain=-2.1:2.1, samples=220] {1-x^2/2};
+  \addlegendentry{$1-x^2/2$}
+  \addplot[very thick, dotted, chaptergreen, domain=-2.1:2.1, samples=2] {1};
+  \addlegendentry{linear approximation $1$}
+\end{axis}
+\end{tikzpicture}
+\caption{The quadratic approximation captures the downward bending of cosine near $0$.}
+\end{figure}
+
+\section{The Hessian preview}
+In one-variable calculus, the second derivative is a single number. In multivariable calculus, the analogue of the second derivative is a matrix called the \textbf{Hessian matrix}. It records second partial derivatives and describes curvature in many directions.
+
+For now, it is enough to remember the one-variable analogy:
+\begin{itemize}
+  \item $f''(x)>0$ suggests a local bowl shape;
+  \item $f''(x)<0$ suggests a local cap shape;
+  \item $f''(x)=0$ means more information is needed.
+\end{itemize}
+In machine learning, the Hessian of a loss function helps describe local curvature of the training objective. Gradient descent uses first derivatives; Newton's method and second-order optimization methods use second derivatives.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.7cm and 1.0cm]
+  \node[process, minimum width=3.2cm] (one) {One variable\\$f''(x)$};
+  \node[arrow, right=0.2cm of one] {};
+  \node[process, right=1.0cm of one, minimum width=4.2cm] (many) {Many variables\\$H_f=\begin{bmatrix} f_{x_1x_1} & \cdots & f_{x_1x_n} \\ \vdots & \ddots & \vdots \\ f_{x_nx_1} & \cdots & f_{x_nx_n}\end{bmatrix}$};
+  \node[goodnode, below=of one, minimum width=3.2cm] {bowl, cap, or flat};
+  \node[goodnode, below=of many, minimum width=4.2cm] {curvature in many directions};
+  \draw[arrow] (one) -- (many);
+\end{tikzpicture}
+\caption{The Hessian is the multivariable analogue of the second derivative.}
+\end{figure}
+
+\section{AI-age connection: curvature, stability, and learning}
+Higher derivatives are not just graphing tools. They appear throughout modern computation.
+
+\begin{aibox}{Optimization}
+In one dimension, a positive second derivative near a critical point means a local bowl. Gradient descent tends to move toward such a point if the learning rate is chosen well. A large positive second derivative means the bowl is steep and narrow, requiring smaller steps for stability.
+\end{aibox}
+
+\begin{aibox}{Statistics}
+In maximum likelihood estimation, the curvature of the negative log-likelihood near the optimum measures uncertainty. A sharply curved loss means the optimum is well determined. A flat loss means many nearby parameter values fit almost equally well.
+\end{aibox}
+
+\begin{aibox}{Machine learning}
+Loss functions are optimized using derivative information. Convex losses such as squared loss and logistic loss are mathematically easier to analyze. Nonconvex losses, such as those in deep learning, may contain many regions with different curvature. Understanding first and second derivatives gives the simplest language for discussing these landscapes.
+\end{aibox}
+
+\begin{aibox}{Numerical computing}
+Second derivatives control approximation error. If $\abs{f''}$ is small, tangent-line approximations remain accurate over larger intervals. If $\abs{f''}$ is large, small input changes can produce rapidly changing slopes, and numerical methods require caution.
+\end{aibox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.8cm and 1.0cm]
+  \node[process, minimum width=3.3cm] (fprime) {$f'$\\gradient direction};
+  \node[process, right=of fprime, minimum width=3.3cm] (fpp) {$f''$\\curvature scale};
+  \node[process, right=of fpp, minimum width=3.3cm] (step) {stable steps\\learning rate};
+  \node[ainode, below=0.8cm of fprime, minimum width=3.3cm] {where to move};
+  \node[ainode, below=0.8cm of fpp, minimum width=3.3cm] {how sharp};
+  \node[ainode, below=0.8cm of step, minimum width=3.3cm] {how far};
+  \draw[arrow] (fprime) -- (fpp);
+  \draw[arrow] (fpp) -- (step);
+\end{tikzpicture}
+\caption{In optimization, first derivatives suggest direction and second derivatives describe stability.}
+\end{figure}
+
+\section{Chapter summary}
+The derivative is more than a tool for slopes. The first derivative describes direction; the second derivative describes bending; higher derivatives describe deeper local structure.
+
+\begin{principlebox}{Key ideas from this chapter}
+\begin{itemize}
+  \item $f'(x)>0$ means $f$ is increasing; $f'(x)<0$ means $f$ is decreasing.
+  \item A critical point occurs where $f'(x)=0$ or $f'(x)$ does not exist.
+  \item The first derivative test classifies local extrema by sign changes in $f'$.
+  \item $f''(x)>0$ means concave up; $f''(x)<0$ means concave down.
+  \item Inflection points require a change in concavity, not merely $f''(x)=0$.
+  \item The second derivative test classifies many critical points quickly.
+  \item Convexity is the global version of upward bending and is central in optimization.
+  \item Higher derivatives lead naturally to Taylor approximation.
+  \item Numerical estimates of second derivatives can be sensitive to noise.
+\end{itemize}
+\end{principlebox}
+
+The next chapter extends differentiation to implicit equations, inverse functions, and related rates. These topics show how derivatives can be used even when a function is not given explicitly as $y=f(x)$.
+
+\section{Exercises}
+
+\subsection*{Conceptual exercises}
+\addcontentsline{toc}{subsection}{Conceptual exercises}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Explain in your own words the difference between $f'(x)$ and $f''(x)$.
+  \item If $f'(x)>0$ and $f''(x)>0$ on an interval, describe the behavior of $f$.
+  \item If $f'(x)>0$ and $f''(x)<0$ on an interval, describe the behavior of $f$.
+  \item If $f'(x)<0$ and $f''(x)>0$ on an interval, describe the behavior of $f$.
+  \item If $f'(x)<0$ and $f''(x)<0$ on an interval, describe the behavior of $f$.
+  \item Give an example of a function with $f'(0)=0$ but no local extremum at $0$.
+  \item Give an example of a function with $f''(0)=0$ but no inflection point at $0$.
+  \item Explain why $f''(c)=0$ is not enough to prove that $c$ is an inflection point.
+  \item Explain why the second derivative test is inconclusive when $f''(c)=0$.
+  \item Explain the relationship between concavity and the behavior of slopes of tangent lines.
+  \item What does it mean geometrically for a function to be convex?
+  \item Why are convex functions important in optimization?
+  \item Explain why a local minimum of a convex function is global.
+  \item Explain why numerical second derivatives are more sensitive to noise than numerical first derivatives.
+  \item Describe the difference between $f''(x)$ and geometric curvature.
+\end{enumerate}
+
+\subsection*{Basic derivative practice}
+\addcontentsline{toc}{subsection}{Basic derivative practice}
+Find $f'$, $f''$, and $f'''$.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},start=16]
+  \item $f(x)=x^4-2x^2+5$.
+  \item $f(x)=3x^5-x^3+7x$.
+  \item $f(x)=\sqrt{x}$, with $x>0$.
+  \item $f(x)=1/x$, with $x\ne 0$.
+  \item $f(x)=\e^{2x}$.
+  \item $f(x)=\ln x$, with $x>0$.
+  \item $f(x)=\sin(3x)$.
+  \item $f(x)=\cos(x^2)$.
+  \item $f(x)=x\e^x$.
+  \item $f(x)=x\ln x$, with $x>0$.
+  \item $f(x)=\dfrac{x}{1+x}$, with $x\ne -1$.
+  \item $f(x)=\dfrac{1}{1+x^2}$.
+  \item $f(x)=\e^{-x^2}$.
+  \item $f(x)=\tan^{-1}x$.
+  \item $f(x)=\ln(1+x^2)$.
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Increasing and decreasing intervals}
+\addcontentsline{toc}{subsection}{Increasing and decreasing intervals}
+For each function, find the critical points and determine where the function is increasing or decreasing.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},start=31]
+  \item $f(x)=x^2-4x+1$.
+  \item $f(x)=x^3-6x^2+9x$.
+  \item $f(x)=x^4-4x^2$.
+  \item $f(x)=x+1/x$, with $x\ne 0$.
+  \item $f(x)=\dfrac{x}{1+x^2}$.
+  \item $f(x)=\e^{-x}(x+1)$.
+  \item $f(x)=\ln x-x$, with $x>0$.
+  \item $f(x)=x^2\e^{-x}$.
+  \item $f(x)=\sin x$ on $[0,2\pi]$.
+  \item $f(x)=\cos x+x$ on $[0,2\pi]$.
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Concavity and inflection points}
+\addcontentsline{toc}{subsection}{Concavity and inflection points}
+For each function, determine intervals of concavity and identify inflection points.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},start=41]
+  \item $f(x)=x^3-3x$.
+  \item $f(x)=x^4-4x^2$.
+  \item $f(x)=x^5-5x^3$.
+  \item $f(x)=x\e^{-x}$.
+  \item $f(x)=x^2\ln x$, with $x>0$.
+  \item $f(x)=\ln(1+x^2)$.
+  \item $f(x)=\e^{-x^2}$.
+  \item $f(x)=\sin x$ on $[0,2\pi]$.
+  \item $f(x)=\tan^{-1}x$.
+  \item $f(x)=\dfrac{1}{1+x^2}$.
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Local extrema}
+\addcontentsline{toc}{subsection}{Local extrema}
+Use the first derivative test or the second derivative test to classify the critical points.
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\arabic*.},start=51]
+  \item $f(x)=x^2-6x+5$.
+  \item $f(x)=x^3-3x^2-9x+1$.
+  \item $f(x)=x^4-8x^2+3$.
+  \item $f(x)=x^3-3x+2$.
+  \item $f(x)=x^4$.
+  \item $f(x)=x^6-x^4$.
+  \item $f(x)=x\e^{-x}$.
+  \item $f(x)=x^2\e^{-x}$.
+  \item $f(x)=\ln x/x$, with $x>0$.
+  \item $f(x)=x-\ln x$, with $x>0$.
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Convexity and optimization}
+\addcontentsline{toc}{subsection}{Convexity and optimization}
+\begin{enumerate}[label=\textbf{\arabic*.},start=61]
+  \item Prove that $f(x)=x^2$ is convex using the second derivative test.
+  \item Prove that $f(x)=\e^x$ is convex on the real line.
+  \item Prove that $f(x)=-\ln x$ is convex on $(0,\infty)$.
+  \item Determine where $f(x)=x^4-4x^2$ is convex and where it is concave.
+  \item Determine whether $f(x)=\ln(1+\e^x)$ is convex.
+  \item Let $L(\theta)=(\theta-y)^2$. Find its unique minimizer.
+  \item Let $L(\theta)=\sum_{i=1}^n(\theta-y_i)^2$. Show that $L$ is convex and find its minimizer.
+  \item Let $L(\theta)=a\theta^2+b\theta+c$, where $a>0$. Show that $L$ has one global minimum and find it.
+  \item Give an example of a nonconvex function with two local minima.
+  \item Explain why convexity is helpful for gradient descent.
+\end{enumerate}
+
+\subsection*{Python exercises}
+\addcontentsline{toc}{subsection}{Python exercises}
+\begin{enumerate}[label=\textbf{\arabic*.},start=71]
+  \item Use Python to plot $f(x)=x^3-3x$, $f'(x)$, and $f''(x)$ on the same interval. Mark the zeros of $f'$ and $f''$.
+  \item Use Python to create a sign chart for $f'(x)$ when $f(x)=x^4-4x^2$.
+  \item Use Python to approximate the first and second derivatives of $f(x)=\sin x$ using finite differences. Compare with the exact derivatives.
+  \item Add random noise to samples of $\sin x$ and estimate the second derivative numerically. Describe what happens.
+  \item Use Python to plot $L(\theta)=\sum_{i=1}^n(\theta-y_i)^2$ for a small data set. Verify graphically that the minimum occurs at the sample mean.
+  \item Use Python to plot the logistic loss $L(z)=\ln(1+\e^{-z})$ and its second derivative.
+  \item Use Python to compare the graphs of $x^2$, $x^4$, and $\abs{x}$ near $0$. Discuss differentiability and convexity.
+  \item Use Python to estimate the inflection point of $f(x)=x\e^{-x}$ from sampled data.
+  \item Use Python to plot the curvature of $y=x^2$ and $y=\sin x$.
+  \item Use Python to investigate how changing the step size $h$ affects numerical estimates of $f''(x)$ for $f(x)=\e^x$.
+\end{enumerate}
+
+\subsection*{Challenge problems}
+\addcontentsline{toc}{subsection}{Challenge problems}
+\begin{enumerate}[label=\textbf{\arabic*.},start=81]
+  \item Suppose $f''(x)>0$ for all $x$ in an interval. Prove that $f'$ is increasing on that interval.
+  \item Suppose $f$ is twice differentiable and convex on an interval. Show that every tangent line lies below the graph.
+  \item Give an example of a function that is convex but not differentiable at one point.
+  \item Suppose $f'(c)=0$, $f''(c)=0$, and $f'''(c)\ne 0$. What can you say about the behavior near $c$? Test your claim on $f(x)=x^3$.
+  \item Suppose $f'(c)=0$, $f''(c)=0$, and $f^{(4)}(c)>0$. What behavior do you expect near $c$? Test your claim on $f(x)=x^4$.
+  \item Prove that if $f''(x)=0$ for all $x$ on an interval, then $f$ is linear on that interval.
+  \item Let $f$ be twice differentiable. If $f''(x)>0$ and $f'(a)=0$, prove that $f(a)$ is the unique global minimum on any interval where $f''>0$.
+  \item Let $f(x)=x^4+ax^2$. Determine all values of $a$ for which $f$ is convex on the real line.
+  \item Let $f(x)=\ln(1+\e^x)$. Show directly that $0<f''(x)\le 1/4$.
+  \item Let $f$ be convex and differentiable. Prove that for any $a$ and $x$ in the interval,
+  \[
+    f(x)\ge f(a)+f'(a)(x-a).
+  \]
+\end{enumerate}
+
+\end{document}
