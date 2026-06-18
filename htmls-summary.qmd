@@ -33,48 +33,48 @@ Open an interactive page, move the sliders, and ask what changes geometrically a
 | Chapter | Topic | Interactive Page |
 |---:|---|---|
 | 1 | Functions as Models: From Formulas to Data | [Open interactive page](calculus-single-chapter-01-interactive.html) |
-| 2 | Limits and Continuity | [Open interactive page](calculus-single-chapter-02-interactive.html) |
-| 3 | The Derivative as Local Change | [Open interactive page](calculus-single-chapter-03-interactive.html) |
-| 4 | Differentiation Rules and Computational Differentiation | [Open interactive page](calculus-single-chapter-04-interactive.html) |
-| 5 | Exponential, Logarithmic, and Trigonometric Functions | [Open interactive page](calculus-single-chapter-05-interactive.html) |
-| 6 | Linear Approximation and Error | [Open interactive page](calculus-single-chapter-06-interactive.html) |
-| 7 | Higher Derivatives, Shape, and Convexity | [Open interactive page](calculus-single-chapter-07-interactive.html) |
-| 8 | Implicit Differentiation, Inverse Functions, and Related Rates | [Open interactive page](calculus-single-chapter-08-interactive.html) |
-| 9 | Optimization in One Variable | [Open interactive page](calculus-single-chapter-09-interactive.html) |
-| 10 | Newton's Method and Root-Finding | [Open interactive page](calculus-single-chapter-10-interactive.html) |
-| 11 | Differential Calculus for Data and Learning | [Open interactive page](calculus-single-chapter-11-interactive.html) |
+| 2 | Limits and Continuity | [Open interactive page](htmls/calculus-single-chapter-02-interactive.html) |
+| 3 | The Derivative as Local Change | [Open interactive page](htmls/calculus-single-chapter-03-interactive.html) |
+| 4 | Differentiation Rules and Computational Differentiation | [Open interactive page](htmls/calculus-single-chapter-04-interactive.html) |
+| 5 | Exponential, Logarithmic, and Trigonometric Functions | [Open interactive page](htmls/calculus-single-chapter-05-interactive.html) |
+| 6 | Linear Approximation and Error | [Open interactive page](htmls/calculus-single-chapter-06-interactive.html) |
+| 7 | Higher Derivatives, Shape, and Convexity | [Open interactive page](htmls/calculus-single-chapter-07-interactive.html) |
+| 8 | Implicit Differentiation, Inverse Functions, and Related Rates | [Open interactive page](htmls/calculus-single-chapter-08-interactive.html) |
+| 9 | Optimization in One Variable | [Open interactive page](htmls/calculus-single-chapter-09-interactive.html) |
+| 10 | Newton's Method and Root-Finding | [Open interactive page](htmls/calculus-single-chapter-10-interactive.html) |
+| 11 | Differential Calculus for Data and Learning | [Open interactive page](htmls/calculus-single-chapter-11-interactive.html) |
 
 ## Integral Calculus
 
 | Chapter | Topic | Interactive Page |
 |---:|---|---|
-| 12 | Antiderivatives and Indefinite Integrals | [Open interactive page](calculus-single-chapter-12-interactive.html) |
-| 13 | Riemann Sums and the Definite Integral | [Open interactive page](calculus-single-chapter-13-interactive.html) |
-| 14 | The Fundamental Theorem of Calculus | [Open interactive page](calculus-single-chapter-14-interactive.html) |
-| 15 | Numerical Integration | [Open interactive page](calculus-single-chapter-15-interactive.html) |
-| 16 | Applications of Integration | [Open interactive page](calculus-single-chapter-16-interactive.html) |
-| 17 | Probability Densities and Expected Value | [Open interactive page](calculus-single-chapter-17-interactive.html) |
-| 18 | Techniques of Integration | [Open interactive page](calculus-single-chapter-18-interactive.html) |
-| 19 | Improper Integrals and Tail Behavior | [Open interactive page](calculus-single-chapter-19-interactive.html) |
+| 12 | Antiderivatives and Indefinite Integrals | [Open interactive page](htmls/calculus-single-chapter-12-interactive.html) |
+| 13 | Riemann Sums and the Definite Integral | [Open interactive page](htmls/calculus-single-chapter-13-interactive.html) |
+| 14 | The Fundamental Theorem of Calculus | [Open interactive page](htmls/calculus-single-chapter-14-interactive.html) |
+| 15 | Numerical Integration | [Open interactive page](htmls/calculus-single-chapter-15-interactive.html) |
+| 16 | Applications of Integration | [Open interactive page](htmls/calculus-single-chapter-16-interactive.html) |
+| 17 | Probability Densities and Expected Value | [Open interactive page](htmls/calculus-single-chapter-17-interactive.html) |
+| 18 | Techniques of Integration | [Open interactive page](htmls/calculus-single-chapter-18-interactive.html) |
+| 19 | Improper Integrals and Tail Behavior | [Open interactive page](htmls/calculus-single-chapter-19-interactive.html) |
 
 ## Differential Equations, Sequences, and Series
 
 | Chapter | Topic | Interactive Page |
 |---:|---|---|
-| 20 | First-Order Differential Equations | [Open interactive page](calculus-single-chapter-20-interactive.html) |
-| 21 | Modeling with Differential Equations | [Open interactive page](calculus-single-chapter-21-interactive.html) |
-| 22 | Sequences and Recursion | [Open interactive page](calculus-single-chapter-22-interactive.html) |
-| 23 | Infinite Series | [Open interactive page](calculus-single-chapter-23-interactive.html) |
-| 24 | Power Series | [Open interactive page](calculus-single-chapter-24-interactive.html) |
-| 25 | Taylor Polynomials and Taylor Series | [Open interactive page](calculus-single-chapter-25-interactive.html) |
-| 26 | Series Methods for Computation and AI | [Open interactive page](calculus-single-chapter-26-interactive.html) |
+| 20 | First-Order Differential Equations | [Open interactive page](htmls/calculus-single-chapter-20-interactive.html) |
+| 21 | Modeling with Differential Equations | [Open interactive page](htmls/calculus-single-chapter-21-interactive.html) |
+| 22 | Sequences and Recursion | [Open interactive page](htmls/calculus-single-chapter-22-interactive.html) |
+| 23 | Infinite Series | [Open interactive page](htmls/calculus-single-chapter-23-interactive.html) |
+| 24 | Power Series | [Open interactive page](htmls/calculus-single-chapter-24-interactive.html) |
+| 25 | Taylor Polynomials and Taylor Series | [Open interactive page](htmls/calculus-single-chapter-25-interactive.html) |
+| 26 | Series Methods for Computation and AI | [Open interactive page](htmls/calculus-single-chapter-26-interactive.html) |
 
 ## Parametric, Polar, and Multivariable Bridge
 
 | Chapter | Topic | Interactive Page |
 |---:|---|---|
-| 27 | Parametric and Polar Curves | [Open interactive page](calculus-single-chapter-27-interactive.html) |
-| 28 | From One Variable to Many Variables | [Open interactive page](calculus-single-chapter-28-interactive.html) |
+| 27 | Parametric and Polar Curves | [Open interactive page](htmls/calculus-single-chapter-27-interactive.html) |
+| 28 | From One Variable to Many Variables | [Open interactive page](htmls/calculus-single-chapter-28-interactive.html) |
 
 # Recommended Use
 
